@@ -51,12 +51,12 @@ int CPasspod::ConfirmPasspod( const char * account, const char * passpod )
 	snprintf( szRequest, sizeof(szRequest), "username=%s&systemname=%s&passpod=%s&algname=%s", account, servername, passpod, algname );
 	snprintf( szResult, sizeof(szResult), "POST %s%s HTTP/1.0\r\n", posspod_server, auth );
 	snprintf( szTmp, sizeof(szTmp), "Host: %s\r\n", "218.99.6.103" );
-	strlcat( szResult, szTmp, sizeof(szResult) );
-	strlcat( szResult, "Content-type: application/x-www-form-urlencoded\r\n", sizeof(szResult) ); 
+	strncat( szResult, szTmp, sizeof(szResult) );
+	strncat( szResult, "Content-type: application/x-www-form-urlencoded\r\n", sizeof(szResult) ); 
 	snprintf( szTmp, sizeof(szTmp), "Content-length: %d\r\n", strlen(szRequest));
-	strlcat( szResult, szTmp, sizeof(szResult) );
-	strlcat( szResult, "Connection: Close\r\n\r\n", sizeof(szResult) );
-	strlcat( szResult, szRequest, sizeof(szResult) );
+	strncat( szResult, szTmp, sizeof(szResult) );
+	strncat( szResult, "Connection: Close\r\n\r\n", sizeof(szResult) );
+	strncat( szResult, szRequest, sizeof(szResult) );
 
 	if ( !Connect( NULL ) )
 	{

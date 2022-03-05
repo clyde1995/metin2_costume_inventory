@@ -16,7 +16,6 @@
 #include "guild_manager.h"
 #include "TrafficProfiler.h"
 #include "locale_service.h"
-#include "HackShield.h"
 #include "log.h"
 
 extern int max_bytes_written;
@@ -94,7 +93,6 @@ void DESC::Initialize()
 	m_bCRCMagicCubeIdx = 0;
 	m_dwProcCRC = 0;
 	m_dwFileCRC = 0;
-	m_bHackCRCQuery = 0;
 
 	m_dwBillingExpireSecond = 0;
 
@@ -198,16 +196,6 @@ EVENTFUNC(ping_event)
 		desc->Packet(&p, sizeof(struct packet_ping));
 		desc->SetPong(false);
 	}
-
-#ifdef ENABLE_LIMIT_TIME
-	if ((unsigned)get_global_time() >= GLOBAL_LIMIT_TIME)
-	{
-		extern void ClearAdminPages();
-		ClearAdminPages();
-		extern g_bShutdown;
-		g_bShutdown = true;
-	}
-#endif
 
 	desc->SendHandshake(get_dword_time(), 0);
 

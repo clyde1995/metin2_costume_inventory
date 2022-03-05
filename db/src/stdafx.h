@@ -17,4 +17,7 @@
 #include <common/stl.h>
 #include <common/service.h>
 
+#include <memory>
+#include <algorithm>
+
 #endif

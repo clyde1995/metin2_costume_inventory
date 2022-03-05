@@ -38,8 +38,6 @@
 #include "motion.h"
 #include "OXEvent.h"
 #include "locale_service.h"
-#include "HackShield.h"
-#include "XTrapManager.h"
 #include "DragonSoul.h"
 
 extern void SendShout(const char * szText, BYTE bEmpire);
@@ -88,7 +86,7 @@ EVENTINFO(spam_event_info)
 	}
 };
 
-typedef boost::unordered_map<std::string, std::pair<unsigned int, LPEVENT> > spam_score_of_ip_t;
+typedef std::unordered_map<std::string, std::pair<unsigned int, LPEVENT> > spam_score_of_ip_t;
 spam_score_of_ip_t spam_score_of_ip;
 
 EVENTFUNC(block_chat_by_ip_event)
@@ -567,12 +565,9 @@ struct FEmpireChatPacket
 		else
 		{
 			// 사람마다 스킬레벨이 다르니 매번 해야합니다
-			size_t len = strncpy(converted_msg, orig_msg, sizeof(converted_msg));
+			strncpy(converted_msg, orig_msg, sizeof(converted_msg));
 
-			if (len >= sizeof(converted_msg))
-				len = sizeof(converted_msg) - 1;
-
-			ConvertEmpireText(bEmpire, converted_msg + namelen, len - namelen, 10 + 2 * d->GetCharacter()->GetSkillPower(SKILL_LANGUAGE1 + bEmpire - 1));
+			ConvertEmpireText(bEmpire, converted_msg + namelen, sizeof(converted_msg) - namelen, 10 + 2 * d->GetCharacter()->GetSkillPower(SKILL_LANGUAGE1 + bEmpire - 1));
 			d->Packet(converted_msg, orig_len);
 		}
 	}
@@ -2913,19 +2908,6 @@ void CInputMain::ItemGive(LPCHARACTER ch, const char* c_pData)
 		ch->ChatPacket(CHAT_TYPE_INFO, LC_TEXT("아이템을 건네줄 수 없습니다."));
 }
 
-void CInputMain::Hack(LPCHARACTER ch, const char * c_pData)
-{
-	TPacketCGHack * p = (TPacketCGHack *) c_pData;
-	
-	char buf[sizeof(p->szBuf)];
-	strncpy(buf, p->szBuf, sizeof(buf));
-
-	sys_err("HACK_DETECT: %s %s", ch->GetName(), buf);
-
-	// 현재 클라이언트에서 이 패킷을 보내는 경우가 없으므로 무조건 끊도록 한다
-	ch->GetDesc()->SetPhase(PHASE_CLOSE);
-}
-
 int CInputMain::MyShop(LPCHARACTER ch, const char * c_pData, size_t uiBytes)
 {
 	TPacketCGMyShop * p = (TPacketCGMyShop *) c_pData;
@@ -3276,10 +3258,6 @@ int CInputMain::Analyze(LPDESC d, BYTE bHeader, const char * c_pData)
 			Fishing(ch, c_pData);
 			break;
 
-		case HEADER_CG_HACK:
-			Hack(ch, c_pData);
-			break;
-
 		case HEADER_CG_MYSHOP:
 			if ((iExtraLen = MyShop(ch, c_pData, m_iBufferLeft)) < 0)
 				return -1;
@@ -3293,19 +3271,6 @@ int CInputMain::Analyze(LPDESC d, BYTE bHeader, const char * c_pData)
 			Version(ch, c_pData);
 			break;
 
-		case HEADER_CG_HS_ACK:
-			if (isHackShieldEnable)
-			{
-				CHackShieldManager::instance().VerifyAck(d->GetCharacter(), c_pData);
-			}
-			break;
-
-		case HEADER_CG_XTRAP_ACK:
-			{
-				TPacketXTrapCSVerify* p = reinterpret_cast<TPacketXTrapCSVerify*>((void*)c_pData);
-				CXTrapManager::instance().Verify_CSStep3(d->GetCharacter(), p->bPacketData);
-			}
-			break;
 		case HEADER_CG_DRAGON_SOUL_REFINE:
 			{
 				TPacketCGDragonSoulRefine* p = reinterpret_cast <TPacketCGDragonSoulRefine*>((void*)c_pData);
@@ -3369,10 +3334,6 @@ int CInputDead::Analyze(LPDESC d, BYTE bHeader, const char * c_pData)
 			if ((iExtraLen = Whisper(ch, c_pData, m_iBufferLeft)) < 0)
 				return -1;
 
-			break;
-
-		case HEADER_CG_HACK:
-			Hack(ch, c_pData);
 			break;
 
 		default:

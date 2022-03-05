@@ -247,7 +247,6 @@ class DESC
 		BYTE                    m_bCRCMagicCubeIdx;
 		DWORD                   m_dwProcCRC;
 		DWORD                   m_dwFileCRC;
-		bool			m_bHackCRCQuery;
 
 		DWORD			m_dwBillingExpireSecond;
 		std::string		m_stClientVersion;

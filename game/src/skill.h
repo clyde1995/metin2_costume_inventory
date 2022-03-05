@@ -1,7 +1,7 @@
 #ifndef __INC_METIN_II_GAME_CSkillManager_H__
 #define __INC_METIN_II_GAME_CSkillManager_H__
 
-#include "../../libpoly/Poly.h"
+#include <libpoly/include/Poly.h>
 
 enum ESkillFlags
 {

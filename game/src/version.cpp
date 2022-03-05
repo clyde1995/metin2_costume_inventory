@@ -7,7 +7,7 @@ void WriteVersion()
 
 	if (fp)
 	{
-		fprintf(fp, "emulated game server revision: %s\n", __SVN_VERSION__);
+		fprintf(fp, "emulated game server\n");
 		//fprintf(fp, "%s@%s:%s\n", __USER__, __HOSTNAME__, __PWD__);
 		fclose(fp);
 	}

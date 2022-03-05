@@ -42,7 +42,7 @@ bool EncodeMatrix(const char* szsrc, const char* szpwd, char* lpdes, const unsig
 		char dc = sc ^ pc;
 		char szhex[3];
 		snprintf(szhex, sizeof(szhex), "%02X", dc);
-		strlcat(lpdes, szhex, usize);
+		strncat(lpdes, szhex, usize);
 	}
 
 	return (i == nlen) ? true : false;
@@ -148,7 +148,7 @@ void GetRightAnswer(const unsigned long rows, const unsigned long cols, const ch
 	{
 		char sztemp[3] = { 0, 0, 0 };
 		memcpy(sztemp, (char*)(pmatrix + (ROW(rows, i) * MAX_COLS + COL(cols, i))), 2);
-		strlcat(answer, sztemp, nsize);
+		strncat(answer, sztemp, nsize);
 	}
 }
 

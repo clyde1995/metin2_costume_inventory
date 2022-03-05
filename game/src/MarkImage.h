@@ -2,7 +2,7 @@
 #define __INC_METIN_II_MARKIMAGE_H__
 
 #include <IL/il.h>
-#include "minilzo.h"
+#include <lzo/lzo1x.h>
 
 typedef unsigned long Pixel;
 
