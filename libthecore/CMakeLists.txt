@@ -1,10 +1,10 @@
 cmake_minimum_required(VERSION 2.8)
 
-project(libthecore C)
+project(libthecore CXX)
 
 # Find source files
 file(GLOB SOURCES
-	"src/*.c"
+	"src/*.cpp"
 	"include/*.h"
 )
 

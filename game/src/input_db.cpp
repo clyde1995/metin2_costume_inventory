@@ -134,7 +134,7 @@ void CInputDB::LoginSuccess(DWORD dwHandle, const char *data)
 
 		TLogoutPacket pack;
 
-		strlcpy(pack.login, pTab->login, sizeof(pack.login));
+		strncpy(pack.login, pTab->login, sizeof(pack.login));
 		db_clientdesc->DBPacket(HEADER_GD_LOGOUT, dwHandle, &pack, sizeof(pack));
 		return;
 	}
@@ -145,7 +145,7 @@ void CInputDB::LoginSuccess(DWORD dwHandle, const char *data)
 
 		TLogoutPacket pack;
 
-		strlcpy(pack.login, pTab->login, sizeof(pack.login));
+		strncpy(pack.login, pTab->login, sizeof(pack.login));
 		db_clientdesc->DBPacket(HEADER_GD_LOGOUT, dwHandle, &pack, sizeof(pack));
 
 		LoginFailure(d, pTab->status);
@@ -323,14 +323,14 @@ void CInputDB::ChangeName(LPDESC d, const char * data)
 	for (size_t i = 0; i < PLAYER_PER_ACCOUNT; ++i)
 		if (r.players[i].dwID == p->pid)
 		{
-			strlcpy(r.players[i].szName, p->name, sizeof(r.players[i].szName));
+			strncpy(r.players[i].szName, p->name, sizeof(r.players[i].szName));
 			r.players[i].bChangeName = 0;
 
 			TPacketGCChangeName pgc;
 
 			pgc.header = HEADER_GC_CHANGE_NAME;
 			pgc.pid = p->pid;
-			strlcpy(pgc.name, p->name, sizeof(pgc.name));
+			strncpy(pgc.name, p->name, sizeof(pgc.name));
 
 			d->Packet(&pgc, sizeof(TPacketGCChangeName));
 			break;
@@ -408,7 +408,7 @@ void CInputDB::PlayerLoad(LPDESC d, const char * data)
 		TPacketGGLogin p;
 
 		p.bHeader = HEADER_GG_LOGIN;
-		strlcpy(p.szName, ch->GetName(), sizeof(p.szName));
+		strncpy(p.szName, ch->GetName(), sizeof(p.szName));
 		p.dwPID = ch->GetPlayerID();
 		p.bEmpire = ch->GetEmpire();
 		p.lMapIndex = SECTREE_MANAGER::instance().GetMapIndex(ch->GetX(), ch->GetY());
@@ -1282,7 +1282,7 @@ void CInputDB::LoginAlready(LPDESC d, const char * c_pData)
 			TPacketGGDisconnect pgg;
 
 			pgg.bHeader = HEADER_GG_DISCONNECT;
-			strlcpy(pgg.szLogin, p->szLogin, sizeof(pgg.szLogin));
+			strncpy(pgg.szLogin, p->szLogin, sizeof(pgg.szLogin));
 
 			P2P_MANAGER::instance().Send(&pgg, sizeof(TPacketGGDisconnect));
 		}
@@ -1981,7 +1981,7 @@ void CInputDB::Notice(const char * c_pData)
 	extern void SendNotice(const char * c_pszBuf);
 
 	char szBuf[256+1];
-	strlcpy(szBuf, c_pData, sizeof(szBuf));
+	strncpy(szBuf, c_pData, sizeof(szBuf));
 
 	sys_log(0, "InputDB:: Notice: %s", szBuf);
 

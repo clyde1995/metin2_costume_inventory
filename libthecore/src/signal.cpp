@@ -7,7 +7,7 @@
 #define __LIBTHECORE__
 #include "stdafx.h"
 
-#ifdef __WIN32__
+#if defined(__WIN32__) || defined(__linux__)
 void signal_setup() {}
 void signal_timer_disable() {}
 void signal_timer_enable(int timeout_seconds) {}

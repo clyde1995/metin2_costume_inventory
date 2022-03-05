@@ -157,14 +157,16 @@ int socket_bind(const char * ip, int port, int protocol)
     }
 
     socket_reuse(s);
-#ifndef __WIN32__
-    socket_lingeroff(s);
-#else
+#ifndef __linux__
+#if defined(WIN32)
 	// Winsock2: SO_DONTLINGER, SO_KEEPALIVE, SO_LINGER, and SO_OOBINLINE are 
 	// not supported on sockets of type SOCK_DGRAM
 	if (protocol == SOCK_STREAM) {
 		socket_lingeroff(s);
 	}
+#else
+    socket_lingeroff(s);
+#endif
 #endif
 
     memset(&sa, 0, sizeof(sa));
@@ -183,8 +185,9 @@ int socket_bind(const char * ip, int port, int protocol)
 	sys_err("bind: %s", strerror(errno));
 	return -1;
     }
-
+#ifndef __linux__
     socket_nonblock(s);
+#endif
 
     if (protocol == SOCK_STREAM)
     {
@@ -235,9 +238,10 @@ socket_t socket_accept(socket_t s, struct sockaddr_in *peer)
 	socket_close(s);
 	return -1;
     }
-
+#ifndef __linux__
     socket_nonblock(desc);
     socket_lingeroff(desc);
+#endif
     return (desc);
 }
 
@@ -386,7 +390,7 @@ void socket_dontroute(socket_t s)
 
 void socket_lingeroff(socket_t s)
 {
-#ifdef __WIN32__
+#if defined(__WIN32__) 
     int linger;
     linger = 0;
 #else
@@ -405,7 +409,7 @@ void socket_lingeroff(socket_t s)
 
 void socket_lingeron(socket_t s)
 {
-#ifdef __WIN32__
+#if defined(__WIN32__)
     int linger;
     linger = 0;
 #else
@@ -487,6 +491,8 @@ void socket_timeout(socket_t s, long sec, long usec)
     socklen_t		optlen = sizeof(rcvopt);
     sndopt = rcvopt = (sec * 1000) + (usec / 1000);
 #endif
+
+#ifndef __linux__
     if (setsockopt(s, SOL_SOCKET, SO_RCVTIMEO, (const char*) &rcvopt, optlen) < 0)
     {
 	sys_err("setsockopt: timeout: %s", strerror(errno));
@@ -500,9 +506,10 @@ void socket_timeout(socket_t s, long sec, long usec)
 	socket_close(s);
 	return;
     }
+#endif
 
     optlen = sizeof(sndopt);
-
+#ifndef __linux__
     if (setsockopt(s, SOL_SOCKET, SO_SNDTIMEO, (const char*) &sndopt, optlen) < 0)
     {
 	sys_err("setsockopt: timeout: %s", strerror(errno));
@@ -516,6 +523,7 @@ void socket_timeout(socket_t s, long sec, long usec)
 	socket_close(s);
 	return;
     }
+#endif
 
 #ifndef __WIN32__
     sys_log(1, "SYSTEM: %d: TIMEOUT RCV: %d.%d, SND: %d.%d", s, rcvopt.tv_sec, rcvopt.tv_usec, sndopt.tv_sec, sndopt.tv_usec);

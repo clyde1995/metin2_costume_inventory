@@ -1,41 +1,7 @@
 #ifndef __INC_LIBTHECORE_FDWATCH_H__
 #define __INC_LIBTHECORE_FDWATCH_H__
 
-#ifndef __WIN32__
-
-    typedef struct fdwatch	FDWATCH;
-    typedef struct fdwatch *	LPFDWATCH;
-
-    enum EFdwatch
-    {
-	FDW_NONE		= 0,
-	FDW_READ		= 1,
-	FDW_WRITE		= 2,
-	FDW_WRITE_ONESHOT	= 4,
-	FDW_EOF			= 8,
-    };
-
-    typedef struct kevent	KEVENT;
-    typedef struct kevent *	LPKEVENT;
-    typedef int			KQUEUE;
-
-    struct fdwatch
-    {
-	KQUEUE		kq;
-
-	int		nfiles;
-
-	LPKEVENT	kqevents;
-	int		nkqevents;
-
-	LPKEVENT	kqrevents;
-	int *		fd_event_idx;
-
-	void **		fd_data;
-	int *		fd_rw;
-    };
-
-#else
+#if defined(WIN32) || defined(__linux__)
 
     typedef struct fdwatch	FDWATCH;
     typedef struct fdwatch *	LPFDWATCH;
@@ -67,6 +33,40 @@
 	void** fd_data;
 	int* fd_rw;
     };
+
+#else
+
+typedef struct fdwatch	FDWATCH;
+typedef struct fdwatch* LPFDWATCH;
+
+enum EFdwatch
+{
+    FDW_NONE = 0,
+    FDW_READ = 1,
+    FDW_WRITE = 2,
+    FDW_WRITE_ONESHOT = 4,
+    FDW_EOF = 8,
+};
+
+typedef struct kevent	KEVENT;
+typedef struct kevent* LPKEVENT;
+typedef int			KQUEUE;
+
+struct fdwatch
+{
+    KQUEUE		kq;
+
+    int		nfiles;
+
+    LPKEVENT	kqevents;
+    int		nkqevents;
+
+    LPKEVENT	kqrevents;
+    int* fd_event_idx;
+
+    void** fd_data;
+    int* fd_rw;
+};
 
 #endif // WIN32
 

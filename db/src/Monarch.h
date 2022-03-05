@@ -5,8 +5,8 @@
 #include "../../libthecore/include/stdafx.h"
 #include <map>
 #include <vector>
-#include "../../common/singleton.h"
-#include "../../common/tables.h"
+#include <common/singleton.h>
+#include <common/tables.h>
 
 class CMonarch : public singleton<CMonarch>
 {

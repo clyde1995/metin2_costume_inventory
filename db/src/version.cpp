@@ -8,8 +8,7 @@ void WriteVersion()
 
 	if (NULL != fp)
 	{
-		fprintf(fp, "game perforce revision: %s\n", __P4_VERSION__);
-		fprintf(fp, "%s@%s:%s\n", __USER__, __HOSTNAME__, __PWD__);
+		fprintf(fp, "db\n");
 		fclose(fp);
 	}
 	else
