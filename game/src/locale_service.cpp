@@ -29,11 +29,6 @@ int (*check_name) (const char * str) = NULL;
 int (*is_twobyte) (const char * str) = NULL;
 bool LC_InitLocalization( const std::string& szLocal );
 
-int is_twobyte_euckr(const char * str)
-{
-	return ishan(*str);
-}
-
 int is_twobyte_gb2312(const char * str)
 {
 	if (!str || !*str)
@@ -227,46 +222,6 @@ int check_name_big5(const char * str )
 	return check_name_independent(str);
 }
 
-int check_name_euckr(const char * str)
-{
-	int		code;
-	const char*	tmp;
-
-	if (!str || !*str)
-		return 0;
-
-	if ( strlen(str) < 2 || strlen(str) > 12 )
-		return 0;
-
-	for (tmp = str; *tmp; ++tmp)
-	{
-		// 한글이 아니고 빈칸이면 잘못된 것
-		if (isnhspace(*tmp))
-			return 0;
-
-		// 한글이 아니고 숫자라면 적합하다.
-		if (isnhdigit(*tmp))
-			continue;
-
-		// 한글이 아니고 영문이라면 적합하다.   
-		if (!ishan(*tmp) && isalpha(*tmp))
-			continue;
-
-		code = *tmp;
-		code += 256;
-
-		if (code < 176 || code > 200)
-			return 0;
-
-		++tmp;
-
-		if (!*tmp)
-			break;
-	}
-
-	return check_name_independent(str);
-}
-
 int check_name_latin1(const char * str)
 {
 	int		code;
@@ -281,15 +236,15 @@ int check_name_latin1(const char * str)
 	for (tmp = str; *tmp; ++tmp)
 	{
 		// 한글이 아니고 빈칸이면 잘못된 것
-		if (isnhspace(*tmp))
+		if (isspace(*tmp))
 			return 0;
 
 		// 한글이 아니고 숫자라면 적합하다.
-		if (isnhdigit(*tmp))
+		if (isdigit(*tmp))
 			continue;
 
 		// 한글이 아니고 영문이라면 적합하다.   
-		if (!ishan(*tmp) && isalpha(*tmp))
+		if (isalpha(*tmp))
 			continue;
 
 		unsigned char uc_tmp = *tmp;
@@ -1197,10 +1152,10 @@ bool LocaleService_Init(const std::string& c_rstServiceName)
 void LocaleService_TransferDefaultSetting()
 {
 	if (!check_name)
-		check_name = check_name_euckr;
+		check_name = check_name_independent;
 
 	if (!is_twobyte)
-		is_twobyte = is_twobyte_euckr;
+		is_twobyte = is_twobyte_gb2312;
 
 	if (!exp_table)
 		exp_table = exp_table_common;

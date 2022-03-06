@@ -65,7 +65,7 @@ bool ITEM_MANAGER::Initialize(TItemTable * table, int size)
 	int	i;
 
 	m_vec_prototype.resize(size);
-	thecore_memcpy(&m_vec_prototype[0], table, sizeof(TItemTable) * size);
+	memcpy(&m_vec_prototype[0], table, sizeof(TItemTable) * size);
 	for (int i = 0; i < size; i++)
 	{
 		if (0 != m_vec_prototype[i].dwVnumRange)
@@ -460,8 +460,8 @@ void ITEM_MANAGER::SaveSingleItem(LPITEM item)
 	t.count = item->GetCount();
 	t.vnum = item->GetOriginalVnum();
 	t.owner = (t.window == SAFEBOX || t.window == MALL) ? item->GetOwner()->GetDesc()->GetAccountTable().id : item->GetOwner()->GetPlayerID();
-	thecore_memcpy(t.alSockets, item->GetSockets(), sizeof(t.alSockets));
-	thecore_memcpy(t.aAttr, item->GetAttributes(), sizeof(t.aAttr));
+	memcpy(t.alSockets, item->GetSockets(), sizeof(t.alSockets));
+	memcpy(t.aAttr, item->GetAttributes(), sizeof(t.aAttr));
 
 	db_clientdesc->DBPacketHeader(HEADER_GD_ITEM_SAVE, 0, sizeof(TPlayerItem));
 	db_clientdesc->Packet(&t, sizeof(TPlayerItem));
@@ -1257,7 +1257,7 @@ bool DropEvent_CharStone_SetValue(const std::string& name, int value)
 // fixme
 // 위의 것과 함께 quest로 뺄것 빼보자. 
 // 이거 너무 더럽잖아...
-// 뷁.. 하드코딩 싫다 ㅜㅠ
+// ??.. 하드코딩 싫다 ㅜㅠ
 // 계량 아이템 보상 시작.
 // by rtsummit 고치자 진짜
 static struct DropEvent_RefineBox

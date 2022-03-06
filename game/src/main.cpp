@@ -55,7 +55,6 @@
 #include "spam.h"
 #include "panama.h"
 #include "threeway_war.h"
-#include "auth_brazil.h"
 #include "DragonLair.h"
 #include "skill_power.h"
 #include "SpeedServer.h"
@@ -64,10 +63,6 @@
 
 #ifdef __AUCTION__
 #include "auction_manager.h"
-#endif
-
-#ifndef __WIN32__
-#include <gtest/gtest.h>
 #endif
 
 #ifdef USE_STACKTRACE
@@ -111,8 +106,6 @@ int		io_loop(LPFDWATCH fdw);
 int		start(int argc, char **argv);
 int		idle();
 void	destroy();
-
-void 	test();
 
 enum EProfile
 {
@@ -232,9 +225,6 @@ void heartbeat(LPHEART ht, int pulse)
 	// 1ÃÊ¸¶´Ù
 	if (!(pulse % ht->passes_per_sec))
 	{
-		if (g_bAuthServer && LC_IsBrazil() && !test_server)
-			auth_brazil_log();
-
 		if (!g_bAuthServer)
 		{
 			TPlayerCountPacket pack;
@@ -332,18 +322,6 @@ int main(int argc, char **argv)
 {
 #ifdef DEBUG_ALLOC
 	DebugAllocator::StaticSetUp();
-#endif
-
-#ifndef __WIN32__
-	// <Factor> start unit tests if option is set
-	if ( argc > 1 ) 
-	{
-		if ( strcmp( argv[1], "unittest" ) == 0 )
-		{
-			::testing::InitGoogleTest(&argc, argv);
-			return RUN_ALL_TESTS();
-		}
-	}
 #endif
 
 	ilInit(); // DevIL Initialize

@@ -72,8 +72,6 @@ enum EMisc
 		
 	//END_LIMIT_GOLD
 
-	OPENID_AUTHKEY_LEN = 32, 
-
 	SHOP_TAB_NAME_MAX = 32,
 	SHOP_TAB_COUNT_MAX = 3,
 
@@ -685,7 +683,7 @@ enum ETeenFlags
 // inventory의 position을 나타내는 구조체
 // int와의 암시적 형변환이 있는 이유는,
 // 인벤 관련된 모든 함수가 window_type은 받지 않고, cell 하나만 받았기 때문에,(기존에는 인벤이 하나 뿐이어서 inventory type이란게 필요없었기 때문에,)
-// 인벤 관련 모든 함수 호출부분을 수정하는 것이 난감하기 떄문이다.
+// 인벤 관련 모든 함수 호출부분을 수정하는 것이 난감하기 ??문이다.
 
 enum EDragonSoulRefineWindowSize
 {

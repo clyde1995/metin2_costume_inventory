@@ -52,7 +52,7 @@ enum
 	HEADER_CG_MESSENGER				= 67,
 
 	HEADER_CG_MALL_CHECKOUT			= 69,
-	HEADER_CG_SAFEBOX_CHECKIN			= 70,	// 아이템을 창고에 넣넎는다.
+	HEADER_CG_SAFEBOX_CHECKIN			= 70,	// 아이템을 창고에 넣??는다.
 	HEADER_CG_SAFEBOX_CHECKOUT			= 71,	// 아이템을 창고로 부터 빼온다.
 
 	HEADER_CG_PARTY_INVITE			= 72,
@@ -91,8 +91,6 @@ enum
 	HEADER_CG_SCRIPT_SELECT_ITEM	= 114,
 	// END_OF_SCRIPT_SELECT_ITEM
 	
-	HEADER_CG_LOGIN5_OPENID			= 116,	//OpenID : 클라이언트로부터 OpenID 인증키를 받는다.
-
 //	HEADER_CG_ROULETTE				= 200,
 //	HEADER_CG_RUNUP_MATRIX_ANSWER	= 201,
 
@@ -275,8 +273,6 @@ enum
 	HEADER_GC_HYBRIDCRYPT_KEYS		= 152,
 	HEADER_GC_HYBRIDCRYPT_SDB		= 153, // SDB means Supplmentary Data Blocks
 	//HYBRID CRYPT
-
-	HEADER_GC_AUTH_SUCCESS_OPENID	= 154,
 
 	// ROULETTE
 	HEADER_GC_ROULETTE					= 200, 
@@ -547,13 +543,6 @@ typedef struct command_login3
 	char	passwd[PASSWD_MAX_LEN + 1];
 	DWORD	adwClientKey[4];
 } TPacketCGLogin3;
-
-typedef struct command_login5
-{
-	BYTE	header;
-	char	authKey[OPENID_AUTHKEY_LEN + 1];
-	DWORD	adwClientKey[4];
-} TPacketCGLogin5;
 
 typedef struct command_matrix_card
 {
@@ -900,14 +889,6 @@ typedef struct packet_auth_success
 	DWORD	dwLoginKey;
 	BYTE	bResult;
 } TPacketGCAuthSuccess;
-
-typedef struct packet_auth_success_openid
-{
-	BYTE	bHeader;
-	DWORD	dwLoginKey;
-	BYTE	bResult;
-	char	login[LOGIN_MAX_LEN + 1];
-} TPacketGCAuthSuccessOpenID;
 
 typedef struct packet_login_failure
 {

@@ -65,7 +65,7 @@ size_t str_lower(const char * src, char * dest, size_t dest_size)
 
 void skip_spaces(const char **string)
 {   
-	for (; **string != '\0' && isnhspace(**string); ++(*string));
+	for (; **string != '\0' && isspace(**string); ++(*string));
 }
 
 const char *one_argument(const char *argument, char *first_arg, size_t first_size)
@@ -94,7 +94,7 @@ const char *one_argument(const char *argument, char *first_arg, size_t first_siz
 			continue;   
 		}
 
-		if (!mark && isnhspace(*argument))      
+		if (!mark && isspace(*argument))
 			break;
 
 		*(first_arg++) = *argument;
@@ -121,7 +121,7 @@ const char *first_cmd(const char *argument, char *first_arg, size_t first_arg_si
 	// \0 자리 확보
 	first_arg_size -= 1;
 
-	while (*argument && !isnhspace(*argument) && cur_len < first_arg_size)
+	while (*argument && !isspace(*argument) && cur_len < first_arg_size)
 	{
 		*(first_arg++) = LOWER(*argument);
 		++argument;

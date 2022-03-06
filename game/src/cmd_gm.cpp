@@ -365,7 +365,7 @@ ACMD(do_goto)
 		return;
 	}
 
-	if (isnhdigit(*arg1) && isnhdigit(*arg2))
+	if (isdigit(*arg1) && isdigit(*arg2))
 	{
 		str_to_number(x, arg1);
 		str_to_number(y, arg2);
@@ -388,7 +388,7 @@ ACMD(do_goto)
 		if (*arg1 == '#')
 			str_to_number(mapIndex,  (arg1 + 1));
 
-		if (*arg2 && isnhdigit(*arg2))
+		if (*arg2 && isdigit(*arg2))
 		{
 			str_to_number(empire, arg2);
 			empire = MINMAX(1, empire, 3);
@@ -452,7 +452,7 @@ ACMD(do_warp)
 
 	int x = 0, y = 0;
 
-	if (isnhdigit(*arg1) && isnhdigit(*arg2))
+	if (isdigit(*arg1) && isdigit(*arg2))
 	{
 		str_to_number(x, arg1);
 		str_to_number(y, arg2);
@@ -518,7 +518,7 @@ ACMD(do_item)
 
 	DWORD dwVnum;
 
-	if (isnhdigit(*arg1))
+	if (isdigit(*arg1))
 		str_to_number(dwVnum, arg1);
 	else
 	{
@@ -769,7 +769,7 @@ ACMD(do_mob)
 
 	const CMob* pkMob = NULL;
 
-	if (isnhdigit(*arg1))
+	if (isdigit(*arg1))
 	{
 		str_to_number(vnum, arg1);
 
@@ -830,7 +830,7 @@ ACMD(do_mob_ld)
 
 	const CMob* pkMob = NULL;
 
-	if (isnhdigit(*arg1))
+	if (isdigit(*arg1))
 	{
 		str_to_number(vnum, arg1);
 
@@ -1951,7 +1951,7 @@ ACMD(do_book)
 
 	CSkillProto * pkProto;
 
-	if (isnhdigit(*arg1))
+	if (isdigit(*arg1))
 	{
 		DWORD vnum = 0;
 		str_to_number(vnum, arg1);

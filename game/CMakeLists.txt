@@ -16,7 +16,6 @@ find_package(Boost COMPONENTS system REQUIRED)
 find_package(DevIL REQUIRED)
 find_package(LZO REQUIRED)
 find_package(cryptopp CONFIG REQUIRED)
-find_package(GTest REQUIRED)
 
 add_executable(${PROJECT_NAME} ${sources})
 
@@ -29,7 +28,6 @@ target_link_libraries (${PROJECT_NAME} cryptopp-static)
 # Boost
 include_directories(${Boost_INCLUDE_DIR})
 target_link_libraries (${PROJECT_NAME} ${Boost_LIBRARIES})
-
 
 if (IL_FOUND)
   include_directories(${IL_INCLUDE_DIR})
@@ -46,12 +44,6 @@ endif (LZO_FOUND)
 set(THREADS_PREFER_PTHREAD_FLAG ON)
 find_package (Threads REQUIRED)
 target_link_libraries (${PROJECT_NAME} Threads::Threads)
-
-# Google test
-if (GTEST_FOUND)
-	include_directories(${GTEST_INCLUDE_DIRS})
-	target_link_libraries (${PROJECT_NAME} ${GTEST_BOTH_LIBRARIES})
-endif (GTEST_FOUND)
 
 target_link_libraries(${PROJECT_NAME} libgame libpoly libsql libthecore liblua)
 

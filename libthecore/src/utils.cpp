@@ -137,7 +137,7 @@ void trim_and_lower(const char * src, char * dest, size_t dest_size)
     // ¾Õ¿¡ ºóÄ­ °Ç³Ê ¶Ù±â
     while (*tmp)
     {
-	if (!isnhspace(*tmp))
+	if (!isspace(*tmp))
 	    break;
 
 	tmp++;
@@ -160,7 +160,7 @@ void trim_and_lower(const char * src, char * dest, size_t dest_size)
 	// µÚ¿¡ ºóÄ­ Áö¿ì±â
 	--dest;
 
-	while (*dest && isnhspace(*dest) && len--)
+	while (*dest && isspace(*dest) && len--)
 	    *(dest--) = '\0';
     }
 }
@@ -240,7 +240,7 @@ void parse_token(char *src, char *token, char *value)
 
     for (tmp = src; *tmp && *tmp != ':'; tmp++)
     {
-	if (isnhspace(*tmp))
+	if (isspace(*tmp))
 	    continue;
 
 	*(token++) = LOWER(*tmp);
@@ -272,7 +272,7 @@ struct tm * tm_calc(const struct tm * curr_tm, int days)
 	new_tm = *localtime(&time_s);
     }
     else    
-	thecore_memcpy(&new_tm, curr_tm, sizeof(struct tm));
+	memcpy(&new_tm, curr_tm, sizeof(struct tm));
 
     if (new_tm.tm_mon == 1)
     {

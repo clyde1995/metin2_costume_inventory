@@ -507,7 +507,7 @@ bool CClientManager::InitializeShopTable()
 
 	while (it != map_shop.end())
 	{
-		thecore_memcpy((m_pShopTable + i), (it++)->second, sizeof(TShopTable));
+		memcpy((m_pShopTable + i), (it++)->second, sizeof(TShopTable));
 		sys_log(0, "SHOP: #%d items: %d", (m_pShopTable + i)->dwVnum, (m_pShopTable + i)->byItemCount);
 		++i;
 	}
@@ -1176,7 +1176,7 @@ void parse_pair_number_string(const char * c_pszString, std::vector<std::pair<in
 
 	while (p)
 	{
-		if (isnhdigit(*t))
+		if (isdigit(*t))
 		{
 			strncpy(szNum, t, MIN(sizeof(szNum), (p-t)+1));
 
@@ -1198,7 +1198,7 @@ void parse_pair_number_string(const char * c_pszString, std::vector<std::pair<in
 		p = strchr(t, '/');
 	}
 
-	if (isnhdigit(*t))
+	if (isdigit(*t))
 	{
 		strncpy(szNum, t, sizeof(szNum));
 

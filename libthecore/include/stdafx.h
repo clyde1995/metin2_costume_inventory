@@ -132,14 +132,10 @@ inline double rint(double x)
 #include "heart.h"
 #include "fdwatch.h"
 #include "socket.h"
-#include "kstbl.h"
-#include "hangul.h"
 #include "buffer.h"
 #include "signal.h"
 #include "log.h"
 #include "main.h"
 #include "utils.h"
-#include "crypt.h"
-#include "memcpy.h"
 
 #endif // __INC_LIBTHECORE_STDAFX_H__
