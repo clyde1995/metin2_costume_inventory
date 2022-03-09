@@ -1,4 +1,3 @@
-
 #include "stdafx.h"
 
 #include <common/billing.h>
@@ -41,6 +40,71 @@ CPacketInfo g_item_info;
 int g_item_count = 0;
 int g_query_count[2];
 
+static void AcceptConnection(
+        evconnlistener* listener,
+        evutil_socket_t fd,
+        sockaddr* address,
+        int socklen,
+        void* ctx)
+{
+    // We got a new connection! We have to create a new peer.
+    auto* clientManager = (CClientManager*) ctx;
+
+    // Create a new buffer for the peer
+    event_base *base = evconnlistener_get_base(listener);
+    bufferevent *bev = bufferevent_socket_new(base, fd, BEV_OPT_CLOSE_ON_FREE);
+
+    // Create a new peer
+    CPeer* peer = clientManager->AddPeer(bev, address);
+
+    // Set the event handlers for this peer
+    bufferevent_setcb(bev, ReadHandler, WriteHandler, EventHandler, peer);
+
+    // Enable the events
+    bufferevent_enable(bev, EV_READ|EV_WRITE);
+}
+
+static void AcceptError(evconnlistener *listener, void *ctx) {
+    struct event_base *base = evconnlistener_get_base(listener);
+    int err = EVUTIL_SOCKET_ERROR();
+    fprintf(stderr, "Got an error %d (%s) on the listener. "
+                    "Shutting down.\n", err, evutil_socket_error_to_string(err));
+
+    event_base_loopexit(base, NULL);
+}
+
+static void ReadHandler(bufferevent *bev, void *ctx) {
+    auto* peer = (CPeer*) ctx;
+
+    if (peer == CClientManager::Instance().GetAuthPeer())
+        if (g_log)
+            sys_log(0, "AUTH_PEER_READ: size %d", peer->GetRecvLength());
+
+    CClientManager::Instance().ProcessPackets(peer);
+}
+
+static void WriteHandler(bufferevent *bev, void *ctx) {
+    auto* peer = (CPeer*) ctx;
+
+    if (peer == CClientManager::Instance().GetAuthPeer())
+        if (g_log)
+            sys_log(0, "AUTH_PEER_WRITE: size %d", peer->GetSendLength());
+}
+
+static void EventHandler(bufferevent *bev, short events, void *ctx) {
+    auto* peer = (CPeer*) ctx;
+
+    if (events & BEV_EVENT_ERROR)
+        sys_err("PEER libevent error, handle: %d", peer->GetHandle());
+
+    if (events & BEV_EVENT_EOF)
+        sys_log(0, "PEER disconnected: handle %d", peer->GetHandle());
+
+    // Either the socket was closed or an error occured, therefore we can disconnect this peer.
+    if (events & (BEV_EVENT_EOF | BEV_EVENT_ERROR))
+        CClientManager::Instance().RemovePeer(peer);
+}
+
 CClientManager::CClientManager() :
 	m_pkAuthPeer(NULL),
 	m_iPlayerIDStart(0),
@@ -51,7 +115,7 @@ CClientManager::CClientManager() :
 	m_pShopTable(NULL),
 	m_iRefineTableSize(0),
 	m_pRefineTable(NULL),
-	m_bShutdowned(FALSE),
+	m_bShutdowned(false),
 	m_iCacheFlushCount(0),
 	m_iCacheFlushCountLimit(200)
 {
@@ -75,16 +139,22 @@ void CClientManager::SetPlayerIDStart(int iIDStart)
 void CClientManager::Destroy()
 {
 	m_mChannelStatus.clear();
-	for (itertype(m_peerList) i = m_peerList.begin(); i != m_peerList.end(); ++i)
-		(*i)->Destroy();
 
+    // Close the peer connections and empty the peer list
+	for (auto &peer: m_peerList)
+		peer->Destroy();
 	m_peerList.clear();
 
-	if (m_fdAccept > 0)
-	{
-		socket_close(m_fdAccept);
-		m_fdAccept = -1;
-	}
+    // Free the libevent resources
+	if (m_listener) {
+        evconnlistener_free(m_listener);
+        m_listener = nullptr;
+    }
+
+    if (m_base) {
+        event_base_free(m_base);
+        m_base = nullptr;
+    }
 }
 
 bool CClientManager::Initialize()
@@ -124,16 +194,33 @@ bool CClientManager::Initialize()
 	if (!CConfig::instance().GetValue("BIND_IP", szBindIP, 128))
 		strncpy(szBindIP, "0", sizeof(szBindIP));
 
-	m_fdAccept = socket_tcp_bind(szBindIP, tmpValue);
+    // Create a new libevent base and listen for new connections
+    event_enable_debug_mode();
+    m_base = event_base_new();
+    if (!m_base) {
+        sys_err("Libevent base initialization FAILED!");
+        return false;
+    }
 
-	if (m_fdAccept < 0)
-	{
-		perror("socket");
-		return false;
-	}
+    sockaddr_in sin = {};
 
-	sys_log(0, "ACCEPT_HANDLE: %u", m_fdAccept);
-	fdwatch_add_fd(m_fdWatcher, m_fdAccept, NULL, FDW_READ, false);
+    /* This is an INET address */
+    sin.sin_family = AF_INET;
+
+    sin.sin_addr.s_addr = inet_addr(szBindIP);
+    sin.sin_port = htons(tmpValue);
+
+    m_listener = evconnlistener_new_bind(
+        m_base,
+        AcceptConnection, this,
+        LEV_OPT_CLOSE_ON_FREE|LEV_OPT_REUSEABLE, -1,
+        (const sockaddr*)&sin, sizeof(sin)
+    );
+    if (!m_listener) {
+        sys_err("Libevent listener initialization FAILED!");
+        return false;
+    }
+    evconnlistener_set_error_cb(m_listener, AcceptError);
 
 	if (!CConfig::instance().GetValue("BACKUP_LIMIT_SEC", &tmpValue))
 		tmpValue = 600;
@@ -242,7 +329,7 @@ void CClientManager::MainLoop()
 
 void CClientManager::Quit()
 {
-	m_bShutdowned = TRUE;
+	m_bShutdowned = true;
 }
 
 void CClientManager::QUERY_BOOT(CPeer* peer, TPacketGDBoot * p)
@@ -2745,14 +2832,17 @@ void CClientManager::ProcessPackets(CPeer * peer)
 	peer->RecvEnd(i);
 }
 
-void CClientManager::AddPeer(socket_t fd)
+CPeer * CClientManager::AddPeer(bufferevent* bufev, sockaddr* addr)
 {
-	CPeer * pPeer = new CPeer;
+	auto* pPeer = new CPeer;
 
-	if (pPeer->Accept(fd))
-		m_peerList.push_front(pPeer);
-	else
-		delete pPeer;
+	if (!pPeer->Accept(bufev, addr)) {
+        delete pPeer;
+        return nullptr;
+    }
+
+    m_peerList.push_front(pPeer);
+    return pPeer;
 }
 
 void CClientManager::RemovePeer(CPeer * pPeer)
@@ -2805,6 +2895,11 @@ CPeer * CClientManager::GetPeer(IDENT ident)
 	}
 
 	return NULL;
+}
+
+CPeer * CClientManager::GetAuthPeer()
+{
+    return m_pkAuthPeer;
 }
 
 CPeer * CClientManager::GetAnyPeer()
@@ -3132,83 +3227,8 @@ int CClientManager::Process()
 		}
 	}
 
-	int num_events = fdwatch(m_fdWatcher, 0);
-	int idx;
-	CPeer * peer;
-
-	for (idx = 0; idx < num_events; ++idx) // ÀÎÇ²
-	{
-		peer = (CPeer *) fdwatch_get_client_data(m_fdWatcher, idx);
-
-		if (!peer)
-		{
-			if (fdwatch_check_event(m_fdWatcher, m_fdAccept, idx) == FDW_READ)
-			{
-				AddPeer(m_fdAccept);
-				fdwatch_clear_event(m_fdWatcher, m_fdAccept, idx);
-			}
-			else
-			{
-				sys_err("FDWATCH: peer null in event: ident %d", fdwatch_get_ident(m_fdWatcher, idx));
-			}
-
-			continue;
-		}
-
-		switch (fdwatch_check_event(m_fdWatcher, peer->GetFd(), idx))
-		{
-			case FDW_READ:
-				if (peer->Recv() < 0)
-				{
-					sys_err("Recv failed");
-					RemovePeer(peer);
-				}
-				else
-				{
-					if (peer == m_pkAuthPeer)
-						if (g_log)
-							sys_log(0, "AUTH_PEER_READ: size %d", peer->GetRecvLength());
-
-					ProcessPackets(peer);
-				}
-				break;
-
-			case FDW_WRITE:
-				if (peer == m_pkAuthPeer)
-					if (g_log)
-						sys_log(0, "AUTH_PEER_WRITE: size %d", peer->GetSendLength());
-
-				if (peer->Send() < 0)
-				{
-					sys_err("Send failed");
-					RemovePeer(peer);
-				}
-
-				break;
-
-			case FDW_EOF:
-				RemovePeer(peer);
-				break;
-
-			default:
-				sys_err("fdwatch_check_fd returned unknown result");
-				RemovePeer(peer);
-				break;
-		}
-	}
-
-#ifdef __WIN32__
-	if (_kbhit()) {
-		int c = _getch();
-		switch (c) {
-			case 0x1b: // Esc
-				return 0; // shutdown
-				break;
-			default:
-				break;
-		}
-	}
-#endif
+    // Process network events
+    event_base_loop(m_base, EVLOOP_NONBLOCK);
 
 	VCardProcess();
 	return 1;

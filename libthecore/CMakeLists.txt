@@ -16,9 +16,5 @@ add_library(${PROJECT_NAME} STATIC ${SOURCES})
 
 # Find dependencies
 find_package(Boost REQUIRED)
-
-# Link dependencies if found
-if (Boost_FOUND)
-  include_directories(${Boost_INCLUDE_DIRS})
-  target_link_libraries (${PROJECT_NAME} ${Boost_LIBRARIES})
-endif (Boost_FOUND)
+include_directories(${Boost_INCLUDE_DIRS})
+target_link_libraries(${PROJECT_NAME} PRIVATE ${Boost_LIBRARIES})

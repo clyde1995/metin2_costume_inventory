@@ -29,13 +29,7 @@ void CPeer::OnAccept()
 	static DWORD current_handle = 0;
 	m_dwHandle = ++current_handle;
 
-	sys_log(0, "Connection accepted. (host: %s handle: %u fd: %d)", m_host, m_dwHandle, m_fd);
-}
-
-void CPeer::OnConnect()
-{
-	sys_log(0, "Connection established. (host: %s handle: %u fd: %d)", m_host, m_dwHandle, m_fd);
-	m_state = STATE_PLAYING;
+	sys_log(0, "Connection accepted. (host: %s handle: %u)", m_host, m_dwHandle);
 }
 
 void CPeer::OnClose()
@@ -72,7 +66,7 @@ bool CPeer::PeekPacket(int & iBytesProceed, BYTE & header, DWORD & dwHandle, DWO
 	if (GetRecvLength() < iBytesProceed + 9)
 		return false;
 
-	const char * buf = (const char *) GetRecvBuffer();
+	const char * buf = (const char *) GetRecvBuffer(iBytesProceed + 9);
 	buf += iBytesProceed;
 
 	header	= *(buf++);
@@ -112,14 +106,6 @@ void CPeer::EncodeHeader(BYTE header, DWORD dwHandle, DWORD dwSize)
 void CPeer::EncodeReturn(BYTE header, DWORD dwHandle)
 {
 	EncodeHeader(header, dwHandle, 0);
-}
-
-int CPeer::Send()
-{
-	if (m_state == STATE_CLOSE)
-		return -1;
-
-	return (CPeerBase::Send());
 }
 
 void CPeer::SetP2PPort(WORD wPort)

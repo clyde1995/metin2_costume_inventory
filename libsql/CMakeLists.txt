@@ -16,14 +16,8 @@ add_library(${PROJECT_NAME} STATIC ${SOURCES})
 
 # Find dependencies
 find_package(libmysql REQUIRED)
+target_link_libraries(${PROJECT_NAME} PRIVATE ${MYSQL_LIBRARIES})
+
 find_package(Boost REQUIRED)
-
-# Link dependencies if found
-if (libmysql_FOUND)
-  target_link_libraries (${PROJECT_NAME} ${MYSQL_LIBRARIES})
-endif (libmysql_FOUND)
-
-if (Boost_FOUND)
-  include_directories(${Boost_INCLUDE_DIRS})
-  target_link_libraries (${PROJECT_NAME} ${Boost_LIBRARIES})
-endif (Boost_FOUND)
+include_directories(${Boost_INCLUDE_DIRS})
+target_link_libraries(${PROJECT_NAME} PRIVATE ${Boost_LIBRARIES})

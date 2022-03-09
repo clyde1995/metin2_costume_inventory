@@ -9,7 +9,6 @@ class CPeer : public CPeerBase
     protected:
 	virtual void OnAccept();
 	virtual void OnClose();
-	virtual void OnConnect();
 
     public:
 #pragma pack(1)
@@ -34,7 +33,6 @@ class CPeer : public CPeerBase
 	void	EncodeReturn(BYTE header, DWORD dwHandle);
 
 	void	ProcessInput();
-	int	Send();
 
 	DWORD	GetHandle();
 	DWORD	GetUserCount();

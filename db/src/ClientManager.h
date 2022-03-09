@@ -1,9 +1,11 @@
-// vim:ts=8 sw=4
 #ifndef __INC_CLIENTMANAGER_H__
 #define __INC_CLIENTMANAGER_H__
 
 #include <unordered_map>
 #include <unordered_set>
+
+#include <event2/event.h>
+#include <event2/listener.h>
 
 #include <common/stl.h>
 #include <common/building.h>
@@ -28,7 +30,13 @@ class CPacketInfo
 
 size_t CreatePlayerSaveQuery(char * pszQuery, size_t querySize, TPlayerTable * pkTab);
 
-class CClientManager : public CNetBase, public singleton<CClientManager>
+static void AcceptConnection(evconnlistener *listener, evutil_socket_t fd, sockaddr *address, int socklen, void *ctx);
+static void AcceptError(evconnlistener *listener, void *ctx);
+static void ReadHandler(bufferevent *bev, void *ctx);
+static void WriteHandler(bufferevent *bev, void *ctx);
+static void EventHandler(bufferevent *bev, short events, void *ctx);
+
+class CClientManager : public singleton<CClientManager>
 {
     public:
 	typedef std::list<CPeer *>			TPeerList;
@@ -165,6 +173,13 @@ class CClientManager : public CNetBase, public singleton<CClientManager>
 	char*			GetCommand(char* str);					//독일선물기능에서 명령어 얻는 함수
 	void			ItemAward(CPeer * peer, char* login);	//독일 선물 기능
 
+    CPeer *		    AddPeer(bufferevent* bufev, sockaddr* addr);
+    void		    RemovePeer(CPeer * pPeer);
+    CPeer *		    GetPeer(IDENT ident);
+    CPeer *         GetAuthPeer();
+
+    void            ProcessPackets(CPeer * peer);
+
     protected:
 	void	Destroy();
 
@@ -190,16 +205,10 @@ class CClientManager : public CNetBase, public singleton<CClientManager>
 	bool		MirrorMobTableIntoDB();
 	bool		MirrorItemTableIntoDB();
 
-	void		AddPeer(socket_t fd);
-	void		RemovePeer(CPeer * pPeer);
-	CPeer *		GetPeer(IDENT ident);
-
 	int		AnalyzeQueryResult(SQLMsg * msg);
 	int		AnalyzeErrorMsg(CPeer * peer, SQLMsg * msg);
 
 	int		Process();
-
-        void            ProcessPackets(CPeer * peer);
 
 	CLoginData *	GetLoginData(DWORD dwKey);
 	CLoginData *	GetLoginDataByLogin(const char * c_pszLogin);
@@ -386,7 +395,8 @@ class CClientManager : public CNetBase, public singleton<CClientManager>
    
     private:
 	int					m_looping;
-	socket_t				m_fdAccept;	// 접속 받는 소켓
+    event_base *            m_base;
+    evconnlistener *        m_listener;
 	TPeerList				m_peerList;
 
 	CPeer *					m_pkAuthPeer;

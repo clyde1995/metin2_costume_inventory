@@ -70,7 +70,6 @@ int main()
 #endif
 
 	CConfig Config;
-	CNetPoller poller;
 	CDBManager DBManager; 
 	CClientManager ClientManager;
 	PlayerHB player_hb;
@@ -367,12 +366,6 @@ int Start()
 	else
 	{
 		sys_err("SQL_HOTBACKUP not configured");
-		return false;
-	}
-	
-	if (!CNetPoller::instance().Create())
-	{
-		sys_err("Cannot create network poller");
 		return false;
 	}
 

@@ -2047,7 +2047,7 @@ bool CHARACTER::Damage(LPCHARACTER pAttacker, int dam, EDamageType type) // retu
 		}
 		else
 		{
-			// 정신력이 모자라서 피가 더 깍여야할떄
+			// 정신력이 모자라서 피가 더 깍여야할??
 			PointChange(POINT_SP, -GetSP());
 			dam -= iSP * 100 / MAX(GetPoint(POINT_MANASHIELD), 1);
 		}
@@ -3132,7 +3132,7 @@ class CFuncShoot
 					break;
 			}
 
-			m_bSucceed = TRUE;
+			m_bSucceed = true;
 		}
 };
 

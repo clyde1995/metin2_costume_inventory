@@ -11,27 +11,20 @@ include_directories(${PROJECT_BINARY_DIR}/src/)
 
 include_directories(src/)
 
-# Find dependencies
-find_package(libmysql REQUIRED)
-find_package(Boost REQUIRED)
-
 add_executable(${PROJECT_NAME} ${sources})
 
-# Link dependencies if found
-if (libmysql_FOUND)
-  target_link_libraries (${PROJECT_NAME} ${MYSQL_LIBRARIES})
-endif (libmysql_FOUND)
+# Find dependencies
+find_package(Boost REQUIRED)
+include_directories(${Boost_INCLUDE_DIRS})
+target_link_libraries (${PROJECT_NAME} PRIVATE ${Boost_LIBRARIES} ${Boost_SYSTEM_LIBRARY})
 
-if (Boost_FOUND)
-  include_directories(${Boost_INCLUDE_DIRS})
-  target_link_libraries (${PROJECT_NAME} ${Boost_LIBRARIES} ${Boost_SYSTEM_LIBRARY})
-endif (Boost_FOUND)
+# Pthreads
+set(THREADS_PREFER_PTHREAD_FLAG ON)
+find_package(Threads REQUIRED)
+target_link_libraries(${PROJECT_NAME} PRIVATE Threads::Threads)
 
-if (${CMAKE_SYSTEM_NAME} STREQUAL "FreeBSD")
-	# Pthreads
-	set(THREADS_PREFER_PTHREAD_FLAG ON)
-	find_package (Threads REQUIRED)
-	target_link_libraries (${PROJECT_NAME} Threads::Threads)
-endif (${CMAKE_SYSTEM_NAME} STREQUAL "FreeBSD")
+# Libevent
+find_package(Libevent CONFIG REQUIRED)
+target_link_libraries(${PROJECT_NAME} PRIVATE libevent::core libevent::extra libevent::pthreads)
 
-target_link_libraries(${PROJECT_NAME} libpoly libsql libthecore)
+target_link_libraries(${PROJECT_NAME} PRIVATE libpoly libsql libthecore)

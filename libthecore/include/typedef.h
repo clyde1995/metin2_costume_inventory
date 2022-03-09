@@ -1,27 +1,23 @@
 #ifndef __INC_LIBTHECORE_TYPEDEF_H__
 #define __INC_LIBTHECORE_TYPEDEF_H__
 
-typedef unsigned long int       QWORD;
-typedef unsigned char           UBYTE;
-typedef signed char             sbyte;
-typedef unsigned short		sh_int;
+#include <cstdint>
+
+typedef uint64_t    QWORD;
+typedef uint8_t     UBYTE;
+typedef int8_t      sbyte;
+typedef uint16_t    sh_int;
 
 #ifndef __WIN32__
 
-#ifndef __cplusplus
-typedef unsigned char		bool;
-#endif
-
-typedef unsigned int		DWORD;
-typedef int			BOOL;
-typedef unsigned char		BYTE;
-typedef unsigned short 		WORD;
-typedef long			LONG;
-typedef unsigned long		ULONG;
-typedef int			INT;
-typedef unsigned int		UINT;
-
-typedef int			socket_t;
+typedef uint32_t    DWORD;
+typedef uint32_t    BOOL;
+typedef uint8_t     BYTE;
+typedef uint16_t    WORD;
+typedef int32_t     LONG;
+typedef uint32_t    ULONG;
+typedef int32_t     INT;
+typedef uint32_t    UINT;
 
 #else
 
