@@ -4,7 +4,7 @@
 #include <IL/il.h>
 #include <lzo/lzo1x.h>
 
-typedef unsigned long Pixel;
+typedef unsigned int Pixel;
 
 struct SGuildMark
 {

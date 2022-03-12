@@ -1182,7 +1182,7 @@ void CParty::IncreaseOwnership()
 	}
 }
 
-LPCHARACTER CParty::GetNextOwnership(LPCHARACTER ch, long x, long y)
+LPCHARACTER CParty::GetNextOwnership(LPCHARACTER ch, int x, int y)
 {
 	if (m_itNextOwner == m_memberMap.end())
 		return ch;

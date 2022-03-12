@@ -20,7 +20,7 @@ struct emotion_type_s
 {
 	const char *	command;
 	const char *	command_to_client;
-	long	flag;
+	int	flag;
 	float	extra_delay;
 } emotion_types[] = {
 	{ "Å°½º",	"french_kiss",	NEED_PC | OTHER_SEX_ONLY | BOTH_DISARM,		2.0f },
@@ -188,7 +188,7 @@ ACMD(do_emotion)
 			return;
 		}
 
-		long distance = DISTANCE_APPROX(ch->GetX() - victim->GetX(), ch->GetY() - victim->GetY());
+		int distance = DISTANCE_APPROX(ch->GetX() - victim->GetX(), ch->GetY() - victim->GetY());
 
 		if (distance < 10)
 		{

@@ -173,12 +173,12 @@ class SECTREE
 
 		CAttribute *			GetAttributePtr() { return m_pkAttribute; }
 
-		DWORD				GetAttribute(long x, long y);
-		bool				IsAttr(long x, long y, DWORD dwFlag);
+		DWORD				GetAttribute(int x, int y);
+		bool				IsAttr(int x, int y, DWORD dwFlag);
 
 		void				CloneAttribute(LPSECTREE tree); // private map 처리시 사용
 
-		int				GetEventAttribute(long x, long y); // 20050313 현재는 사용하지 않음
+		int				GetEventAttribute(int x, int y); // 20050313 현재는 사용하지 않음
 
 		void				SetAttribute(DWORD x, DWORD y, DWORD dwAttr);
 		void				RemoveAttribute(DWORD x, DWORD y, DWORD dwAttr);

@@ -56,10 +56,10 @@ void SendBlockChatInfo(LPCHARACTER ch, int sec)
 		return;
 	}
 
-	long hour = sec / 3600;
+	int hour = sec / 3600;
 	sec -= hour * 3600;
 
-	long min = (sec / 60);
+	int min = (sec / 60);
 	sec -= min * 60;
 
 	char buf[128+1];
@@ -464,7 +464,7 @@ int CInputMain::Whisper(LPCHARACTER ch, const char * data, size_t uiBytes)
 						pack.wSize = sizeof(TPacketGCWhisper) + len;
 						strncpy(pack.szNameFrom, pinfo->szNameTo, sizeof(pack.szNameFrom));
 
-						ch->GetDesc()->BufferedPacket(&pack, sizeof(pack));
+                        ch->GetDesc()->RawPacket(&pack, sizeof(pack));
 						ch->GetDesc()->Packet(buf, len);
 
 						sys_log(0, "WHISPER: not enough %s: char: %s", pTable->szLocaleName, ch->GetName());
@@ -553,7 +553,7 @@ struct FEmpireChatPacket
 		if (d->GetCharacter()->GetMapIndex() != iMapIndex)
 			return;
 
-		d->BufferedPacket(&p, sizeof(packet_chat));
+        d->RawPacket(&p, sizeof(packet_chat));
 
 		if (d->GetEmpire() == bEmpire ||
 			bEmpire == 0 ||
@@ -624,14 +624,14 @@ struct FYmirChatPacket
 		{
 			packet.size = m_len_orig_msg + sizeof(TPacketGCChat);
 
-			d->BufferedPacket(&packet, sizeof(packet_chat));
+            d->RawPacket(&packet, sizeof(packet_chat));
 			d->Packet(m_orig_msg, m_len_orig_msg);
 		}
 		else
 		{
 			packet.size = m_len_conv_msg + sizeof(TPacketGCChat);
 
-			d->BufferedPacket(&packet, sizeof(packet_chat));
+            d->RawPacket(&packet, sizeof(packet_chat));
 			d->Packet(m_conv_msg, m_len_conv_msg);
 		}
 	}
@@ -1877,7 +1877,7 @@ int CInputMain::SyncPosition(LPCHARACTER ch, const char * c_pcData, size_t uiByt
 		}
 		
 		const float fDist = DISTANCE_SQRT( (victim->GetX() - e->lX) / 100, (victim->GetY() - e->lY) / 100 );
-		static const long g_lValidSyncInterval = 50 * 1000; // 100ms -> 50ms 2013 09 11 CYH
+		static const int g_lValidSyncInterval = 50 * 1000; // 100ms -> 50ms 2013 09 11 CYH
 		const timeval &tvLastSyncTime = victim->GetLastSyncTime();
 		timeval *tvDiff = timediff(&tvCurTime, &tvLastSyncTime);
 		

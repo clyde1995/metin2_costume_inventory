@@ -37,25 +37,4 @@ inline INT decode_4bytes(const void *a)
 	return (*((INT *) a));
 }
 
-#define packet_encode(buf, data, len) __packet_encode(buf, data, len, __FILE__, __LINE__)
-
-//#define DEFAULT_PACKET_BUFFER_SIZE 32768
-#define DEFAULT_PACKET_BUFFER_SIZE 65536
-
-inline bool __packet_encode(LPBUFFER pbuf, const void * data, int length, const char * file, int line)
-{
-	assert(NULL != pbuf);
-	assert(NULL != data);
-
-	if (buffer_has_space(pbuf) < length)
-	{
-		//sys_err("buffer length exceeded buffer size: %d, encoding %d bytes (%s:%d)", buffer_size(pbuf), length, file, line);
-		return false;
-	}
-
-	//buffer_adjust_size(pbuf, length);
-	buffer_write(pbuf, data, length);
-	return true;
-}
-
 #endif

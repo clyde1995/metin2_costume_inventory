@@ -41,8 +41,8 @@ namespace
 
 			if (d)
 			{
-				d->BufferedPacket(&p, sizeof(p));
-				d->BufferedPacket(&id, sizeof(id));
+                d->RawPacket(&p, sizeof(p));
+                d->RawPacket(&id, sizeof(id));
 				d->Packet(name, GUILD_NAME_MAX_LEN);
 			}
 		}
@@ -903,7 +903,7 @@ void CGuild::SendGuildInfoPacket(LPCHARACTER ch)
 	sys_log(0, "GMC guild_name %s", m_data.name);
 	sys_log(0, "GMC master %d", m_data.master_pid);
 
-	d->BufferedPacket(&pack, sizeof(TPacketGCGuild));
+    d->RawPacket(&pack, sizeof(TPacketGCGuild));
 	d->Packet(&pack_sub, sizeof(TPacketGCGuildInfo));
 }
 
@@ -953,7 +953,7 @@ bool CGuild::OfferExp(LPCHARACTER ch, int amount)
 		{
 			pack.subheader = GUILD_SUBHEADER_GC_LIST;
 			pack.size = sizeof(pack) + 13;
-			d->BufferedPacket(&pack, sizeof(pack));
+            d->RawPacket(&pack, sizeof(pack));
 			d->Packet(&(cit->second), sizeof(DWORD) * 3 + 1);
 		}
 	}
@@ -1067,8 +1067,8 @@ void CGuild::RefreshCommentForce(DWORD player_id)
 		return;
 
 	pack.size += (sizeof(DWORD)+CHARACTER_NAME_MAX_LEN+1+GUILD_COMMENT_MAX_LEN+1)*(WORD)count;
-	d->BufferedPacket(&pack,sizeof(pack));
-	d->BufferedPacket(&count, 1);
+    d->RawPacket(&pack, sizeof(pack));
+    d->RawPacket(&count, 1);
 	char szName[CHARACTER_NAME_MAX_LEN + 1];
 	char szContent[GUILD_COMMENT_MAX_LEN + 1];
 	memset(szName, 0, sizeof(szName));
@@ -1082,13 +1082,13 @@ void CGuild::RefreshCommentForce(DWORD player_id)
 		strncpy(szName, row[1], sizeof(szName));
 		strncpy(szContent, row[2], sizeof(szContent));
 
-		d->BufferedPacket(&id, sizeof(id));
-		d->BufferedPacket(szName, sizeof(szName));
+        d->RawPacket(&id, sizeof(id));
+        d->RawPacket(szName, sizeof(szName));
 
 		if (i == pmsg->Get()->uiNumRows - 1)
 			d->Packet(szContent, sizeof(szContent)); // 마지막 줄이면 보내기
 		else
-			d->BufferedPacket(szContent, sizeof(szContent));
+            d->RawPacket(szContent, sizeof(szContent));
 	}
 }
 
@@ -1129,8 +1129,8 @@ bool CGuild::ChangeMemberGeneral(DWORD pid, BYTE is_general)
 		if (!d)
 			continue;
 
-		d->BufferedPacket(&pack, sizeof(pack));
-		d->BufferedPacket(&pid, sizeof(pid));
+        d->RawPacket(&pack, sizeof(pack));
+        d->RawPacket(&pid, sizeof(pid));
 		d->Packet(&is_general, sizeof(is_general));
 	}
 
@@ -1164,8 +1164,8 @@ void CGuild::ChangeMemberGrade(DWORD pid, BYTE grade)
 		if (!d)
 			continue;
 
-		d->BufferedPacket(&pack, sizeof(pack));
-		d->BufferedPacket(&pid, sizeof(pid));
+        d->RawPacket(&pack, sizeof(pack));
+        d->RawPacket(&pid, sizeof(pid));
 		d->Packet(&grade, sizeof(grade));
 	}
 
@@ -1400,10 +1400,10 @@ void CGuild::SendSkillInfoPacket(LPCHARACTER ch) const
 	pack.size		= sizeof(pack) + 6 + GUILD_SKILL_COUNT;
 	pack.subheader	= GUILD_SUBHEADER_GC_SKILL_INFO;
 
-	d->BufferedPacket(&pack, sizeof(pack));
-	d->BufferedPacket(&m_data.skill_point,	1);
-	d->BufferedPacket(&m_data.abySkill,		GUILD_SKILL_COUNT);
-	d->BufferedPacket(&m_data.power,		2);
+    d->RawPacket(&pack, sizeof(pack));
+    d->RawPacket(&m_data.skill_point, 1);
+    d->RawPacket(&m_data.abySkill, GUILD_SKILL_COUNT);
+    d->RawPacket(&m_data.power, 2);
 	d->Packet(&m_data.max_power,	2);
 }
 
@@ -1612,7 +1612,7 @@ void CGuild::LevelChange(DWORD pid, BYTE level)
 		{
 			pack.subheader = GUILD_SUBHEADER_GC_LIST;
 			pack.size = sizeof(pack) + 13;
-			d->BufferedPacket(&pack, sizeof(pack));
+            d->RawPacket(&pack, sizeof(pack));
 			d->Packet(&(cit->second), sizeof(DWORD) * 3 + 1);
 		}
 	}
@@ -1641,7 +1641,7 @@ void CGuild::ChangeMemberData(DWORD pid, DWORD offer, BYTE level, BYTE grade)
 		{
 			pack.subheader = GUILD_SUBHEADER_GC_LIST;
 			pack.size = sizeof(pack) + 13;
-			d->BufferedPacket(&pack, sizeof(pack));
+            d->RawPacket(&pack, sizeof(pack));
 			d->Packet(&(cit->second), sizeof(DWORD) * 3 + 1);
 		}
 	}
@@ -1871,7 +1871,7 @@ void CGuild::RecvMoneyChange(int iGold)
 	{
 		LPCHARACTER ch = *it;
 		LPDESC d = ch->GetDesc();
-		d->BufferedPacket(&p, sizeof(p));
+        d->RawPacket(&p, sizeof(p));
 		d->Packet(&iGold, sizeof(int));
 	}
 }

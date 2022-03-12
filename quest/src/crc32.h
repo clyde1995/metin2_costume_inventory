@@ -5,7 +5,7 @@
 #include <unistd.h>
 #endif
 
-typedef unsigned long crc_t;
+typedef unsigned int crc_t;
 
 crc_t	get_crc32(const char * buffer, size_t count);
 crc_t	get_crc32_case(const char * buffer, size_t count);

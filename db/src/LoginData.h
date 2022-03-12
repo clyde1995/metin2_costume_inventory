@@ -37,9 +37,9 @@ class CLoginData
 
 	time_t		GetLastPlayTime() { return m_lastPlayTime; }
 
-	void            SetPremium(int * paiPremiumTimes);
-	int             GetPremium(BYTE type);
-	int *           GetPremiumPtr();
+	void        SetPremium(DWORD * paiPremiumTimes);
+    DWORD       GetPremium(BYTE type);
+    DWORD *     GetPremiumPtr();
 
 	DWORD		GetLastPlayerID() const { return m_dwLastPlayerID; }
 	void		SetLastPlayerID(DWORD id) { m_dwLastPlayerID = id; }
@@ -56,7 +56,7 @@ class CLoginData
 	BYTE		m_bBillType;
 	DWORD		m_dwBillID;
 	time_t		m_lastPlayTime;
-	int		m_aiPremiumTimes[PREMIUM_MAX_NUM];
+    DWORD		m_aiPremiumTimes[PREMIUM_MAX_NUM];
 
 	DWORD		m_dwLastPlayerID;
 

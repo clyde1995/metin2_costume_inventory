@@ -241,7 +241,7 @@ bool CExchange::RemoveItem(BYTE pos)
 	return true;
 }
 
-bool CExchange::AddGold(long gold)
+bool CExchange::AddGold(int gold)
 {
 	if (gold <= 0)
 		return false;
@@ -546,7 +546,7 @@ bool CExchange::Accept(bool bAccept)
 			goto EXCHANGE_END;
 		}
 
-		if (db_clientdesc->GetSocket() == INVALID_SOCKET)
+		if (!db_clientdesc->IsPhase(PHASE_DBCLIENT))
 		{
 			sys_err("Cannot use exchange feature while DB cache connection is dead.");
 			victim->ChatPacket(CHAT_TYPE_INFO, "Unknown error");

@@ -28,8 +28,8 @@ struct npc_info
 {
 	BYTE bType;
 	const char* name;
-	long x, y;
-	npc_info(BYTE bType, const char* name, long x, long y)
+	int x, y;
+	npc_info(BYTE bType, const char* name, int x, int y)
 		: bType(bType), name(name), x(x), y(y)
 		{}
 };
@@ -114,7 +114,7 @@ class SECTREE_MANAGER : public singleton<SECTREE_MANAGER>
 		SECTREE_MANAGER();
 		virtual ~SECTREE_MANAGER();
 
-		LPSECTREE_MAP GetMap(long lMapIndex);
+		LPSECTREE_MAP GetMap(int lMapIndex);
 		LPSECTREE 	Get(DWORD dwIndex, DWORD package);
 		LPSECTREE 	Get(DWORD dwIndex, DWORD x, DWORD y);
 
@@ -128,42 +128,42 @@ class SECTREE_MANAGER : public singleton<SECTREE_MANAGER>
 			}
 		}
 		
-		int		LoadSettingFile(long lIndex, const char * c_pszSettingFileName, TMapSetting & r_setting);
+		int		LoadSettingFile(int lIndex, const char * c_pszSettingFileName, TMapSetting & r_setting);
 		bool		LoadMapRegion(const char * c_pszFileName, TMapSetting & r_Setting, const char * c_pszMapName);
 		int		Build(const char * c_pszListFileName, const char* c_pszBasePath);
 		LPSECTREE_MAP BuildSectreeFromSetting(TMapSetting & r_setting);
 		bool		LoadAttribute(LPSECTREE_MAP pkMapSectree, const char * c_pszFileName, TMapSetting & r_setting);
 		void		LoadDungeon(int iIndex, const char * c_pszFileName);
-		bool		GetValidLocation(long lMapIndex, long x, long y, long & r_lValidMapIndex, PIXEL_POSITION & r_pos, BYTE empire = 0);
-		bool		GetSpawnPosition(long x, long y, PIXEL_POSITION & r_pos);
-		bool		GetSpawnPositionByMapIndex(long lMapIndex, PIXEL_POSITION & r_pos);
+		bool		GetValidLocation(int lMapIndex, int x, int y, int& r_lValidMapIndex, PIXEL_POSITION & r_pos, BYTE empire = 0);
+		bool		GetSpawnPosition(int x, int y, PIXEL_POSITION & r_pos);
+		bool		GetSpawnPositionByMapIndex(int lMapIndex, PIXEL_POSITION & r_pos);
 		bool		GetRecallPositionByEmpire(int iMapIndex, BYTE bEmpire, PIXEL_POSITION & r_pos);
 
-		const TMapRegion *	GetMapRegion(long lMapIndex);
-		int			GetMapIndex(long x, long y);
+		const TMapRegion *	GetMapRegion(int lMapIndex);
+		int			GetMapIndex(int x, int y);
 		const TMapRegion *	FindRegionByPartialName(const char* szMapName);
 
-		bool		GetMapBasePosition(long x, long y, PIXEL_POSITION & r_pos);
-		bool		GetMapBasePositionByMapIndex(long lMapIndex, PIXEL_POSITION & r_pos);
-		bool		GetMovablePosition(long lMapIndex, long x, long y, PIXEL_POSITION & pos);
-		bool		IsMovablePosition(long lMapIndex, long x, long y);
-		bool		GetCenterPositionOfMap(long lMapIndex, PIXEL_POSITION & r_pos);
-		bool        GetRandomLocation(long lMapIndex, PIXEL_POSITION & r_pos, DWORD dwCurrentX = 0, DWORD dwCurrentY = 0, int iMaxDistance = 0);
+		bool		GetMapBasePosition(int x, int y, PIXEL_POSITION & r_pos);
+		bool		GetMapBasePositionByMapIndex(int lMapIndex, PIXEL_POSITION & r_pos);
+		bool		GetMovablePosition(int lMapIndex, int x, int y, PIXEL_POSITION & pos);
+		bool		IsMovablePosition(int lMapIndex, int x, int y);
+		bool		GetCenterPositionOfMap(int lMapIndex, PIXEL_POSITION & r_pos);
+		bool        GetRandomLocation(int lMapIndex, PIXEL_POSITION & r_pos, DWORD dwCurrentX = 0, DWORD dwCurrentY = 0, int iMaxDistance = 0);
 
-		long		CreatePrivateMap(long lMapIndex);	// returns new private map index, returns 0 when fail
-		void		DestroyPrivateMap(long lMapIndex);
+		int		CreatePrivateMap(int lMapIndex);	// returns new private map index, returns 0 when fail
+		void		DestroyPrivateMap(int lMapIndex);
 
-		TAreaMap&	GetDungeonArea(long lMapIndex);
+		TAreaMap&	GetDungeonArea(int lMapIndex);
 		void		SendNPCPosition(LPCHARACTER ch);
-		void		InsertNPCPosition(long lMapIndex, BYTE bType, const char* szName, long x, long y);
+		void		InsertNPCPosition(int lMapIndex, BYTE bType, const char* szName, int x, int y);
 
-		BYTE		GetEmpireFromMapIndex(long lMapIndex);
+		BYTE		GetEmpireFromMapIndex(int lMapIndex);
 
-		void		PurgeMonstersInMap(long lMapIndex);
-		void		PurgeStonesInMap(long lMapIndex);
-		void		PurgeNPCsInMap(long lMapIndex);
-		size_t		GetMonsterCountInMap(long lMapIndex);
-		size_t		GetMonsterCountInMap(long lMpaIndex, DWORD dwVnum);
+		void		PurgeMonstersInMap(int lMapIndex);
+		void		PurgeStonesInMap(int lMapIndex);
+		void		PurgeNPCsInMap(int lMapIndex);
+		size_t		GetMonsterCountInMap(int lMapIndex);
+		size_t		GetMonsterCountInMap(int lMpaIndex, DWORD dwVnum);
 
 		/// 영역에 대해 Sectree 의 Attribute 에 대해 특정한 처리를 수행한다.
 		/**
@@ -176,7 +176,7 @@ class SECTREE_MANAGER : public singleton<SECTREE_MANAGER>
 		 * @param [in]	dwAttr 적용할 Attribute
 		 * @param [in]	mode Attribute 에 대해 처리할 type
 		 */
-		bool		ForAttrRegion(long lMapIndex, long lStartX, long lStartY, long lEndX, long lEndY, long lRotate, DWORD dwAttr, EAttrRegionMode mode);
+		bool		ForAttrRegion(int lMapIndex, int lStartX, int lStartY, int lEndX, int lEndY, int lRotate, DWORD dwAttr, EAttrRegionMode mode);
 
 		bool		SaveAttributeToImage(int lMapIndex, const char * c_pszFileName, LPSECTREE_MAP pMapSrc = NULL);
 
@@ -193,7 +193,7 @@ class SECTREE_MANAGER : public singleton<SECTREE_MANAGER>
 		 * @param [in]	dwAttr 적용할 Attribute
 		 * @param [in]	mode Attribute 에 대해 처리할 type
 		 */
-		bool		ForAttrRegionRightAngle( long lMapIndex, long lCX, long lCY, long lCW, long lCH, long lRotate, DWORD dwAttr, EAttrRegionMode mode );
+		bool		ForAttrRegionRightAngle( int lMapIndex, int lCX, int lCY, int lCW, int lCH, int lRotate, DWORD dwAttr, EAttrRegionMode mode );
 
 		/// 직각 이외의 사각형 영역에 대해 Sectree 의 Attribute 에 대해 특정한 처리를 수행한다.
 		/**
@@ -206,7 +206,7 @@ class SECTREE_MANAGER : public singleton<SECTREE_MANAGER>
 		 * @param [in]	dwAttr 적용할 Attribute
 		 * @param [in]	mode Attribute 에 대해 처리할 type
 		 */
-		bool		ForAttrRegionFreeAngle( long lMapIndex, long lCX, long lCY, long lCW, long lCH, long lRotate, DWORD dwAttr, EAttrRegionMode mode );
+		bool		ForAttrRegionFreeAngle( int lMapIndex, int lCX, int lCY, int lCW, int lCH, int lRotate, DWORD dwAttr, EAttrRegionMode mode );
 
 		/// 한 Cell 의 Attribute 에 대해 특정한 처리를 수행한다.
 		/**
@@ -216,7 +216,7 @@ class SECTREE_MANAGER : public singleton<SECTREE_MANAGER>
 		 * @param [in]	dwAttr 적용할 Attribute
 		 * @param [in]	mode Attribute 에 대해 처리할 type
 		 */
-		bool		ForAttrRegionCell( long lMapIndex, long lCX, long lCY, DWORD dwAttr, EAttrRegionMode mode );
+		bool		ForAttrRegionCell( int lMapIndex, int lCX, int lCY, DWORD dwAttr, EAttrRegionMode mode );
 
 		static WORD			current_sectree_version;
 		std::map<DWORD, LPSECTREE_MAP>	m_map_pkSectree;
@@ -225,7 +225,7 @@ class SECTREE_MANAGER : public singleton<SECTREE_MANAGER>
 		std::map<DWORD, std::vector<npc_info> > m_mapNPCPosition;
 
 		// <Factor> Circular private map indexing
-		typedef std::unordered_map<long, int> PrivateIndexMapType;
+		typedef std::unordered_map<int, int> PrivateIndexMapType;
 		PrivateIndexMapType next_private_index_map_;
 };
 

@@ -196,7 +196,7 @@ class CAsyncSQL
 
 		int	m_iQueryFinished;
 
-		unsigned long m_ulThreadID;
+		unsigned int m_ulThreadID;
 		bool m_bConnected;
 		int	m_iCopiedQuery;
 };

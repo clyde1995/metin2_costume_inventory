@@ -188,9 +188,6 @@ void CInputLogin::LoginByKey(LPDESC d, const char * data)
 	sys_log(0, "LOGIN_BY_KEY: %s key %u", login, pinfo->dwLoginKey);
 
 	d->SetLoginKey(pinfo->dwLoginKey);
-#ifndef _IMPROVED_PACKET_ENCRYPTION_
-	d->SetSecurityKey(pinfo->adwClientKey);
-#endif
 
 	TPacketGDLoginByKey ptod;
 
@@ -774,7 +771,7 @@ void CInputLogin::Entergame(LPDESC d, const char * data)
 	}
 
 	// 청소년 보호
-	if (g_TeenDesc) // BufferedPacket 사용 금지
+	if (g_TeenDesc) // RawPacket 사용 금지
 	{
 		TPacketGTLogin p;
 
@@ -896,7 +893,7 @@ void CInputLogin::GuildSymbolCRC(LPDESC d, const char* c_pData)
 		GCPacket.size = sizeof(GCPacket) + pkGS->raw.size();
 		GCPacket.guild_id = CGPacket.guild_id;
 
-		d->BufferedPacket(&GCPacket, sizeof(GCPacket));
+        d->RawPacket(&GCPacket, sizeof(GCPacket));
 		d->Packet(&pkGS->raw[0], pkGS->raw.size());
 
 		sys_log(0, "SendGuildSymbolHead %02X%02X%02X%02X Size %d", 
@@ -958,8 +955,8 @@ void CInputLogin::GuildMarkIDXList(LPDESC d, const char* c_pData)
 
 	if (buf)
 	{
-		d->BufferedPacket(&p, sizeof(p));
-		d->LargePacket(buf, bufSize);
+        d->RawPacket(&p, sizeof(p));
+		d->Packet(buf, bufSize);
 		free(buf);
 	}
 	else
@@ -1001,8 +998,8 @@ void CInputLogin::GuildMarkCRCList(LPDESC d, const char* c_pData)
 
 	if (buf.size() > 0)
 	{
-		d->BufferedPacket(&pGC, sizeof(TPacketGCMarkBlock));
-		d->LargePacket(buf.read_peek(), buf.size());
+        d->RawPacket(&pGC, sizeof(TPacketGCMarkBlock));
+		d->Packet(buf.read_peek(), buf.size());
 	}
 	else
 		d->Packet(&pGC, sizeof(TPacketGCMarkBlock));

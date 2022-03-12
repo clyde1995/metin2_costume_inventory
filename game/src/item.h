@@ -20,7 +20,7 @@ class CItem : public CEntity
 
 		bool		IsPCBangItem();
 
-		long		FindApplyValue(BYTE bApplyType);
+		int		FindApplyValue(BYTE bApplyType);
 
 		bool		IsStackable()		{ return (GetFlag() & ITEM_FLAG_STACKABLE)?true:false; }
 
@@ -44,11 +44,11 @@ class CItem : public CEntity
 		const char *	GetBaseName()		{ return m_pProto ? m_pProto->szName : NULL; }
 		BYTE		GetSize()		{ return m_pProto ? m_pProto->bSize : 0;	}
 
-		void		SetFlag(long flag)	{ m_lFlag = flag;	}
-		long		GetFlag()		{ return m_lFlag;	}
+		void		SetFlag(int flag)	{ m_lFlag = flag;	}
+		int		GetFlag()		{ return m_lFlag;	}
 
-		void		AddFlag(long bit);
-		void		RemoveFlag(long bit);
+		void		AddFlag(int bit);
+		void		RemoveFlag(int bit);
 
 		DWORD		GetWearFlag()		{ return m_pProto ? m_pProto->dwWearFlags : 0; }
 		DWORD		GetAntiFlag()		{ return m_pProto ? m_pProto->dwAntiFlags : 0; }
@@ -70,9 +70,9 @@ class CItem : public CEntity
 		BYTE		GetType() const		{ return m_pProto ? m_pProto->bType : 0;	}
 		BYTE		GetSubType() const	{ return m_pProto ? m_pProto->bSubType : 0;	}
 		BYTE		GetLimitType(DWORD idx) const { return m_pProto ? m_pProto->aLimits[idx].bType : 0;	}
-		long		GetLimitValue(DWORD idx) const { return m_pProto ? m_pProto->aLimits[idx].lValue : 0;	}
+		int		GetLimitValue(DWORD idx) const { return m_pProto ? m_pProto->aLimits[idx].lValue : 0;	}
 
-		long		GetValue(DWORD idx);
+		int		GetValue(DWORD idx);
 
 		void		SetCell(LPCHARACTER ch, WORD pos)	{ m_pOwner = ch, m_wCell = pos;	}
 		WORD		GetCell()				{ return m_wCell;	}
@@ -82,7 +82,7 @@ class CItem : public CEntity
 		LPCHARACTER	GetOwner()		{ return m_pOwner; }
 
 		LPITEM		RemoveFromGround();
-		bool		AddToGround(long lMapIndex, const PIXEL_POSITION & pos, bool skipOwnerCheck = false);
+		bool		AddToGround(int lMapIndex, const PIXEL_POSITION & pos, bool skipOwnerCheck = false);
 
 		int			FindEquipCell(LPCHARACTER ch, int bCandidateCell = -1);
 		bool		IsEquipped() const		{ return m_bEquipped;	}
@@ -106,11 +106,11 @@ class CItem : public CEntity
 		void		ModifyPoints(bool bAdd);	// 아이템의 효과를 캐릭터에 부여 한다. bAdd가 false이면 제거함
 
 		bool		CreateSocket(BYTE bSlot, BYTE bGold);
-		const long *	GetSockets()		{ return &m_alSockets[0];	}
-		long		GetSocket(int i)	{ return m_alSockets[i];	}
+		const int *	GetSockets()		{ return &m_alSockets[0];	}
+		int		GetSocket(int i)	{ return m_alSockets[i];	}
 
-		void		SetSockets(const long * al);
-		void		SetSocket(int i, long v, bool bLog = true);
+		void		SetSockets(const LONG * al);
+		void		SetSocket(int i, int v, bool bLog = true);
 
 		int		GetSocketCount();
 		bool		AddSocket();
@@ -271,12 +271,12 @@ class CItem : public CEntity
 		DWORD		m_dwVID;		// VID
 		WORD		m_wCell;		// 위치
 		DWORD		m_dwCount;		// 개수
-		long		m_lFlag;		// 추가 flag
+		int		m_lFlag;		// 추가 flag
 		DWORD		m_dwLastOwnerPID;	// 마지막 가지고 있었던 사람의 PID
 
 		bool		m_bExchanging;	///< 현재 교환중 상태 
 
-		long		m_alSockets[ITEM_SOCKET_MAX_NUM];	// 아이템 소캣
+		int		m_alSockets[ITEM_SOCKET_MAX_NUM];	// 아이템 소캣
 		TPlayerItemAttribute	m_aAttr[ITEM_ATTRIBUTE_MAX_NUM];
 
 		LPEVENT		m_pkDestroyEvent;

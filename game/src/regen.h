@@ -13,7 +13,7 @@ enum
 typedef struct regen
 {
 	LPREGEN	prev, next;
-	long	lMapIndex;
+	int	lMapIndex;
 	int		type;
 	int		sx, sy, ex, ey;
 	BYTE	z_section;
@@ -83,10 +83,10 @@ EVENTINFO(dungeon_regen_event_info)
 	}
 };
 
-extern bool	regen_load(const char *filename, long lMapIndex, int base_x, int base_y); 
-extern bool	regen_do(const char* filename, long lMapIndex, int base_x, int base_y, LPDUNGEON pDungeon, bool bOnce = true );
-extern bool	regen_load_in_file(const char* filename, long lMapIndex, int base_x, int base_y );
+extern bool	regen_load(const char *filename, int lMapIndex, int base_x, int base_y);
+extern bool	regen_do(const char* filename, int lMapIndex, int base_x, int base_y, LPDUNGEON pDungeon, bool bOnce = true );
+extern bool	regen_load_in_file(const char* filename, int lMapIndex, int base_x, int base_y );
 extern void	regen_free();
 
-extern bool	is_regen_exception(long x, long y);
+extern bool	is_regen_exception(int x, int y);
 extern void	regen_reset(int x, int y);

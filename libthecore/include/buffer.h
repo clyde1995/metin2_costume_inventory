@@ -25,7 +25,7 @@
 	char *          mem_data;
 	int             mem_size;
 
-	long            flag;
+	int            flag;
     };
 
 	extern LPBUFFER	buffer_new(int size);				// 새 버퍼 생성

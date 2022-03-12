@@ -1,10 +1,6 @@
 #ifndef __INC_LIBTHECORE_UTILS_H__
 #define __INC_LIBTHECORE_UTILS_H__
 
-#ifdef __cplusplus
-extern "C"
-{
-#endif /* __cplusplus */
 
 #define SAFE_FREE(p)		{ if (p) { free( (void *) p);		(p) = NULL;  } }
 #define SAFE_DELETE(p)		{ if (p) { delete (p);			(p) = NULL;  } }
@@ -61,6 +57,9 @@ extern "C"
     extern DWORD	get_dword_time();
 
     extern char *	time_str(time_t ct);
+
+    std::string     GetSocketHost(const sockaddr * address);
+    in_port_t       GetSocketPort(const sockaddr * address);
 
 #define CREATE(result, type, number)  do { \
 	if (!((result) = (type *) calloc ((number), sizeof(type)))) { \
@@ -127,9 +126,6 @@ extern "C"
                  ((DWORD)(BYTE) (ch2) << 16) | ((DWORD)(BYTE) (ch3) << 24))
 #endif // defined(MAKEFOURCC)
 
-#ifdef __cplusplus
-}
-#endif	// __cplusplus
 
 // _countof for gcc/g++
 #if !defined(_countof)

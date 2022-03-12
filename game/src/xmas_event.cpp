@@ -104,7 +104,7 @@ namespace xmas
 
 	EVENTINFO(spawn_santa_info)
 	{
-		long lMapIndex;
+		int lMapIndex;
 
 		spawn_santa_info() 
 		: lMapIndex( 0 )
@@ -122,7 +122,7 @@ namespace xmas
 			return 0;
 		}
 
-		long lMapIndex = info->lMapIndex;
+		int lMapIndex = info->lMapIndex;
 
 		if (quest::CQuestManager::instance().GetEventFlag("xmas_santa") == 0)
 			return 0;
@@ -141,7 +141,7 @@ namespace xmas
 		return PASSES_PER_SEC(5);
 	}
 
-	void SpawnSanta(long lMapIndex, int iTimeGapSec)
+	void SpawnSanta(int lMapIndex, int iTimeGapSec)
 	{
 		if (test_server)
 		{
@@ -163,7 +163,7 @@ namespace xmas
 			// 없으면 만들어준다
 			struct SNPCSellFireworkPosition
 			{
-				long lMapIndex;
+				int lMapIndex;
 				int x;
 				int y;
 			} positions[] = {

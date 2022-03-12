@@ -6,7 +6,7 @@
 class CDragonLair
 {
 	public:
-		CDragonLair (DWORD dwGuildID, long BaseMapID, long PrivateMapID);
+		CDragonLair (DWORD dwGuildID, int BaseMapID, int PrivateMapID);
 		virtual ~CDragonLair ();
 
 		DWORD GetEstimatedTime () const;
@@ -16,8 +16,8 @@ class CDragonLair
 	private:
 		DWORD StartTime_;
 		DWORD GuildID_;
-		long BaseMapIndex_;
-		long PrivateMapIndex_;
+		int BaseMapIndex_;
+		int PrivateMapIndex_;
 };
 
 class CDragonLairManager : public singleton<CDragonLairManager>
@@ -26,7 +26,7 @@ class CDragonLairManager : public singleton<CDragonLairManager>
 		CDragonLairManager ();
 		virtual ~CDragonLairManager ();
 
-		bool Start (long MapIndexFrom, long BaseMapIndex, DWORD GuildID);
+		bool Start (int MapIndexFrom, int BaseMapIndex, DWORD GuildID);
 		void OnDragonDead (LPCHARACTER pDragon, DWORD KillerGuildID);
 
 		size_t GetLairCount () const { return LairMap_.size(); }

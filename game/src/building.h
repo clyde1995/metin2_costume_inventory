@@ -23,7 +23,7 @@ namespace building
 			void	SetVID(DWORD dwVID);
 			DWORD	GetVID() { return m_dwVID; }
 
-			bool	Show(long lMapIndex, long x, long y);
+			bool	Show(int lMapIndex, int x, int y);
 
 			void	Save();
 
@@ -76,7 +76,7 @@ namespace building
 			LPOBJECT	FindObjectByNPC(LPCHARACTER npc);
 			void DeleteObject(DWORD dwID);
 
-			bool	RequestCreateObject(DWORD dwVnum, long lMapIndex, long x, long y, float xRot, float yRot, float zRot, bool checkAnother);
+			bool	RequestCreateObject(DWORD dwVnum, int lMapIndex, int x, int y, float xRot, float yRot, float zRot, bool checkAnother);
 			void	RequestDeleteObject(DWORD dwID);
 			void	RequestDeleteObjectByVID(DWORD dwVID);
 
@@ -87,10 +87,10 @@ namespace building
 			// END_LAND_CLEAR
 
 			// BUILD_WALL
-			bool RequestCreateWall(long nMapIndex, float rot);
+			bool RequestCreateWall(int nMapIndex, float rot);
 			void RequestDeleteWall();
 
-			bool RequestCreateWallBlocks(DWORD dwVnum, long nMapIndex, char wallSize, bool doorEast, bool doorWest, bool doorSouth, bool doorNorth);
+			bool RequestCreateWallBlocks(DWORD dwVnum, int nMapIndex, char wallSize, bool doorEast, bool doorWest, bool doorSouth, bool doorNorth);
 			void RequestDeleteWallBlocks(DWORD dwVnum);
 			// END_BUILD_WALL
 
@@ -103,7 +103,7 @@ namespace building
 
 			// BUILD_WALL
 		private :
-			void DrawWall(DWORD dwVnum, long nMapIndex, long& centerX, long& centerY, char length, float zRot);
+			void DrawWall(DWORD dwVnum, int nMapIndex, int& centerX, int& centerY, char length, float zRot);
 			// END_BUILD_WALL
 	};
 
@@ -122,7 +122,7 @@ namespace building
 
 			bool	LoadLand(TLand * pTable);
 			CLand *	FindLand(DWORD dwID);
-			CLand *	FindLand(long lMapIndex, long x, long y);
+			CLand *	FindLand(int lMapIndex, int x, int y);
 			CLand *	FindLandByGuild(DWORD GID);
 			void	UpdateLand(TLand * pTable);
 
@@ -132,7 +132,7 @@ namespace building
 
 			LPOBJECT	FindObjectByVID(DWORD dwVID);
 
-			void	SendLandList(LPDESC d, long lMapIndex);
+			void	SendLandList(LPDESC d, int lMapIndex);
 
 			// LAND_CLEAR
 			void	ClearLand(DWORD dwLandID);

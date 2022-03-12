@@ -676,6 +676,8 @@ bool CHARACTER::IsEmptyItemGrid(TItemPos Cell, BYTE bSize, int iExceptionCell) c
 			}
 		}
 	}
+
+    return false;
 }
 
 int CHARACTER::GetEmptyInventory(BYTE size) const
@@ -755,7 +757,7 @@ void TransformRefineItem(LPITEM pkOldItem, LPITEM pkNewItem)
 
 		for (int i = 0; i < ITEM_SOCKET_MAX_NUM; ++i)
 		{
-			long socket = pkOldItem->GetSocket(i);
+			int socket = pkOldItem->GetSocket(i);
 
 			if (socket > 2 && socket != ITEM_BROKEN_METIN_VNUM)
 				pkNewItem->SetSocket(slot++, socket);
@@ -866,7 +868,7 @@ bool CHARACTER::DoRefine(LPITEM item, bool bMoneyOnly)
 	{
 		for (int i = 0; i < ITEM_LIMIT_MAX_NUM; ++i)
 		{
-			long limit = pProto->aLimits[i].lValue;
+			int limit = pProto->aLimits[i].lValue;
 
 			switch (pProto->aLimits[i].bType)
 			{
@@ -1071,7 +1073,7 @@ bool CHARACTER::DoRefineWithScroll(LPITEM item)
 	{
 		for (int i = 0; i < ITEM_LIMIT_MAX_NUM; ++i)
 		{
-			long limit = pProto->aLimits[i].lValue;
+			int limit = pProto->aLimits[i].lValue;
 
 			switch (pProto->aLimits[i].bType)
 			{
@@ -1390,7 +1392,7 @@ bool CHARACTER::RefineItem(LPITEM pkItem, LPITEM pkTarget)
 
 		for (int i = 0; i < ITEM_SOCKET_MAX_NUM; i++)
 		{
-			long socket = pkTarget->GetSocket(i);
+			int socket = pkTarget->GetSocket(i);
 			if (socket > 2 && socket != ITEM_BROKEN_METIN_VNUM)
 			{
 				bHasMetinStone = true;
@@ -1402,7 +1404,7 @@ bool CHARACTER::RefineItem(LPITEM pkItem, LPITEM pkTarget)
 		{
 			for (int i = 0; i < ITEM_SOCKET_MAX_NUM; ++i)
 			{
-				long socket = pkTarget->GetSocket(i);
+				int socket = pkTarget->GetSocket(i);
 				if (socket > 2 && socket != ITEM_BROKEN_METIN_VNUM)
 				{
 					AutoGiveItem(socket);
@@ -1672,7 +1674,7 @@ bool CHARACTER::UseItemEx(LPITEM item, TItemPos DestCell)
 	BYTE bDestInven = DestCell.window_type;
 	for (int i = 0; i < ITEM_LIMIT_MAX_NUM; ++i)
 	{
-		long limitValue = item->GetProto()->aLimits[i].lValue;
+		int limitValue = item->GetProto()->aLimits[i].lValue;
 
 		switch (item->GetProto()->aLimits[i].bType)
 		{
@@ -1712,7 +1714,7 @@ bool CHARACTER::UseItemEx(LPITEM item, TItemPos DestCell)
 		if (0 == item->GetSocket(1))
 		{
 			// 사용가능시간은 Default 값으로 Limit Value 값을 사용하되, Socket0에 값이 있으면 그 값을 사용하도록 한다. (단위는 초)
-			long duration = (0 != item->GetSocket(0)) ? item->GetSocket(0) : item->GetProto()->aLimits[iLimitRealtimeStartFirstUseFlagIndex].lValue;
+			int duration = (0 != item->GetSocket(0)) ? item->GetSocket(0) : item->GetProto()->aLimits[iLimitRealtimeStartFirstUseFlagIndex].lValue;
 
 			if (0 == duration)
 				duration = 60 * 60 * 24 * 7;
@@ -1761,7 +1763,7 @@ bool CHARACTER::UseItemEx(LPITEM item, TItemPos DestCell)
 				float fx, fy;
 				GetDeltaByDegree(GetRotation(), 100.0f, &fx, &fy);
 
-				LPSECTREE tree = SECTREE_MANAGER::instance().Get(GetMapIndex(), (long)(GetX()+fx), (long)(GetY()+fy));
+				LPSECTREE tree = SECTREE_MANAGER::instance().Get(GetMapIndex(), (int)(GetX()+fx), (int)(GetY()+fy));
 
 				if (!tree)
 				{
@@ -1769,13 +1771,13 @@ bool CHARACTER::UseItemEx(LPITEM item, TItemPos DestCell)
 					return false;
 				}
 
-				if (tree->IsAttr((long)(GetX()+fx), (long)(GetY()+fy), ATTR_WATER))
+				if (tree->IsAttr((int)(GetX()+fx), (int)(GetY()+fy), ATTR_WATER))
 				{
 					ChatPacket(CHAT_TYPE_INFO, LC_TEXT("물 속에 모닥불을 피울 수 없습니다."));
 					return false;
 				}
 
-				LPCHARACTER campfire = CHARACTER_MANAGER::instance().SpawnMob(fishing::CAMPFIRE_MOB, GetMapIndex(), (long)(GetX()+fx), (long)(GetY()+fy), 0, false, number(0, 359));
+				LPCHARACTER campfire = CHARACTER_MANAGER::instance().SpawnMob(fishing::CAMPFIRE_MOB, GetMapIndex(), (int)(GetX()+fx), (int)(GetY()+fy), 0, false, number(0, 359));
 
 				char_event_info* info = AllocEventInfo<char_event_info>();
 
@@ -1962,7 +1964,7 @@ bool CHARACTER::UseItemEx(LPITEM item, TItemPos DestCell)
 					DWORD dwBoxVnum = item2->GetVnum();
 					std::vector <DWORD> dwVnums;
 					std::vector <DWORD> dwCounts;
-					std::vector <LPITEM> item_gets(NULL);
+					std::vector <LPITEM> item_gets;
 					int count = 0;
 
 					if (GiveItemFromSpecialItemGroup(dwBoxVnum, dwVnums, dwCounts, item_gets, count))
@@ -2026,7 +2028,7 @@ bool CHARACTER::UseItemEx(LPITEM item, TItemPos DestCell)
 				DWORD dwBoxVnum = item->GetVnum();
 				std::vector <DWORD> dwVnums;
 				std::vector <DWORD> dwCounts;
-				std::vector <LPITEM> item_gets(NULL);
+				std::vector <LPITEM> item_gets;
 				int count = 0;
 
 				if (dwBoxVnum == 50033 && LC_IsYMIR()) // 알수없는 상자
@@ -2468,10 +2470,10 @@ bool CHARACTER::UseItemEx(LPITEM item, TItemPos DestCell)
 										ChatPacket(CHAT_TYPE_INFO, LC_TEXT("이미 효과가 걸려 있습니다."));
 										return false;
 									}
-									long time = item->GetValue(0);
-									long moveSpeedPer	= item->GetValue(1);
-									long attPer	= item->GetValue(2);
-									long expPer			= item->GetValue(3);
+									int time = item->GetValue(0);
+									int moveSpeedPer	= item->GetValue(1);
+									int attPer	= item->GetValue(2);
+									int expPer			= item->GetValue(3);
 									AddAffect(AFFECT_NOG_ABILITY, POINT_MOV_SPEED, moveSpeedPer, AFF_MOV_SPEED_POTION, time, 0, true, true);
 									AddAffect(AFFECT_NOG_ABILITY, POINT_MALL_ATTBONUS, attPer, AFF_NONE, time, 0, true, true);
 									AddAffect(AFFECT_NOG_ABILITY, POINT_MALL_EXPBONUS, expPer, AFF_NONE, time, 0, true, true);
@@ -2490,10 +2492,10 @@ bool CHARACTER::UseItemEx(LPITEM item, TItemPos DestCell)
 										지속시간  value 0 (단위 초)
 
 									*/
-									long time = item->GetValue(0);
-									long moveSpeedPer	= item->GetValue(1);
-									long attPer	= item->GetValue(2);
-									long expPer			= item->GetValue(3);
+									int time = item->GetValue(0);
+									int moveSpeedPer	= item->GetValue(1);
+									int attPer	= item->GetValue(2);
+									int expPer			= item->GetValue(3);
 									AddAffect(AFFECT_RAMADAN_ABILITY, POINT_MOV_SPEED, moveSpeedPer, AFF_MOV_SPEED_POTION, time, 0, true, true);
 									AddAffect(AFFECT_RAMADAN_ABILITY, POINT_MALL_ATTBONUS, attPer, AFF_NONE, time, 0, true, true);
 									AddAffect(AFFECT_RAMADAN_ABILITY, POINT_MALL_EXPBONUS, expPer, AFF_NONE, time, 0, true, true);
@@ -3499,7 +3501,7 @@ bool CHARACTER::UseItemEx(LPITEM item, TItemPos DestCell)
 											return false;
 									}
 
-									std::stack<long> socket;
+									std::stack<int> socket;
 
 									for (int i = 0; i < ITEM_SOCKET_MAX_NUM; ++i)
 										socket.push(item2->GetSocket(i));
@@ -3609,7 +3611,7 @@ bool CHARACTER::UseItemEx(LPITEM item, TItemPos DestCell)
 									DWORD dwBoxVnum = item->GetVnum();
 									std::vector <DWORD> dwVnums;
 									std::vector <DWORD> dwCounts;
-									std::vector <LPITEM> item_gets(NULL);
+									std::vector <LPITEM> item_gets;
 									int count = 0;
 
 
@@ -3633,7 +3635,7 @@ bool CHARACTER::UseItemEx(LPITEM item, TItemPos DestCell)
 									DWORD dwBoxVnum = item->GetVnum();
 									std::vector <DWORD> dwVnums;
 									std::vector <DWORD> dwCounts;
-									std::vector <LPITEM> item_gets(NULL);
+									std::vector <LPITEM> item_gets;
 									int count = 0;
 
 
@@ -3656,7 +3658,7 @@ bool CHARACTER::UseItemEx(LPITEM item, TItemPos DestCell)
 									DWORD dwBoxVnum = 50011;
 									std::vector <DWORD> dwVnums;
 									std::vector <DWORD> dwCounts;
-									std::vector <LPITEM> item_gets(NULL);
+									std::vector <LPITEM> item_gets;
 									int count = 0;
 
 									if (GiveItemFromSpecialItemGroup(dwBoxVnum, dwVnums, dwCounts, item_gets, count))
@@ -6156,7 +6158,7 @@ bool CHARACTER::EquipItem(LPITEM item, int iCandidateCell)
 			if (0 == item->GetSocket(1))
 			{
 				// 사용가능시간은 Default 값으로 Limit Value 값을 사용하되, Socket0에 값이 있으면 그 값을 사용하도록 한다. (단위는 초)
-				long duration = (0 != item->GetSocket(0)) ? item->GetSocket(0) : item->GetProto()->aLimits[item->GetProto()->cLimitRealTimeFirstUseIndex].lValue;
+				int duration = (0 != item->GetSocket(0)) ? item->GetSocket(0) : item->GetProto()->aLimits[item->GetProto()->cLimitRealTimeFirstUseIndex].lValue;
 
 				if (0 == duration)
 					duration = 60 * 60 * 24 * 7;
@@ -7309,8 +7311,8 @@ void CHARACTER::AutoRecoveryItemProcess(const EAffectTypes type)
 		{
 			if (false == CArenaManager::instance().IsArenaMap(GetMapIndex()))
 			{
-				const long amount_of_used = pItem->GetSocket(idx_of_amount_of_used);
-				const long amount_of_full = pItem->GetSocket(idx_of_amount_of_full);
+				const int amount_of_used = pItem->GetSocket(idx_of_amount_of_used);
+				const int amount_of_full = pItem->GetSocket(idx_of_amount_of_full);
 				
 				const int32_t avail = amount_of_full - amount_of_used;
 
@@ -7446,7 +7448,7 @@ bool CHARACTER::CanEquipNow(const LPITEM item, const TItemPos& srcCell, const TI
 
 	for (int i = 0; i < ITEM_LIMIT_MAX_NUM; ++i)
 	{
-		long limit = itemTable->aLimits[i].lValue;
+		int limit = itemTable->aLimits[i].lValue;
 		switch (itemTable->aLimits[i].bType)
 		{
 			case LIMIT_LEVEL:

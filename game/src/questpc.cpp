@@ -530,7 +530,7 @@ namespace quest
 		while (it != m_FlagSaveMap.end())
 		{
 			const std::string & stComp = it->first;
-			long lValue = it->second;
+			int lValue = it->second;
 
 			++it;
 

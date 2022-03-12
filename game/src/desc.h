@@ -1,11 +1,12 @@
 #ifndef __INC_METIN_II_GAME_DESC_H__
 #define __INC_METIN_II_GAME_DESC_H__
 
+#include <event2/event.h>
+#include <event2/buffer.h>
+#include <event2/bufferevent.h>
+
 #include "constants.h"
 #include "input.h"
-#ifdef _IMPROVED_PACKET_ENCRYPTION_
-#include "cipher.h"
-#endif
 
 #define MAX_ALLOW_USER                  4096
 //#define MAX_INPUT_LEN			2048
@@ -55,6 +56,10 @@ struct seq_t
 typedef std::vector<seq_t>	seq_vector_t;
 // sequence 버그 찾기용 데이타
 
+extern void DescReadHandler(bufferevent *bev, void *ctx);
+extern void DescWriteHandler(bufferevent *bev, void *ctx);
+extern void DescEventHandler(bufferevent *bev, short events, void *ctx);
+
 class DESC
 {
 	public:
@@ -78,28 +83,23 @@ class DESC
 
 		void			FlushOutput();
 
-		bool			Setup(LPFDWATCH _fdw, socket_t _fd, const struct sockaddr_in & c_rSockAddr, DWORD _handle, DWORD _handshake);
+		bool			Setup(event_base * evbase, evutil_socket_t fd, const sockaddr * c_rSockAddr, DWORD _handle, DWORD _handshake);
 
-		socket_t		GetSocket() const	{ return m_sock; }
 		const char *	GetHostName()		{ return m_stHost.c_str(); }
 		WORD			GetPort()	{ return m_wPort; }
 
-		void			SetP2P(const char * h, WORD w, BYTE b) { m_stP2PHost = h; m_wP2PPort = w; m_bP2PChannel = b; }
-		const char *	GetP2PHost()		{ return m_stP2PHost.c_str();	}
+		void			SetP2P(WORD w, BYTE b) { m_wP2PPort = w; m_bP2PChannel = b; }
 		WORD			GetP2PPort() const		{ return m_wP2PPort; }
 		BYTE			GetP2PChannel() const	{ return m_bP2PChannel;	}
 
-		void			BufferedPacket(const void * c_pvData, int iSize);
-		void			Packet(const void * c_pvData, int iSize);
-		void			LargePacket(const void * c_pvData, int iSize);
+		bool			RawPacket(const void * c_pvData, int iSize);
+        void	        Packet(const void * c_pvData, int iSize);
 
 		int			ProcessInput();		// returns -1 if error
-		int			ProcessOutput();	// returns -1 if error
 
 		CInputProcessor	*	GetInputProcessor()	{ return m_pInputProcessor; }
 
 		DWORD			GetHandle() const	{ return m_dwHandle; }
-		LPBUFFER		GetOutputBuffer()	{ return m_lpOutputBuffer; }
 
 		void			BindAccountTable(TAccountTable * pTable);
 		TAccountTable &		GetAccountTable()	{ return m_accountTable; }
@@ -109,30 +109,16 @@ class DESC
 
 		bool			IsPhase(int phase) const	{ return m_iPhase == phase ? true : false; }
 
-		const struct sockaddr_in & GetAddr()		{ return m_SockAddr;	}
-
 		void			Log(const char * format, ...);
 
 		// 핸드쉐이크 (시간 동기화)
 		void			StartHandshake(DWORD _dw);
-		void			SendHandshake(DWORD dwCurTime, long lNewDelta);
-		bool			HandshakeProcess(DWORD dwTime, long lDelta, bool bInfiniteRetry=false);
+		void			SendHandshake(DWORD dwCurTime, LONG lNewDelta);
+		bool			HandshakeProcess(DWORD dwTime, LONG lDelta, bool bInfiniteRetry=false);
 		bool			IsHandshaking();
 
 		DWORD			GetHandshake() const	{ return m_dwHandshake; }
 		DWORD			GetClientTime();
-
-#ifdef _IMPROVED_PACKET_ENCRYPTION_
-		void SendKeyAgreement();
-		void SendKeyAgreementCompleted();
-		bool FinishHandshake(size_t agreed_length, const void* buffer, size_t length);
-		bool IsCipherPrepared();
-#else
-		// Obsolete encryption stuff here
-		void			SetSecurityKey(const DWORD * c_pdwKey);
-		const DWORD *	GetEncryptionKey() const { return &m_adwEncryptionKey[0]; }
-		const DWORD *	GetDecryptionKey() const { return &m_adwDecryptionKey[0]; }
-#endif
 
 		// 제국
 		BYTE			GetEmpire();
@@ -157,9 +143,9 @@ class DESC
 		void			SetMatrixCode(const char * c_psz) { m_stMatrixCode = c_psz; }
 		const char *		GetMatrixCode() { return m_stMatrixCode.c_str(); }
 
-		void			SetMatrixCardRowsAndColumns(unsigned long rows, unsigned long cols);
-		unsigned long		GetMatrixRows();
-		unsigned long		GetMatrixCols();
+		void			SetMatrixCardRowsAndColumns(unsigned int rows, unsigned int cols);
+		unsigned int		GetMatrixRows();
+		unsigned int		GetMatrixCols();
 		bool			CheckMatrixTryCount();
 
 		void			SetPanamaKey(DWORD dwKey)	{m_dwPanamaKey = dwKey;}
@@ -192,9 +178,8 @@ class DESC
 		CInputDead		m_inputDead;
 		CInputAuth		m_inputAuth;
 
-
-		LPFDWATCH		m_lpFdw;
-		socket_t		m_sock;
+        event_base *    m_evbase;
+        bufferevent *   m_bufevent;
 		int				m_iPhase;
 		DWORD			m_dwHandle;
 
@@ -202,28 +187,19 @@ class DESC
 		WORD			m_wPort;
 		time_t			m_LastTryToConnectTime;
 
-		LPBUFFER		m_lpInputBuffer;
-		int				m_iMinInputBufferLen;
-	
 		DWORD			m_dwHandshake;
 		DWORD			m_dwHandshakeSentTime;
 		int				m_iHandshakeRetry;
 		DWORD			m_dwClientTime;
 		bool			m_bHandshaking;
 
-		LPBUFFER		m_lpBufferedOutputBuffer;
-		LPBUFFER		m_lpOutputBuffer;
-
 		LPEVENT			m_pkPingEvent;
 		LPCHARACTER		m_lpCharacter;
 		TAccountTable		m_accountTable;
 
-		struct sockaddr_in	m_SockAddr;
-
 		FILE *			m_pLogFile;
 		std::string		m_stRelayName;
 
-		std::string		m_stP2PHost;
 		WORD			m_wP2PPort;
 		BYTE			m_bP2PChannel;
 
@@ -256,15 +232,6 @@ class DESC
 		bool			m_bDestroyed;
 		bool			m_bChannelStatusRequested;
 
-#ifdef _IMPROVED_PACKET_ENCRYPTION_
-		Cipher cipher_;
-#else
-		// Obsolete encryption stuff here
-		bool			m_bEncrypted;
-		DWORD			m_adwDecryptionKey[4];
-		DWORD			m_adwEncryptionKey[4];
-#endif
-
 	public:
 		LPEVENT			m_pkDisconnectEvent;
 
@@ -286,7 +253,6 @@ class DESC
 		void SetOffTime( int offtime ) { m_offtime = offtime; }
 		void SetPlayTime( int playtime ) { m_playtime = playtime; }
 
-		void RawPacket(const void * c_pvData, int iSize);
 		void ChatPacket(BYTE type, const char * format, ...);
 
 		/* 시퀀스 버그 찾기용 코드 */

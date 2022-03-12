@@ -602,7 +602,7 @@ void Take(fishing_event_info* info, LPCHARACTER ch)
 {
 	if (info->step == 1)	// 고기가 걸린 상태면..
 	{
-		long ms = (long) ((get_dword_time() - info->hang_time));
+		int ms = (int) ((get_dword_time() - info->hang_time));
 		DWORD item_vnum = 0;
 		int ret = Compute(info->fish_id, ms, &item_vnum, GetFishingLevel(ch));
 

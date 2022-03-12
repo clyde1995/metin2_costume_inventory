@@ -602,7 +602,7 @@ namespace marriage
 		db_clientdesc->DBPacket(HEADER_GD_MARRIAGE_UPDATE, 0, &p, sizeof(p));
 	}
 
-	void CManager::Update(DWORD dwPID1, DWORD dwPID2, long lTotalPoint, BYTE byMarried)
+	void CManager::Update(DWORD dwPID1, DWORD dwPID2, int lTotalPoint, BYTE byMarried)
 	{
 		TMarriage* pMarriage = Get(dwPID1);
 

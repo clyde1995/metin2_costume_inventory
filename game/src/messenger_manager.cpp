@@ -323,7 +323,7 @@ void MessengerManager::SendList(MessengerManager::keyA account)
 
 	pack.size += buf.size();
 
-	d->BufferedPacket(&pack, sizeof(TPacketGCMessenger));
+    d->RawPacket(&pack, sizeof(TPacketGCMessenger));
 	d->Packet(buf.read_peek(), buf.size());
 }
 
@@ -349,8 +349,8 @@ void MessengerManager::SendLogin(MessengerManager::keyA account, MessengerManage
 	pack.subheader		= MESSENGER_SUBHEADER_GC_LOGIN;
 	pack.size			= sizeof(TPacketGCMessenger) + sizeof(BYTE) + bLen;
 
-	d->BufferedPacket(&pack, sizeof(TPacketGCMessenger));
-	d->BufferedPacket(&bLen, sizeof(BYTE));
+    d->RawPacket(&pack, sizeof(TPacketGCMessenger));
+    d->RawPacket(&bLen, sizeof(BYTE));
 	d->Packet(companion.c_str(), companion.size());
 }
 
@@ -373,8 +373,8 @@ void MessengerManager::SendLogout(MessengerManager::keyA account, MessengerManag
 	pack.subheader	= MESSENGER_SUBHEADER_GC_LOGOUT;
 	pack.size		= sizeof(TPacketGCMessenger) + sizeof(BYTE) + bLen;
 
-	d->BufferedPacket(&pack, sizeof(TPacketGCMessenger));
-	d->BufferedPacket(&bLen, sizeof(BYTE));
+    d->RawPacket(&pack, sizeof(TPacketGCMessenger));
+    d->RawPacket(&bLen, sizeof(BYTE));
 	d->Packet(companion.c_str(), companion.size());
 }
 

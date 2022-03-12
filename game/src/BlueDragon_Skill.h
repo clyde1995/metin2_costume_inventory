@@ -178,7 +178,7 @@ struct FSkillEarthQuake
 	EJobs Set1;
 	EJobs Set2;
 	ESex gender;
-	long MaxDistance;
+	int MaxDistance;
 	LPCHARACTER pAttacker;
 	LPCHARACTER pFarthestChar;
 
@@ -286,8 +286,8 @@ struct FSkillEarthQuake
 
 					const int nFlyDistance = 1000;
 
-					long tx = ch->GetX() + vec.x * nFlyDistance;
-					long ty = ch->GetY() + vec.y * nFlyDistance;
+					int tx = ch->GetX() + vec.x * nFlyDistance;
+					int ty = ch->GetY() + vec.y * nFlyDistance;
 
 					for (int i=0 ; i < 5 ; ++i)
 					{
@@ -327,7 +327,7 @@ struct FSkillEarthQuake
 
 					ch->SyncPacket();
 
-					long dist = DISTANCE_APPROX( pAttacker->GetX() - ch->GetX(), pAttacker->GetY() - ch->GetY() );
+					int dist = DISTANCE_APPROX( pAttacker->GetX() - ch->GetX(), pAttacker->GetY() - ch->GetY() );
 
 					if (dist > MaxDistance)
 					{

@@ -34,8 +34,8 @@ namespace
 
 			if (d)
 			{
-				d->BufferedPacket(&p, sizeof(p));
-				d->BufferedPacket(&id, sizeof(id));
+                d->RawPacket(&p, sizeof(p));
+                d->RawPacket(&id, sizeof(id));
 				d->Packet(name, GUILD_NAME_MAX_LEN);
 			}
 		}
@@ -489,7 +489,7 @@ void CGuildManager::RequestEndWar(DWORD guild_id1, DWORD guild_id2)
 	db_clientdesc->DBPacket(HEADER_GD_GUILD_WAR, 0, &p, sizeof(p));
 }
 
-void CGuildManager::RequestWarOver(DWORD dwGuild1, DWORD dwGuild2, DWORD dwGuildWinner, long lReward)
+void CGuildManager::RequestWarOver(DWORD dwGuild1, DWORD dwGuild2, DWORD dwGuildWinner, int lReward)
 {
 	CGuild * g1 = TouchGuild(dwGuild1);
 	CGuild * g2 = TouchGuild(dwGuild2);
@@ -602,8 +602,8 @@ struct FSendWarList
 
 		if (d)
 		{
-			d->BufferedPacket(&p, sizeof(p));
-			d->BufferedPacket(&gid1, sizeof(DWORD));
+            d->RawPacket(&p, sizeof(p));
+            d->RawPacket(&gid1, sizeof(DWORD));
 			d->Packet(&gid2, sizeof(DWORD));
 		}
 	}

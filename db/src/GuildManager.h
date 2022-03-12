@@ -45,15 +45,15 @@ struct TGuildWaitStartInfo
 {
 	BYTE			bType;
 	DWORD			GID[2];
-	long			lWarPrice;
-	long			lInitialScore;
+	int             lWarPrice;
+	int             lInitialScore;
 	CGuildWarReserve *	pkReserve;
 
 	TGuildWaitStartInfo(BYTE _bType,
 			DWORD _g1,
 			DWORD _g2,
-			long _lWarPrice,
-			long _lInitialScore,
+			int _lWarPrice,
+			int _lInitialScore,
 			CGuildWarReserve * _pkReserve)
 		: bType(_bType), lWarPrice(_lWarPrice), lInitialScore(_lInitialScore), pkReserve(_pkReserve)
 	{
@@ -180,12 +180,12 @@ class CGuildManager : public singleton<CGuildManager>
 	void	AddDeclare(BYTE bType, DWORD guild_from, DWORD guild_to);
 	void	RemoveDeclare(DWORD guild_from, DWORD guild_to);
 
-	bool	TakeBetPrice(DWORD dwGuildTo, DWORD dwGuildFrom, long lWarPrice);
+	bool	TakeBetPrice(DWORD dwGuildTo, DWORD dwGuildFrom, int lWarPrice);
 
 	bool	WaitStart(TPacketGuildWar * p);
 
 	void	RecvWarEnd(DWORD GID1, DWORD GID2);
-	void	RecvWarOver(DWORD dwGuildWinner, DWORD dwGuildLoser, bool bDraw, long lWarPrice);
+	void	RecvWarOver(DWORD dwGuildWinner, DWORD dwGuildLoser, bool bDraw, int lWarPrice);
 
 	void	ChangeLadderPoint(DWORD GID, int change);
 

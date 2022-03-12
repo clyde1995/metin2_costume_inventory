@@ -35,9 +35,9 @@ private:
 	
 typedef struct event EVENT;
 typedef boost::intrusive_ptr<EVENT> LPEVENT;
-typedef long (*TEVENTFUNC) (LPEVENT event, long processing_time);
+typedef int (*TEVENTFUNC) (LPEVENT event, int processing_time);
 
-#define EVENTFUNC(name)	long (name) (LPEVENT event, long processing_time)
+#define EVENTFUNC(name)	int (name) (LPEVENT event, int processing_time)
 #define EVENTINFO(name) struct name : public event_info_data
 
 struct TQueueElement;
@@ -80,11 +80,11 @@ extern int		event_process(int pulse);
 extern int		event_count();
 
 #define event_create(func, info, when) event_create_ex(func, info, when)
-extern LPEVENT	event_create_ex(TEVENTFUNC func, event_info_data* info, long when);
+extern LPEVENT	event_create_ex(TEVENTFUNC func, event_info_data* info, int when);
 extern void		event_cancel(LPEVENT * event);			// 이벤트 취소
-extern long		event_processing_time(LPEVENT event);	// 수행 시간 리턴
-extern long		event_time(LPEVENT event);			// 남은 시간 리턴
-extern void		event_reset_time(LPEVENT event, long when);	// 실행 시간 재 설정
+extern int		event_processing_time(LPEVENT event);	// 수행 시간 리턴
+extern int		event_time(LPEVENT event);			// 남은 시간 리턴
+extern void		event_reset_time(LPEVENT event, int when);	// 실행 시간 재 설정
 extern void		event_set_verbose(int level);
 
 extern event_info_data* FindEventInfo(DWORD dwID);

@@ -1,6 +1,6 @@
 
-typedef unsigned long PCBang_IP;
-typedef unsigned long PCBang_ID;
+typedef unsigned int PCBang_IP;
+typedef unsigned int PCBang_ID;
 
 class CPCBangManager : public singleton<CPCBangManager>
 {

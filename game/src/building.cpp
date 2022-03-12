@@ -54,7 +54,7 @@ void CObject::Destroy()
 				GetY() + m_pProto->lRegion[1],
 				GetX() + m_pProto->lRegion[2],
 				GetY() + m_pProto->lRegion[3],
-				(long)m_data.zRot, // ADD_BUILDING_ROTATION
+				(int)m_data.zRot, // ADD_BUILDING_ROTATION
 				ATTR_OBJECT,
 				ATTR_REGION_MODE_REMOVE);
 	}
@@ -147,7 +147,7 @@ void CObject::SetVID(DWORD dwVID)
 	m_dwVID = dwVID;
 }
 
-bool CObject::Show(long lMapIndex, long x, long y)
+bool CObject::Show(int lMapIndex, int x, int y)
 {
 	LPSECTREE tree = SECTREE_MANAGER::instance().Get(lMapIndex, x, y);
 
@@ -180,7 +180,7 @@ bool CObject::Show(long lMapIndex, long x, long y)
 			y + m_pProto->lRegion[1],
 			x + m_pProto->lRegion[2],
 			y + m_pProto->lRegion[3],
-			(long)m_data.zRot,
+			(int)m_data.zRot,
 			ATTR_OBJECT,
 			ATTR_REGION_MODE_SET);
 
@@ -473,11 +473,11 @@ void CLand::DeleteObject(DWORD dwID)
 
 struct FIsIn
 {
-	long sx, sy;
-	long ex, ey;
+	int sx, sy;
+	int ex, ey;
 	
 	bool bIn;
-	FIsIn (	long sx_, long sy_, long ex_, long ey_)
+	FIsIn (	int sx_, int sy_, int ex_, int ey_)
 		: sx(sx_), sy(sy_), ex(ex_), ey(ey_), bIn(false) 
 	{}
 
@@ -499,7 +499,7 @@ struct FIsIn
 	}
 };
 
-bool CLand::RequestCreateObject(DWORD dwVnum, long lMapIndex, long x, long y, float xRot, float yRot, float zRot, bool checkAnother)
+bool CLand::RequestCreateObject(DWORD dwVnum, int lMapIndex, int x, int y, float xRot, float yRot, float zRot, bool checkAnother)
 {
 	SECTREE_MANAGER& rkSecTreeMgr = SECTREE_MANAGER::instance();
 	TObjectProto * pkProto = CManager::instance().GetObjectProto(dwVnum);
@@ -546,7 +546,7 @@ bool CLand::RequestCreateObject(DWORD dwVnum, long lMapIndex, long x, long y, fl
 	// ADD_BUILDING_ROTATION
 	if ( checkAnother )
 	{
-		if (rkSecTreeMgr.ForAttrRegion(lMapIndex, osx, osy, oex, oey, (long)zRot, ATTR_OBJECT, ATTR_REGION_MODE_CHECK))
+		if (rkSecTreeMgr.ForAttrRegion(lMapIndex, osx, osy, oex, oey, (int)zRot, ATTR_OBJECT, ATTR_REGION_MODE_CHECK))
 		{
 			sys_err("another object already exist");
 			return false;
@@ -748,7 +748,7 @@ void CManager::UpdateLand(TLand * pTable)
 			// we must send the guild name first
 			d->GetCharacter()->SendGuildName(guild);
 
-			d->BufferedPacket(&p, sizeof(TPacketGCLandList));
+            d->RawPacket(&p, sizeof(TPacketGCLandList));
 			d->Packet(&e, sizeof(TLandPacketElement));
 		}
 	}
@@ -764,7 +764,7 @@ CLand * CManager::FindLand(DWORD dwID)
 	return it->second;
 }
 
-CLand * CManager::FindLand(long lMapIndex, long x, long y)
+CLand * CManager::FindLand(int lMapIndex, int x, int y)
 {
 	sys_log(0, "BUILDING: FindLand %d %d %d", lMapIndex, x, y);
 
@@ -937,7 +937,7 @@ void CManager::UnregisterObject(LPOBJECT pkObj)
 	m_map_pkObjByVID.erase(pkObj->GetVID());
 }
 
-void CManager::SendLandList(LPDESC d, long lMapIndex)
+void CManager::SendLandList(LPDESC d, int lMapIndex)
 {
 	TLandPacketElement e;
 
@@ -984,7 +984,7 @@ void CManager::SendLandList(LPDESC d, long lMapIndex)
 		p.header = HEADER_GC_LAND_LIST;
 		p.size = sizeof(TPacketGCLandList) + buf.size();
 
-		d->BufferedPacket(&p, sizeof(TPacketGCLandList));
+        d->RawPacket(&p, sizeof(TPacketGCLandList));
 		d->Packet(buf.read_peek(), buf.size());
 	}
 }
@@ -1040,7 +1040,7 @@ void CLand::ClearLand()
 // END_LAND_CLEAR
 
 // BUILD_WALL
-void CLand::DrawWall(DWORD dwVnum, long nMapIndex, long& x, long& y, char length, float zRot)
+void CLand::DrawWall(DWORD dwVnum, int nMapIndex, int& x, int& y, char length, float zRot)
 {
 	int rot = (int)zRot;
 	rot = ((rot%360) / 90) * 90;
@@ -1079,7 +1079,7 @@ void CLand::DrawWall(DWORD dwVnum, long nMapIndex, long& x, long& y, char length
 }
 
 
-bool CLand::RequestCreateWall(long nMapIndex, float rot)
+bool CLand::RequestCreateWall(int nMapIndex, float rot)
 {
 	const bool 	WALL_ANOTHER_CHECKING_ENABLE = false;
 
@@ -1171,19 +1171,19 @@ void CLand::RequestDeleteWall()
 	}
 }
 
-bool CLand::RequestCreateWallBlocks(DWORD dwVnum, long nMapIndex, char wallSize, bool doorEast, bool doorWest, bool doorSouth, bool doorNorth)
+bool CLand::RequestCreateWallBlocks(DWORD dwVnum, int nMapIndex, char wallSize, bool doorEast, bool doorWest, bool doorSouth, bool doorNorth)
 {
 	const TLand & r = GetData();
 
-	long startX = r.x + (r.width  / 2) - (1300 + wallSize*500);
-	long startY = r.y + (r.height / 2) + (1300 + wallSize*500);
+	int startX = r.x + (r.width  / 2) - (1300 + wallSize*500);
+	int startY = r.y + (r.height / 2) + (1300 + wallSize*500);
 
 	DWORD corner = dwVnum - 4;
 	DWORD wall   = dwVnum - 3;
 	DWORD door   = dwVnum - 1;
 
 	bool checkAnother = false;
-	long* ptr = NULL;
+	int* ptr = NULL;
 	int delta = 1;
 	int rot = 270;
 

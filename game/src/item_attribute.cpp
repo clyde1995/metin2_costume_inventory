@@ -104,7 +104,7 @@ void CItem::AddAttr(BYTE bApply, BYTE bLevel)
 	else
 	{
 		const TItemAttrTable & r = g_map_itemAttr[bApply];
-		long lVal = r.lValues[MIN(4, bLevel - 1)];
+		int lVal = r.lValues[MIN(4, bLevel - 1)];
 
 		if (lVal)
 			SetAttribute(i, bApply, lVal);

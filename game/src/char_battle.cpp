@@ -1433,7 +1433,7 @@ void CHARACTER::Dead(LPCHARACTER pkKiller, bool bImmediateDead)
 	if (GetMobRank() >= MOB_RANK_BOSS && pkKiller && pkKiller->IsPC())
 	{
 		char buf[51];
-		snprintf(buf, sizeof(buf), "%d %ld", g_bChannel, pkKiller->GetMapIndex());
+		snprintf(buf, sizeof(buf), "%d %d", g_bChannel, pkKiller->GetMapIndex());
 		if (IsStone())
 			LogManager::instance().CharLog(pkKiller, GetRaceNum(), "STONE_KILL", buf);
 		else
@@ -2077,7 +2077,7 @@ bool CHARACTER::Damage(LPCHARACTER pAttacker, int dam, EDamageType type) // retu
 		// 제국으로 인한 보너스 (한국 올드 버전만 적용)
 		//
 		int iEmpire = GetEmpire();
-		long lMapIndex = GetMapIndex();
+		int lMapIndex = GetMapIndex();
 		int iMapEmpire = SECTREE_MANAGER::instance().GetEmpireFromMapIndex(lMapIndex);
 
 		if (LC_IsYMIR() == true)
@@ -2854,7 +2854,7 @@ class CFuncShoot
 		BYTE		m_bType;
 		bool		m_bSucceed;
 
-		CFuncShoot(LPCHARACTER ch, BYTE bType) : m_me(ch), m_bType(bType), m_bSucceed(FALSE)
+		CFuncShoot(LPCHARACTER ch, BYTE bType) : m_me(ch), m_bType(bType), m_bSucceed(false)
 		{
 		}
 
@@ -3159,7 +3159,7 @@ bool CHARACTER::Shoot(BYTE bType)
 	return f.m_bSucceed;
 }
 
-void CHARACTER::FlyTarget(DWORD dwTargetVID, long x, long y, BYTE bHeader)
+void CHARACTER::FlyTarget(DWORD dwTargetVID, int x, int y, BYTE bHeader)
 {
 	LPCHARACTER pkVictim = CHARACTER_MANAGER::instance().Find(dwTargetVID);
 	TPacketGCFlyTargeting pack;
@@ -3479,8 +3479,8 @@ struct FuncPullMonster
 			float fy;
 
 			GetDeltaByDegree(degree, fDist - fNewDist, &fx, &fy);
-			long tx = (long)(ch->GetX() + fx);
-			long ty = (long)(ch->GetY() + fy);
+			int tx = (int)(ch->GetX() + fx);
+			int ty = (int)(ch->GetY() + fy);
 
 			ch->Sync(tx, ty);
 			ch->Goto(tx, ty);

@@ -167,7 +167,7 @@ namespace quest
 			return 1;
 		}
 
-		long lCheckFlag = (long) lua_tonumber(L, 1);	
+		int lCheckFlag = (int) lua_tonumber(L, 1);
 		lua_pushboolean(L, IS_SET(item->GetFlag(), lCheckFlag));
 
 		return 1;

@@ -89,13 +89,13 @@ const char * CLoginData::GetIP()
 	return m_szIP;
 }
 
-void CLoginData::SetRemainSecs(long l)
+void CLoginData::SetRemainSecs(int l)
 {
 	m_lRemainSecs = l;
 	sys_log(0, "SetRemainSecs %s %d type %u", m_stLogin.c_str(), m_lRemainSecs, m_bBillType);
 }
 
-long CLoginData::GetRemainSecs()
+int CLoginData::GetRemainSecs()
 {
 	return m_lRemainSecs;
 }

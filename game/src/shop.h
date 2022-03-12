@@ -15,7 +15,7 @@ class CShop
 		typedef struct shop_item
 		{
 			DWORD	vnum;		// 아이템 번호
-			long	price;		// 가격
+			int	price;		// 가격
 			BYTE	count;		// 아이템 개수
 
 			LPITEM	pkItem;

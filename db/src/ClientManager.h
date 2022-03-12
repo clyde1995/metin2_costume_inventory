@@ -32,9 +32,9 @@ size_t CreatePlayerSaveQuery(char * pszQuery, size_t querySize, TPlayerTable * p
 
 static void AcceptConnection(evconnlistener *listener, evutil_socket_t fd, sockaddr *address, int socklen, void *ctx);
 static void AcceptError(evconnlistener *listener, void *ctx);
-static void ReadHandler(bufferevent *bev, void *ctx);
-static void WriteHandler(bufferevent *bev, void *ctx);
-static void EventHandler(bufferevent *bev, short events, void *ctx);
+static void DescReadHandler(bufferevent *bev, void *ctx);
+static void DescWriteHandler(bufferevent *bev, void *ctx);
+static void DescEventHandler(bufferevent *bev, short events, void *ctx);
 
 class CClientManager : public singleton<CClientManager>
 {
@@ -472,7 +472,7 @@ class CClientManager : public singleton<CClientManager>
 	typedef std::map<BYTE, TPartyMap>	TPartyChannelMap;
 	TPartyChannelMap m_map_pkChannelParty;
 
-	typedef std::map<std::string, long>	TEventFlagMap;
+	typedef std::map<std::string, int>	TEventFlagMap;
 	TEventFlagMap m_map_lEventFlag;
 
 	BYTE					m_bLastHeader;

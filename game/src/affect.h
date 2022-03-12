@@ -6,10 +6,10 @@ class CAffect
 	public:
 		DWORD	dwType;
 		BYTE    bApplyOn;
-		long    lApplyValue;
+		int    lApplyValue;
 		DWORD   dwFlag;
-		long	lDuration;
-		long	lSPCost;
+		int     lDuration;
+		int     lSPCost;
 
 		static CAffect* Acquire();
 		static void Release(CAffect* p);

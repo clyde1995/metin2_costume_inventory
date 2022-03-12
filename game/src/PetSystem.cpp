@@ -135,9 +135,9 @@ void CPetActor::Unsummon()
 
 DWORD CPetActor::Summon(const char* petName, LPITEM pSummonItem, bool bSpawnFar)
 {
-	long x = m_pkOwner->GetX();
-	long y = m_pkOwner->GetY();
-	long z = m_pkOwner->GetZ();
+	int x = m_pkOwner->GetX();
+	int y = m_pkOwner->GetY();
+	int z = m_pkOwner->GetZ();
 
 	if (true == bSpawnFar)
 	{
@@ -248,8 +248,8 @@ bool CPetActor::_UpdateFollowAI()
 
 	DWORD currentTime = get_dword_time();
 
-	long ownerX = m_pkOwner->GetX();		long ownerY = m_pkOwner->GetY();
-	long charX = m_pkChar->GetX();			long charY = m_pkChar->GetY();
+	int ownerX = m_pkOwner->GetX();		int ownerY = m_pkOwner->GetY();
+	int charX = m_pkChar->GetX();			int charY = m_pkChar->GetY();
 
 	float fDist = DISTANCE_APPROX(charX - ownerX, charY - ownerY);
 

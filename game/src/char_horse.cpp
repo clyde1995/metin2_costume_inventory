@@ -153,8 +153,8 @@ void CHARACTER::HorseSummon(bool bSummon, bool bFromFar, DWORD dwVnum, const cha
 
 		sys_log(0, "HorseSummon : %s lv:%d bSummon:%d fromFar:%d", GetName(), GetLevel(), bSummon, bFromFar);
 
-		long x = GetX();
-		long y = GetY();
+		int x = GetX();
+		int y = GetY();
 
 		if (GetHorseHealth() <= 0)
 			bFromFar = false;
@@ -245,7 +245,7 @@ void CHARACTER::HorseSummon(bool bSummon, bool bFromFar, DWORD dwVnum, const cha
 			float fx, fy;
 			chHorse->SetRotation(GetDegreeFromPositionXY(chHorse->GetX(), chHorse->GetY(), GetX(), GetY())+180);
 			GetDeltaByDegree(chHorse->GetRotation(), 3500, &fx, &fy);
-			chHorse->Goto((long)(chHorse->GetX()+fx), (long) (chHorse->GetY()+fy));
+			chHorse->Goto((int)(chHorse->GetX()+fx), (int) (chHorse->GetY()+fy));
 			chHorse->SendMovePacket(FUNC_WAIT, 0, 0, 0, 0);
 		}
 

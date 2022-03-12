@@ -161,7 +161,7 @@ extern const SStoneDropInfo aStoneDrop[STONE_INFO_MAX_NUM];
 
 typedef struct
 {
-	long lMapIndex;
+	int lMapIndex;
 	int iWarPrice;
 	int iWinnerPotionRewardPctToWinner;
 	int iLoserPotionRewardPctToWinner;
@@ -181,10 +181,10 @@ extern const int aiAccessorySocketAddPct[ITEM_ACCESSORY_SOCKET_MAX_NUM];
 extern const int aiAccessorySocketEffectivePct[ITEM_ACCESSORY_SOCKET_MAX_NUM + 1];
 extern const int aiAccessorySocketDegradeTime[ITEM_ACCESSORY_SOCKET_MAX_NUM + 1];
 extern const int aiAccessorySocketPutPct[ITEM_ACCESSORY_SOCKET_MAX_NUM + 1];
-long FN_get_apply_type(const char *apply_type_string);
+int FN_get_apply_type(const char *apply_type_string);
 
 // END_OF_ACCESSORY_REFINE
 
-long FN_get_apply_type(const char *apply_type_string);
+int FN_get_apply_type(const char *apply_type_string);
 #endif
 

@@ -314,14 +314,14 @@ void LogManager::DragonSlayLog(DWORD dwGuildID, DWORD dwDragonVnum, DWORD dwStar
 			dwGuildID, dwDragonVnum, dwStartTime, dwEndTime);
 }
 
-void LogManager::HackShieldLog(unsigned long ErrorCode, LPCHARACTER ch)
+void LogManager::HackShieldLog(unsigned int ErrorCode, LPCHARACTER ch)
 {
 	struct in_addr st_addr;
 
 #ifndef __WIN32__
 	if (0 == inet_aton(ch->GetDesc()->GetHostName(), &st_addr))
 #else
-	unsigned long in_address;
+	unsigned int in_address;
 	in_address = inet_addr(ch->GetDesc()->GetHostName());
 	st_addr.s_addr = in_address;
 	if (INADDR_NONE == in_address)

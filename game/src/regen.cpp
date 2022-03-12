@@ -239,7 +239,7 @@ static bool read_line(FILE *fp, LPREGEN regen)
 	return false;
 }
 
-bool is_regen_exception(long x, long y)
+bool is_regen_exception(int x, int y)
 {
 	LPREGEN_EXCEPTION exc;
 
@@ -407,7 +407,7 @@ EVENTFUNC(dungeon_regen_event)
 	return PASSES_PER_SEC(regen->time);
 }
 
-bool regen_do(const char* filename, long lMapIndex, int base_x, int base_y, LPDUNGEON pDungeon, bool bOnce)
+bool regen_do(const char* filename, int lMapIndex, int base_x, int base_y, LPDUNGEON pDungeon, bool bOnce)
 {
 	if (g_bNoRegen)
 		return true;
@@ -510,7 +510,7 @@ bool regen_do(const char* filename, long lMapIndex, int base_x, int base_y, LPDU
 	return true;
 }
 
-bool regen_load_in_file(const char* filename, long lMapIndex, int base_x, int base_y)
+bool regen_load_in_file(const char* filename, int lMapIndex, int base_x, int base_y)
 {
 	if (g_bNoRegen)
 		return true;
@@ -604,7 +604,7 @@ EVENTFUNC(regen_event)
 	return PASSES_PER_SEC(regen->time);
 }
 
-bool regen_load(const char* filename, long lMapIndex, int base_x, int base_y)
+bool regen_load(const char* filename, int lMapIndex, int base_x, int base_y)
 {
 	if (g_bNoRegen)
 		return true;

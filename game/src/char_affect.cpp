@@ -272,8 +272,8 @@ int CHARACTER::ProcessAffect()
 	CHorseNameManager::instance().Validate(this);
 
 	TAffectFlag afOld = m_afAffectFlag;
-	long lMovSpd = GetPoint(POINT_MOV_SPEED);
-	long lAttSpd = GetPoint(POINT_ATT_SPEED);
+	int lMovSpd = GetPoint(POINT_MOV_SPEED);
+	int lAttSpd = GetPoint(POINT_ATT_SPEED);
 
 	itertype(m_list_pkAffect) it;
 
@@ -467,8 +467,8 @@ void CHARACTER::LoadAffect(DWORD dwCount, TPacketAffectElement * pElements)
 
 	TAffectFlag afOld = m_afAffectFlag;
 
-	long lMovSpd = GetPoint(POINT_MOV_SPEED);
-	long lAttSpd = GetPoint(POINT_ATT_SPEED);
+	int lMovSpd = GetPoint(POINT_MOV_SPEED);
+	int lAttSpd = GetPoint(POINT_ATT_SPEED);
 
 	for (DWORD i = 0; i < dwCount; ++i, ++pElements)
 	{
@@ -533,7 +533,7 @@ void CHARACTER::LoadAffect(DWORD dwCount, TPacketAffectElement * pElements)
 	DragonSoul_Initialize();
 }
 
-bool CHARACTER::AddAffect(DWORD dwType, BYTE bApplyOn, long lApplyValue, DWORD dwFlag, long lDuration, long lSPCost, bool bOverride, bool IsCube )
+bool CHARACTER::AddAffect(DWORD dwType, BYTE bApplyOn, int lApplyValue, DWORD dwFlag, int lDuration, int lSPCost, bool bOverride, bool IsCube )
 {
 	// CHAT_BLOCK
 	if (dwType == AFFECT_BLOCK_CHAT && lDuration > 1)

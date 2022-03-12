@@ -1306,14 +1306,14 @@ void CHARACTER::Disconnect(const char * c_pszReason)
 	strncpy(p.szName, GetName(), sizeof(p.szName));
 	P2P_MANAGER::instance().Send(&p, sizeof(TPacketGGLogout));
 	char buf[51];
-	snprintf(buf, sizeof(buf), "%s %d %d %ld %d", 
-		inet_ntoa(GetDesc()->GetAddr().sin_addr), GetGold(), g_bChannel, GetMapIndex(), GetAlignment());
+	snprintf(buf, sizeof(buf), "%s %d %d %d %d",
+		GetDesc()->GetHostName(), GetGold(), g_bChannel, GetMapIndex(), GetAlignment());
 
 	LogManager::instance().CharLog(this, 0, "LOGOUT", buf);
 
 	if (LC_IsYMIR() || LC_IsKorea() || LC_IsBrazil())
 	{
-		long playTime = GetRealPoint(POINT_PLAYTIME) - m_dwLoginPlayTime;
+		int playTime = GetRealPoint(POINT_PLAYTIME) - m_dwLoginPlayTime;
 		LogManager::instance().LoginLog(false, GetDesc()->GetAccountTable().id, GetPlayerID(), GetLevel(), GetJob(), playTime);
 
 		if (LC_IsBrazil() != true)
@@ -1395,7 +1395,7 @@ void CHARACTER::Disconnect(const char * c_pszReason)
 	M2_DESTROY_CHARACTER(this);
 }
 
-bool CHARACTER::Show(long lMapIndex, long x, long y, long z, bool bShowSpawnMotion/* = false */)
+bool CHARACTER::Show(int lMapIndex, int x, int y, int z, bool bShowSpawnMotion/* = false */)
 {
 	LPSECTREE sectree = SECTREE_MANAGER::instance().Get(lMapIndex, x, y);
 
@@ -2195,22 +2195,22 @@ void CHARACTER::ComputeBattlePoints()
 
 void CHARACTER::ComputePoints()
 {
-	long lStat = GetPoint(POINT_STAT);
-	long lStatResetCount = GetPoint(POINT_STAT_RESET_COUNT);
-	long lSkillActive = GetPoint(POINT_SKILL);
-	long lSkillSub = GetPoint(POINT_SUB_SKILL);
-	long lSkillHorse = GetPoint(POINT_HORSE_SKILL);
-	long lLevelStep = GetPoint(POINT_LEVEL_STEP);
+	int lStat = GetPoint(POINT_STAT);
+	int lStatResetCount = GetPoint(POINT_STAT_RESET_COUNT);
+	int lSkillActive = GetPoint(POINT_SKILL);
+	int lSkillSub = GetPoint(POINT_SUB_SKILL);
+	int lSkillHorse = GetPoint(POINT_HORSE_SKILL);
+	int lLevelStep = GetPoint(POINT_LEVEL_STEP);
 
-	long lAttackerBonus = GetPoint(POINT_PARTY_ATTACKER_BONUS);
-	long lTankerBonus = GetPoint(POINT_PARTY_TANKER_BONUS);
-	long lBufferBonus = GetPoint(POINT_PARTY_BUFFER_BONUS);
-	long lSkillMasterBonus = GetPoint(POINT_PARTY_SKILL_MASTER_BONUS);
-	long lHasteBonus = GetPoint(POINT_PARTY_HASTE_BONUS);
-	long lDefenderBonus = GetPoint(POINT_PARTY_DEFENDER_BONUS);
+	int lAttackerBonus = GetPoint(POINT_PARTY_ATTACKER_BONUS);
+	int lTankerBonus = GetPoint(POINT_PARTY_TANKER_BONUS);
+	int lBufferBonus = GetPoint(POINT_PARTY_BUFFER_BONUS);
+	int lSkillMasterBonus = GetPoint(POINT_PARTY_SKILL_MASTER_BONUS);
+	int lHasteBonus = GetPoint(POINT_PARTY_HASTE_BONUS);
+	int lDefenderBonus = GetPoint(POINT_PARTY_DEFENDER_BONUS);
 
-	long lHPRecovery = GetPoint(POINT_HP_RECOVERY);
-	long lSPRecovery = GetPoint(POINT_SP_RECOVERY);
+	int lHPRecovery = GetPoint(POINT_HP_RECOVERY);
+	int lSPRecovery = GetPoint(POINT_SP_RECOVERY);
 
 	memset(m_pointsInstant.points, 0, sizeof(m_pointsInstant.points));
 	BuffOnAttr_ClearAll();
@@ -2564,7 +2564,7 @@ void CHARACTER::SetRotation(float fRot)
 }
 
 // x, y 방향으로 보고 선다.
-void CHARACTER::SetRotationToXY(long x, long y)
+void CHARACTER::SetRotationToXY(int x, int y)
 {
 	SetRotation(GetDegreeFromPositionXY(GetX(), GetY(), x, y));
 }
@@ -2591,7 +2591,7 @@ bool CHARACTER::CanMove() const
 }
 
 // 무조건 x, y 위치로 이동 시킨다.
-bool CHARACTER::Sync(long x, long y)
+bool CHARACTER::Sync(int x, int y)
 {
 	if (!GetSectree())
 		return false;
@@ -2670,7 +2670,7 @@ void CHARACTER::Stop()
 	m_posDest.y = m_posStart.y = GetY();
 }
 
-bool CHARACTER::Goto(long x, long y)
+bool CHARACTER::Goto(int x, int y)
 {
 	// TODO 거리체크 필요
 	// 같은 위치면 이동할 필요 없음 (자동 성공)
@@ -2808,7 +2808,7 @@ void CHARACTER::CalculateMoveDuration()
 // 클라에서는 이전 위치에서 바꾼 x, y까지 interpolation한다.
 // 걷거나 뛰는 것은 char의 m_bNowWalking에 달려있다.
 // Warp를 의도한 것이라면 Show를 사용할 것.
-bool CHARACTER::Move(long x, long y)
+bool CHARACTER::Move(int x, int y)
 {
 	// 같은 위치면 이동할 필요 없음 (자동 성공)
 	if (GetX() == x && GetY() == y)
@@ -5165,7 +5165,7 @@ void CHARACTER::CheckTarget()
 		SetTarget(NULL);
 }
 
-void CHARACTER::SetWarpLocation(long lMapIndex, long x, long y)
+void CHARACTER::SetWarpLocation(int lMapIndex, int x, int y)
 {
 	m_posWarp.x = x * 100;
 	m_posWarp.y = y * 100;
@@ -5191,13 +5191,13 @@ void CHARACTER::ExitToSavedLocation()
 // 지금까진 privateMapIndex 가 현재 맵 인덱스와 같은지 체크 하는 것을 외부에서 하고,
 // 다르면 warpset을 불렀는데
 // 이를 warpset 안으로 넣자.
-bool CHARACTER::WarpSet(long x, long y, long lPrivateMapIndex)
+bool CHARACTER::WarpSet(int x, int y, int lPrivateMapIndex)
 {
 	if (!IsPC())
 		return false;
 
-	long lAddr;
-	long lMapIndex;
+	LONG lAddr;
+	int lMapIndex;
 	WORD wPort;
 
 	if (!CMapLocation::instance().Get(x, y, lMapIndex, lAddr, wPort))
@@ -5208,8 +5208,8 @@ bool CHARACTER::WarpSet(long x, long y, long lPrivateMapIndex)
 
 	//Send Supplementary Data Block if new map requires security packages in loading this map
 	{
-		long lCurAddr;
-		long lCurMapIndex = 0;
+		LONG lCurAddr;
+		int lCurMapIndex = 0;
 		WORD wCurPort;
 
 		CMapLocation::instance().Get(GetX(), GetY(), lCurMapIndex, lCurAddr, wCurPort);
@@ -5265,7 +5265,7 @@ bool CHARACTER::WarpSet(long x, long y, long lPrivateMapIndex)
 	//if (!LC_IsNewCIBN())
 	{
 		char buf[256];
-		snprintf(buf, sizeof(buf), "%s MapIdx %ld DestMapIdx%ld DestX%ld DestY%ld Empire%d", GetName(), GetMapIndex(), lPrivateMapIndex, x, y, GetEmpire());
+		snprintf(buf, sizeof(buf), "%s MapIdx %d DestMapIdx%d DestX%d DestY%d Empire%d", GetName(), GetMapIndex(), lPrivateMapIndex, x, y, GetEmpire());
 		LogManager::instance().CharLog(this, 0, "WARP", buf);
 	}
 
@@ -5379,8 +5379,8 @@ bool CHARACTER::Follow(LPCHARACTER pkChr, float fMinDistance)
 	}
 	// END_OF_TRENT_MONSTER
 
-	long x = pkChr->GetX();
-	long y = pkChr->GetY();
+	int x = pkChr->GetX();
+	int y = pkChr->GetY();
 
 	if (pkChr->IsPC()) // 쫓아가는 상대가 PC일 때
 	{
@@ -5430,14 +5430,14 @@ bool CHARACTER::Follow(LPCHARACTER pkChr, float fMinDistance)
 			{
 				GetDeltaByDegree(pkChr->GetRotation(), fMeetTime * yourSpeed, &fYourMoveEstimateX, &fYourMoveEstimateY);
 
-				x += (long) fYourMoveEstimateX;
-				y += (long) fYourMoveEstimateY;
+				x += (int) fYourMoveEstimateX;
+				y += (int) fYourMoveEstimateY;
 
 				float fDistNew = sqrt(((double)x - GetX())*(x-GetX())+((double)y - GetY())*(y-GetY()));
 				if (fDist < fDistNew)
 				{
-					x = (long)(GetX() + (x - GetX()) * fDist / fDistNew);
-					y = (long)(GetY() + (y - GetY()) * fDist / fDistNew);
+					x = (int)(GetX() + (x - GetX()) * fDist / fDistNew);
+					y = (int)(GetY() + (y - GetY()) * fDist / fDistNew);
 				}
 			}
 		}
@@ -6325,7 +6325,7 @@ namespace {
 
 				char szTmp[64];
 
-				if (3 != sscanf(pkWarp->GetName(), " %s %ld %ld ", szTmp, &m_lTargetX, &m_lTargetY))
+				if (3 != sscanf(pkWarp->GetName(), " %s %d %d ", szTmp, &m_lTargetX, &m_lTargetY))
 				{
 					if (number(1, 100) < 5)
 						sys_err("Warp NPC name wrong : vnum(%d) name(%s)", pkWarp->GetRaceNum(), pkWarp->GetName());
@@ -6393,10 +6393,10 @@ namespace {
 			bool m_bInvalid;
 			bool m_bUseWarp;
 
-			long m_lX;
-			long m_lY;
-			long m_lTargetX;
-			long m_lTargetY;
+			int m_lX;
+			int m_lY;
+			int m_lTargetX;
+			int m_lTargetY;
 
 			BYTE m_bEmpire;
 	};

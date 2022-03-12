@@ -43,7 +43,7 @@ class CGuildManager : public singleton<CGuildManager>
 
 		void		RequestEndWar(DWORD guild_id1, DWORD guild_id2);
 		void		RequestCancelWar(DWORD guild_id1, DWORD guild_id2);
-		void		RequestWarOver(DWORD dwGuild1, DWORD dwGuild2, DWORD dwGuildWinner, long lReward);
+		void		RequestWarOver(DWORD dwGuild1, DWORD dwGuild2, DWORD dwGuildWinner, int lReward);
 
 		void		DeclareWar(DWORD guild_id1, DWORD guild_id2, BYTE bType);
 		void		RefuseWar(DWORD guild_id1, DWORD guild_id2);

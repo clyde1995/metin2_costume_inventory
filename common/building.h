@@ -11,9 +11,9 @@ namespace building
 	typedef struct SLand
 	{
 		DWORD	dwID;
-		long	lMapIndex;
-		long	x, y;
-		long	width, height;
+		int	lMapIndex;
+		int	x, y;
+		int	width, height;
 		DWORD	dwGuildID;
 		BYTE	bGuildLevelLimit;
 		DWORD	dwPrice;
@@ -34,12 +34,12 @@ namespace building
 
 		DWORD	dwUpgradeVnum;
 		DWORD	dwUpgradeLimitTime;
-		long	lLife;
-		long	lRegion[4];
+		int	lLife;
+		int	lRegion[4];
 
 		DWORD	dwNPCVnum;
-		long	lNPCX;
-		long	lNPCY;
+		int	lNPCX;
+		int	lNPCY;
 
 		DWORD	dwGroupVnum; // 같은 그룹은 하나만 건설가능
 		DWORD	dwDependOnGroupVnum; // 지어져 있어야하는 그룹
@@ -50,13 +50,13 @@ namespace building
 		DWORD	dwID;
 		DWORD	dwLandID;
 		DWORD	dwVnum;
-		long	lMapIndex;
-		long	x, y;
+		int	lMapIndex;
+		int	x, y;
 
 		float	xRot;
 		float	yRot;
 		float	zRot;
-		long	lLife;
+		int	lLife;
 	} TObject;
 };
 

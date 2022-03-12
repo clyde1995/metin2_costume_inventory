@@ -11,7 +11,7 @@ template <typename T> class singleton
 		singleton()
 		{ 
 			assert(!ms_singleton);
-			long offset = (long) (T*) 1 - (long) (singleton <T>*) (T*) 1; 
+            long offset = (long) (T*) 1 - (long) (singleton <T>*) (T*) 1;
 			ms_singleton = (T*) ((long) this + offset);
 		} 
 

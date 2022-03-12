@@ -24,9 +24,9 @@
 
 int battle_hit(LPCHARACTER ch, LPCHARACTER victim, int & iRetDam);
 
-bool battle_distance_valid_by_xy(long x, long y, long tx, long ty)
+bool battle_distance_valid_by_xy(int x, int y, int tx, int ty)
 {
-	long distance = DISTANCE_APPROX(x - tx, y - ty);
+	int distance = DISTANCE_APPROX(x - tx, y - ty);
 
 	if (distance > 170)
 		return false;
@@ -524,7 +524,7 @@ int CalcMeleeDamage(LPCHARACTER pkAttacker, LPCHARACTER pkVictim, bool bIgnoreDe
 		if (iDam != DEBUG_iPureDam)
 			snprintf(szUnknownDam, sizeof(szUnknownDam), "+?(%d)", iDam-DEBUG_iPureDam);
 
-		char szMeleeAttack[128];
+		char szMeleeAttack[256];
 
 		snprintf(szMeleeAttack, sizeof(szMeleeAttack), 
 				"%s(%d)-%s(%d)=%d%s, ATK=LV(%d)+ST(%d)+WP(%d)%s%s%s, AR=%.3g%s", 

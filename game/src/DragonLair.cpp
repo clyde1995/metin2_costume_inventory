@@ -17,10 +17,10 @@ extern int passes_per_sec;
 struct FWarpToDragronLairWithGuildMembers
 {
 	DWORD dwGuildID;
-	long mapIndex;
-	long x, y;
+	int mapIndex;
+	int x, y;
 
-	FWarpToDragronLairWithGuildMembers( DWORD guildID, long map, long X, long Y )
+	FWarpToDragronLairWithGuildMembers( DWORD guildID, int map, int X, int Y )
 		: dwGuildID(guildID), mapIndex(map), x(X), y(Y)
 	{
 	}
@@ -68,7 +68,7 @@ EVENTINFO(tag_DragonLair_Collapse_EventInfo)
 {
 	int step;
 	CDragonLair* pLair;
-	long InstanceMapIndex;
+	int InstanceMapIndex;
 
 	tag_DragonLair_Collapse_EventInfo()
 	: step( 0 )
@@ -129,7 +129,7 @@ EVENTFUNC( DragonLair_Collapse_Event )
 
 
 
-CDragonLair::CDragonLair(DWORD guildID, long BaseMapID, long PrivateMapID)
+CDragonLair::CDragonLair(DWORD guildID, int BaseMapID, int PrivateMapID)
 	: GuildID_(guildID), BaseMapIndex_(BaseMapID), PrivateMapIndex_(PrivateMapID)
 {
 	StartTime_ = get_global_time();
@@ -170,9 +170,9 @@ CDragonLairManager::~CDragonLairManager()
 {
 }
 
-bool CDragonLairManager::Start(long MapIndexFrom, long BaseMapIndex, DWORD GuildID)
+bool CDragonLairManager::Start(int MapIndexFrom, int BaseMapIndex, DWORD GuildID)
 {
-	long instanceMapIndex = SECTREE_MANAGER::instance().CreatePrivateMap(BaseMapIndex);
+	int instanceMapIndex = SECTREE_MANAGER::instance().CreatePrivateMap(BaseMapIndex);
 	if (instanceMapIndex == 0) {
 		sys_err("CDragonLairManager::Start() : no private map index available");
 		return false;

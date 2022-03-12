@@ -34,8 +34,8 @@ namespace quest
 		if (ch->FindAffect(AFFECT_QUEST_START_IDX, applyOn)) // 퀘스트로 인해 같은 곳에 효과가 걸려있으면 스킵
 			return 0;
 
-		long value = (long) lua_tonumber(L, 2);
-		long duration = (long) lua_tonumber(L, 3);
+		int value = (int) lua_tonumber(L, 2);
+		int duration = (int) lua_tonumber(L, 3);
 
 		ch->AddAffect(AFFECT_QUEST_START_IDX, aApplyInfo[applyOn].bPointType, value, 0, duration, 0, false);
 
@@ -96,8 +96,8 @@ namespace quest
 			return 0;
 		}
 
-		long value = (long) lua_tonumber(L, 2);
-		long duration = (long) lua_tonumber(L, 3);
+		int value = (int) lua_tonumber(L, 2);
+		int duration = (int) lua_tonumber(L, 3);
 
 		ch->AddAffect(AFFECT_HAIR, aApplyInfo[applyOn].bPointType, value, 0, duration, 0, false);
 
@@ -168,8 +168,8 @@ namespace quest
 			return 0;
 		}
 
-		long value = (long) lua_tonumber(L, 2);
-		long duration = (long) lua_tonumber(L, 3);
+		int value = (int) lua_tonumber(L, 2);
+		int duration = (int) lua_tonumber(L, 3);
 
 		ch->AddAffect(AFFECT_COLLECT, aApplyInfo[applyOn].bPointType, value, 0, duration, 0, false);
 
@@ -196,8 +196,8 @@ namespace quest
 			return 0;
 		}
 
-		long value = (long) lua_tonumber(L, 2);
-		long duration = (long) lua_tonumber(L, 3);
+		int value = (int) lua_tonumber(L, 2);
+		int duration = (int) lua_tonumber(L, 3);
 
 		ch->AddAffect(AFFECT_COLLECT, point_type, value, 0, duration, 0, false);
 
@@ -215,7 +215,7 @@ namespace quest
 			if ( bApply >= MAX_APPLY_NUM ) return 0;
 
 			bApply = aApplyInfo[bApply].bPointType;
-			long value = (long)lua_tonumber(L, 2);
+			int value = (int)lua_tonumber(L, 2);
 
 			const std::list<CAffect*>& rList = ch->GetAffectContainer();
 			const CAffect* pAffect = NULL;

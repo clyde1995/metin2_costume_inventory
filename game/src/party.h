@@ -156,8 +156,8 @@ class CParty
 		template <class Func> void ForEachMemberPtr(Func & f);
 		template <class Func> void ForEachOnlineMember(Func & f);
 		template <class Func> void ForEachNearMember(Func & f);
-		template <class Func> void ForEachOnMapMember (Func & f, long lMapIndex);
-		template <class Func> bool ForEachOnMapMemberBool (Func & f, long lMapIndex);
+		template <class Func> void ForEachOnMapMember (Func & f, int lMapIndex);
+		template <class Func> bool ForEachOnMapMemberBool (Func & f, int lMapIndex);
 
 		void		Update();
 
@@ -177,7 +177,7 @@ class CParty
 
 		void		SetPCParty(bool b) { m_bPCParty = b; }
 
-		LPCHARACTER	GetNextOwnership(LPCHARACTER ch, long x, long y);
+		LPCHARACTER	GetNextOwnership(LPCHARACTER ch, int x, int y);
 
 		void		SetFlag(const std::string& name, int value);
 		int		GetFlag(const std::string& name);
@@ -289,7 +289,7 @@ template <class Func> void CParty::ForEachNearMember(Func & f)
 			f(it->second.pCharacter);
 }
 
-template <class Func> void CParty::ForEachOnMapMember (Func & f, long lMapIndex)
+template <class Func> void CParty::ForEachOnMapMember (Func & f, int lMapIndex)
 {
 	TMemberMap::iterator it;
 
@@ -304,7 +304,7 @@ template <class Func> void CParty::ForEachOnMapMember (Func & f, long lMapIndex)
 	}
 }
 
-template <class Func> bool CParty::ForEachOnMapMemberBool(Func & f, long lMapIndex)
+template <class Func> bool CParty::ForEachOnMapMemberBool(Func & f, int lMapIndex)
 {
 	TMemberMap::iterator it;
 

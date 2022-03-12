@@ -13,7 +13,7 @@ enum EWarMapTypes
 typedef struct SWarMapInfo
 {
 	BYTE		bType;
-	long		lMapIndex;
+	int		lMapIndex;
 	PIXEL_POSITION	posStart[3];
 } TWarMapInfo;
 
@@ -50,7 +50,7 @@ class CWarMap
 	public:
 		friend class CGuild;
 
-		CWarMap(long lMapIndex, const TGuildWarInfo & r_info, TWarMapInfo * pkWarMapInfo, DWORD dwGuildID1, DWORD dwGuildID2);
+		CWarMap(int lMapIndex, const TGuildWarInfo & r_info, TWarMapInfo * pkWarMapInfo, DWORD dwGuildID1, DWORD dwGuildID2);
 		~CWarMap();
 
 		bool	GetTeamIndex(DWORD dwGuild, BYTE & bIdx);
@@ -62,7 +62,7 @@ class CWarMap
 		DWORD	GetGuildID(BYTE bIdx);
 
 		BYTE	GetType();
-		long	GetMapIndex();
+		int	GetMapIndex();
 		DWORD	GetGuildOpponent(LPCHARACTER ch);
 
 		DWORD	GetWinnerGuild();
@@ -149,21 +149,21 @@ class CWarMapManager : public singleton<CWarMapManager>
 		virtual ~CWarMapManager();
 
 		bool		LoadWarMapInfo(const char * c_pszFileName);
-		bool		IsWarMap(long lMapIndex);
-		TWarMapInfo *	GetWarMapInfo(long lMapIndex);
-		bool		GetStartPosition(long lMapIndex, BYTE bIdx, PIXEL_POSITION & pos);
+		bool		IsWarMap(int lMapIndex);
+		TWarMapInfo *	GetWarMapInfo(int lMapIndex);
+		bool		GetStartPosition(int lMapIndex, BYTE bIdx, PIXEL_POSITION & pos);
 
 		template <typename Func> Func for_each(Func f);
-		long		CreateWarMap(const TGuildWarInfo & r_WarInfo, DWORD dwGuildID1, DWORD dwGuildID2);
+		int		CreateWarMap(const TGuildWarInfo & r_WarInfo, DWORD dwGuildID1, DWORD dwGuildID2);
 		void		DestroyWarMap(CWarMap* pMap);
-		CWarMap *	Find(long lMapIndex);
+		CWarMap *	Find(int lMapIndex);
 		int		CountWarMap() { return m_mapWarMap.size(); }
 
 		void		OnShutdown();
 
 	private:
-		std::map<long, TWarMapInfo *> m_map_kWarMapInfo;
-		std::map<long, CWarMap *> m_mapWarMap;
+		std::map<int, TWarMapInfo *> m_map_kWarMapInfo;
+		std::map<int, CWarMap *> m_mapWarMap;
 };
 
 template <typename Func> Func CWarMapManager::for_each(Func f)

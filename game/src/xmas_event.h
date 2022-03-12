@@ -12,7 +12,7 @@ namespace xmas
 	};
 
 	void ProcessEventFlag(const std::string& name, int prev_value, int value);
-	void SpawnSanta(long lMapIndex, int iTimeGapSec);
+	void SpawnSanta(int lMapIndex, int iTimeGapSec);
 	void SpawnEventHelper(bool spawn);
 }
 #endif

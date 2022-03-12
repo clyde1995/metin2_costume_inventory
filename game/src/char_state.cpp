@@ -225,8 +225,8 @@ namespace
 
 			int		m_iMinDistance;
 			int		m_iMaxDistance;
-			long	m_lx;
-			long	m_ly;
+			int	m_lx;
+			int	m_ly;
 
 			LPCHARACTER	m_pkChrVictim;
 	};
@@ -543,12 +543,12 @@ void CHARACTER::__StateIdle_NPC()
 				/*
 				 * 산타용
 				const int WARP_MAP_INDEX_NUM = 4;
-				static const long c_lWarpMapIndexs[WARP_MAP_INDEX_NUM] = {61, 62, 63, 64};
+				static const int c_lWarpMapIndexs[WARP_MAP_INDEX_NUM] = {61, 62, 63, 64};
 				*/
 				// 신선자 노해용
 				const int WARP_MAP_INDEX_NUM = 7;
-				static const long c_lWarpMapIndexs[WARP_MAP_INDEX_NUM] = { 61, 62, 63, 64, 3, 23, 43 };
-				long lNextMapIndex;
+				static const int c_lWarpMapIndexs[WARP_MAP_INDEX_NUM] = { 61, 62, 63, 64, 3, 23, 43 };
+				int lNextMapIndex;
 				lNextMapIndex = c_lWarpMapIndexs[number(1, WARP_MAP_INDEX_NUM) - 1];
 
 				if (map_allow_find(lNextMapIndex))
@@ -853,8 +853,8 @@ void CHARACTER::StateMove()
 				// 워프 테스트
 				float fx, fy;
 				GetDeltaByDegree(victim->GetRotation(), 400, &fx, &fy);
-				long new_x = victim->GetX() + (long)fx;
-				long new_y = victim->GetY() + (long)fy;
+				int new_x = victim->GetX() + (int)fx;
+				int new_y = victim->GetY() + (int)fy;
 				SetRotation(GetDegreeFromPositionXY(new_x, new_y, victim->GetX(), victim->GetY()));
 				Show(victim->GetMapIndex(), new_x, new_y, 0, true);
 				GotoState(m_stateBattle);
@@ -980,7 +980,7 @@ void CHARACTER::StateBattle()
 
 								SetRotation(GetDegreeFromPosition(dx, dy));
 
-								if (Goto((long) dx, (long) dy))
+								if (Goto((int) dx, (int) dy))
 								{
 									sys_log(0, "KILL_AND_GO: %s distance %.1f", GetName(), fDist);
 									SendMovePacket(FUNC_WAIT, 0, 0, 0, 0);

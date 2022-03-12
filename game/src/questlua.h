@@ -39,11 +39,11 @@ namespace quest
 	
 	struct FSetWarpLocation
 	{
-		long map_index; 
-		long x;
-		long y;
+		int map_index;
+		int x;
+		int y;
 
-		FSetWarpLocation (long _map_index, long _x, long _y) :
+		FSetWarpLocation (int _map_index, int _x, int _y) :
 			map_index (_map_index), x (_x), y (_y)
 		{}
 		void operator () (LPCHARACTER ch);
@@ -97,9 +97,9 @@ namespace quest
 	struct FWarpEmpire
 	{
 		BYTE m_bEmpire;
-		long m_lMapIndexTo;
-		long m_x;
-		long m_y;
+		int m_lMapIndexTo;
+		int m_x;
+		int m_y;
 
 		void operator() (LPENTITY ent);
 	};
@@ -107,10 +107,10 @@ namespace quest
 	EVENTINFO(warp_all_to_map_my_empire_event_info)
 	{
 		BYTE 	m_bEmpire;
-		long	m_lMapIndexFrom;
-		long 	m_lMapIndexTo;
-		long 	m_x;
-		long	m_y;
+		int	m_lMapIndexFrom;
+		int 	m_lMapIndexTo;
+		int 	m_x;
+		int	m_y;
 
 		warp_all_to_map_my_empire_event_info() 
 		: m_bEmpire( 0 )

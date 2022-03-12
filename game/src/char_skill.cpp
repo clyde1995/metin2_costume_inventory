@@ -1478,9 +1478,9 @@ struct FuncSplashDamage
 				}
 
 				GetDeltaByDegree(degree, fCrushSlidingLength, &fx, &fy);
-				sys_log(0, "CRUSH! %s -> %s (%d %d) -> (%d %d)", m_pkChr->GetName(), pkChrVictim->GetName(), pkChrVictim->GetX(), pkChrVictim->GetY(), (long)(pkChrVictim->GetX()+fx), (long)(pkChrVictim->GetY()+fy));
-				long tx = (long)(pkChrVictim->GetX()+fx);
-				long ty = (long)(pkChrVictim->GetY()+fy);
+				sys_log(0, "CRUSH! %s -> %s (%d %d) -> (%d %d)", m_pkChr->GetName(), pkChrVictim->GetName(), pkChrVictim->GetX(), pkChrVictim->GetY(), (int)(pkChrVictim->GetX()+fx), (int)(pkChrVictim->GetY()+fy));
+				int tx = (int)(pkChrVictim->GetX()+fx);
+				int ty = (int)(pkChrVictim->GetY()+fy);
 
 				pkChrVictim->Sync(tx, ty);
 				pkChrVictim->Goto(tx, ty);
@@ -1909,7 +1909,7 @@ int CHARACTER::ComputeSkillAtPosition(DWORD dwVnum, const PIXEL_POSITION& posTar
 					  iAmount,
 					  pkSk->dwAffectFlag,
 					  iDur,
-					  (long) pkSk->kDurationSPCostPoly.Eval(),
+					  (int) pkSk->kDurationSPCostPoly.Eval(),
 					  !bAdded);
 
 			bAdded = true;
@@ -2003,7 +2003,7 @@ int CHARACTER::ComputeSkill(DWORD dwVnum, LPCHARACTER pkVictim, BYTE bSkillLevel
 					dwVnum,
 					GetName(),
 					pkVictim->GetName(),
-					(long)DISTANCE_SQRT(GetX() - pkVictim->GetX(), GetY() - pkVictim->GetY()),
+					(int)DISTANCE_SQRT(GetX() - pkVictim->GetX(), GetY() - pkVictim->GetY()),
 					pkSk->dwTargetRange);
 
 		return BATTLE_NONE;
@@ -2249,7 +2249,7 @@ int CHARACTER::ComputeSkill(DWORD dwVnum, LPCHARACTER pkVictim, BYTE bSkillLevel
 			pkSk->kDurationPoly.SetVar("k", k/*bSkillLevel*/);
 			pkSk->kDurationSPCostPoly.SetVar("k", k/*bSkillLevel*/);
 
-			int iDur = (long) pkSk->kDurationPoly.Eval();
+			int iDur = (int) pkSk->kDurationPoly.Eval();
 			iDur += GetPoint(POINT_PARTY_BUFFER_BONUS);
 
 			if (pkVictim == this)
@@ -2257,7 +2257,7 @@ int CHARACTER::ComputeSkill(DWORD dwVnum, LPCHARACTER pkVictim, BYTE bSkillLevel
 						POINT_NONE, 0,
 						AFF_MUYEONG, 
 						iDur,
-						(long) pkSk->kDurationSPCostPoly.Eval(),
+						(int) pkSk->kDurationSPCostPoly.Eval(),
 						true);
 
 			return BATTLE_NONE;
@@ -2318,7 +2318,7 @@ int CHARACTER::ComputeSkill(DWORD dwVnum, LPCHARACTER pkVictim, BYTE bSkillLevel
 						iAmount,
 						affact_flag,
 						iDur,
-						(long) pkSk->kDurationSPCostPoly.Eval(),
+						(int) pkSk->kDurationSPCostPoly.Eval(),
 						false);
 			}
 			else
@@ -2336,7 +2336,7 @@ int CHARACTER::ComputeSkill(DWORD dwVnum, LPCHARACTER pkVictim, BYTE bSkillLevel
 						iAmount,
 						pkSk->dwAffectFlag,
 						iDur,
-						(long) pkSk->kDurationSPCostPoly.Eval(),
+						(int) pkSk->kDurationSPCostPoly.Eval(),
 						// ADD_GRANDMASTER_SKILL
 						!bAdded);
 				// END_OF_ADD_GRANDMASTER_SKILL
@@ -2952,8 +2952,8 @@ bool CHARACTER::UseMobSkill(unsigned int idx)
 		{
 			float fx, fy;
 			GetDeltaByDegree(GetRotation(), rInfo.dwHitDistance, &fx, &fy);
-			pos.x += (long) fx;
-			pos.y += (long) fy;
+			pos.x += (int) fx;
+			pos.y += (int) fy;
 		}
 
 		if (rInfo.dwTiming)

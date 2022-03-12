@@ -11,6 +11,7 @@
 #include <cassert>
 #include <cctype>
 #include <climits>
+#include <string>
 #include <dirent.h>
 
 #include <sys/time.h>

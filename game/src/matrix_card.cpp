@@ -74,16 +74,16 @@ bool DecodeMatrix(const char* szsrc, const char* szpwd, char* lpdes, const unsig
 	return (i == nlen) ? true : false;
 }
 
-void MatrixCardRndCoordinate(unsigned long & rows, unsigned long & cols)
+void MatrixCardRndCoordinate(unsigned int & rows, unsigned int & cols)
 {
-	for (register unsigned long i = 0; i < (ASLENGTH >> 1); i++)
+	for (register unsigned int i = 0; i < (ASLENGTH >> 1); i++)
 	{
 		rows |= ((thecore_random() % MAX_ROWS) & 0x000000FF) << ((4 - i - 1) * 8);
 		cols |= ((thecore_random() % MAX_COLS) & 0x000000FF) << ((4 - i - 1) * 8);
 	}
 }
 
-bool ChkCoordinate(const unsigned long rows, const unsigned long cols, const char* matrix, const char* answer)
+bool ChkCoordinate(const unsigned int rows, const unsigned int cols, const char* matrix, const char* answer)
 {
 	unsigned int max_lens = strlen(matrix);
 	int answer_lens = strlen(answer);
@@ -99,7 +99,7 @@ bool ChkCoordinate(const unsigned long rows, const unsigned long cols, const cha
 	unsigned short * pmatrix = (unsigned short *)matrix;
 	unsigned short * panswer = (unsigned short *)answer;
 
-	for (register unsigned long i = 0; i < (ASLENGTH >> 1); i++)
+	for (register unsigned int i = 0; i < (ASLENGTH >> 1); i++)
 	{
 		if (*(pmatrix + (ROW(rows, i) * MAX_COLS + COL(cols, i))) != *(panswer + i))
 		{
@@ -111,7 +111,7 @@ bool ChkCoordinate(const unsigned long rows, const unsigned long cols, const cha
 	return fResult;
 }
 
-bool MatrixCardCheck(const char * src, const char * answer, unsigned long rows, unsigned cols)
+bool MatrixCardCheck(const char * src, const char * answer, unsigned int rows, unsigned cols)
 {
 	const char * szpasswd = "xEwx3Lb5fH2mnPaMh215cHTbCrFCSmh9yQ3FrybwPnD89QkNX4UTA8UdH41LnU4P94UnaeXDTk17dY5DLaSDPAwvEpMUNTxV";
 
@@ -134,7 +134,7 @@ bool MatrixCardCheck(const char * src, const char * answer, unsigned long rows, 
 
 #ifdef __MATRIX_MAIN_ENABLE__
 
-void GetRightAnswer(const unsigned long rows, const unsigned long cols, const char* matrix, char* answer, const unsigned int nsize)
+void GetRightAnswer(const unsigned int rows, const unsigned int cols, const char* matrix, char* answer, const unsigned int nsize)
 {
 	if (strlen(matrix) != MAX_LENS || answer == NULL || nsize < (ASLENGTH + 1))
 		return;
@@ -144,7 +144,7 @@ void GetRightAnswer(const unsigned long rows, const unsigned long cols, const ch
 
 	memset(answer, 0, nsize);
 
-	for (register unsigned long i = 0; i < (ASLENGTH >> 1); i++)
+	for (register unsigned int i = 0; i < (ASLENGTH >> 1); i++)
 	{
 		char sztemp[3] = { 0, 0, 0 };
 		memcpy(sztemp, (char*)(pmatrix + (ROW(rows, i) * MAX_COLS + COL(cols, i))), 2);
@@ -168,7 +168,7 @@ int main(int argc, char* argv[])
 	printf("Decode result: %s\r\n", decode_result);
 
 	// matrix rand password test
-	unsigned long rand_rows = 0, rand_cols = 0;
+	unsigned int rand_rows = 0, rand_cols = 0;
 	MatrixCardRndCoordinate(rand_rows, rand_cols); // get rand position of matrix
 
 	// display rand position

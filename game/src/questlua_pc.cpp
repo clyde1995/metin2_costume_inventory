@@ -80,7 +80,7 @@ namespace quest
 			return 0;
 		}
 
-		lua_pushboolean(L, ch->LearnGrandMasterSkill((long)lua_tonumber(L, 1)));
+		lua_pushboolean(L, ch->LearnGrandMasterSkill((int)lua_tonumber(L, 1)));
 		return 1;
 	}
 
@@ -100,7 +100,7 @@ namespace quest
 			return 0;
 		}
 
-		ch->SetWarpLocation((long)lua_tonumber(L,1), (long)lua_tonumber(L,2), (long)lua_tonumber(L,3));
+		ch->SetWarpLocation((int)lua_tonumber(L,1), (int)lua_tonumber(L,2), (int)lua_tonumber(L,3));
 		return 0;
 	}
 
@@ -120,7 +120,7 @@ namespace quest
 			return 0;
 		}
 
-		long lMapIndex = (long) lua_tonumber(L, 1);
+		int lMapIndex = (int) lua_tonumber(L, 1);
 		const TMapRegion * region = SECTREE_MANAGER::instance().GetMapRegion(lMapIndex);
 
 		if (!region)
@@ -168,7 +168,7 @@ namespace quest
 			return 1;
 		}
 
-		long map_index = 0;
+		int map_index = 0;
 
 		if (lua_isnumber(L, 3))
 			map_index = (int) lua_tonumber(L,3);
@@ -205,7 +205,7 @@ namespace quest
 			return 0;
 		}
 
-		long lMapIndex = (long) lua_tonumber(L, 1);
+		int lMapIndex = (int) lua_tonumber(L, 1);
 		const TMapRegion * region = SECTREE_MANAGER::instance().GetMapRegion(lMapIndex);
 
 		if (!region)
@@ -395,7 +395,7 @@ namespace quest
 
 		std::vector <DWORD> dwVnums;
 		std::vector <DWORD> dwCounts;
-		std::vector <LPITEM> item_gets(NULL);
+		std::vector <LPITEM> item_gets;
 		int count = 0;
 
 		ch->GiveItemFromSpecialItemGroup(dwGroupVnum, dwVnums, dwCounts, item_gets, count);
@@ -800,7 +800,7 @@ namespace quest
 			return 1;
 		}
 
-		long val = (long) lua_tonumber(L, 1);
+		int val = (int) lua_tonumber(L, 1);
 
 		if (val == 0)
 		{
@@ -1309,8 +1309,8 @@ namespace quest
 	int pc_mount_bonus(lua_State* L)
 	{
 		BYTE applyOn = static_cast<BYTE>(lua_tonumber(L, 1));
-		long value = static_cast<long>(lua_tonumber(L, 2));
-		long duration = static_cast<long>(lua_tonumber(L, 3));
+		int value = static_cast<int>(lua_tonumber(L, 2));
+		int duration = static_cast<int>(lua_tonumber(L, 3));
 
 		LPCHARACTER ch = CQuestManager::instance().GetCurrentCharacterPtr();
 
@@ -1548,7 +1548,7 @@ namespace quest
 				int set = 0;
 				for (int i=0; i<ITEM_SOCKET_MAX_NUM; i++)
 				{
-					long socket = item->GetSocket(i);
+					int socket = item->GetSocket(i);
 					if (socket > 2 && socket != 28960)
 					{
 						pkNewItem->SetSocket(set++, socket);
@@ -2373,7 +2373,7 @@ teleport_area:
 					int j = 0;
 					for (; j < ITEM_SOCKET_MAX_NUM; j++ )
 					{
-						long socket = pItem->GetSocket(j);
+						int socket = pItem->GetSocket(j);
 
 						if ( socket > 2 && socket != ITEM_BROKEN_METIN_VNUM )
 						{

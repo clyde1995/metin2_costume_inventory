@@ -71,7 +71,7 @@ namespace quest
             if (ch->GetDesc())
             {
                 sys_log(0, "CINEMASEND %s", ch->GetName());
-                ch->GetDesc()->BufferedPacket(&pack, sizeof(struct packet_script));
+                ch->GetDesc()->RawPacket(&pack, sizeof(struct packet_script));
                 ch->GetDesc()->Packet(data.c_str(),data.size());
             }
         }
@@ -120,7 +120,7 @@ namespace quest
 			if (ch->GetDesc())
 			{
 				sys_log(0, "CINEMASEND %s", ch->GetName());
-				ch->GetDesc()->BufferedPacket(&packet_script, sizeof(struct packet_script));
+                ch->GetDesc()->RawPacket(&packet_script, sizeof(struct packet_script));
 				ch->GetDesc()->Packet(str,len);
 			}
 		}
@@ -312,15 +312,15 @@ namespace quest
 	{
 		DWORD dwType;
 		BYTE bApplyOn;
-		long lApplyValue;
+		int lApplyValue;
 		DWORD dwFlag;
-		long lDuration;
-		long lSPCost;
+		int lDuration;
+		int lSPCost;
 		bool bOverride;
 		bool IsCube;
 
-		FGiveBuff (DWORD _dwType, BYTE _bApplyOn, long _lApplyValue, DWORD _dwFlag, long _lDuration, 
-					long _lSPCost, bool _bOverride, bool _IsCube = false)
+		FGiveBuff (DWORD _dwType, BYTE _bApplyOn, int _lApplyValue, DWORD _dwFlag, int _lDuration,
+					int _lSPCost, bool _bOverride, bool _IsCube = false)
 			: dwType (_dwType), bApplyOn (_bApplyOn), lApplyValue (_lApplyValue), dwFlag(_dwFlag), lDuration(_lDuration),
 				lSPCost(_lSPCost), bOverride(_bOverride), IsCube(_IsCube)
 		{}
@@ -345,10 +345,10 @@ namespace quest
 		}
 		DWORD dwType = lua_tonumber(L, 1);
 		BYTE bApplyOn = lua_tonumber(L, 2);
-		long lApplyValue = lua_tonumber(L, 3);
+		int lApplyValue = lua_tonumber(L, 3);
 		DWORD dwFlag = lua_tonumber(L, 4);
-		long lDuration = lua_tonumber(L, 5);
-		long lSPCost = lua_tonumber(L, 6);
+		int lDuration = lua_tonumber(L, 5);
+		int lSPCost = lua_tonumber(L, 6);
 		bool bOverride = lua_toboolean(L, 7);
 		bool IsCube = lua_toboolean(L, 8);
 

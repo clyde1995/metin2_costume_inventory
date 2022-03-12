@@ -19,7 +19,6 @@
 #include "dev_log.h"
 
 extern time_t get_global_time();
-extern bool g_bNoPasspod;
 
 bool IsEmptyAdminPage()
 {
@@ -78,8 +77,8 @@ bool CInputProcessor::Process(LPDESC lpDesc, const void * c_pvOrig, int iBytes, 
 			iPacketLen = 1;
 		else if (!m_pPacketInfo->Get(bHeader, &iPacketLen, &c_pszName))
 		{
-			sys_err("UNKNOWN HEADER: %d, LAST HEADER: %d(%d), REMAIN BYTES: %d, fd: %d",
-					bHeader, bLastHeader, iLastPacketLen, m_iBufferLeft, lpDesc->GetSocket());
+			sys_err("UNKNOWN HEADER: %d, LAST HEADER: %d(%d), REMAIN BYTES: %d",
+					bHeader, bLastHeader, iLastPacketLen, m_iBufferLeft);
 			//printdata((BYTE *) c_pvOrig, m_iBufferLeft);
 			lpDesc->SetPhase(PHASE_CLOSE);
 			return true;
@@ -183,7 +182,7 @@ void CInputProcessor::Handshake(LPDESC d, const char * c_pData)
 
 	if (d->GetHandshake() != p->dwHandshake)
 	{
-		sys_err("Invalid Handshake on %d", d->GetSocket());
+		sys_err("Invalid Handshake");
 		d->SetPhase(PHASE_CLOSE);
 	}
 	else
@@ -192,14 +191,10 @@ void CInputProcessor::Handshake(LPDESC d, const char * c_pData)
 		{
 			if (d->HandshakeProcess(p->dwTime, p->lDelta, false))
 			{
-#ifdef _IMPROVED_PACKET_ENCRYPTION_
-				d->SendKeyAgreement();
-#else
 				if (g_bAuthServer)
 					d->SetPhase(PHASE_AUTH);
 				else
 					d->SetPhase(PHASE_LOGIN);
-#endif // #ifdef _IMPROVED_PACKET_ENCRYPTION_
 			}
 		}
 		else
@@ -212,7 +207,7 @@ void CInputProcessor::Version(LPCHARACTER ch, const char* c_pData)
 	if (!ch)
 		return;
 
-	TPacketCGClientVersion * p = (TPacketCGClientVersion *) c_pData;
+            TPacketCGClientVersion * p = (TPacketCGClientVersion *) c_pData;
 	sys_log(0, "VERSION: %s %s %s", ch->GetName(), p->timestamp, p->filename);
 	ch->GetDesc()->SetClientVersion(p->timestamp);
 }
@@ -286,22 +281,15 @@ int CInputHandshake::Analyze(LPDESC d, BYTE bHeader, const char * c_pData)
 			else
 				stResult = "YES";
 		}
-		else if (!stBuf.compare("IS_PASSPOD_UP"))
-		{
-			if (g_bNoPasspod)
-				stResult = "NO";
-			else
-				stResult = "YES";
-		}
 		//else if (!stBuf.compare("SHOWMETHEMONEY"))
 		else if (stBuf == g_stAdminPagePassword)
 		{
 			if (!IsEmptyAdminPage())
 			{
-				if (!IsAdminPage(inet_ntoa(d->GetAddr().sin_addr)))
+				if (!IsAdminPage(d->GetHostName()))
 				{
 					char szTmp[64];
-					snprintf(szTmp, sizeof(szTmp), "WEBADMIN : Wrong Connector : %s", inet_ntoa(d->GetAddr().sin_addr));
+					snprintf(szTmp, sizeof(szTmp), "WEBADMIN : Wrong Connector : %s", d->GetHostName());
 					stResult += szTmp;
 				}
 				else
@@ -322,9 +310,9 @@ int CInputHandshake::Analyze(LPDESC d, BYTE bHeader, const char * c_pData)
 
 			if (!IsEmptyAdminPage())
 			{
-				if (!IsAdminPage(inet_ntoa(d->GetAddr().sin_addr)))
+				if (!IsAdminPage(d->GetHostName()))
 				{
-					snprintf(szTmp, sizeof(szTmp), "WEBADMIN : Wrong Connector : %s", inet_ntoa(d->GetAddr().sin_addr));
+					snprintf(szTmp, sizeof(szTmp), "WEBADMIN : Wrong Connector : %s", d->GetHostName());
 				}
 				else
 				{
@@ -395,16 +383,6 @@ int CInputHandshake::Analyze(LPDESC d, BYTE bHeader, const char * c_pData)
 					std::string msg = stBuf.substr(7, 50);
 					LogManager::instance().CharLog(0, 0, 0, 1, "NOTICE", msg.c_str(), d->GetHostName());
 					BroadcastNotice(msg.c_str());
-				}
-				else if (!stBuf.compare("CLOSE_PASSPOD"))
-				{
-					g_bNoPasspod = true;
-					stResult += "CLOSE_PASSPOD";
-				}
-				else if (!stBuf.compare("OPEN_PASSPOD"))
-				{
-					g_bNoPasspod = false;
-					stResult += "OPEN_PASSPOD";
 				}
 				else if (!stBuf.compare("SHUTDOWN"))
 				{
@@ -502,7 +480,7 @@ dev_log(LOG_DEB0, "DC : '%s'", msg.c_str());
 				{
 					std::istringstream is(stBuf);
 					std::string strEvent, strFlagName;
-					long lValue;
+					int lValue;
 					is >> strEvent >> strFlagName >> lValue;
 
 					if (!is.fail())
@@ -522,7 +500,7 @@ dev_log(LOG_DEB0, "DC : '%s'", msg.c_str());
 				{
 					std::istringstream is(stBuf);
 					std::string strBlockChat, strCharName;
-					long lDuration;
+					int lDuration;
 					is >> strBlockChat >> strCharName >> lDuration;
 
 					if (!is.fail())
@@ -620,38 +598,8 @@ dev_log(LOG_DEB0, "DC : '%s'", msg.c_str());
 		Pong(d);
 	else if (bHeader == HEADER_CG_HANDSHAKE)
 		Handshake(d, c_pData);
-#ifdef _IMPROVED_PACKET_ENCRYPTION_
-	else if (bHeader == HEADER_CG_KEY_AGREEMENT)
-	{
-		// Send out the key agreement completion packet first
-		// to help client to enter encryption mode
-		d->SendKeyAgreementCompleted();
-		// Flush socket output before going encrypted
-		d->ProcessOutput();
-
-		TPacketKeyAgreement* p = (TPacketKeyAgreement*)c_pData;
-		if (!d->IsCipherPrepared())
-		{
-			sys_err ("Cipher isn't prepared. %s maybe a Hacker.", inet_ntoa(d->GetAddr().sin_addr));
-			d->DelayedDisconnect(5);
-			return 0;
-		}
-		if (d->FinishHandshake(p->wAgreedLength, p->data, p->wDataLength)) {
-			// Handshaking succeeded
-			if (g_bAuthServer) {
-				d->SetPhase(PHASE_AUTH);
-			} else {
-				d->SetPhase(PHASE_LOGIN);
-			}
-		} else {
-			sys_log(0, "[CInputHandshake] Key agreement failed: al=%u dl=%u",
-				p->wAgreedLength, p->wDataLength);
-			d->SetPhase(PHASE_CLOSE);
-		}
-	}
-#endif // _IMPROVED_PACKET_ENCRYPTION_
 	else
-		sys_err("Handshake phase does not handle packet %d (fd %d)", bHeader, d->GetSocket());
+		sys_err("Handshake phase does not handle packet %d", bHeader);
 
 	return 0;
 }

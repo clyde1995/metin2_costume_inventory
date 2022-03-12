@@ -58,7 +58,7 @@ static void AcceptConnection(
     CPeer* peer = clientManager->AddPeer(bev, address);
 
     // Set the event handlers for this peer
-    bufferevent_setcb(bev, ReadHandler, WriteHandler, EventHandler, peer);
+    bufferevent_setcb(bev, DescReadHandler, DescWriteHandler, DescEventHandler, peer);
 
     // Enable the events
     bufferevent_enable(bev, EV_READ|EV_WRITE);
@@ -73,7 +73,7 @@ static void AcceptError(evconnlistener *listener, void *ctx) {
     event_base_loopexit(base, NULL);
 }
 
-static void ReadHandler(bufferevent *bev, void *ctx) {
+static void DescReadHandler(bufferevent *bev, void *ctx) {
     auto* peer = (CPeer*) ctx;
 
     if (peer == CClientManager::Instance().GetAuthPeer())
@@ -83,7 +83,7 @@ static void ReadHandler(bufferevent *bev, void *ctx) {
     CClientManager::Instance().ProcessPackets(peer);
 }
 
-static void WriteHandler(bufferevent *bev, void *ctx) {
+static void DescWriteHandler(bufferevent *bev, void *ctx) {
     auto* peer = (CPeer*) ctx;
 
     if (peer == CClientManager::Instance().GetAuthPeer())
@@ -91,7 +91,7 @@ static void WriteHandler(bufferevent *bev, void *ctx) {
             sys_log(0, "AUTH_PEER_WRITE: size %d", peer->GetSendLength());
 }
 
-static void EventHandler(bufferevent *bev, short events, void *ctx) {
+static void DescEventHandler(bufferevent *bev, short events, void *ctx) {
     auto* peer = (CPeer*) ctx;
 
     if (events & BEV_EVENT_ERROR)
@@ -195,7 +195,6 @@ bool CClientManager::Initialize()
 		strncpy(szBindIP, "0", sizeof(szBindIP));
 
     // Create a new libevent base and listen for new connections
-    event_enable_debug_mode();
     m_base = event_base_new();
     if (!m_base) {
         sys_err("Libevent base initialization FAILED!");
@@ -1717,8 +1716,8 @@ void CClientManager::QUERY_SMS(CPeer * pkPeer, TPacketGDSMS * pack)
 	char szQuery[QUERY_MAX_LEN];
 
 	char szMsg[256+1];
-	//unsigned long len = CDBManager::instance().EscapeString(szMsg, pack->szMsg, strlen(pack->szMsg), SQL_ACCOUNT);
-	unsigned long len = CDBManager::instance().EscapeString(szMsg, pack->szMsg, strlen(pack->szMsg));
+	//unsigned int len = CDBManager::instance().EscapeString(szMsg, pack->szMsg, strlen(pack->szMsg), SQL_ACCOUNT);
+	unsigned int len = CDBManager::instance().EscapeString(szMsg, pack->szMsg, strlen(pack->szMsg));
 	szMsg[len] = '\0';
 
 	snprintf(szQuery, sizeof(szQuery),

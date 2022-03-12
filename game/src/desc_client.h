@@ -3,6 +3,8 @@
 
 #include "desc.h"
 
+#include <event2/event.h>
+
 class CLIENT_DESC : public DESC
 {
 	public:
@@ -14,7 +16,8 @@ class CLIENT_DESC : public DESC
 		virtual void	SetPhase(int phase);
 
 		bool 		Connect(int iPhaseWhenSucceed = 0);
-		void		Setup(LPFDWATCH _fdw, const char * _host, WORD _port);
+        void        OnConnectSuccessful();
+		void		Setup(event_base* base, evdns_base * dns_base, const char * _host, WORD _port);
 
 		void		SetRetryWhenClosed(bool);
 
@@ -29,11 +32,10 @@ class CLIENT_DESC : public DESC
 		// Non-destructive close for reuse
 		void Reset();
 
-	private:
-		void InitializeBuffers();
-
 	protected:
-		int			m_iPhaseWhenSucceed;
+        evdns_base * m_dnsBase;
+
+        int			m_iPhaseWhenSucceed;
 		bool		m_bRetryWhenClosed;
 		time_t		m_LastTryToConnectTime;
 		time_t		m_tLastChannelStatusUpdateTime;
@@ -48,6 +50,5 @@ extern LPCLIENT_DESC db_clientdesc;
 extern LPCLIENT_DESC g_pkAuthMasterDesc;
 extern LPCLIENT_DESC g_NetmarbleDBDesc;
 extern LPCLIENT_DESC g_TeenDesc;
-extern LPCLIENT_DESC g_PasspodDesc;
 
 #endif

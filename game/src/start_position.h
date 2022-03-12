@@ -5,7 +5,7 @@
 
 extern char g_nation_name[4][32];
 extern DWORD g_start_position[4][2];
-extern long g_start_map[4];
+extern int g_start_map[4];
 extern DWORD g_create_position[4][2];
 extern DWORD g_create_position_canada[4][2];
 extern DWORD arena_return_position[4][2];

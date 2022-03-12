@@ -12,7 +12,7 @@ typedef struct _CCI
 	char	szName[CHARACTER_NAME_MAX_LEN + 1];
 	DWORD	dwPID;
 	BYTE	bEmpire;
-	long	lMapIndex;
+	int	lMapIndex;
 	BYTE	bChannel;
 
 	LPDESC	pkDesc;

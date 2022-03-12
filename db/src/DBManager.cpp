@@ -157,7 +157,7 @@ void CDBManager::AsyncQuery(const char * c_pszQuery, int iSlot)
 	++g_query_count[1];
 }
 
-unsigned long CDBManager::EscapeString(void *to, const void *from, unsigned long length, int iSlot)
+unsigned int CDBManager::EscapeString(void *to, const void *from, unsigned int length, int iSlot)
 {
 	assert(iSlot < SQL_MAX_NUM);
 	return mysql_real_escape_string(m_directSQL[iSlot]->GetSQLHandle(), (char *) to, (const char *) from, length);

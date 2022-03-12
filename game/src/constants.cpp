@@ -1138,7 +1138,7 @@ const int aiPolymorphPowerByLevel[SKILL_MAX_LEVEL + 1] =
 TGuildWarInfo KOR_aGuildWarInfo[GUILD_WAR_TYPE_MAX_NUM] =
 /*
    {
-   long lMapIndex;
+   int lMapIndex;
    int iWarPrice;
    int iWinnerPotionRewardPctToWinner;
    int iLoserPotionRewardPctToWinner;
@@ -1186,7 +1186,7 @@ const int aiAccessorySocketPutPct[ITEM_ACCESSORY_SOCKET_MAX_NUM + 1] =
 typedef struct SValueName
 {
     const char *	c_pszName;
-    long		lValue;
+    int		lValue;
 } TValueName;
 
 TValueName c_aApplyTypeNames[] =
@@ -1285,7 +1285,7 @@ TValueName c_aApplyTypeNames[] =
 };
 // from import_item_proto.c
 
-long FN_get_apply_type(const char *apply_type_string)
+int FN_get_apply_type(const char *apply_type_string)
 {
 	TValueName	*value_name;
 	for (value_name = c_aApplyTypeNames; value_name->c_pszName; ++value_name)

@@ -225,7 +225,7 @@ namespace quest
 		LPDUNGEON pDungeon = q.GetCurrentDungeon();
 
 		if (pDungeon)
-			pDungeon->SetExitAllAtEliminate((long)lua_tonumber(L, 1));
+			pDungeon->SetExitAllAtEliminate((int)lua_tonumber(L, 1));
 
 		return 0;
 	}
@@ -266,10 +266,10 @@ namespace quest
 
 		if (pDungeon)
 		{
-			pDungeon->SetWarpAtEliminate((long)lua_tonumber(L,1),
-										 (long)lua_tonumber(L,2),
-										 (long)lua_tonumber(L,3),
-										 (long)lua_tonumber(L,4),
+			pDungeon->SetWarpAtEliminate((int)lua_tonumber(L,1),
+										 (int)lua_tonumber(L,2),
+										 (int)lua_tonumber(L,3),
+										 (int)lua_tonumber(L,4),
 										 c_pszRegenFile);
 		}
 		else
@@ -292,7 +292,7 @@ namespace quest
 			return 0;
 		}
 
-		long lMapIndex = (long)lua_tonumber(L,1);
+		int lMapIndex = (int)lua_tonumber(L,1);
 
 		LPDUNGEON pDungeon = CDungeonManager::instance().Create(lMapIndex);
 
@@ -317,7 +317,7 @@ namespace quest
 			return 0;
 		}
 
-		long lMapIndex = (long)lua_tonumber(L,1);
+		int lMapIndex = (int)lua_tonumber(L,1);
 
 		LPDUNGEON pDungeon = CDungeonManager::instance().Create(lMapIndex);
 
@@ -342,7 +342,7 @@ namespace quest
 			return 0;
 		}
 
-		long lMapIndex = (long)lua_tonumber(L,1);
+		int lMapIndex = (int)lua_tonumber(L,1);
 
 		LPDUNGEON pDungeon = CDungeonManager::instance().Create(lMapIndex);
 
@@ -814,8 +814,8 @@ namespace quest
 		if (pDungeon)
 		{
 			DWORD dwVnum = (DWORD) lua_tonumber(L, 1);
-			long x = (long) lua_tonumber(L, 2);
-			long y = (long) lua_tonumber(L, 3);
+			int x = (int) lua_tonumber(L, 2);
+			int y = (int) lua_tonumber(L, 3);
 			float radius = lua_isnumber(L, 4) ? (float) lua_tonumber(L, 4) : 0;
 			DWORD count = (lua_isnumber(L, 5)) ? (DWORD) lua_tonumber(L, 5) : 1;
 
@@ -837,8 +837,8 @@ namespace quest
 					float angle = number(0, 999) * M_PI * 2 / 1000;
 					float r = number(0, 999) * radius / 1000;
 
-					long nx = x + (long)(r * cos(angle));
-					long ny = y + (long)(r * sin(angle));
+					int nx = x + (int)(r * cos(angle));
+					int ny = y + (int)(r * sin(angle));
 
 					LPCHARACTER ch = pDungeon->SpawnMob(dwVnum, nx, ny);
 					if (ch && !vid)
@@ -867,8 +867,8 @@ namespace quest
 		if (pDungeon)
 		{
 			DWORD dwVnum = (DWORD) lua_tonumber(L, 1);
-			long x = (long) lua_tonumber(L, 2);
-			long y = (long) lua_tonumber(L, 3);
+			int x = (int) lua_tonumber(L, 2);
+			int y = (int) lua_tonumber(L, 3);
 			BYTE dir = (int) lua_tonumber(L, 4);
 			
 			LPCHARACTER ch = pDungeon->SpawnMob(dwVnum, x, y, dir);
@@ -895,8 +895,8 @@ namespace quest
 		if (pDungeon)
 		{
 			DWORD dwVnum = (DWORD) lua_tonumber(L, 1);
-			long x = (long) lua_tonumber(L, 2);
-			long y = (long) lua_tonumber(L, 3);
+			int x = (int) lua_tonumber(L, 2);
+			int y = (int) lua_tonumber(L, 3);
 			BYTE dir = (int) lua_tonumber(L, 4);
 			
 			LPCHARACTER ch = pDungeon->SpawnMob_ac_dir(dwVnum, x, y, dir);
@@ -912,10 +912,10 @@ namespace quest
 		if (!lua_isnumber(L, 1) || !lua_isnumber(L, 2) || !lua_isnumber(L, 3) || !lua_isnumber(L, 4))
 			return 0;
 
-		long lFromX = (long)lua_tonumber(L, 1);
-		long lFromY = (long)lua_tonumber(L, 2);
-		long lToX   = (long)lua_tonumber(L, 3);
-		long lToY   = (long)lua_tonumber(L, 4);
+		int lFromX = (int)lua_tonumber(L, 1);
+		int lFromY = (int)lua_tonumber(L, 2);
+		int lToX   = (int)lua_tonumber(L, 3);
+		int lToY   = (int)lua_tonumber(L, 4);
 
 		CQuestManager& q = CQuestManager::instance();
 		LPDUNGEON pDungeon = q.GetCurrentDungeon();
@@ -937,8 +937,8 @@ namespace quest
 		if (pDungeon)
 		{
 			DWORD dwVnum = (DWORD) lua_tonumber(L, 1);
-			long x = (long)lua_tonumber(L, 2);
-			long y = (long)lua_tonumber(L, 3);
+			int x = (int)lua_tonumber(L, 2);
+			int y = (int)lua_tonumber(L, 3);
 			pDungeon->SpawnNameMob(dwVnum, x, y, lua_tostring(L, 4));
 		}
 		return 0;
@@ -963,8 +963,8 @@ namespace quest
 		if (pDungeon)
 		{
 			DWORD group_vnum = (DWORD)lua_tonumber(L, 1);
-			long local_x = (long) lua_tonumber(L, 2) * 100;
-			long local_y = (long) lua_tonumber(L, 3) * 100;
+			int local_x = (int) lua_tonumber(L, 2) * 100;
+			int local_y = (int) lua_tonumber(L, 3) * 100;
 			float radius = (float) lua_tonumber(L, 4) * 100;
 			bool bAggressive = lua_toboolean(L, 5);
 			DWORD count = (DWORD) lua_tonumber(L, 6);
@@ -983,7 +983,7 @@ namespace quest
 		if (lua_gettop(L) < 1 || !lua_isnumber(L, 1))
 			return 0;
 
-		long lMapIndex = (long)lua_tonumber(L, 1);
+		int lMapIndex = (int)lua_tonumber(L, 1);
 		LPDUNGEON pDungeon = CDungeonManager::instance().Create(lMapIndex);
 
 		if (!pDungeon)
@@ -1284,7 +1284,7 @@ namespace quest
 		else
 		{
 			sys_err("not in a dungeon");
-			lua_pushnumber(L, LONG_MAX);
+			lua_pushnumber(L, INT_MAX);
 		}
 
 		return 1;

@@ -200,7 +200,7 @@ class CSkillProto
 		DWORD	preSkillVnum;		// 배우는데 필요한 이전에 배워야할 스킬
 		BYTE	preSkillLevel;		// 이전에 배워야할 스킬의 레벨
 
-		long	lMaxHit;
+		int	lMaxHit;
 
 		BYTE	bSkillAttrType;
 

@@ -160,7 +160,7 @@ size_t CreatePlayerSaveQuery(char * pszQuery, size_t querySize, TPlayerTable * p
 		pkTab->horse_skill_point);
 
 	// Binary 로 바꾸기 위한 임시 공간
-	static char text[8192 + 1];
+	char text[8192 + 1];
 
 	CDBManager::instance().EscapeString(text, pkTab->skills, sizeof(pkTab->skills));
 	queryLen += snprintf(pszQuery + queryLen, querySize - queryLen, "skill_level = '%s', ", text);
@@ -794,14 +794,14 @@ void CClientManager::__QUERY_PLAYER_CREATE(CPeer *peer, DWORD dwHandle, TPlayerC
 {
 	char	queryStr[QUERY_MAX_LEN];
 	int		queryLen;
-	int		player_id;
+	DWORD   player_id;
 
 	// 한 계정에 X초 내로 캐릭터 생성을 할 수 없다.
-	time_by_id_map_t::iterator it = s_createTimeByAccountID.find(packet->account_id);
+	auto it = s_createTimeByAccountID.find(packet->account_id);
 
 	if (it != s_createTimeByAccountID.end())
 	{
-		time_t curtime = time(0);
+		time_t curtime = time(nullptr);
 
 		if (curtime - it->second < 30)
 		{
@@ -847,7 +847,7 @@ void CClientManager::__QUERY_PLAYER_CREATE(CPeer *peer, DWORD dwHandle, TPlayerC
 	snprintf(queryStr, sizeof(queryStr), 
 			"SELECT COUNT(*) as count FROM player%s WHERE name='%s'", GetTablePostfix(), packet->player_table.name);
 
-	std::unique_ptr<SQLMsg> pMsg1(CDBManager::instance().DirectQuery(queryStr));
+    std::unique_ptr<SQLMsg> pMsg1(CDBManager::instance().DirectQuery(queryStr));
 
 	if (pMsg1->Get()->uiNumRows)
 	{
@@ -895,7 +895,7 @@ void CClientManager::__QUERY_PLAYER_CREATE(CPeer *peer, DWORD dwHandle, TPlayerC
 			packet->player_table.ht, 
 			packet->player_table.job);
 
-	static char text[4096 + 1];
+	char text[8192 + 1];
 
 	CDBManager::instance().EscapeString(text, packet->player_table.skills, sizeof(packet->player_table.skills));
 	queryLen += snprintf(queryStr + queryLen, sizeof(queryStr) - queryLen, "'%s', ", text);

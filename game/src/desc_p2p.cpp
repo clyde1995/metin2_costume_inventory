@@ -9,43 +9,41 @@ DESC_P2P::~DESC_P2P()
 
 void DESC_P2P::Destroy()
 {
-	if (m_sock == INVALID_SOCKET) {
+	if (m_bufevent == nullptr)
 		return;
-	}
 
 	P2P_MANAGER::instance().UnregisterAcceptor(this);
 
-	fdwatch_del_fd(m_lpFdw, m_sock);
+	sys_log(0, "SYSTEM: closing p2p socket.");
 
-	sys_log(0, "SYSTEM: closing p2p socket. DESC #%d", m_sock);
-
-	socket_close(m_sock);
-	m_sock = INVALID_SOCKET;
+	bufferevent_free(m_bufevent);
+    m_bufevent = nullptr;
 
 	// Chain up to base class Destroy()
 	DESC::Destroy();
 }
 
-bool DESC_P2P::Setup(LPFDWATCH fdw, socket_t fd, const char * host, WORD wPort)
+bool DESC_P2P::Setup(event_base * evbase, evutil_socket_t fd, const sockaddr * c_rSockAddr)
 {
-	m_lpFdw = fdw;
-	m_stHost = host;
-	m_wPort = wPort;
-	m_sock = fd;
+    m_bufevent = bufferevent_socket_new(evbase, fd, BEV_OPT_CLOSE_ON_FREE);
+    if (m_bufevent == nullptr) {
+        sys_err("DESC::Setup : Could not set up bufferevent!");
+        return false;
+    }
 
-	if (!(m_lpOutputBuffer = buffer_new(1024 * 1024)))
-		return false;
+    // Set the event handlers for this peer
+    bufferevent_setcb(m_bufevent, DescReadHandler, DescWriteHandler, DescEventHandler, (LPDESC) this);
 
-	if (!(m_lpInputBuffer = buffer_new(1024 * 1024)))
-		return false;
+    // Enable the events
+    bufferevent_enable(m_bufevent, EV_READ|EV_WRITE);
 
-	fdwatch_add_fd(m_lpFdw, m_sock, this, FDW_READ, false);
-
-	m_iMinInputBufferLen = 1024 * 1024;
+    m_stHost = GetSocketHost(c_rSockAddr);
+    m_wPort = GetSocketPort(c_rSockAddr);
 
 	SetPhase(PHASE_P2P);
 
-	sys_log(0, "SYSTEM: new p2p connection from [%s] fd: %d", host, m_sock);
+	sys_log(0, "SYSTEM: new p2p connection from [%s]", m_stHost.c_str());
+
 	return true;
 }
 
@@ -57,13 +55,6 @@ void DESC_P2P::SetPhase(int iPhase)
 	{
 		case PHASE_P2P:
 			sys_log(1, "PHASE_P2P");
-
-			if (m_lpInputBuffer)
-				buffer_reset(m_lpInputBuffer);
-
-			if (m_lpOutputBuffer)
-				buffer_reset(m_lpOutputBuffer);
-
 			m_pInputProcessor = &s_inputP2P;
 			break;
 

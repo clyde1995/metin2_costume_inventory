@@ -30,8 +30,8 @@ class CLoginData
 		void		SetIP(const char * c_pszIP);
 		const char *	GetIP();
 
-		void		SetRemainSecs(long l);
-		long		GetRemainSecs();
+		void		SetRemainSecs(int l);
+		int		GetRemainSecs();
 
 		void		SetBilling(bool bOn);
 		bool		IsBilling();
@@ -51,7 +51,7 @@ class CLoginData
 		DWORD           m_dwBillID;
 		DWORD           m_dwConnectedPeerHandle;
 		DWORD           m_dwLogonTime;
-		long		m_lRemainSecs;
+		int		m_lRemainSecs;
 		char		m_szIP[MAX_HOST_LENGTH+1];
 		bool		m_bBilling;
 		bool		m_bDeleted;

@@ -42,8 +42,8 @@ namespace quest
 	{
 		BYTE	bHeader;
 		DWORD	dwTargetPID;
-		long	x;
-		long	y;
+		int     x;
+        int     y;
 
 		monarch_transfer2_event_info() 
 		: bHeader( 0 )
@@ -331,8 +331,8 @@ namespace quest
 		LPCHARACTER mob = NULL;
 
 		{
-			long x = ch->GetX();
-			long y = ch->GetY();
+			int x = ch->GetX();
+			int y = ch->GetY();
 #if 0
 			if (11505 == mob_vnum)	// È²±ÝµÎ²¨ºñ
 			{

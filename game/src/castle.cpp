@@ -220,7 +220,7 @@ static GUARD_REGION s_tower_region[4] = {
 };
 
 
-static long FN_castle_map_index(int empire);
+static int FN_castle_map_index(int empire);
 
 EVENTINFO(castle_event_info)
 {
@@ -324,7 +324,7 @@ EVENTFUNC(castle_stone_event)
 		return 0;
 	}
 
-	long	map_index	= FN_castle_map_index(GET_SIEGE_EMPIRE());
+	int	map_index	= FN_castle_map_index(GET_SIEGE_EMPIRE());
 
 	SECTREE_MAP	*sectree_map = SECTREE_MANAGER::instance().GetMap(map_index);
 
@@ -363,7 +363,7 @@ EVENTFUNC(castle_stone_event)
 
 LPCHARACTER castle_spawn_frog_force(int empire, int empty_index);
 
-static long FN_castle_map_index(int empire)
+static int FN_castle_map_index(int empire)
 {
 	switch (empire)
 	{
@@ -647,7 +647,7 @@ void castle_end_siege()
 LPCHARACTER castle_spawn_frog(int empire)
 {
 	int		dir = 1;
-	long	map_index	= FN_castle_map_index(empire);
+	int	map_index	= FN_castle_map_index(empire);
 
 	/* 황금두꺼비 소환할 곳이 있나? */
 	POSITION	*empty_pos = FN_empty_frog_pos(empire);
@@ -677,7 +677,7 @@ LPCHARACTER castle_spawn_frog(int empire)
 LPCHARACTER castle_spawn_frog_force(int empire, int empty_index)
 {
 	int		dir = 1;
-	long	map_index	= FN_castle_map_index(empire);
+	int	map_index	= FN_castle_map_index(empire);
 
 	POSITION	*empty_pos = &GET_FROG_POS(empire, empty_index);
 
@@ -706,7 +706,7 @@ LPCHARACTER castle_spawn_guard(int empire, DWORD group_vnum, int region_index)
 {
 	LPCHARACTER	mob;
 	int	sx, sy, ex, ey;
-	long	map_index	= FN_castle_map_index(empire);
+	int	map_index	= FN_castle_map_index(empire);
 
 	SECTREE_MAP	*sectree_map = SECTREE_MANAGER::instance().GetMap(map_index);
 	if (NULL == sectree_map)

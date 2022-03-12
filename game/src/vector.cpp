@@ -46,7 +46,7 @@ float GetDegreeFromPosition(float x, float y)
 	return (ret);
 }   
 
-float GetDegreeFromPositionXY(long sx, long sy, long ex, long ey)
+float GetDegreeFromPositionXY(int sx, int sy, int ex, int ey)
 {
 	return GetDegreeFromPosition(ex - sx, ey - sy);
 }

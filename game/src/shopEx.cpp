@@ -106,8 +106,8 @@ bool CShopEx::AddGuest(LPCHARACTER ch,DWORD owner_vid, bool bOtherEmpire)
 
 	pack.size = sizeof(pack) + sizeof(pack2) + size;
 
-	ch->GetDesc()->BufferedPacket(&pack, sizeof(TPacketGCShop));
-	ch->GetDesc()->BufferedPacket(&pack2, sizeof(TPacketGCShopStartEx));
+    ch->GetDesc()->RawPacket(&pack, sizeof(TPacketGCShop));
+    ch->GetDesc()->RawPacket(&pack2, sizeof(TPacketGCShopStartEx));
 	ch->GetDesc()->Packet(temp, size);
 
 	return true;

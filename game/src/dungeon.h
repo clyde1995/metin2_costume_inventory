@@ -52,15 +52,15 @@ class CDungeon
 	void	UsePotion(LPCHARACTER ch);
 	void	UseRevive(LPCHARACTER ch);
 
-	long	GetMapIndex() { return m_lMapIndex; }
+	int	GetMapIndex() { return m_lMapIndex; }
 
 	void	Spawn(DWORD vnum, const char* pos);
 	LPCHARACTER	SpawnMob(DWORD vnum, int x, int y, int dir = 0);
 	LPCHARACTER	SpawnMob_ac_dir(DWORD vnum, int x, int y, int dir = 0);
-	LPCHARACTER	SpawnGroup(DWORD vnum, long x, long y, float radius, bool bAggressive=false, int count=1);
+	LPCHARACTER	SpawnGroup(DWORD vnum, int x, int y, float radius, bool bAggressive=false, int count=1);
 
 	void	SpawnNameMob(DWORD vnum, int x, int y, const char* name);
-	void	SpawnGotoMob(long lFromX, long lFromY, long lToX, long lToY);
+	void	SpawnGotoMob(int lFromX, int lFromY, int lToX, int lToY);
 
 	void	SpawnRegen(const char* filename, bool bOnce = true);
 	void	AddRegen(LPREGEN regen);
@@ -85,23 +85,23 @@ class CDungeon
 	void	UniqueSetHP(const std::string& key, int iHP);
 	void	UniqueSetDefGrade(const std::string& key, int iGrade);
 
-	void	SendDestPositionToParty(LPPARTY pParty, long x, long y);
+	void	SendDestPositionToParty(LPPARTY pParty, int x, int y);
 
 	void	CheckEliminated();
 
-	void	JumpAll(long lFromMapIndex, int x, int y);
-	void	WarpAll(long lFromMapIndex, int x, int y);
-	void	JumpParty(LPPARTY pParty, long lFromMapIndex, int x, int y);
+	void	JumpAll(int lFromMapIndex, int x, int y);
+	void	WarpAll(int lFromMapIndex, int x, int y);
+	void	JumpParty(LPPARTY pParty, int lFromMapIndex, int x, int y);
 
 	void	ExitAll();
 	void	ExitAllToStartPosition();
 	void	JumpToEliminateLocation();
-	void	SetExitAllAtEliminate(long time);
-	void	SetWarpAtEliminate(long time, long lMapIndex, int x, int y, const char* regen_file);
+	void	SetExitAllAtEliminate(int time);
+	void	SetWarpAtEliminate(int time, int lMapIndex, int x, int y, const char* regen_file);
 
 	int	GetFlag(std::string name);
 	void	SetFlag(std::string name, int value);
-	void	SetWarpLocation (long map_index, int x, int y);
+	void	SetWarpLocation (int map_index, int x, int y);
 
 	// item group은 item_vnum과 item_count로 구성.
 	typedef std::vector <std::pair <DWORD, int> > ItemGroup;
@@ -114,7 +114,7 @@ class CDungeon
 	bool IsAllPCNearTo( int x, int y, int dist );
 
 	protected:
-	CDungeon(IdType id, long lOriginalMapIndex, long lMapIndex);
+	CDungeon(IdType id, int lOriginalMapIndex, int lMapIndex);
 
 	void	Initialize();
 	void	CheckDestroy();
@@ -144,9 +144,9 @@ class CDungeon
 
 	// 적 전멸시 워프하는 위치
 	int		m_iWarpDelay;
-	long		m_lWarpMapIndex;
-	long		m_lWarpX;
-	long		m_lWarpY;
+	int		m_lWarpMapIndex;
+	int		m_lWarpX;
+	int		m_lWarpY;
 	std::string	m_stRegenFile;
 
 	std::vector<LPREGEN> m_regen;
@@ -175,16 +175,16 @@ class CDungeon
 class CDungeonManager : public singleton<CDungeonManager>
 {
 	typedef std::map<CDungeon::IdType, LPDUNGEON> TDungeonMap;
-	typedef std::map<long, LPDUNGEON> TMapDungeon;
+	typedef std::map<int, LPDUNGEON> TMapDungeon;
 
 	public:
 	CDungeonManager();
 	virtual ~CDungeonManager();
 
-	LPDUNGEON	Create(long lOriginalMapIndex);
+	LPDUNGEON	Create(int lOriginalMapIndex);
 	void		Destroy(CDungeon::IdType dungeon_id);
 	LPDUNGEON	Find(CDungeon::IdType dungeon_id);
-	LPDUNGEON	FindByMapIndex(long lMapIndex);
+	LPDUNGEON	FindByMapIndex(int lMapIndex);
 
 	private:
 	TDungeonMap	m_map_pkDungeon;

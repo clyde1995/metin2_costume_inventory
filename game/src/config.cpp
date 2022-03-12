@@ -12,7 +12,6 @@
 #include "item_manager.h"
 #include "p2p.h"
 #include "char.h"
-#include "ip_ban.h"
 #include "war_map.h"
 #include "locale_service.h"
 #include "config.h"
@@ -32,7 +31,6 @@ int		save_event_second_cycle = passes_per_sec * 120;	// 3Ка
 int		ping_event_second_cycle = passes_per_sec * 60;
 bool	g_bNoMoreClient = false;
 bool	g_bNoRegen = false;
-bool	g_bNoPasspod = false;
 
 // TRAFFIC_PROFILER
 bool		g_bTrafficProfileOn = false;
@@ -171,7 +169,7 @@ void map_allow_add(int index)
 	s_set_map_allows.insert(index);
 }
 
-void map_allow_copy(long * pl, int size)
+void map_allow_copy(LONG * pl, int size)
 {
 	int iCount = 0;
 	std::set<int>::iterator it = s_set_map_allows.begin();
@@ -419,7 +417,7 @@ void config_init(const string& st_localeServiceName)
 			const char * line = two_arguments(value_string, db_host[0], sizeof(db_host[0]), db_user[0], sizeof(db_user[0]));
 			line = two_arguments(line, db_pwd[0], sizeof(db_pwd[0]), db_db[0], sizeof(db_db[0]));
 
-			if (NULL != line[0])
+			if ('\0' != line[0])
 			{
 				char buf[256];
 				one_argument(line, buf, sizeof(buf));
@@ -443,7 +441,7 @@ void config_init(const string& st_localeServiceName)
 			const char * line = two_arguments(value_string, db_host[1], sizeof(db_host[1]), db_user[1], sizeof(db_user[1]));
 			line = two_arguments(line, db_pwd[1], sizeof(db_pwd[1]), db_db[1], sizeof(db_db[1]));
 
-			if (NULL != line[0])
+			if ('\0' != line[0])
 			{
 				char buf[256];
 				one_argument(line, buf, sizeof(buf));
@@ -467,7 +465,7 @@ void config_init(const string& st_localeServiceName)
 			const char * line = two_arguments(value_string, log_host, sizeof(log_host), log_user, sizeof(log_user));
 			line = two_arguments(line, log_pwd, sizeof(log_pwd), log_db, sizeof(log_db));
 
-			if (NULL != line[0])
+			if ('\0' != line[0])
 			{
 				char buf[256];
 				one_argument(line, buf, sizeof(buf));
@@ -891,8 +889,6 @@ void config_init(const string& st_localeServiceName)
 			}
 
 			g_bAuthServer = true;
-
-			LoadBanIP("BANIP");
 
 			if (!strcasecmp(szIP, "master"))
 				fprintf(stdout, "AUTH_SERVER: I am the master\n");

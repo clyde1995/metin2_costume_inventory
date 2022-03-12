@@ -113,7 +113,7 @@ bool is_blocked_country_ip(const char *user_ip)
 #ifndef __WIN32__
 	if (0 == inet_aton(user_ip, &st_addr))
 #else
-	unsigned long in_address;
+	unsigned int in_address;
 	in_address = inet_addr(user_ip);
 	st_addr.s_addr = in_address;
 	if (INADDR_NONE == in_address)

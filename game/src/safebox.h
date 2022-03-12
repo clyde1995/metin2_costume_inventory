@@ -33,7 +33,7 @@ class CSafebox
 		LPITEM		m_pkItems[SAFEBOX_MAX_NUM];
 		CGrid *		m_pkGrid;
 		int		m_iSize;
-		long		m_lGold;
+		int		m_lGold;
 
 		BYTE		m_bWindowMode;
 };

@@ -61,7 +61,7 @@ class FuncFindMobVictim
 	public:
 		FuncFindMobVictim(LPCHARACTER pkChr, int iMaxDistance) :
 			m_pkChr(pkChr),
-			m_iMinDistance(~(1L << 31)),
+			m_iMinDistance(~(1 << 31)),
 			m_iMaxDistance(iMaxDistance),
 			m_lx(pkChr->GetX()),
 			m_ly(pkChr->GetY()),
@@ -151,8 +151,8 @@ class FuncFindMobVictim
 
 		int		m_iMinDistance;
 		int		m_iMaxDistance;
-		long		m_lx;
-		long		m_ly;
+		int		m_lx;
+		int		m_ly;
 
 		LPCHARACTER	m_pkChrVictim;
 		LPCHARACTER	m_pkChrBuilding;

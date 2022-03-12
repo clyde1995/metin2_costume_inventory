@@ -59,7 +59,7 @@ bool CStmt::Prepare(CAsyncSQL * sql, const char * c_pszQuery)
 		m_vec_param.resize(iParamCount);
 		memset(&m_vec_param[0], 0, sizeof(MYSQL_BIND) * iParamCount);
 
-		m_puiParamLen = (long unsigned int *) calloc(iParamCount, sizeof(long unsigned int));
+		m_puiParamLen = (uint64_t *) calloc(iParamCount, sizeof(uint64_t));
 	}
 
 	m_vec_result.resize(48);

@@ -87,7 +87,7 @@ END_OF_TIMER_EVENT:
 	{
 		const int nameCapacity = strlen(name) + 1;
 
-		long ltime_cycle = (long) (rint(PASSES_PER_SEC(when)));
+		int ltime_cycle = (int) (rint(PASSES_PER_SEC(when)));
 
 		quest_server_event_info* info = AllocEventInfo<quest_server_event_info>();
 
@@ -106,7 +106,7 @@ END_OF_TIMER_EVENT:
 	{
 		const int nameCapacity = strlen(name) + 1;
 
-		long ltime_cycle = (int) (rint(PASSES_PER_SEC(when)));
+		int ltime_cycle = (int) (rint(PASSES_PER_SEC(when)));
 
 		quest_event_info* info = AllocEventInfo<quest_event_info>();
 

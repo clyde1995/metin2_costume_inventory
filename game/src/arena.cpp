@@ -76,11 +76,9 @@ bool CArenaManager::AddArena(DWORD mapIdx, WORD startA_X, WORD startA_Y, WORD st
 
 bool CArenaMap::AddArena(DWORD mapIdx, WORD startA_X, WORD startA_Y, WORD startB_X, WORD startB_Y)
 {
-	itertype(m_listArena) iter = m_listArena.begin();
-
-	for (; iter != m_listArena.end(); iter++)
+	for (auto iter: m_listArena)
 	{
-		if ((CArena*)(*iter)->CheckArea(startA_X, startA_Y, startB_X, startB_Y) == false)
+		if (iter->CheckArea(startA_X, startA_Y, startB_X, startB_Y) == false)
 		{
 			sys_log(0, "CArenaMap::AddArena - Same Start Position set. stA(%d, %d) stB(%d, %d)", startA_X, startA_Y, startB_X, startB_Y);
 			return false;
@@ -89,7 +87,7 @@ bool CArenaMap::AddArena(DWORD mapIdx, WORD startA_X, WORD startA_Y, WORD startB
 
 	m_dwMapIndex = mapIdx;
 
-	CArena *pArena = M2_NEW CArena(startA_X, startA_Y, startB_X, startB_Y);
+	CArena * pArena = new CArena(startA_X, startA_Y, startB_X, startB_Y);
 	m_listArena.push_back(pArena);
 
 	return true;
@@ -146,15 +144,13 @@ void CArenaManager::SendArenaMapListTo(LPCHARACTER pChar)
 
 void CArenaMap::SendArenaMapListTo(LPCHARACTER pChar, DWORD mapIdx)
 {
-	if (pChar == NULL) return;
+	if (pChar == nullptr) return;
 
-	itertype(m_listArena) iter = m_listArena.begin();
-
-	for (; iter != m_listArena.end(); iter++)
-	{
+	for (auto& arena: m_listArena) {
 		pChar->ChatPacket(CHAT_TYPE_INFO, "ArenaMapInfo Map: %d stA(%d, %d) stB(%d, %d)", mapIdx, 
-				(CArena*)(*iter)->GetStartPointA().x, (CArena*)(*iter)->GetStartPointA().y,
-				(CArena*)(*iter)->GetStartPointB().x, (CArena*)(*iter)->GetStartPointB().y);
+            arena->GetStartPointA().x, arena->GetStartPointA().y,
+            arena->GetStartPointB().x, arena->GetStartPointB().y
+        );
 	}
 }
 
@@ -649,7 +645,7 @@ bool CArenaManager::CanAttack(LPCHARACTER pCharAttacker, LPCHARACTER pCharVictim
 
 	if (pCharAttacker == pCharVictim) return false;
 
-	long mapIndex = pCharAttacker->GetMapIndex();
+	int mapIndex = pCharAttacker->GetMapIndex();
 	if (mapIndex != pCharVictim->GetMapIndex()) return false;
 
 	itertype(m_mapArenaMap) iter = m_mapArenaMap.find(mapIndex);
@@ -693,7 +689,7 @@ bool CArenaManager::OnDead(LPCHARACTER pCharKiller, LPCHARACTER pCharVictim)
 {
 	if (pCharKiller == NULL || pCharVictim == NULL) return false;
 
-	long mapIndex = pCharKiller->GetMapIndex();
+	int mapIndex = pCharKiller->GetMapIndex();
 	if (mapIndex != pCharVictim->GetMapIndex()) return false;
 
 	itertype(m_mapArenaMap) iter = m_mapArenaMap.find(mapIndex);
@@ -1101,7 +1097,7 @@ bool CArena::RegisterObserverPtr(LPCHARACTER pChar)
 	return true;
 }
 
-bool CArenaManager::IsLimitedItem( long lMapIndex, DWORD dwVnum )
+bool CArenaManager::IsLimitedItem( int lMapIndex, DWORD dwVnum )
 {
 	if ( IsArenaMap( lMapIndex ) == true )
 	{

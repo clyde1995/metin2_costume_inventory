@@ -22,6 +22,60 @@ extern int max_bytes_written;
 extern int current_bytes_written;
 extern int total_bytes_written;
 
+void DescReadHandler(bufferevent *bev, void *ctx) {
+    auto* d = (LPDESC) ctx;
+
+    if (db_clientdesc == d)
+    {
+        int size = d->ProcessInput();
+
+        if (size)
+            sys_log(1, "DB_BYTES_READ: %d", size);
+
+        if (size < 0)
+        {
+            d->SetPhase(PHASE_CLOSE);
+        }
+    }
+    else if (d->ProcessInput() < 0)
+    {
+        d->SetPhase(PHASE_CLOSE);
+    }
+}
+
+void DescWriteHandler(bufferevent *bev, void *ctx) {
+    auto* d = (LPDESC) ctx;
+
+    if (db_clientdesc == d)
+    {
+        evbuffer *output = bufferevent_get_output(bev);
+        size_t buf_size = evbuffer_get_length(output);
+        if (buf_size)
+            sys_log(1, "DB_BYTES_WRITE: size %d", buf_size);
+    }
+    else if (g_TeenDesc==d)
+    {
+        evbuffer *output = bufferevent_get_output(bev);
+        size_t buf_size = evbuffer_get_length(output);
+        if (buf_size)
+            sys_log(0, "TEEN::Send(size %d)", buf_size);
+    }
+}
+
+void DescEventHandler(bufferevent *bev, short events, void *ctx) {
+    auto* d = (LPDESC) ctx;
+
+    if (events & BEV_EVENT_ERROR)
+        sys_err("DESC libevent error, handle: %d", d->GetHandle());
+
+    if (events & BEV_EVENT_EOF)
+        sys_log(0, "DESC disconnected: handle %d", d->GetHandle());
+
+    // Either the socket was closed or an error occured, therefore we can disconnect this peer.
+    if (events & (BEV_EVENT_EOF | BEV_EVENT_ERROR))
+        d->SetPhase(PHASE_CLOSE);
+}
+
 DESC::DESC()
 {
 	Initialize();
@@ -36,16 +90,13 @@ void DESC::Initialize()
 	m_bDestroyed = false;
 
 	m_pInputProcessor = NULL;
-	m_lpFdw = NULL;
-	m_sock = INVALID_SOCKET;
+	m_evbase = nullptr;
+	m_bufevent = nullptr;
 	m_iPhase = PHASE_CLOSE;
 	m_dwHandle = 0;
 
 	m_wPort = 0;
 	m_LastTryToConnectTime = 0;
-
-	m_lpInputBuffer = NULL;
-	m_iMinInputBufferLen = 0;
 
 	m_dwHandshake = 0;
 	m_dwHandshakeSentTime = 0;
@@ -53,20 +104,11 @@ void DESC::Initialize()
 	m_dwClientTime = 0;
 	m_bHandshaking = false;
 
-	m_lpBufferedOutputBuffer = NULL;
-	m_lpOutputBuffer = NULL;
-
 	m_pkPingEvent = NULL;
 	m_lpCharacter = NULL;
 	memset( &m_accountTable, 0, sizeof(m_accountTable) );
 
-	memset( &m_SockAddr, 0, sizeof(m_SockAddr) );
-
 	m_pLogFile = NULL;
-
-#ifndef _IMPROVED_PACKET_ENCRYPTION_
-	m_bEncrypted = false;
-#endif
 
 	m_wP2PPort = 0;
 	m_bP2PChannel = 0;
@@ -83,11 +125,6 @@ void DESC::Initialize()
 	m_pkLoginKey = NULL;
 	m_dwLoginKey = 0;
 	m_dwPanamaKey = 0;
-
-#ifndef _IMPROVED_PACKET_ENCRYPTION_
-	memset( m_adwDecryptionKey, 0, sizeof(m_adwDecryptionKey) );
-	memset( m_adwEncryptionKey, 0, sizeof(m_adwEncryptionKey) );
-#endif
 
 	m_bCRCMagicCubeIdx = 0;
 	m_dwProcCRC = 0;
@@ -129,9 +166,6 @@ void DESC::Destroy()
 		m_lpCharacter = NULL;
 	}
 
-	SAFE_BUFFER_DELETE(m_lpOutputBuffer);
-	SAFE_BUFFER_DELETE(m_lpInputBuffer);
-
 	event_cancel(&m_pkPingEvent);
 	event_cancel(&m_pkDisconnectEvent);
 
@@ -148,18 +182,13 @@ void DESC::Destroy()
 		}
 	}
 
-	if (m_sock != INVALID_SOCKET)
+	if (m_bufevent != nullptr)
 	{
-		sys_log(0, "SYSTEM: closing socket. DESC #%d", m_sock);
-		Log("SYSTEM: closing socket. DESC #%d", m_sock);
-		fdwatch_del_fd(m_lpFdw, m_sock);
+		sys_log(0, "SYSTEM: closing socket.");
+		Log("SYSTEM: closing socket.");
 
-#ifdef _IMPROVED_PACKET_ENCRYPTION_
-		cipher_.CleanUp();
-#endif
-
-		socket_close(m_sock);
-		m_sock = INVALID_SOCKET;
+        bufferevent_free(m_bufevent);
+        m_bufevent = nullptr;
 	}
 
 	m_seq_vector.clear();
@@ -211,29 +240,25 @@ void DESC::SetPong(bool b)
 	m_bPong = b;
 }
 
-bool DESC::Setup(LPFDWATCH _fdw, socket_t _fd, const struct sockaddr_in & c_rSockAddr, DWORD _handle, DWORD _handshake)
+bool DESC::Setup(event_base * evbase, evutil_socket_t fd, const sockaddr * c_rSockAddr, DWORD _handle, DWORD _handshake)
 {
-	m_lpFdw		= _fdw;
-	m_sock		= _fd;
+    m_bufevent = bufferevent_socket_new(evbase, fd, BEV_OPT_CLOSE_ON_FREE);
+    if (m_bufevent == nullptr) {
+        sys_err("DESC::Setup : Could not set up bufferevent!");
+        return false;
+    }
 
-	m_stHost		= inet_ntoa(c_rSockAddr.sin_addr);
-	m_wPort			= c_rSockAddr.sin_port;
+    // Set the event handlers for this peer
+    bufferevent_setcb(m_bufevent, DescReadHandler, DescWriteHandler, DescEventHandler, this);
+
+    // Enable the events
+    bufferevent_enable(m_bufevent, EV_READ|EV_WRITE);
+
+	m_stHost		= GetSocketHost(c_rSockAddr);
+	m_wPort			= GetSocketPort(c_rSockAddr);
 	m_dwHandle		= _handle;
 
-	//if (LC_IsEurope() == true || LC_IsNewCIBN())
-	//	m_lpOutputBuffer = buffer_new(DEFAULT_PACKET_BUFFER_SIZE * 2);
-	//else
-	//NOTE: 이걸 나라별로 다르게 잡아야할 이유가 있나?
-	m_lpOutputBuffer = buffer_new(DEFAULT_PACKET_BUFFER_SIZE * 2);
-
-	m_iMinInputBufferLen = MAX_INPUT_LEN >> 1;
-	m_lpInputBuffer = buffer_new(MAX_INPUT_LEN);
-
-	m_SockAddr = c_rSockAddr;
-
-	fdwatch_add_fd(m_lpFdw, m_sock, this, FDW_READ, false);
-
-	// Ping Event 
+	// Ping Event
 	desc_event_info* info = AllocEventInfo<desc_event_info>();
 
 	info->desc = this;
@@ -241,178 +266,71 @@ bool DESC::Setup(LPFDWATCH _fdw, socket_t _fd, const struct sockaddr_in & c_rSoc
 
 	m_pkPingEvent = event_create(ping_event, info, ping_event_second_cycle);
 
-#ifndef _IMPROVED_PACKET_ENCRYPTION_
-	if (LC_IsEurope())	
-	{
-		memcpy(m_adwEncryptionKey, "1234abcd5678efgh", sizeof(DWORD) * 4);
-		memcpy(m_adwDecryptionKey, "1234abcd5678efgh", sizeof(DWORD) * 4);
-	}
-	else
-	{
-		memcpy(m_adwEncryptionKey, "testtesttesttest", sizeof(DWORD) * 4);
-		memcpy(m_adwDecryptionKey, "testtesttesttest", sizeof(DWORD) * 4);
-	}
-#endif // _IMPROVED_PACKET_ENCRYPTION_
-
 	// Set Phase to handshake
 	SetPhase(PHASE_HANDSHAKE);
 	StartHandshake(_handshake);
 
-	sys_log(0, "SYSTEM: new connection from [%s] fd: %d handshake %u output input_len %d, ptr %p",
-			m_stHost.c_str(), m_sock, m_dwHandshake, buffer_size(m_lpInputBuffer), this);
+	sys_log(0, "SYSTEM: new connection from [%s] handshake %u, ptr %p",
+			m_stHost.c_str(), m_dwHandshake, this);
 
-	Log("SYSTEM: new connection from [%s] fd: %d handshake %u ptr %p", m_stHost.c_str(), m_sock, m_dwHandshake, this);
+	Log("SYSTEM: new connection from [%s] handshake %u ptr %p", m_stHost.c_str(), m_dwHandshake, this);
 	return true;
 }
 
 int DESC::ProcessInput()
 {
-	ssize_t bytes_read;
+    evbuffer *input = bufferevent_get_input(m_bufevent);
+    if (input == nullptr) {
+        sys_err("DESC::ProcessInput : nil input buffer");
+        return -1;
+    }
 
-	if (!m_lpInputBuffer)
-	{
-		sys_err("DESC::ProcessInput : nil input buffer");
-		return -1;
-	}
-
-	buffer_adjust_size(m_lpInputBuffer, m_iMinInputBufferLen);
-	bytes_read = socket_read(m_sock, (char *) buffer_write_peek(m_lpInputBuffer), buffer_has_space(m_lpInputBuffer));
+    size_t bytes_read = evbuffer_get_length(input);
 
 	if (bytes_read < 0)
 		return -1;
 	else if (bytes_read == 0)
 		return 0;
 
-	buffer_write_proceed(m_lpInputBuffer, bytes_read);
-
 	if (!m_pInputProcessor)
 		sys_err("no input processor");
-#ifdef _IMPROVED_PACKET_ENCRYPTION_
-	else
-	{
-		if (cipher_.activated()) {
-			cipher_.Decrypt(const_cast<void*>(buffer_read_peek(m_lpInputBuffer)), buffer_size(m_lpInputBuffer));
-		}
 
-		int iBytesProceed = 0;
 
-		// false가 리턴 되면 다른 phase로 바뀐 것이므로 다시 프로세스로 돌입한다!
-		while (!m_pInputProcessor->Process(this, buffer_read_peek(m_lpInputBuffer), buffer_size(m_lpInputBuffer), iBytesProceed))
-		{
-			buffer_read_proceed(m_lpInputBuffer, iBytesProceed);
-			iBytesProceed = 0;
-		}
+    // Get the received data
+    void * data = evbuffer_pullup(input, bytes_read);
 
-		buffer_read_proceed(m_lpInputBuffer, iBytesProceed);
-	}
-#else
-	else if (!m_bEncrypted)
-	{
-		int iBytesProceed = 0;
+    int iBytesProceed = 0;
 
-		// false가 리턴 되면 다른 phase로 바뀐 것이므로 다시 프로세스로 돌입한다!
-		while (!m_pInputProcessor->Process(this, buffer_read_peek(m_lpInputBuffer), buffer_size(m_lpInputBuffer), iBytesProceed))
-		{
-			buffer_read_proceed(m_lpInputBuffer, iBytesProceed);
-			iBytesProceed = 0;
-		}
+    // false가 리턴 되면 다른 phase로 바뀐 것이므로 다시 프로세스로 돌입한다!
+    while (!m_pInputProcessor->Process(this, data, bytes_read, iBytesProceed))
+    {
+        // Flush the read bytes from the network buffer
+        evbuffer_drain(input, iBytesProceed);
+        iBytesProceed = 0;
+    }
 
-		buffer_read_proceed(m_lpInputBuffer, iBytesProceed);
-	}
-	else
-	{
-		int iSizeBuffer = buffer_size(m_lpInputBuffer);
+    // Flush the read bytes from the network buffer
+    evbuffer_drain(input, iBytesProceed);
 
-		// 8바이트 단위로만 처리한다. 8바이트 단위에 부족하면 잘못된 암호화 버퍼를 복호화
-		// 할 가능성이 있으므로 짤라서 처리하기로 한다.
-		if (iSizeBuffer & 7) // & 7은 % 8과 같다. 2의 승수에서만 가능
-			iSizeBuffer -= iSizeBuffer & 7;
-
-		if (iSizeBuffer > 0)
-		{
-			TEMP_BUFFER	tempbuf;
-			LPBUFFER lpBufferDecrypt = tempbuf.getptr();
-			buffer_adjust_size(lpBufferDecrypt, iSizeBuffer);
-
-			int iSizeAfter = TEA_Decrypt((DWORD *) buffer_write_peek(lpBufferDecrypt),
-					(DWORD *) buffer_read_peek(m_lpInputBuffer),
-					GetDecryptionKey(),
-					iSizeBuffer);
-
-			buffer_write_proceed(lpBufferDecrypt, iSizeAfter);
-
-			int iBytesProceed = 0;
-
-			// false가 리턴 되면 다른 phase로 바뀐 것이므로 다시 프로세스로 돌입한다!
-			while (!m_pInputProcessor->Process(this, buffer_read_peek(lpBufferDecrypt), buffer_size(lpBufferDecrypt), iBytesProceed))
-			{
-				if (iBytesProceed > iSizeBuffer)
-				{
-					buffer_read_proceed(m_lpInputBuffer, iSizeBuffer);
-					iSizeBuffer = 0;
-					iBytesProceed = 0;
-					break;
-				}
-
-				buffer_read_proceed(m_lpInputBuffer, iBytesProceed);
-				iSizeBuffer -= iBytesProceed;
-
-				buffer_read_proceed(lpBufferDecrypt, iBytesProceed);
-				iBytesProceed = 0;
-			}
-
-			buffer_read_proceed(m_lpInputBuffer, iBytesProceed);
-		}
-	}
-#endif // _IMPROVED_PACKET_ENCRYPTION_
-
-	return (bytes_read);
+	return bytes_read;
 }
 
-int DESC::ProcessOutput()
-{
-	if (buffer_size(m_lpOutputBuffer) <= 0)
-		return 0;
-
-	int buffer_left = fdwatch_get_buffer_size(m_lpFdw, m_sock);
-
-	if (buffer_left <= 0)
-		return 0;
-
-	int bytes_to_write = MIN(buffer_left, buffer_size(m_lpOutputBuffer));
-
-	if (bytes_to_write == 0)
-		return 0;
-
-	int result = socket_write(m_sock, (const char *) buffer_read_peek(m_lpOutputBuffer), bytes_to_write);
-
-	if (result == 0)
-	{
-		//sys_log(0, "%d bytes written to %s first %u", bytes_to_write, GetHostName(), *(BYTE *) buffer_read_peek(m_lpOutputBuffer));
-		//Log("%d bytes written", bytes_to_write);
-		max_bytes_written = MAX(bytes_to_write, max_bytes_written);
-
-		total_bytes_written += bytes_to_write;
-		current_bytes_written += bytes_to_write;
-
-		buffer_read_proceed(m_lpOutputBuffer, bytes_to_write);
-
-		if (buffer_size(m_lpOutputBuffer) != 0)
-			fdwatch_add_fd(m_lpFdw, m_sock, this, FDW_WRITE, true);
-	}
-
-	return (result);
-}
-
-void DESC::BufferedPacket(const void * c_pvData, int iSize)
+bool DESC::RawPacket(const void * c_pvData, int iSize)
 {
 	if (m_iPhase == PHASE_CLOSE)
-		return;
+		return false;
 
-	if (!m_lpBufferedOutputBuffer)
-		m_lpBufferedOutputBuffer = buffer_new(MAX(1024, iSize));
+    if (!m_bufevent) {
+        sys_err("Bufferevent not ready!");
+        return false;
+    }
 
-	buffer_write(m_lpBufferedOutputBuffer, c_pvData, iSize);
+    if (bufferevent_write(m_bufevent, c_pvData, iSize) != 0) {
+        sys_err("Buffer write error!");
+        return false;
+    }
+
+    return true;
 }
 
 void DESC::Packet(const void * c_pvData, int iSize)
@@ -431,7 +349,7 @@ void DESC::Packet(const void * c_pvData, int iSize)
 		strncpy(p.szName, m_stRelayName.c_str(), sizeof(p.szName));
 		p.lSize = iSize;
 
-		if (!packet_encode(m_lpOutputBuffer, &p, sizeof(p)))
+		if (!RawPacket(&p, sizeof(p)))
 		{
 			m_iPhase = PHASE_CLOSE;
 			return;
@@ -439,7 +357,7 @@ void DESC::Packet(const void * c_pvData, int iSize)
 
 		m_stRelayName.clear();
 
-		if (!packet_encode(m_lpOutputBuffer, c_pvData, iSize))
+		if (!RawPacket(c_pvData, iSize))
 		{
 			m_iPhase = PHASE_CLOSE;
 			return;
@@ -447,81 +365,17 @@ void DESC::Packet(const void * c_pvData, int iSize)
 	}
 	else
 	{
-		if (m_lpBufferedOutputBuffer)
-		{
-			buffer_write(m_lpBufferedOutputBuffer, c_pvData, iSize);
-
-			c_pvData = buffer_read_peek(m_lpBufferedOutputBuffer);
-			iSize = buffer_size(m_lpBufferedOutputBuffer);
-		}
-
 		// TRAFFIC_PROFILE
 		if (g_bTrafficProfileOn)
 			TrafficProfiler::instance().Report(TrafficProfiler::IODIR_OUTPUT, *(BYTE *) c_pvData, iSize);
 		// END_OF_TRAFFIC_PROFILER
 
-#ifdef _IMPROVED_PACKET_ENCRYPTION_
-		void* buf = buffer_write_peek(m_lpOutputBuffer);
-
-		
-		if (packet_encode(m_lpOutputBuffer, c_pvData, iSize))
-		{
-			if (cipher_.activated()) {
-				cipher_.Encrypt(buf, iSize);
-			}
-		}
-		else
-		{
+		if (!RawPacket(c_pvData, iSize)) {
 			m_iPhase = PHASE_CLOSE;
 		}
-#else
-		if (!m_bEncrypted)
-		{
-			if (!packet_encode(m_lpOutputBuffer, c_pvData, iSize))
-			{
-				m_iPhase = PHASE_CLOSE;
-			}
-		}
-		else
-		{
-			if (buffer_has_space(m_lpOutputBuffer) < iSize + 8)
-			{
-				sys_err("desc buffer mem_size overflow. memsize(%u) write_pos(%u) iSize(%d)", 
-						m_lpOutputBuffer->mem_size, m_lpOutputBuffer->write_point_pos, iSize);
-
-				m_iPhase = PHASE_CLOSE;
-			}
-			else
-			{
-				// 암호화에 필요한 충분한 버퍼 크기를 확보한다.
-				/* buffer_adjust_size(m_lpOutputBuffer, iSize + 8); */
-				DWORD * pdwWritePoint = (DWORD *) buffer_write_peek(m_lpOutputBuffer);
-
-				if (packet_encode(m_lpOutputBuffer, c_pvData, iSize))
-				{
-					int iSize2 = TEA_Encrypt(pdwWritePoint, pdwWritePoint, GetEncryptionKey(), iSize);
-
-					if (iSize2 > iSize)
-						buffer_write_proceed(m_lpOutputBuffer, iSize2 - iSize);
-				}
-			}
-		}
-#endif // _IMPROVED_PACKET_ENCRYPTION_
-
-		SAFE_BUFFER_DELETE(m_lpBufferedOutputBuffer);
-	}
+    }
 
 	//sys_log(0, "%d bytes written (first byte %d)", iSize, *(BYTE *) c_pvData);
-	if (m_iPhase != PHASE_CLOSE)
-		fdwatch_add_fd(m_lpFdw, m_sock, this, FDW_WRITE, true);
-}
-
-void DESC::LargePacket(const void * c_pvData, int iSize)
-{
-	buffer_adjust_size(m_lpOutputBuffer, iSize);
-	sys_log(0, "LargePacket Size %d", iSize, buffer_size(m_lpOutputBuffer));
-
-	Packet(c_pvData, iSize);
 }
 
 void DESC::SetPhase(int _phase)
@@ -550,24 +404,15 @@ void DESC::SetPhase(int _phase)
 			//MessengerManager::instance().Logout(GetAccountTable().login); // 의도적으로 break 안검
 		case PHASE_LOGIN:
 		case PHASE_LOADING:
-#ifndef _IMPROVED_PACKET_ENCRYPTION_
-			m_bEncrypted = true;
-#endif
 			m_pInputProcessor = &m_inputLogin;
 			break;
 
 		case PHASE_GAME:
 		case PHASE_DEAD:
-#ifndef _IMPROVED_PACKET_ENCRYPTION_
-			m_bEncrypted = true;
-#endif
 			m_pInputProcessor = &m_inputMain;
 			break;
 
 		case PHASE_AUTH:
-#ifndef _IMPROVED_PACKET_ENCRYPTION_
-			m_bEncrypted = true;
-#endif
 			m_pInputProcessor = &m_inputAuth;
 			sys_log(0, "AUTH_PHASE %p", this);
 			break;
@@ -618,7 +463,7 @@ void DESC::StartHandshake(DWORD _handshake)
 	m_iHandshakeRetry = 0;
 }
 
-void DESC::SendHandshake(DWORD dwCurTime, long lNewDelta)
+void DESC::SendHandshake(DWORD dwCurTime, LONG lNewDelta)
 {
 	TPacketGCHandshake pack;
 
@@ -633,7 +478,7 @@ void DESC::SendHandshake(DWORD dwCurTime, long lNewDelta)
 	m_bHandshaking = true;
 }
 
-bool DESC::HandshakeProcess(DWORD dwTime, long lDelta, bool bInfiniteRetry)
+bool DESC::HandshakeProcess(DWORD dwTime, LONG lDelta, bool bInfiniteRetry)
 {
 	DWORD dwCurTime = get_dword_time();
 
@@ -643,7 +488,7 @@ bool DESC::HandshakeProcess(DWORD dwTime, long lDelta, bool bInfiniteRetry)
 		return false;
 	}
 
-	int bias = (int) (dwCurTime - (dwTime + lDelta));
+    int bias = (int) (dwCurTime - (dwTime + lDelta));
 
 	if (bias >= 0 && bias <= 50)
 	{
@@ -663,7 +508,7 @@ bool DESC::HandshakeProcess(DWORD dwTime, long lDelta, bool bInfiniteRetry)
 		return true; 
 	}
 
-	long lNewDelta = (long) (dwCurTime - dwTime) / 2;
+	LONG lNewDelta = (LONG) (dwCurTime - dwTime) / 2;
 
 	if (lNewDelta < 0)
 	{
@@ -696,47 +541,6 @@ DWORD DESC::GetClientTime()
 	return m_dwClientTime;
 }
 
-#ifdef _IMPROVED_PACKET_ENCRYPTION_
-void DESC::SendKeyAgreement()
-{
-	TPacketKeyAgreement packet;
-
-	size_t data_length = TPacketKeyAgreement::MAX_DATA_LEN;
-	size_t agreed_length = cipher_.Prepare(packet.data, &data_length);
-	if (agreed_length == 0) {
-		// Initialization failure
-		SetPhase(PHASE_CLOSE);
-		return;
-	}
-	assert(data_length <= TPacketKeyAgreement::MAX_DATA_LEN);
-
-	packet.bHeader = HEADER_GC_KEY_AGREEMENT;
-	packet.wAgreedLength = (WORD)agreed_length;
-	packet.wDataLength = (WORD)data_length;
-
-	Packet(&packet, sizeof(packet));
-}
-
-void DESC::SendKeyAgreementCompleted()
-{
-	TPacketKeyAgreementCompleted packet;
-
-	packet.bHeader = HEADER_GC_KEY_AGREEMENT_COMPLETED;
-
-	Packet(&packet, sizeof(packet));
-}
-
-bool DESC::FinishHandshake(size_t agreed_length, const void* buffer, size_t length)
-{
-	return cipher_.Activate(false, agreed_length, buffer, length);
-}
-
-bool DESC::IsCipherPrepared()
-{
-	return cipher_.IsKeyPrepared();
-}
-#endif // #ifdef _IMPROVED_PACKET_ENCRYPTION_
-
 void DESC::SetRelay(const char * c_pszName)
 {
 	m_stRelayName = c_pszName;
@@ -749,82 +553,13 @@ void DESC::BindCharacter(LPCHARACTER ch)
 
 void DESC::FlushOutput()
 {
-	if (m_sock == INVALID_SOCKET) {
-		return;
-	}
-
-	if (buffer_size(m_lpOutputBuffer) <= 0)
+	if (m_bufevent == nullptr)
 		return;
 
-	struct timeval sleep_tv, now_tv, start_tv;
-	int event_triggered = false;
-
-	gettimeofday(&start_tv, NULL);
-
-	socket_block(m_sock);
-	sys_log(0, "FLUSH START %d", buffer_size(m_lpOutputBuffer));
-
-	while (buffer_size(m_lpOutputBuffer) > 0)
-	{
-		gettimeofday(&now_tv, NULL);
-
-		int iSecondsPassed = now_tv.tv_sec - start_tv.tv_sec;
-
-		if (iSecondsPassed > 10)
-		{
-			if (!event_triggered || iSecondsPassed > 20)
-			{
-				SetPhase(PHASE_CLOSE);
-				break;
-			}
-		}
-
-		sleep_tv.tv_sec = 0;
-		sleep_tv.tv_usec = 10000;
-
-		int num_events = fdwatch(m_lpFdw, &sleep_tv);
-
-		if (num_events < 0)
-		{
-			sys_err("num_events < 0 : %d", num_events);
-			break;
-		}
-
-		int event_idx;
-
-		for (event_idx = 0; event_idx < num_events; ++event_idx)
-		{
-			LPDESC d2 = (LPDESC) fdwatch_get_client_data(m_lpFdw, event_idx);
-
-			if (d2 != this)
-				continue;
-
-			switch (fdwatch_check_event(m_lpFdw, m_sock, event_idx))
-			{
-				case FDW_WRITE:
-					event_triggered = true;
-
-					if (ProcessOutput() < 0)
-					{
-						sys_err("Cannot flush output buffer");
-						SetPhase(PHASE_CLOSE);
-					}
-					break;
-
-				case FDW_EOF:
-					SetPhase(PHASE_CLOSE);
-					break;
-			}
-		}
-
-		if (IsPhase(PHASE_CLOSE))
-			break;
-	}
-
-	if (buffer_size(m_lpOutputBuffer) == 0)
-		sys_log(0, "FLUSH SUCCESS");
-	else
-		sys_log(0, "FLUSH FAIL");
+    if (bufferevent_flush(m_bufevent, EV_WRITE, BEV_FLUSH) < 0)
+        sys_log(0, "FLUSH FAIL");
+    else
+        sys_log(0, "FLUSH SUCCESS");
 
 	usleep(250000);
 }
@@ -948,18 +683,18 @@ void DESC::SendLoginSuccessPacket()
 //	//printf("STATE_CHECK PACKET PROCESSED.\n");
 //}
 
-void DESC::SetMatrixCardRowsAndColumns(unsigned long rows, unsigned long cols)
+void DESC::SetMatrixCardRowsAndColumns(unsigned int rows, unsigned int cols)
 {
 	m_dwMatrixRows = rows;
 	m_dwMatrixCols = cols;
 }
 
-unsigned long DESC::GetMatrixRows()
+unsigned int DESC::GetMatrixRows()
 {
 	return m_dwMatrixRows;
 }
 
-unsigned long DESC::GetMatrixCols()
+unsigned int DESC::GetMatrixCols()
 {
 	return m_dwMatrixCols;
 }
@@ -1012,23 +747,6 @@ const BYTE* GetKey_20050304Myevan()
 
 	return (const BYTE*)s_adwKey;
 }
-
-#ifndef _IMPROVED_PACKET_ENCRYPTION_
-void DESC::SetSecurityKey(const DWORD * c_pdwKey)
-{
-	const BYTE * c_pszKey = (const BYTE *) "JyTxtHljHJlVJHorRM301vf@4fvj10-v";
-
-	if (g_iUseLocale && !LC_IsKorea())
-		c_pszKey = GetKey_20050304Myevan() + 37;
-
-	memcpy(&m_adwDecryptionKey, c_pdwKey, 16);
-	TEA_Encrypt(&m_adwEncryptionKey[0], &m_adwDecryptionKey[0], (const DWORD *) c_pszKey, 16);
-
-	sys_log(0, "SetSecurityKey decrypt %u %u %u %u encrypt %u %u %u %u", 
-			m_adwDecryptionKey[0], m_adwDecryptionKey[1], m_adwDecryptionKey[2], m_adwDecryptionKey[3],
-			m_adwEncryptionKey[0], m_adwEncryptionKey[1], m_adwEncryptionKey[2], m_adwEncryptionKey[3]);
-}
-#endif // _IMPROVED_PACKET_ENCRYPTION_
 
 void DESC::AssembleCRCMagicCube(BYTE bProcPiece, BYTE bFilePiece)
 {

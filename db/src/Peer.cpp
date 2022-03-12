@@ -113,7 +113,7 @@ void CPeer::SetP2PPort(WORD wPort)
 	m_wP2PPort = wPort;
 }
 
-void CPeer::SetMaps(long * pl)
+void CPeer::SetMaps(LONG * pl)
 {
 	memcpy(m_alMaps, pl, sizeof(m_alMaps));
 }

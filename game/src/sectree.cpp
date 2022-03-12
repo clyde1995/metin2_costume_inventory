@@ -199,13 +199,13 @@ void SECTREE::RemoveAttribute(DWORD x, DWORD y, DWORD dwAttr)
 	m_pkAttribute->Remove(x, y, dwAttr);
 }
 
-DWORD SECTREE::GetAttribute(long x, long y)
+DWORD SECTREE::GetAttribute(int x, int y)
 {
 	assert(m_pkAttribute != NULL);
 	return m_pkAttribute->Get((x % SECTREE_SIZE) / CELL_SIZE, (y % SECTREE_SIZE) / CELL_SIZE);
 }
 
-bool SECTREE::IsAttr(long x, long y, DWORD dwFlag)
+bool SECTREE::IsAttr(int x, int y, DWORD dwFlag)
 {
 	if (IS_SET(GetAttribute(x, y), dwFlag))
 		return true;
@@ -213,7 +213,7 @@ bool SECTREE::IsAttr(long x, long y, DWORD dwFlag)
 	return false;
 }
 
-int SECTREE::GetEventAttribute(long x, long y)
+int SECTREE::GetEventAttribute(int x, int y)
 {
 	return GetAttribute(x, y) >> 8;
 }

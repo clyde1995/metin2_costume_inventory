@@ -32,7 +32,7 @@ class CStmt
 
 		std::vector<MYSQL_BIND> m_vec_param;
 		unsigned int            m_uiParamCount;
-		long unsigned int *	m_puiParamLen;
+		uint64_t *				m_puiParamLen;
 
 		std::vector<MYSQL_BIND> m_vec_result;
 		unsigned int            m_uiResultCount;

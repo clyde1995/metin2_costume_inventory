@@ -1286,7 +1286,7 @@ namespace quest
 				// 없으면 만들어준다
 				struct SNPCSellFireworkPosition
 				{
-					long lMapIndex;
+					int lMapIndex;
 					int x;
 					int y;
 				} positions[] = {
@@ -1338,7 +1338,7 @@ namespace quest
 
 			struct SEventNPCPosition
 			{
-				long lMapIndex;
+				int lMapIndex;
 				int x;
 				int y;
 			} positions[] = {

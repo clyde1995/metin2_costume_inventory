@@ -14,7 +14,7 @@
 #include "utils.h"
 #include "questmanager.h"
 
-CDungeon::CDungeon(IdType id, long lOriginalMapIndex, long lMapIndex)
+CDungeon::CDungeon(IdType id, int lOriginalMapIndex, int lMapIndex)
 	: m_id(id),
 	m_lOrigMapIndex(lOriginalMapIndex),
 	m_lMapIndex(lMapIndex),
@@ -86,7 +86,7 @@ int CDungeon::GetFlag(std::string name)
 
 struct FSendDestPosition
 {
-	FSendDestPosition(long x, long y)
+	FSendDestPosition(int x, int y)
 	{
 		p1.bHeader = HEADER_GC_DUNGEON;
 		p1.subheader = DUNGEON_SUBHEADER_GC_DESTINATION_POSITION;
@@ -97,7 +97,7 @@ struct FSendDestPosition
 
 	void operator()(LPCHARACTER ch)
 	{
-		ch->GetDesc()->BufferedPacket(&p1, sizeof(TPacketGCDungeon));
+        ch->GetDesc()->RawPacket(&p1, sizeof(TPacketGCDungeon));
 		ch->GetDesc()->Packet(&p2, sizeof(TPacketGCDungeonDestPosition));
 	}
 
@@ -105,7 +105,7 @@ struct FSendDestPosition
 	TPacketGCDungeonDestPosition p2;
 };
 
-void CDungeon::SendDestPositionToParty(LPPARTY pParty, long x, long y)
+void CDungeon::SendDestPositionToParty(LPPARTY pParty, int x, int y)
 {
 	if (m_map_pkParty.find(pParty) == m_map_pkParty.end())
 	{
@@ -119,7 +119,7 @@ void CDungeon::SendDestPositionToParty(LPPARTY pParty, long x, long y)
 
 struct FWarpToDungeon
 {
-	FWarpToDungeon(long lMapIndex, LPDUNGEON d)
+	FWarpToDungeon(int lMapIndex, LPDUNGEON d)
 		: m_lMapIndex(lMapIndex), m_pkDungeon(d)
 		{
 			LPSECTREE_MAP pkSectreeMap = SECTREE_MANAGER::instance().GetMap(lMapIndex);
@@ -134,9 +134,9 @@ struct FWarpToDungeon
 		//m_pkDungeon->IncPartyMember(ch->GetParty());
 	}
 
-	long m_lMapIndex;
-	long m_x;
-	long m_y;
+	int m_lMapIndex;
+	int m_x;
+	int m_y;
 	LPDUNGEON m_pkDungeon;
 };
 
@@ -265,10 +265,10 @@ void CDungeon::DecPartyMember(LPPARTY pParty, LPCHARACTER ch)
 
 struct FWarpToPosition
 {
-	long lMapIndex;
-	long x;
-	long y;
-	FWarpToPosition(long lMapIndex, long x, long y)
+	int lMapIndex;
+	int x;
+	int y;
+	FWarpToPosition(int lMapIndex, int x, int y)
 		: lMapIndex(lMapIndex), x(x), y(y)
 		{}
 
@@ -295,10 +295,10 @@ struct FWarpToPosition
 
 struct FWarpToPositionForce
 {
-	long lMapIndex;
-	long x;
-	long y;
-	FWarpToPositionForce(long lMapIndex, long x, long y)
+	int lMapIndex;
+	int x;
+	int y;
+	FWarpToPositionForce(int lMapIndex, int x, int y)
 		: lMapIndex(lMapIndex), x(x), y(y)
 		{}
 
@@ -315,7 +315,7 @@ struct FWarpToPositionForce
 	}
 };
 
-void CDungeon::JumpAll(long lFromMapIndex, int x, int y)
+void CDungeon::JumpAll(int lFromMapIndex, int x, int y)
 {
 	x *= 100;
 	y *= 100;
@@ -334,7 +334,7 @@ void CDungeon::JumpAll(long lFromMapIndex, int x, int y)
 	pMap->for_each(f);
 }
 
-void CDungeon::WarpAll(long lFromMapIndex, int x, int y)
+void CDungeon::WarpAll(int lFromMapIndex, int x, int y)
 {
 	x *= 100;
 	y *= 100;
@@ -353,7 +353,7 @@ void CDungeon::WarpAll(long lFromMapIndex, int x, int y)
 	pMap->for_each(f);
 }
 
-void CDungeon::JumpParty(LPPARTY pParty, long lFromMapIndex, int x, int y)
+void CDungeon::JumpParty(LPPARTY pParty, int lFromMapIndex, int x, int y)
 {
 	x *= 100;
 	y *= 100;
@@ -400,7 +400,7 @@ void CDungeonManager::Destroy(CDungeon::IdType dungeon_id)
 	}
 	m_map_pkDungeon.erase(dungeon_id);
 
-	long lMapIndex = pDungeon->m_lMapIndex;
+	int lMapIndex = pDungeon->m_lMapIndex;
 	m_map_pkMapDungeon.erase(lMapIndex);
 
 	DWORD server_timer_arg = lMapIndex;
@@ -418,7 +418,7 @@ LPDUNGEON CDungeonManager::Find(CDungeon::IdType dungeon_id)
 	return NULL;
 }
 
-LPDUNGEON CDungeonManager::FindByMapIndex(long lMapIndex)
+LPDUNGEON CDungeonManager::FindByMapIndex(int lMapIndex)
 {
 	itertype(m_map_pkMapDungeon) it = m_map_pkMapDungeon.find(lMapIndex);
 	if (it != m_map_pkMapDungeon.end()) {
@@ -427,7 +427,7 @@ LPDUNGEON CDungeonManager::FindByMapIndex(long lMapIndex)
 	return NULL;
 }
 
-LPDUNGEON CDungeonManager::Create(long lOriginalMapIndex)
+LPDUNGEON CDungeonManager::Create(int lOriginalMapIndex)
 {
 	DWORD lMapIndex = SECTREE_MANAGER::instance().CreatePrivateMap(lOriginalMapIndex);
 
@@ -779,7 +779,7 @@ void CDungeon::SpawnNameMob(DWORD vnum, int x, int y, const char* name)
 	}
 }
 
-void CDungeon::SpawnGotoMob(long lFromX, long lFromY, long lToX, long lToY)
+void CDungeon::SpawnGotoMob(int lFromX, int lFromY, int lToX, int lToY)
 {
 	const int MOB_GOTO_VNUM = 20039;
 
@@ -799,14 +799,14 @@ void CDungeon::SpawnGotoMob(long lFromX, long lFromY, long lToX, long lToY)
 	if (ch)
 	{
 		char buf[30+1];
-		snprintf(buf, sizeof(buf), ". %ld %ld", lToX, lToY);
+		snprintf(buf, sizeof(buf), ". %d %d", lToX, lToY);
 
 		ch->SetName(buf);
 		ch->SetDungeon(this);
 	}
 }
 
-LPCHARACTER CDungeon::SpawnGroup(DWORD vnum, long x, long y, float radius, bool bAggressive, int count)
+LPCHARACTER CDungeon::SpawnGroup(DWORD vnum, int x, int y, float radius, bool bAggressive, int count)
 {
 	LPSECTREE_MAP pkSectreeMap = SECTREE_MANAGER::instance().GetMap(m_lMapIndex);
 	if (pkSectreeMap == NULL) {
@@ -1241,14 +1241,14 @@ void CDungeon::CheckEliminated()
 		sys_log(0, "CheckEliminated: none");
 }
 
-void CDungeon::SetExitAllAtEliminate(long time)
+void CDungeon::SetExitAllAtEliminate(int time)
 {
 	sys_log(0, "SetExitAllAtEliminate: time %d", time);
 	m_bExitAllAtEliminate = true;
 	m_iWarpDelay = time;
 }
 
-void CDungeon::SetWarpAtEliminate(long time, long lMapIndex, int x, int y, const char* regen_file)
+void CDungeon::SetWarpAtEliminate(int time, int lMapIndex, int x, int y, const char* regen_file)
 {
 	m_bWarpAtEliminate = true;
 	m_iWarpDelay = time;
@@ -1298,12 +1298,12 @@ void CDungeon::JumpToEliminateLocation()
 
 struct FNearPosition
 {
-	long x;
-	long y;
+	int x;
+	int y;
 	int dist;
 	bool ret;
 
-	FNearPosition(long x, long y, int d) :
+	FNearPosition(int x, int y, int d) :
 		x(x), y(y), dist(d), ret(true)
 	{
 	}

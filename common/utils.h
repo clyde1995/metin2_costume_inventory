@@ -55,27 +55,11 @@ inline bool str_to_number (unsigned int& out, const char *in)
 	return true;
 }
 
-inline bool str_to_number (long& out, const char *in)
+inline bool str_to_number (int64_t& out, const char *in)
 {
 	if (0==in || 0==in[0])	return false;
 
-	out = (long) strtol(in, NULL, 10);
-	return true;
-}
-
-inline bool str_to_number (unsigned long& out, const char *in)
-{
-	if (0==in || 0==in[0])	return false;
-
-	out = (unsigned long) strtoul(in, NULL, 10);
-	return true;
-}
-
-inline bool str_to_number (long long& out, const char *in)
-{
-	if (0==in || 0==in[0])	return false;
-
-	out = (long long) strtoull(in, NULL, 10);
+	out = (int64_t) strtoull(in, NULL, 10);
 	return true;
 }
 
@@ -86,24 +70,5 @@ inline bool str_to_number (float& out, const char *in)
 	out = (float) strtof(in, NULL);
 	return true;
 }
-
-inline bool str_to_number (double& out, const char *in)
-{
-	if (0==in || 0==in[0])	return false;
-
-	out = (double) strtod(in, NULL);
-	return true;
-}
-
-#ifdef __FreeBSD__
-inline bool str_to_number (long double& out, const char *in)
-{
-	if (0==in || 0==in[0])	return false;
-
-	out = (long double) strtold(in, NULL);
-	return true;
-}
-#endif
-
 
 /*----- atoi function -----*/

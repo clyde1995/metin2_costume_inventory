@@ -7,6 +7,10 @@
 #include <common/length.h>
 #include "IFileMonitor.h"
 
+#include <event2/event.h>
+#include <event2/bufferevent.h>
+#include <event2/listener.h>
+
 class CLoginKey;
 class CClientPackageCryptInfo;
 
@@ -28,13 +32,13 @@ class DESC_MANAGER : public singleton<DESC_MANAGER>
 		void			Initialize();
 		void			Destroy();
 
-		LPDESC			AcceptDesc(LPFDWATCH fdw, socket_t s);
-		LPDESC			AcceptP2PDesc(LPFDWATCH fdw, socket_t s);
+		LPDESC			AcceptDesc(evconnlistener* listener, evutil_socket_t fd, sockaddr* address);
+		LPDESC			AcceptP2PDesc(evconnlistener* listener, evutil_socket_t fd, sockaddr* address);
 		void			DestroyDesc(LPDESC d, bool erase_from_set = true);
 
 		DWORD			CreateHandshake();
 
-		LPCLIENT_DESC		CreateConnectionDesc(LPFDWATCH fdw, const char * host, WORD port, int iPhaseWhenSucceed, bool bRetryWhenClosed);
+		LPCLIENT_DESC		CreateConnectionDesc(event_base * base, evdns_base * dns_base, const char * host, WORD port, int iPhaseWhenSucceed, bool bRetryWhenClosed);
 		void			TryConnect();
 
 		LPDESC			FindByHandle(DWORD handle);

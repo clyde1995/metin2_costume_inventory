@@ -70,7 +70,7 @@ bool GetServerLocation(TAccountTable & rTab, BYTE bEmpire)
 			continue;
 
 		bFound = true;
-		long lIndex = 0;
+		int lIndex = 0;
 
 		if (!CMapLocation::instance().Get(rTab.players[i].x,
 					rTab.players[i].y,
@@ -206,7 +206,7 @@ void CInputDB::PlayerCreateSuccess(LPDESC d, const char * data)
 		return;
 	}
 
-	long lIndex = 0;
+	int lIndex = 0;
 
 	if (!CMapLocation::instance().Get(pPacketDB->player.x,
 				pPacketDB->player.y,
@@ -288,7 +288,7 @@ void CInputDB::PlayerDeleteSuccess(LPDESC d, const char * data)
 
 	BYTE account_index;
 	account_index = decode_byte(data);
-	d->BufferedPacket(encode_byte(HEADER_GC_CHARACTER_DELETE_SUCCESS),	1);
+    d->RawPacket(encode_byte(HEADER_GC_CHARACTER_DELETE_SUCCESS), 1);
 	d->Packet(encode_byte(account_index),			1);
 
 	d->GetAccountTable().players[account_index].dwID = 0;
@@ -341,7 +341,7 @@ void CInputDB::PlayerLoad(LPDESC d, const char * data)
 	if (!d)
 		return;
 
-	long lMapIndex = pTab->lMapIndex;
+	int lMapIndex = pTab->lMapIndex;
 	PIXEL_POSITION pos;
 
 	if (lMapIndex == 0)
@@ -414,8 +414,8 @@ void CInputDB::PlayerLoad(LPDESC d, const char * data)
 		P2P_MANAGER::instance().Send(&p, sizeof(TPacketGGLogin));
 
 		char buf[51];
-		snprintf(buf, sizeof(buf), "%s %d %d %ld %d", 
-				inet_ntoa(ch->GetDesc()->GetAddr().sin_addr), ch->GetGold(), g_bChannel, ch->GetMapIndex(), ch->GetAlignment());
+		snprintf(buf, sizeof(buf), "%s %d %d %d %d",
+				ch->GetDesc()->GetHostName(), ch->GetGold(), g_bChannel, ch->GetMapIndex(), ch->GetAlignment());
 		LogManager::instance().CharLog(ch, 0, "LOGIN", buf);
 
 		if (LC_IsYMIR() || LC_IsKorea() || LC_IsBrazil() || LC_IsJapan())
@@ -433,7 +433,7 @@ void CInputDB::PlayerLoad(LPDESC d, const char * data)
 	d->SetPhase(PHASE_LOADING);
 	ch->MainCharacterPacket();
 
-	long lPublicMapIndex = lMapIndex >= 10000 ? lMapIndex / 10000 : lMapIndex;
+	int lPublicMapIndex = lMapIndex >= 10000 ? lMapIndex / 10000 : lMapIndex;
 
 	//Send Supplementary Data Block if new map requires security packages in loading this map
 	const TMapRegion * rMapRgn = SECTREE_MANAGER::instance().GetMapRegion(lPublicMapIndex);
@@ -1326,7 +1326,8 @@ void CInputDB::MapLocations(const char * c_pData)
 
 void CInputDB::P2P(const char * c_pData)
 {
-	extern LPFDWATCH main_fdw;
+	extern event_base* ev_base;
+	extern evdns_base* dns_base;
 
 	TPacketDGP2P * p = (TPacketDGP2P *) c_pData;
 
@@ -1336,9 +1337,9 @@ void CInputDB::P2P(const char * c_pData)
 	{
 	    LPCLIENT_DESC pkDesc = NULL;
 		sys_log(0, "InputDB:P2P %s:%u", p->szHost, p->wPort);
-	    pkDesc = DESC_MANAGER::instance().CreateConnectionDesc(main_fdw, p->szHost, p->wPort, PHASE_P2P, false);
+	    pkDesc = DESC_MANAGER::instance().CreateConnectionDesc(ev_base, dns_base, p->szHost, p->wPort, PHASE_P2P, false);
 		mgr.RegisterConnector(pkDesc);
-		pkDesc->SetP2P(p->szHost, p->wPort, p->bChannel);
+		pkDesc->SetP2P(p->wPort, p->bChannel);
 	}
 }
 
@@ -2498,8 +2499,8 @@ bool CInputDB::Process(LPDESC d, const void * orig, int bytes, int & r_iBytesPro
 
 		if (Analyze(d, bHeader, pRealData) < 0)
 		{
-			sys_err("in InputDB: UNKNOWN HEADER: %d, LAST HEADER: %d(%d), REMAIN BYTES: %d, DESC: %d",
-					bHeader, bLastHeader, iLastPacketLen, m_iBufferLeft, d->GetSocket());
+			sys_err("in InputDB: UNKNOWN HEADER: %d, LAST HEADER: %d(%d), REMAIN BYTES: %d",
+					bHeader, bLastHeader, iLastPacketLen, m_iBufferLeft);
 
 			//printdata((BYTE*) orig, bytes);
 			//d->SetPhase(PHASE_CLOSE);
@@ -2650,10 +2651,10 @@ void CInputDB::RespondChannelStatus(LPDESC desc, const char* pcData)
 	pcData += sizeof(nSize);
 
 	BYTE bHeader = HEADER_GC_RESPOND_CHANNELSTATUS;
-	desc->BufferedPacket(&bHeader, sizeof(BYTE));
-	desc->BufferedPacket(&nSize, sizeof(nSize));
+    desc->RawPacket(&bHeader, sizeof(BYTE));
+    desc->RawPacket(&nSize, sizeof(nSize));
 	if (0 < nSize) {
-		desc->BufferedPacket(pcData, sizeof(TChannelStatus)*nSize);
+        desc->RawPacket(pcData, sizeof(TChannelStatus) * nSize);
 	}
 	BYTE bSuccess = 1;
 	desc->Packet(&bSuccess, sizeof(bSuccess));

@@ -322,7 +322,7 @@ void Cube_open (LPCHARACTER ch)
 		return;
 	}
 
-	long distance = DISTANCE_APPROX(ch->GetX() - npc->GetX(), ch->GetY() - npc->GetY());
+	int distance = DISTANCE_APPROX(ch->GetX() - npc->GetX(), ch->GetY() - npc->GetY());
 
 	if (distance >= CUBE_MAX_DISTANCE)
 	{

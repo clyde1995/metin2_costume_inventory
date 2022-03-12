@@ -32,12 +32,12 @@ class CEntity
 
 		int				GetViewAge() const	{ return m_iViewAge;	}
 
-		long			GetX() const		{ return m_pos.x; }
-		long			GetY() const		{ return m_pos.y; }
-		long			GetZ() const		{ return m_pos.z; }
+		int			GetX() const		{ return m_pos.x; }
+		int			GetY() const		{ return m_pos.y; }
+		int			GetZ() const		{ return m_pos.z; }
 		const PIXEL_POSITION &	GetXYZ() const		{ return m_pos; }
 
-		void			SetXYZ(long x, long y, long z)		{ m_pos.x = x, m_pos.y = y, m_pos.z = z; }
+		void			SetXYZ(int x, int y, int z)		{ m_pos.x = x, m_pos.y = y, m_pos.z = z; }
 		void			SetXYZ(const PIXEL_POSITION & pos)	{ m_pos = pos; }
 
 		LPSECTREE		GetSectree() const			{ return m_pSectree;	}
@@ -50,8 +50,8 @@ class CEntity
 		void			BindDesc(LPDESC _d)     { m_lpDesc = _d; }
 		LPDESC			GetDesc() const			{ return m_lpDesc; }
 
-		void			SetMapIndex(long l)	{ m_lMapIndex = l; }
-		long			GetMapIndex() const	{ return m_lMapIndex; }
+		void			SetMapIndex(int l)	{ m_lMapIndex = l; }
+		int			GetMapIndex() const	{ return m_lMapIndex; }
 
 		void			SetObserverMode(bool bFlag);
 		bool			IsObserverMode() const	{ return m_bIsObserver; }
@@ -60,7 +60,7 @@ class CEntity
 		bool			m_bIsObserver;
 		bool			m_bObserverModeChange;
 		ENTITY_MAP		m_map_view;
-		long			m_lMapIndex;
+		int			m_lMapIndex;
 
 	private:
 		LPDESC			m_lpDesc;

@@ -106,7 +106,7 @@ namespace marriage
 			void	Add(DWORD dwPID1, DWORD dwPID2, time_t tMarryTime, const char* szName1, const char* szName2);
 
 			void	RequestUpdate(DWORD dwPID1, DWORD dwPID2, int iUpdatePoint, BYTE byMarried);
-			void	Update(DWORD dwPID1, DWORD dwPID2, long lTotalPoint, BYTE byMarried);
+			void	Update(DWORD dwPID1, DWORD dwPID2, int lTotalPoint, BYTE byMarried);
 
 			void	RequestRemove(DWORD dwPID1, DWORD dwPID2);
 			void	Remove(DWORD dwPID1, DWORD dwPID2);

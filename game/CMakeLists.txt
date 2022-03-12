@@ -29,6 +29,10 @@ target_link_libraries (${PROJECT_NAME} cryptopp-static)
 include_directories(${Boost_INCLUDE_DIR})
 target_link_libraries (${PROJECT_NAME} ${Boost_LIBRARIES})
 
+# Libevent
+find_package(Libevent CONFIG REQUIRED)
+target_link_libraries(${PROJECT_NAME} libevent::core libevent::extra libevent::pthreads)
+
 if (IL_FOUND)
   include_directories(${IL_INCLUDE_DIR})
   target_link_libraries (${PROJECT_NAME} ${IL_LIBRARIES})

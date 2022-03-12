@@ -101,8 +101,8 @@ namespace quest
 
 		DWORD item_vnum = (DWORD) lua_tonumber(L, 1);
 		int count = (int) lua_tonumber(L, 2);
-		long x = ch->GetX();
-		long y = ch->GetY();
+		int x = ch->GetX();
+		int y = ch->GetY();
 
 		LPITEM item = ITEM_MANAGER::instance().CreateItem(item_vnum, count);
 

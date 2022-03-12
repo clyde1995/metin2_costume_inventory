@@ -103,12 +103,12 @@ bool CLoginData::IsDeleted()
 	return m_bDeleted;
 }
 
-void CLoginData::SetPremium(int * paiPremiumTimes)
+void CLoginData::SetPremium(DWORD * paiPremiumTimes)
 {
 	memcpy(m_aiPremiumTimes, paiPremiumTimes, sizeof(m_aiPremiumTimes));
 }
 
-int CLoginData::GetPremium(BYTE type)
+DWORD CLoginData::GetPremium(BYTE type)
 {
 	if (type >= PREMIUM_MAX_NUM)
 		return 0;
@@ -116,7 +116,7 @@ int CLoginData::GetPremium(BYTE type)
 	return m_aiPremiumTimes[type];
 }
 
-int * CLoginData::GetPremiumPtr()
+DWORD * CLoginData::GetPremiumPtr()
 {
 	return &m_aiPremiumTimes[0];
 }

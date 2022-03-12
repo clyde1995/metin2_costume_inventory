@@ -7,7 +7,7 @@
 #include "char.h"
 
 // questpc.h: PC::typedef Quest
-// questpc.h: PC::typedef map<unsigned long, QuestState> QuestInfo;
+// questpc.h: PC::typedef map<unsigned int, QuestState> QuestInfo;
 // typedef 
 
 

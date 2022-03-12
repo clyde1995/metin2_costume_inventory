@@ -19,7 +19,7 @@ static ObjectPool<EVENT> event_pool;
 static CEventQueue cxx_q;
 
 /* 이벤트를 생성하고 리턴한다 */
-LPEVENT event_create_ex(TEVENTFUNC func, event_info_data* info, long when)
+LPEVENT event_create_ex(TEVENTFUNC func, event_info_data* info, int when)
 {
 	LPEVENT new_event = NULL;
 
@@ -87,7 +87,7 @@ void event_cancel(LPEVENT * ppevent)
 	*ppevent = NULL;
 }
 
-void event_reset_time(LPEVENT event, long when)
+void event_reset_time(LPEVENT event, int when)
 {
 	if (!event->is_processing)
 	{
@@ -101,7 +101,7 @@ void event_reset_time(LPEVENT event, long when)
 /* 이벤트를 실행할 시간에 도달한 이벤트들을 실행한다 */
 int event_process(int pulse)
 {
-	long	new_time;
+	int	new_time;
 	int		num_events = 0;
 
 	// event_q 즉 이벤트 큐의 헤드의 시간보다 현재의 pulse 가 적으면 루프문이 
@@ -119,7 +119,7 @@ int event_process(int pulse)
 		new_time = pElem->iKey;
 
 		LPEVENT the_event = pElem->pvData;
-		long processing_time = event_processing_time(the_event);
+		int processing_time = event_processing_time(the_event);
 		cxx_q.Delete(pElem);
 
 		/*
@@ -157,9 +157,9 @@ int event_process(int pulse)
 }
 
 /* 이벤트가 수행시간을 pulse 단위로 리턴해 준다 */
-long event_processing_time(LPEVENT event)
+int event_processing_time(LPEVENT event)
 {
-	long start_time;
+	int start_time;
 
 	if (!event->q_el)
 		return 0;
@@ -169,9 +169,9 @@ long event_processing_time(LPEVENT event)
 }
 
 /* 이벤트가 남은 시간을 pulse 단위로 리턴해 준다 */
-long event_time(LPEVENT event)
+int event_time(LPEVENT event)
 {
-	long when;
+	int when;
 
 	if (!event->q_el)
 		return 0;

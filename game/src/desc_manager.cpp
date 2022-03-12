@@ -10,7 +10,6 @@
 #include "protocol.h"
 #include "messenger_manager.h"
 #include "p2p.h"
-#include "ip_ban.h"
 #include "dev_log.h"
 #include "ClientPackageCryptInfo.h"
 
@@ -146,47 +145,27 @@ RETRY:
 	return (crc);
 }
 
-LPDESC DESC_MANAGER::AcceptDesc(LPFDWATCH fdw, socket_t s)
+LPDESC DESC_MANAGER::AcceptDesc(evconnlistener* listener, evutil_socket_t fd, sockaddr* address)
 {
-	socket_t                    desc;
-	LPDESC						newd;
-	static struct sockaddr_in   peer;
-	static char					host[MAX_HOST_LENGTH + 1];
-
-	if ((desc = socket_accept(s, &peer)) == -1)
-		return NULL;
-
-	strncpy(host, inet_ntoa(peer.sin_addr), sizeof(host));
-
-	if (g_bAuthServer)
-	{
-		if (IsBanIP(peer.sin_addr))
-		{
-			sys_log(0, "connection from %s was banned.", host);
-			socket_close(desc);
-			return NULL;
-		}
-	}
-
-	if (!IsValidIP(admin_ip, host)) // admin_ip 에 등록된 IP 는 최대 사용자 수에 구애받지 않는다.
+	if (!IsValidIP(admin_ip, GetSocketHost(address).c_str())) // admin_ip 에 등록된 IP 는 최대 사용자 수에 구애받지 않는다.
 	{
 		if (m_iSocketsConnected >= MAX_ALLOW_USER)
 		{
 			sys_err("max connection reached. MAX_ALLOW_USER = %d", MAX_ALLOW_USER);
-			socket_close(desc);
-			return NULL;
+            return nullptr;
 		}
 	}
 
-	newd = M2_NEW DESC;
-	crc_t handshake = CreateHandshake();
+    event_base *base = evconnlistener_get_base(listener);
 
-	if (!newd->Setup(fdw, desc, peer, ++m_iHandleCount, handshake))
-	{
-		socket_close(desc);
-		M2_DELETE(newd);
-		return NULL;
-	}
+    // Create the peer
+    LPDESC newd = new DESC;
+    crc_t handshake = CreateHandshake();
+
+    if(!newd->Setup(base, fd, address, ++m_iHandleCount, handshake)) {
+        delete newd;
+        return nullptr;
+    }
 
 	m_map_handshake.insert(DESC_HANDSHAKE_MAP::value_type(handshake, newd));
 	m_map_handle.insert(DESC_HANDLE_MAP::value_type(newd->GetHandle(), newd));
@@ -196,31 +175,23 @@ LPDESC DESC_MANAGER::AcceptDesc(LPFDWATCH fdw, socket_t s)
 	return (newd);
 }
 
-LPDESC DESC_MANAGER::AcceptP2PDesc(LPFDWATCH fdw, socket_t bind_fd)
+LPDESC DESC_MANAGER::AcceptP2PDesc(evconnlistener* listener, evutil_socket_t fd, sockaddr* address)
 {
-	socket_t           fd;
-	struct sockaddr_in peer;
-	char               host[MAX_HOST_LENGTH + 1];
+    event_base *base = evconnlistener_get_base(listener);
 
-	if ((fd = socket_accept(bind_fd, &peer)) == -1)
-		return NULL;
+    LPDESC_P2P pkDesc = new DESC_P2P;
 
-	strncpy(host, inet_ntoa(peer.sin_addr), sizeof(host));
-
-	LPDESC_P2P pkDesc = M2_NEW DESC_P2P;
-
-	if (!pkDesc->Setup(fdw, fd, host, peer.sin_port))
+	if (!pkDesc->Setup(base, fd, address))
 	{     
 		sys_err("DESC_MANAGER::AcceptP2PDesc : Setup failed");
-		socket_close(fd);
-		M2_DELETE(pkDesc);
-		return NULL;
+		delete pkDesc;
+		return nullptr;
 	}
 
 	m_set_pkDesc.insert(pkDesc);
 	++m_iSocketsConnected;
 
-	sys_log(0, "DESC_MANAGER::AcceptP2PDesc  %s:%u", host, peer.sin_port);
+	sys_log(0, "DESC_MANAGER::AcceptP2PDesc  %s:%u", GetSocketHost(address).c_str(), GetSocketPort(address));
 	P2P_MANAGER::instance().RegisterAcceptor(pkDesc);
 	return (pkDesc);
 }
@@ -334,13 +305,11 @@ LPDESC DESC_MANAGER::FindByCharacterName(const char *name)
 	return (it == m_set_pkDesc.end()) ? NULL : (*it);
 }
 
-LPCLIENT_DESC DESC_MANAGER::CreateConnectionDesc(LPFDWATCH fdw, const char * host, WORD port, int iPhaseWhenSucceed, bool bRetryWhenClosed)
+LPCLIENT_DESC DESC_MANAGER::CreateConnectionDesc(event_base * base, evdns_base * dns_base, const char * host, WORD port, int iPhaseWhenSucceed, bool bRetryWhenClosed)
 {
-	LPCLIENT_DESC newd;
+	LPCLIENT_DESC newd = new CLIENT_DESC;
 
-	newd = M2_NEW CLIENT_DESC;
-
-	newd->Setup(fdw, host, port);
+	newd->Setup(base, dns_base, host, port);
 	newd->Connect(iPhaseWhenSucceed);
 	newd->SetRetryWhenClosed(bRetryWhenClosed);
 
@@ -373,7 +342,7 @@ bool DESC_MANAGER::IsP2PDescExist(const char * szHost, WORD wPort)
 	{
 		LPCLIENT_DESC d = *(it++);
 
-		if (!strcmp(d->GetP2PHost(), szHost) && d->GetP2PPort() == wPort)
+		if (!strcmp(d->GetHostName(), szHost) && d->GetP2PPort() == wPort)
 			return true;
 	}
 

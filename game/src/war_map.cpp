@@ -95,7 +95,7 @@ void CWarMap::STeamData::Initialize()
 	set_pidJoiner.clear();
 }
 
-CWarMap::CWarMap(long lMapIndex, const TGuildWarInfo & r_info, TWarMapInfo * pkWarMapInfo, DWORD dwGuildID1, DWORD dwGuildID2)
+CWarMap::CWarMap(int lMapIndex, const TGuildWarInfo & r_info, TWarMapInfo * pkWarMapInfo, DWORD dwGuildID1, DWORD dwGuildID2)
 {
 	m_kMapInfo = *pkWarMapInfo;
 	m_kMapInfo.lMapIndex = lMapIndex;
@@ -223,7 +223,7 @@ CGuild * CWarMap::GetGuild(BYTE bIdx)
 	return m_TeamData[bIdx].pkGuild;
 }
 
-long CWarMap::GetMapIndex()
+int CWarMap::GetMapIndex()
 {
 	return m_kMapInfo.lMapIndex;
 }
@@ -634,7 +634,7 @@ void CWarMap::SendWarPacket(LPDESC d)
 	pack2.bType		= CGuildManager::instance().TouchGuild(m_TeamData[0].dwID)->GetGuildWarType(m_TeamData[1].dwID);
 	pack2.bWarState	= CGuildManager::instance().TouchGuild(m_TeamData[0].dwID)->GetGuildWarState(m_TeamData[1].dwID);
 
-	d->BufferedPacket(&pack, sizeof(pack));
+    d->RawPacket(&pack, sizeof(pack));
 	d->Packet(&pack2, sizeof(pack2));
 }
 
@@ -644,13 +644,13 @@ void CWarMap::SendScorePacket(BYTE bIdx, LPDESC d)
 
 	p.header = HEADER_GC_GUILD;
 	p.subheader = GUILD_SUBHEADER_GC_WAR_SCORE;
-	p.size = sizeof(p) + sizeof(DWORD) + sizeof(DWORD) + sizeof(long);
+	p.size = sizeof(p) + sizeof(DWORD) + sizeof(DWORD) + sizeof(int);
 
 	TEMP_BUFFER buf;
 	buf.write(&p, sizeof(p));
 	buf.write(&m_TeamData[bIdx].dwID, sizeof(DWORD));
 	buf.write(&m_TeamData[bIdx ? 0 : 1].dwID, sizeof(DWORD));
-	buf.write(&m_TeamData[bIdx].iScore, sizeof(long));
+	buf.write(&m_TeamData[bIdx].iScore, sizeof(int));
 
 	if (d)
 		d->Packet(buf.read_peek(), buf.size());
@@ -971,7 +971,7 @@ CWarMapManager::CWarMapManager()
 
 CWarMapManager::~CWarMapManager()
 {
-	for( std::map<long, TWarMapInfo *>::const_iterator iter = m_map_kWarMapInfo.begin() ; iter != m_map_kWarMapInfo.end() ; ++iter )
+	for( std::map<int, TWarMapInfo *>::const_iterator iter = m_map_kWarMapInfo.begin() ; iter != m_map_kWarMapInfo.end() ; ++iter )
 	{
 		M2_DELETE(iter->second);
 	}
@@ -1011,12 +1011,12 @@ bool CWarMapManager::LoadWarMapInfo(const char * c_pszFileName)
 	return true;
 }
 
-bool CWarMapManager::IsWarMap(long lMapIndex)
+bool CWarMapManager::IsWarMap(int lMapIndex)
 {
 	return GetWarMapInfo(lMapIndex) ? true : false;
 }
 
-bool CWarMapManager::GetStartPosition(long lMapIndex, BYTE bIdx, PIXEL_POSITION & pos)
+bool CWarMapManager::GetStartPosition(int lMapIndex, BYTE bIdx, PIXEL_POSITION & pos)
 {
 	assert(bIdx < 3);
 
@@ -1039,7 +1039,7 @@ bool CWarMapManager::GetStartPosition(long lMapIndex, BYTE bIdx, PIXEL_POSITION 
 	return true;
 }
 
-long CWarMapManager::CreateWarMap(const TGuildWarInfo& guildWarInfo, DWORD dwGuildID1, DWORD dwGuildID2)
+int CWarMapManager::CreateWarMap(const TGuildWarInfo& guildWarInfo, DWORD dwGuildID1, DWORD dwGuildID2)
 {
 	TWarMapInfo * pkInfo = GetWarMapInfo(guildWarInfo.lMapIndex);
 	if (!pkInfo)
@@ -1058,7 +1058,7 @@ long CWarMapManager::CreateWarMap(const TGuildWarInfo& guildWarInfo, DWORD dwGui
 	return lMapIndex;
 }
 
-TWarMapInfo * CWarMapManager::GetWarMapInfo(long lMapIndex)
+TWarMapInfo * CWarMapManager::GetWarMapInfo(int lMapIndex)
 {
 	if (lMapIndex >= 10000)
 		lMapIndex /= 10000;
@@ -1073,7 +1073,7 @@ TWarMapInfo * CWarMapManager::GetWarMapInfo(long lMapIndex)
 
 void CWarMapManager::DestroyWarMap(CWarMap* pMap)
 {
-	long mapIdx = pMap->GetMapIndex();
+	int mapIdx = pMap->GetMapIndex();
 
 	sys_log(0, "WarMap::DestroyWarMap : %d", mapIdx);
 
@@ -1083,7 +1083,7 @@ void CWarMapManager::DestroyWarMap(CWarMap* pMap)
 	SECTREE_MANAGER::instance().DestroyPrivateMap(mapIdx);
 }
 
-CWarMap * CWarMapManager::Find(long lMapIndex)
+CWarMap * CWarMapManager::Find(int lMapIndex)
 {
 	itertype(m_mapWarMap) it = m_mapWarMap.find(lMapIndex);
 

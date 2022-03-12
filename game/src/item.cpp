@@ -192,12 +192,12 @@ void CItem::UsePacketEncode(LPCHARACTER ch, LPCHARACTER victim, struct packet_it
 	packet->vnum	= GetVnum();
 }
 
-void CItem::RemoveFlag(long bit)
+void CItem::RemoveFlag(int bit)
 {
 	REMOVE_BIT(m_lFlag, bit);
 }
 
-void CItem::AddFlag(long bit)
+void CItem::AddFlag(int bit)
 {
 	SET_BIT(m_lFlag, bit);
 }
@@ -389,7 +389,7 @@ LPITEM CItem::RemoveFromGround()
 	return (this);
 }
 
-bool CItem::AddToGround(long lMapIndex, const PIXEL_POSITION & pos, bool skipOwnerCheck)
+bool CItem::AddToGround(int lMapIndex, const PIXEL_POSITION & pos, bool skipOwnerCheck)
 {
 	if (0 == lMapIndex)
 	{
@@ -638,7 +638,7 @@ void CItem::ModifyPoints(bool bAdd)
 		if (m_pProto->aApplies[i].bType == APPLY_NONE)
 			continue;
 
-		long value = m_pProto->aApplies[i].lValue;
+		int value = m_pProto->aApplies[i].lValue;
 
 		if (m_pProto->aApplies[i].bType == APPLY_SKILL)
 		{
@@ -952,7 +952,7 @@ bool CItem::Unequip()
 	return true;
 }
 
-long CItem::GetValue(DWORD idx)
+int CItem::GetValue(DWORD idx)
 {
 	assert(idx < ITEM_VALUES_MAX_NUM);
 	return GetProto()->alValues[idx];
@@ -992,13 +992,13 @@ bool CItem::CreateSocket(BYTE bSlot, BYTE bGold)
 	return true;
 }
 
-void CItem::SetSockets(const long * c_al)
+void CItem::SetSockets(const LONG * c_al)
 {
 	memcpy(m_alSockets, c_al, sizeof(m_alSockets));
 	Save();
 }
 
-void CItem::SetSocket(int i, long v, bool bLog)
+void CItem::SetSocket(int i, int v, bool bLog)
 {
 	assert(i < ITEM_SOCKET_MAX_NUM);
 	m_alSockets[i] = v;
@@ -1367,17 +1367,10 @@ EVENTFUNC(real_time_expire_event)
 
 	const time_t current = get_global_time();
 
-	if (current > item->GetSocket(0))
-	{
-		switch (item->GetVnum())
-		{
-			if(item->IsNewMountItem())
-			{
-				if (item->GetSocket(2) != 0)
-					item->ClearMountAttributeAndAffect();
-			}
-			break;
-		}
+	if (current > item->GetSocket(0)) {
+        if(item->IsNewMountItem())
+            if (item->GetSocket(2) != 0)
+                item->ClearMountAttributeAndAffect();
 
 		ITEM_MANAGER::instance().RemoveItem(item, "REAL_TIME_EXPIRE");
 
@@ -1864,7 +1857,7 @@ bool CItem::CheckItemUseLevel(int nLevel)
 	return true;
 }
 
-long CItem::FindApplyValue(BYTE bApplyType)
+int CItem::FindApplyValue(BYTE bApplyType)
 {
 	if (m_pProto == NULL)
 		return 0;

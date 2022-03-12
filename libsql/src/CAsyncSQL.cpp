@@ -517,8 +517,8 @@ class cProfiler
 		}
 
 		struct timeval * GetResult() { return &interval; }
-		long GetResultSec() { return interval.tv_sec; }
-		long GetResultUSec() { return interval.tv_usec; }
+		int GetResultSec() { return interval.tv_sec; }
+		int GetResultUSec() { return interval.tv_usec; }
 
 	private:
 		int m_nInterval;

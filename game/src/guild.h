@@ -281,7 +281,7 @@ class CGuild
 		DWORD		UnderAnyWar(BYTE bType = GUILD_WAR_TYPE_MAX_NUM);
 
 		// War map relative
-		void		SetGuildWarMapIndex(DWORD dwGuildID, long lMapIndex);
+		void		SetGuildWarMapIndex(DWORD dwGuildID, int lMapIndex);
 		int			GetGuildWarType(DWORD dwGuildOpponent);
 		DWORD		GetGuildWarMapIndex(DWORD dwGuildOpponent);
 

@@ -179,7 +179,7 @@ void CShop::SetShopItems(TShopItemTable * pTable, BYTE bItemCount)
 				item.price = item_table->dwGold * item.count;
 		}
 
-		char name[36];
+		char name[64];
 		snprintf(name, sizeof(name), "%-20s(#%-5d) (x %d)", item_table->szName, (int) item.vnum, item.count);
 
 		sys_log(0, "SHOP_ITEM: %-36s PRICE %-5d", name, item.price);
@@ -470,7 +470,7 @@ bool CShop::AddGuest(LPCHARACTER ch, DWORD owner_vid, bool bOtherEmpire)
 
 	pack.size = sizeof(pack) + sizeof(pack2);
 
-	ch->GetDesc()->BufferedPacket(&pack, sizeof(TPacketGCShop));
+    ch->GetDesc()->RawPacket(&pack, sizeof(TPacketGCShop));
 	ch->GetDesc()->Packet(&pack2, sizeof(TPacketGCShopStart));
 	return true;
 }

@@ -270,8 +270,8 @@ namespace quest
 		}
 
 		DWORD mob_vnum = (DWORD)lua_tonumber(L, 1);
-		long local_x = (long) lua_tonumber(L, 2)*100;
-		long local_y = (long) lua_tonumber(L, 3)*100;
+		int local_x = (int) lua_tonumber(L, 2)*100;
+		int local_y = (int) lua_tonumber(L, 3)*100;
 		float radius = (float) lua_tonumber(L, 4)*100;
 		bool bAggressive = lua_toboolean(L, 5);
 		DWORD count = (lua_isnumber(L, 6))?(DWORD) lua_tonumber(L, 6):1;
@@ -301,8 +301,8 @@ namespace quest
 				float angle = number(0, 999) * M_PI * 2 / 1000;
 				float r = number(0, 999) * radius / 1000;
 
-				long x = local_x + pMap->m_setting.iBaseX + (long)(r * cos(angle));
-				long y = local_y + pMap->m_setting.iBaseY + (long)(r * sin(angle));
+				int x = local_x + pMap->m_setting.iBaseX + (int)(r * cos(angle));
+				int y = local_y + pMap->m_setting.iBaseY + (int)(r * sin(angle));
 
 				mob = CHARACTER_MANAGER::instance().SpawnMob(mob_vnum, ch->GetMapIndex(), x, y, 0);
 
@@ -341,8 +341,8 @@ namespace quest
 		}
 
 		DWORD group_vnum = (DWORD)lua_tonumber(L, 1);
-		long local_x = (long) lua_tonumber(L, 2) * 100;
-		long local_y = (long) lua_tonumber(L, 3) * 100;
+		int local_x = (int) lua_tonumber(L, 2) * 100;
+		int local_y = (int) lua_tonumber(L, 3) * 100;
 		float radius = (float) lua_tonumber(L, 4) * 100;
 		bool bAggressive = lua_toboolean(L, 5);
 		DWORD count = (DWORD) lua_tonumber(L, 6);
@@ -373,8 +373,8 @@ namespace quest
 				float angle = number(0, 999) * M_PI * 2 / 1000;
 				float r = number(0, 999)*radius/1000;
 
-				long x = local_x + pMap->m_setting.iBaseX + (long)(r * cos(angle));
-				long y = local_y + pMap->m_setting.iBaseY + (long)(r * sin(angle));
+				int x = local_x + pMap->m_setting.iBaseX + (int)(r * cos(angle));
+				int y = local_y + pMap->m_setting.iBaseY + (int)(r * sin(angle));
 
 				mob = CHARACTER_MANAGER::instance().SpawnGroup(group_vnum, ch->GetMapIndex(), x, y, x, y, NULL, bAggressive);
 
