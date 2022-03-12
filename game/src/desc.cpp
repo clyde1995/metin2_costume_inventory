@@ -37,7 +37,7 @@ void DescReadHandler(bufferevent *bev, void *ctx) {
             d->SetPhase(PHASE_CLOSE);
         }
     }
-    else if (d->ProcessInput() < 0)
+    else if (!d->ProcessInput())
     {
         d->SetPhase(PHASE_CLOSE);
     }
@@ -277,42 +277,41 @@ bool DESC::Setup(event_base * evbase, evutil_socket_t fd, const sockaddr * c_rSo
 	return true;
 }
 
-int DESC::ProcessInput()
+bool DESC::ProcessInput()
 {
     evbuffer *input = bufferevent_get_input(m_bufevent);
     if (input == nullptr) {
         sys_err("DESC::ProcessInput : nil input buffer");
-        return -1;
+        return false;
     }
 
-    size_t bytes_read = evbuffer_get_length(input);
+	if (!m_pInputProcessor) {
+        sys_err("no input processor");
+        return false;
+    }
 
-	if (bytes_read < 0)
-		return -1;
-	else if (bytes_read == 0)
-		return 0;
+    // If CInputProcessor::Process returns false, then we switched to another phase, and we can continue reading
+    bool doContinue = true;
 
-	if (!m_pInputProcessor)
-		sys_err("no input processor");
+    do {
+        size_t bytes_read = evbuffer_get_length(input);
 
+        // No data to read, we can continue
+        if (bytes_read == 0)
+            return true;
 
-    // Get the received data
-    void * data = evbuffer_pullup(input, bytes_read);
+        // Get the received data
+        void * data = evbuffer_pullup(input, bytes_read);
 
-    int iBytesProceed = 0;
+        int iBytesProceed = 0; // The number of bytes that have been processed
+        doContinue = m_pInputProcessor->Process(this, data, bytes_read, iBytesProceed);
 
-    // false가 리턴 되면 다른 phase로 바뀐 것이므로 다시 프로세스로 돌입한다!
-    while (!m_pInputProcessor->Process(this, data, bytes_read, iBytesProceed))
-    {
         // Flush the read bytes from the network buffer
         evbuffer_drain(input, iBytesProceed);
         iBytesProceed = 0;
-    }
+    } while(!doContinue);
 
-    // Flush the read bytes from the network buffer
-    evbuffer_drain(input, iBytesProceed);
-
-	return bytes_read;
+    return true;
 }
 
 bool DESC::RawPacket(const void * c_pvData, int iSize)

@@ -95,7 +95,7 @@ class DESC
 		bool			RawPacket(const void * c_pvData, int iSize);
         void	        Packet(const void * c_pvData, int iSize);
 
-		int			ProcessInput();		// returns -1 if error
+		bool			ProcessInput();		// returns false if error
 
 		CInputProcessor	*	GetInputProcessor()	{ return m_pInputProcessor; }
 

@@ -2311,4 +2311,5 @@ typedef struct SPacketGCStateCheck
 } TPacketGCStateCheck;
 
 #pragma pack()
+
 #endif
