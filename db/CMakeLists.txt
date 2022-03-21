@@ -6,9 +6,7 @@ file(GLOB_RECURSE sources
   src/*.cpp src/*.h
 )
 
-
-include_directories(${PROJECT_BINARY_DIR}/src/)
-
+# Add the src directory to the include path
 include_directories(src/)
 
 add_executable(${PROJECT_NAME} ${sources})

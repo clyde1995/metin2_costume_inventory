@@ -1,21 +1,15 @@
-#include <stdio.h>
-#include <stdlib.h>
+#include <version.h>
 
-void WriteVersion()
-{
-#ifndef __WIN32__
-	FILE* fp(fopen("VERSION.txt", "w"));
+void WriteVersion(std::ostream& out) {
+    out << "Metin2 DB Cache version " << __COMMIT_TAG__ << " "
+        << "(rev. " << __REVISION__ << ", date: " << __COMMIT_DATE__ << ")"
+        << std::endl;
 
-	if (NULL != fp)
-	{
-		fprintf(fp, "db\n");
-		fclose(fp);
-	}
-	else
-	{
-		fprintf(stderr, "cannot open VERSION.txt\n");
-		exit(0);
-	}
-#endif
+    out << "OS: " <<  __OS_NAME__ << ", "
+        << "target arch: " <<  __CPU_TARGET__ << ", "
+        << "compiler: " << __COMPILER__
+        << std::endl;
+
+    out << std::endl;
 }
 

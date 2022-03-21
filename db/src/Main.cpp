@@ -12,6 +12,7 @@
 #include "Monarch.h"
 #include "BlockCountry.h"
 #include "ItemIDRangeManager.h"
+#include <version.h>
 #ifdef __AUCTION__
 #include "AuctionManager.h"
 #endif
@@ -48,8 +49,6 @@ int g_iItemPriceListTableCacheFlushSeconds = 540;
 extern const char * _malloc_options;
 #endif
 
-extern void WriteVersion();
-
 void emergency_sig(int sig)
 {
 	if (sig == SIGSEGV)
@@ -63,7 +62,7 @@ void emergency_sig(int sig)
 
 int main()
 {
-	WriteVersion();
+	WriteVersion(std::cout);
 
 #ifdef __FreeBSD__
 	_malloc_options = "A";

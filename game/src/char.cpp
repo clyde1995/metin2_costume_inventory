@@ -3622,7 +3622,7 @@ void CHARACTER::PointChange(BYTE type, int amount, bool bAmount, bool bBroadcast
 
 	if (GetDesc())
 	{
-		struct packet_point_change pack;
+        TPacketGCPointChange pack;
 
 		pack.header = HEADER_GC_CHARACTER_POINT_CHANGE;
 		pack.dwVID = m_vid;
@@ -3635,7 +3635,7 @@ void CHARACTER::PointChange(BYTE type, int amount, bool bAmount, bool bBroadcast
 			pack.amount = 0;
 
 		if (!bBroadcast)
-			GetDesc()->Packet(&pack, sizeof(struct packet_point_change));
+			GetDesc()->Packet(&pack, sizeof(TPacketGCPointChange));
 		else
 			PacketAround(&pack, sizeof(pack));
 	}

@@ -58,6 +58,7 @@
 #include "skill_power.h"
 #include "SpeedServer.h"
 #include "DragonSoul.h"
+#include <version.h>
 #include <event2/event.h>
 #include <event2/listener.h>
 #include <event2/dns.h>
@@ -70,7 +71,6 @@
 #include <execinfo.h>
 #endif
 
-extern void WriteVersion();
 //extern const char * _malloc_options;
 #if defined(__FreeBSD__) && defined(DEBUG_ALLOC)
 extern void (*_malloc_message)(const char* p1, const char* p2, const char* p3, const char* p4);
@@ -331,7 +331,7 @@ int main(int argc, char **argv)
 
 	ilInit(); // DevIL Initialize
 
-	WriteVersion();
+	WriteVersion(std::cout);
 	
 	SECTREE_MANAGER	sectree_manager;
 	CHARACTER_MANAGER	char_manager;

@@ -1,16 +1,15 @@
-#include <stdio.h>
+#include <version.h>
 
-void WriteVersion()
-{
-#ifndef __WIN32__
-	FILE* fp = fopen("ver.txt", "w");
+void WriteVersion(std::ostream& out) {
+    out << "Metin2 Game Server version " << __COMMIT_TAG__ << " "
+        << "(rev. " << __REVISION__ << ", date: " << __COMMIT_DATE__ << ")"
+        << std::endl;
 
-	if (fp)
-	{
-		fprintf(fp, "emulated game server\n");
-		//fprintf(fp, "%s@%s:%s\n", __USER__, __HOSTNAME__, __PWD__);
-		fclose(fp);
-	}
-#endif
+    out << "OS: " <<  __OS_NAME__ << ", "
+        << "target arch: " <<  __CPU_TARGET__ << ", "
+        << "compiler: " << __COMPILER__
+        << std::endl;
+
+    out << std::endl;
 }
 

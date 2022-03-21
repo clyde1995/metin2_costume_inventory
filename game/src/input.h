@@ -63,8 +63,6 @@ class CInputHandshake : public CInputProcessor
 		virtual int	Analyze(LPDESC d, BYTE bHeader, const char * c_pData);
 
 	protected:
-		void		GuildMarkLogin(LPDESC d, const char* c_pData);
-
 		CPacketInfo *	m_pMainPacketInfo;
 };
 
