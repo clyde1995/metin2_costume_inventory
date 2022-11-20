@@ -1,0 +1,14 @@
+# Game executable
+metin2client.exe
+
+# User configuration files
+channel.inf
+metin2.cfg
+
+# Log files
+log.txt
+syserr.txt
+
+# Game files
+pack/*.eix
+pack/*.epk
