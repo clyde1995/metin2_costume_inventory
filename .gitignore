@@ -367,8 +367,10 @@ FodyWeavers.xsd
 ##
 ## Project rules
 ##
-!bin
-!bin/*
+!bin/
+!bin/**
+!bin/
+!bin_original/**
 
 !extern
-!extern/*
+!extern/**
