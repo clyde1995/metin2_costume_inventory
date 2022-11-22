@@ -363,6 +363,8 @@ MigrationBackup/
 # Fody - auto-generated XML schema
 FodyWeavers.xsd
 
+# vcpkg dependency folder
+vcpkg_installed/
 
 ##
 ## Project rules

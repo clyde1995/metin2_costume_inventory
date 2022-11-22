@@ -520,361 +520,361 @@
     <ClInclude Include="Test.h" />
   </ItemGroup>
   <ItemGroup>
-    <None Include="..\bin\colorInfo.py">
+    <None Include="..\..\bin_original\colorInfo.py">
       <Filter>Script Files</Filter>
     </None>
-    <None Include="..\bin\consoleModule.py">
+    <None Include="..\..\bin_original\consoleModule.py">
       <Filter>Script Files</Filter>
     </None>
-    <None Include="..\bin\constInfo.py">
+    <None Include="..\..\bin_original\constInfo.py">
       <Filter>Script Files</Filter>
     </None>
-    <None Include="..\bin\debugInfo.py">
+    <None Include="..\..\bin_original\debugInfo.py">
       <Filter>Script Files</Filter>
     </None>
-    <None Include="..\bin\exception.py">
+    <None Include="..\..\bin_original\exception.py">
       <Filter>Script Files</Filter>
     </None>
-    <None Include="..\bin\game.py">
+    <None Include="..\..\bin_original\game.py">
       <Filter>Script Files</Filter>
     </None>
-    <None Include="..\bin\interfaceModule.py">
+    <None Include="..\..\bin_original\interfaceModule.py">
       <Filter>Script Files</Filter>
     </None>
-    <None Include="..\bin\introCreate.py">
+    <None Include="..\..\bin_original\introCreate.py">
       <Filter>Script Files</Filter>
     </None>
-    <None Include="..\bin\introEmpire.py">
+    <None Include="..\..\bin_original\introEmpire.py">
       <Filter>Script Files</Filter>
     </None>
-    <None Include="..\bin\introLoading.py">
+    <None Include="..\..\bin_original\introLoading.py">
       <Filter>Script Files</Filter>
     </None>
-    <None Include="..\bin\introLogin.py">
+    <None Include="..\..\bin_original\introLogin.py">
       <Filter>Script Files</Filter>
     </None>
-    <None Include="..\bin\introLogo.py">
+    <None Include="..\..\bin_original\introLogo.py">
       <Filter>Script Files</Filter>
     </None>
-    <None Include="..\bin\introSelect.py">
+    <None Include="..\..\bin_original\introSelect.py">
       <Filter>Script Files</Filter>
     </None>
-    <None Include="..\bin\locale.py">
+    <None Include="..\..\bin_original\locale.py">
       <Filter>Script Files</Filter>
     </None>
-    <None Include="..\bin\mouseModule.py">
+    <None Include="..\..\bin_original\mouseModule.py">
       <Filter>Script Files</Filter>
     </None>
-    <None Include="..\bin\musicInfo.py">
+    <None Include="..\..\bin_original\musicInfo.py">
       <Filter>Script Files</Filter>
     </None>
-    <None Include="..\bin\networkModule.py">
+    <None Include="..\..\bin_original\networkModule.py">
       <Filter>Script Files</Filter>
     </None>
-    <None Include="..\bin\playerSettingModule.py">
+    <None Include="..\..\bin_original\playerSettingModule.py">
       <Filter>Script Files</Filter>
     </None>
-    <None Include="..\bin\Prototype.py">
+    <None Include="..\..\bin_original\Prototype.py">
       <Filter>Script Files</Filter>
     </None>
-    <None Include="..\bin\serverInfo.py">
+    <None Include="..\..\bin_original\serverInfo.py">
       <Filter>Script Files</Filter>
     </None>
-    <None Include="..\bin\system.py">
+    <None Include="..\..\bin_original\system.py">
       <Filter>Script Files</Filter>
     </None>
-    <None Include="..\bin\ui.py">
+    <None Include="..\..\bin_original\ui.py">
       <Filter>Script Files</Filter>
     </None>
-    <None Include="..\bin\uiAffectShower.py">
+    <None Include="..\..\bin_original\uiAffectShower.py">
       <Filter>Script Files</Filter>
     </None>
-    <None Include="..\bin\uiAttachMetin.py">
+    <None Include="..\..\bin_original\uiAttachMetin.py">
       <Filter>Script Files</Filter>
     </None>
-    <None Include="..\bin\uiCandidate.py">
+    <None Include="..\..\bin_original\uiCandidate.py">
       <Filter>Script Files</Filter>
     </None>
-    <None Include="..\bin\uiCharacter.py">
+    <None Include="..\..\bin_original\uiCharacter.py">
       <Filter>Script Files</Filter>
     </None>
-    <None Include="..\bin\uiChat.py">
+    <None Include="..\..\bin_original\uiChat.py">
       <Filter>Script Files</Filter>
     </None>
-    <None Include="..\bin\uiCommon.py">
+    <None Include="..\..\bin_original\uiCommon.py">
       <Filter>Script Files</Filter>
     </None>
-    <None Include="..\bin\uiCube.py">
+    <None Include="..\..\bin_original\uiCube.py">
       <Filter>Script Files</Filter>
     </None>
-    <None Include="..\bin\uiDragonSoul.py">
+    <None Include="..\..\bin_original\uiDragonSoul.py">
       <Filter>Script Files</Filter>
     </None>
-    <None Include="..\bin\uiEx.py">
+    <None Include="..\..\bin_original\uiEx.py">
       <Filter>Script Files</Filter>
     </None>
-    <None Include="..\bin\uiExchange.py">
+    <None Include="..\..\bin_original\uiExchange.py">
       <Filter>Script Files</Filter>
     </None>
-    <None Include="..\bin\uiGameButton.py">
+    <None Include="..\..\bin_original\uiGameButton.py">
       <Filter>Script Files</Filter>
     </None>
-    <None Include="..\bin\uiGameOption.py">
+    <None Include="..\..\bin_original\uiGameOption.py">
       <Filter>Script Files</Filter>
     </None>
-    <None Include="..\bin\uiGuild.py">
+    <None Include="..\..\bin_original\uiGuild.py">
       <Filter>Script Files</Filter>
     </None>
-    <None Include="..\bin\uiHelp.py">
+    <None Include="..\..\bin_original\uiHelp.py">
       <Filter>Script Files</Filter>
     </None>
-    <None Include="..\bin\uiInventory.py">
+    <None Include="..\..\bin_original\uiInventory.py">
       <Filter>Script Files</Filter>
     </None>
-    <None Include="..\bin\uiMapNameShower.py">
+    <None Include="..\..\bin_original\uiMapNameShower.py">
       <Filter>Script Files</Filter>
     </None>
-    <None Include="..\bin\uiMessenger.py">
+    <None Include="..\..\bin_original\uiMessenger.py">
       <Filter>Script Files</Filter>
     </None>
-    <None Include="..\bin\uiMiniMap.py">
+    <None Include="..\..\bin_original\uiMiniMap.py">
       <Filter>Script Files</Filter>
     </None>
-    <None Include="..\bin\uiOption.py">
+    <None Include="..\..\bin_original\uiOption.py">
       <Filter>Script Files</Filter>
     </None>
-    <None Include="..\bin\uiParty.py">
+    <None Include="..\..\bin_original\uiParty.py">
       <Filter>Script Files</Filter>
     </None>
-    <None Include="..\bin\uiPhaseCurtain.py">
+    <None Include="..\..\bin_original\uiPhaseCurtain.py">
       <Filter>Script Files</Filter>
     </None>
-    <None Include="..\bin\uiPickMoney.py">
+    <None Include="..\..\bin_original\uiPickMoney.py">
       <Filter>Script Files</Filter>
     </None>
-    <None Include="..\bin\uiPlayerGauge.py">
+    <None Include="..\..\bin_original\uiPlayerGauge.py">
       <Filter>Script Files</Filter>
     </None>
-    <None Include="..\bin\uiPointReset.py">
+    <None Include="..\..\bin_original\uiPointReset.py">
       <Filter>Script Files</Filter>
     </None>
-    <None Include="..\bin\uiPrivateShopBuilder.py">
+    <None Include="..\..\bin_original\uiPrivateShopBuilder.py">
       <Filter>Script Files</Filter>
     </None>
-    <None Include="..\bin\uiQuest.py">
+    <None Include="..\..\bin_original\uiQuest.py">
       <Filter>Script Files</Filter>
     </None>
-    <None Include="..\bin\uiRefine.py">
+    <None Include="..\..\bin_original\uiRefine.py">
       <Filter>Script Files</Filter>
     </None>
-    <None Include="..\bin\uiRestart.py">
+    <None Include="..\..\bin_original\uiRestart.py">
       <Filter>Script Files</Filter>
     </None>
-    <None Include="..\bin\uiSafebox.py">
+    <None Include="..\..\bin_original\uiSafebox.py">
       <Filter>Script Files</Filter>
     </None>
-    <None Include="..\bin\uiScriptLocale.py">
+    <None Include="..\..\bin_original\uiScriptLocale.py">
       <Filter>Script Files</Filter>
     </None>
-    <None Include="..\bin\uiShop.py">
+    <None Include="..\..\bin_original\uiShop.py">
       <Filter>Script Files</Filter>
     </None>
-    <None Include="..\bin\uiSystem.py">
+    <None Include="..\..\bin_original\uiSystem.py">
       <Filter>Script Files</Filter>
     </None>
-    <None Include="..\bin\uiSystemOption.py">
+    <None Include="..\..\bin_original\uiSystemOption.py">
       <Filter>Script Files</Filter>
     </None>
-    <None Include="..\bin\uiTarget.py">
+    <None Include="..\..\bin_original\uiTarget.py">
       <Filter>Script Files</Filter>
     </None>
-    <None Include="..\bin\uiTaskBar.py">
+    <None Include="..\..\bin_original\uiTaskBar.py">
       <Filter>Script Files</Filter>
     </None>
-    <None Include="..\bin\uiTest.py">
+    <None Include="..\..\bin_original\uiTest.py">
       <Filter>Script Files</Filter>
     </None>
-    <None Include="..\bin\uiTip.py">
+    <None Include="..\..\bin_original\uiTip.py">
       <Filter>Script Files</Filter>
     </None>
-    <None Include="..\bin\uiToolTip.py">
+    <None Include="..\..\bin_original\uiToolTip.py">
       <Filter>Script Files</Filter>
     </None>
-    <None Include="..\bin\uiUploadMark.py">
+    <None Include="..\..\bin_original\uiUploadMark.py">
       <Filter>Script Files</Filter>
     </None>
-    <None Include="..\bin\uiWhisper.py">
+    <None Include="..\..\bin_original\uiWhisper.py">
       <Filter>Script Files</Filter>
     </None>
-    <None Include="..\bin\UIScript\936_LoginWindow.py">
+    <None Include="..\..\bin_original\UIScript\936_LoginWindow.py">
       <Filter>Script Files\UIScript</Filter>
     </None>
-    <None Include="..\bin\UIScript\949_LoginWindow.py">
+    <None Include="..\..\bin_original\UIScript\949_LoginWindow.py">
       <Filter>Script Files\UIScript</Filter>
     </None>
-    <None Include="..\bin\UIScript\AtlasWindow.py">
+    <None Include="..\..\bin_original\UIScript\AtlasWindow.py">
       <Filter>Script Files\UIScript</Filter>
     </None>
-    <None Include="..\bin\UIScript\AttachStoneDialog.py">
+    <None Include="..\..\bin_original\UIScript\AttachStoneDialog.py">
       <Filter>Script Files\UIScript</Filter>
     </None>
-    <None Include="..\bin\UIScript\AuctionWindow.py">
+    <None Include="..\..\bin_original\UIScript\AuctionWindow.py">
       <Filter>Script Files\UIScript</Filter>
     </None>
-    <None Include="..\bin\UIScript\AuctionWindow_ListPage.py">
+    <None Include="..\..\bin_original\UIScript\AuctionWindow_ListPage.py">
       <Filter>Script Files\UIScript</Filter>
     </None>
-    <None Include="..\bin\UIScript\AuctionWindow_RegisterPage.py">
+    <None Include="..\..\bin_original\UIScript\AuctionWindow_RegisterPage.py">
       <Filter>Script Files\UIScript</Filter>
     </None>
-    <None Include="..\bin\UIScript\AuctionWindow_UniqueAuctionPage.py">
+    <None Include="..\..\bin_original\UIScript\AuctionWindow_UniqueAuctionPage.py">
       <Filter>Script Files\UIScript</Filter>
     </None>
-    <None Include="..\bin\UIScript\ChangeGradeNameDialog.py">
+    <None Include="..\..\bin_original\UIScript\ChangeGradeNameDialog.py">
       <Filter>Script Files\UIScript</Filter>
     </None>
-    <None Include="..\bin\UIScript\ChangePasswordDialog.py">
+    <None Include="..\..\bin_original\UIScript\ChangePasswordDialog.py">
       <Filter>Script Files\UIScript</Filter>
     </None>
-    <None Include="..\bin\UIScript\CharacterWindow.py">
+    <None Include="..\..\bin_original\UIScript\CharacterWindow.py">
       <Filter>Script Files\UIScript</Filter>
     </None>
-    <None Include="..\bin\UIScript\ConnectingDialog.py">
+    <None Include="..\..\bin_original\UIScript\ConnectingDialog.py">
       <Filter>Script Files\UIScript</Filter>
     </None>
-    <None Include="..\bin\UIScript\CostumeWindow.py">
+    <None Include="..\..\bin_original\UIScript\CostumeWindow.py">
       <Filter>Script Files\UIScript</Filter>
     </None>
-    <None Include="..\bin\UIScript\CreateCharacterWindow.py">
+    <None Include="..\..\bin_original\UIScript\CreateCharacterWindow.py">
       <Filter>Script Files\UIScript</Filter>
     </None>
-    <None Include="..\bin\UIScript\DragonSoulWindow.py">
+    <None Include="..\..\bin_original\UIScript\DragonSoulWindow.py">
       <Filter>Script Files\UIScript</Filter>
     </None>
-    <None Include="..\bin\UIScript\ExchangeDialog.py">
+    <None Include="..\..\bin_original\UIScript\ExchangeDialog.py">
       <Filter>Script Files\UIScript</Filter>
     </None>
-    <None Include="..\bin\UIScript\FishingWindow.py">
+    <None Include="..\..\bin_original\UIScript\FishingWindow.py">
       <Filter>Script Files\UIScript</Filter>
     </None>
-    <None Include="..\bin\UIScript\GameOptionDialog.py">
+    <None Include="..\..\bin_original\UIScript\GameOptionDialog.py">
       <Filter>Script Files\UIScript</Filter>
     </None>
-    <None Include="..\bin\UIScript\GameWindow.py">
+    <None Include="..\..\bin_original\UIScript\GameWindow.py">
       <Filter>Script Files\UIScript</Filter>
     </None>
-    <None Include="..\bin\UIScript\GuildWindow.py">
+    <None Include="..\..\bin_original\UIScript\GuildWindow.py">
       <Filter>Script Files\UIScript</Filter>
     </None>
-    <None Include="..\bin\UIScript\GuildWindow_BaseInfoPage.py">
+    <None Include="..\..\bin_original\UIScript\GuildWindow_BaseInfoPage.py">
       <Filter>Script Files\UIScript</Filter>
     </None>
-    <None Include="..\bin\UIScript\GuildWindow_BoardPage.py">
+    <None Include="..\..\bin_original\UIScript\GuildWindow_BoardPage.py">
       <Filter>Script Files\UIScript</Filter>
     </None>
-    <None Include="..\bin\UIScript\GuildWindow_GradePage.py">
+    <None Include="..\..\bin_original\UIScript\GuildWindow_GradePage.py">
       <Filter>Script Files\UIScript</Filter>
     </None>
-    <None Include="..\bin\UIScript\GuildWindow_GuildInfoPage.py">
+    <None Include="..\..\bin_original\UIScript\GuildWindow_GuildInfoPage.py">
       <Filter>Script Files\UIScript</Filter>
     </None>
-    <None Include="..\bin\UIScript\GuildWindow_GuildSkillPage.py">
+    <None Include="..\..\bin_original\UIScript\GuildWindow_GuildSkillPage.py">
       <Filter>Script Files\UIScript</Filter>
     </None>
-    <None Include="..\bin\UIScript\GuildWindow_MemberPage.py">
+    <None Include="..\..\bin_original\UIScript\GuildWindow_MemberPage.py">
       <Filter>Script Files\UIScript</Filter>
     </None>
-    <None Include="..\bin\UIScript\HelpWindow.py">
+    <None Include="..\..\bin_original\UIScript\HelpWindow.py">
       <Filter>Script Files\UIScript</Filter>
     </None>
-    <None Include="..\bin\UIScript\IMEKOR.py">
+    <None Include="..\..\bin_original\UIScript\IMEKOR.py">
       <Filter>Script Files\UIScript</Filter>
     </None>
-    <None Include="..\bin\UIScript\InputDialog.py">
+    <None Include="..\..\bin_original\UIScript\InputDialog.py">
       <Filter>Script Files\UIScript</Filter>
     </None>
-    <None Include="..\bin\UIScript\InputDialogWithDescription.py">
+    <None Include="..\..\bin_original\UIScript\InputDialogWithDescription.py">
       <Filter>Script Files\UIScript</Filter>
     </None>
-    <None Include="..\bin\UIScript\InventoryWindow.py">
+    <None Include="..\..\bin_original\UIScript\InventoryWindow.py">
       <Filter>Script Files\UIScript</Filter>
     </None>
-    <None Include="..\bin\UIScript\LoadingWindow.py">
+    <None Include="..\..\bin_original\UIScript\LoadingWindow.py">
       <Filter>Script Files\UIScript</Filter>
     </None>
-    <None Include="..\bin\UIScript\MarkListWindow.py">
+    <None Include="..\..\bin_original\UIScript\MarkListWindow.py">
       <Filter>Script Files\UIScript</Filter>
     </None>
-    <None Include="..\bin\UIScript\MessengerWindow.py">
+    <None Include="..\..\bin_original\UIScript\MessengerWindow.py">
       <Filter>Script Files\UIScript</Filter>
     </None>
-    <None Include="..\bin\UIScript\MiniMap.py">
+    <None Include="..\..\bin_original\UIScript\MiniMap.py">
       <Filter>Script Files\UIScript</Filter>
     </None>
-    <None Include="..\bin\UIScript\MouseButtonWindow.py">
+    <None Include="..\..\bin_original\UIScript\MouseButtonWindow.py">
       <Filter>Script Files\UIScript</Filter>
     </None>
-    <None Include="..\bin\UIScript\PartyMemberInfoBoard.py">
+    <None Include="..\..\bin_original\UIScript\PartyMemberInfoBoard.py">
       <Filter>Script Files\UIScript</Filter>
     </None>
-    <None Include="..\bin\UIScript\PasswordDialog.py">
+    <None Include="..\..\bin_original\UIScript\PasswordDialog.py">
       <Filter>Script Files\UIScript</Filter>
     </None>
-    <None Include="..\bin\UIScript\PickMoneyDialog.py">
+    <None Include="..\..\bin_original\UIScript\PickMoneyDialog.py">
       <Filter>Script Files\UIScript</Filter>
     </None>
-    <None Include="..\bin\UIScript\PopupDialog.py">
+    <None Include="..\..\bin_original\UIScript\PopupDialog.py">
       <Filter>Script Files\UIScript</Filter>
     </None>
-    <None Include="..\bin\UIScript\PrivateShopBuilder.py">
+    <None Include="..\..\bin_original\UIScript\PrivateShopBuilder.py">
       <Filter>Script Files\UIScript</Filter>
     </None>
-    <None Include="..\bin\UIScript\QuestDialog.py">
+    <None Include="..\..\bin_original\UIScript\QuestDialog.py">
       <Filter>Script Files\UIScript</Filter>
     </None>
-    <None Include="..\bin\UIScript\QuestionDialog.py">
+    <None Include="..\..\bin_original\UIScript\QuestionDialog.py">
       <Filter>Script Files\UIScript</Filter>
     </None>
-    <None Include="..\bin\UIScript\QuestionDialog2.py">
+    <None Include="..\..\bin_original\UIScript\QuestionDialog2.py">
       <Filter>Script Files\UIScript</Filter>
     </None>
-    <None Include="..\bin\UIScript\RefineDialog.py">
+    <None Include="..\..\bin_original\UIScript\RefineDialog.py">
       <Filter>Script Files\UIScript</Filter>
     </None>
-    <None Include="..\bin\UIScript\RestartDialog.py">
+    <None Include="..\..\bin_original\UIScript\RestartDialog.py">
       <Filter>Script Files\UIScript</Filter>
     </None>
-    <None Include="..\bin\UIScript\RightMouseButtonWindow.py">
+    <None Include="..\..\bin_original\UIScript\RightMouseButtonWindow.py">
       <Filter>Script Files\UIScript</Filter>
     </None>
-    <None Include="..\bin\UIScript\SafeboxWindow.py">
+    <None Include="..\..\bin_original\UIScript\SafeboxWindow.py">
       <Filter>Script Files\UIScript</Filter>
     </None>
-    <None Include="..\bin\UIScript\SelectCharacterWindow.py">
+    <None Include="..\..\bin_original\UIScript\SelectCharacterWindow.py">
       <Filter>Script Files\UIScript</Filter>
     </None>
-    <None Include="..\bin\UIScript\SelectEmpireWindow.py">
+    <None Include="..\..\bin_original\UIScript\SelectEmpireWindow.py">
       <Filter>Script Files\UIScript</Filter>
     </None>
-    <None Include="..\bin\UIScript\ShopDialog.py">
+    <None Include="..\..\bin_original\UIScript\ShopDialog.py">
       <Filter>Script Files\UIScript</Filter>
     </None>
-    <None Include="..\bin\UIScript\SkillPointResetDialog.py">
+    <None Include="..\..\bin_original\UIScript\SkillPointResetDialog.py">
       <Filter>Script Files\UIScript</Filter>
     </None>
-    <None Include="..\bin\UIScript\SystemDialog.py">
+    <None Include="..\..\bin_original\UIScript\SystemDialog.py">
       <Filter>Script Files\UIScript</Filter>
     </None>
-    <None Include="..\bin\UIScript\SystemDialog_ForPortal.py">
+    <None Include="..\..\bin_original\UIScript\SystemDialog_ForPortal.py">
       <Filter>Script Files\UIScript</Filter>
     </None>
-    <None Include="..\bin\uiscript\SystemOptionDialog.py">
+    <None Include="..\..\bin_original\uiscript\SystemOptionDialog.py">
       <Filter>Script Files\UIScript</Filter>
     </None>
-    <None Include="..\bin\UIScript\TaskBar.py">
+    <None Include="..\..\bin_original\UIScript\TaskBar.py">
       <Filter>Script Files\UIScript</Filter>
     </None>
-    <None Include="..\bin\UIScript\WhisperDialog.py">
+    <None Include="..\..\bin_original\UIScript\WhisperDialog.py">
       <Filter>Script Files\UIScript</Filter>
     </None>
     <None Include="Cursors\cursor.cur">
@@ -916,6 +916,7 @@
     <None Include="Cursors\cursor_vsize.cur">
       <Filter>Resource Files</Filter>
     </None>
+    <None Include="vcpkg.json" />
   </ItemGroup>
   <ItemGroup>
     <Image Include="metin2.ico">
