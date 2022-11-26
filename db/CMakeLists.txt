@@ -26,3 +26,6 @@ find_package(Libevent CONFIG REQUIRED)
 target_link_libraries(${PROJECT_NAME} PRIVATE libevent::core libevent::extra libevent::pthreads)
 
 target_link_libraries(${PROJECT_NAME} PRIVATE libpoly libsql libthecore)
+
+# Memory debugging
+set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -fsanitize=address -g")

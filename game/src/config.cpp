@@ -169,18 +169,16 @@ void map_allow_add(int index)
 	s_set_map_allows.insert(index);
 }
 
-void map_allow_copy(LONG * pl, int size)
+void map_allow_copy(int * pl, int size)
 {
 	int iCount = 0;
-	std::set<int>::iterator it = s_set_map_allows.begin();
 
-	while (it != s_set_map_allows.end())
+	for (auto mapId: s_set_map_allows)
 	{
-		int i = *(it++);
-		*(pl++) = i;
+        if (iCount >= size)
+            break;
 
-		if (++iCount > size)
-			break;
+		pl[iCount++] = mapId;
 	}
 }
 
