@@ -49,4 +49,3 @@ find_package (Threads REQUIRED)
 target_link_libraries (${PROJECT_NAME} Threads::Threads)
 
 target_link_libraries(${PROJECT_NAME} libgame libpoly libsql libthecore liblua)
-

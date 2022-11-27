@@ -37,7 +37,7 @@ extern bool	g_bTrafficProfileOn;		///< true ÀÌ¸é TrafficProfiler ¸¦ ÄÒ´Ù.
 extern BYTE	g_bChannel;
 
 extern bool	map_allow_find(int index);
-extern void	map_allow_copy(LONG * pl, int size);
+extern void	map_allow_copy(int * pl, int size);
 extern bool	no_wander;
 
 extern int	g_iUserLimit;

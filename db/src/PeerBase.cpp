@@ -90,7 +90,7 @@ void CPeerBase::Encode(const void* data, size_t size)
 		return;
 	}
 
-	if(bufferevent_write(m_bufferevent, data, size) != 0) {
+	if (bufferevent_write(m_bufferevent, data, size) != 0) {
         sys_err("Buffer write error!");
         return;
     }

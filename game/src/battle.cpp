@@ -22,8 +22,6 @@
 #include "ani.h"
 #include "locale_service.h"
 
-int battle_hit(LPCHARACTER ch, LPCHARACTER victim, int & iRetDam);
-
 bool battle_distance_valid_by_xy(int x, int y, int tx, int ty)
 {
 	int distance = DISTANCE_APPROX(x - tx, y - ty);
@@ -161,9 +159,7 @@ int battle_melee_attack(LPCHARACTER ch, LPCHARACTER victim)
 	const PIXEL_POSITION & vpos = victim->GetXYZ();
 	ch->SetRotationToXY(vpos.x, vpos.y);
 
-	int dam;
-	int ret = battle_hit(ch, victim, dam);
-	return (ret);
+	return battle_hit(ch, victim);
 }
 
 // 실제 GET_BATTLE_VICTIM을 NULL로 만들고 이벤트를 캔슬 시킨다.
@@ -633,12 +629,8 @@ void NormalAttackAffect(LPCHARACTER pkAttacker, LPCHARACTER pkVictim)
 	AttackAffect(pkAttacker, pkVictim, POINT_SLOW_PCT, IMMUNE_SLOW,  AFFECT_SLOW, POINT_MOV_SPEED, -30, AFF_SLOW, 20,		"SLOW");
 }
 
-int battle_hit(LPCHARACTER pkAttacker, LPCHARACTER pkVictim, int & iRetDam)
+int battle_hit(LPCHARACTER pkAttacker, LPCHARACTER pkVictim)
 {
-	//PROF_UNIT puHit("Hit");
-	if (test_server)
-		sys_log(0, "battle_hit : [%s] attack to [%s] : dam :%d type :%d", pkAttacker->GetName(), pkVictim->GetName(), iRetDam);
-
 	int iDam = CalcMeleeDamage(pkAttacker, pkVictim);
 
 	if (iDam <= 0)
@@ -684,7 +676,9 @@ int battle_hit(LPCHARACTER pkAttacker, LPCHARACTER pkVictim, int & iRetDam)
 	float tempIDam = iDam;
 	iDam = attMul * tempIDam + 0.5f;
 
-	iRetDam = iDam;
+    //PROF_UNIT puHit("Hit");
+    if (test_server)
+        sys_log(0, "battle_hit : [%s] attack to [%s] : dam: %d", pkAttacker->GetName(), pkVictim->GetName(), iDam);
 
 	//PROF_UNIT puDam("Dam");
 	if (pkVictim->Damage(pkAttacker, iDam, DAMAGE_TYPE_NORMAL))

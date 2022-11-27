@@ -1982,8 +1982,8 @@ class CHARACTER : public CEntity, public CFSM, public CHorseRider
 
 		//독일 선물 기능 패킷 임시 저장
 	private:
-		unsigned int itemAward_vnum;
-		char		 itemAward_cmd[20];
+		unsigned int itemAward_vnum = 0;
+		char		 itemAward_cmd[20] = "";
 		//bool		 itemAward_flag;
 	public:
 		unsigned int GetItemAward_vnum() { return itemAward_vnum; }
