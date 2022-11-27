@@ -44,7 +44,7 @@ inline void AttackAffect(LPCHARACTER pkAttacker,
 {
 	if (pkAttacker->GetPoint(att_point) && !pkVictim->IsAffectFlag(affect_flag))
 	{
-		if (number(1, 100) <= pkAttacker->GetPoint(att_point) && !pkVictim->IsImmune(immune_flag))
+		if (Random::get(1, 100) <= pkAttacker->GetPoint(att_point) && !pkVictim->IsImmune(immune_flag))
 		{
 			pkVictim->AddAffect(affect_idx, affect_point, affect_amount, affect_flag, time, 0, true);
 
@@ -72,7 +72,7 @@ inline void SkillAttackAffect(LPCHARACTER pkVictim,
 {
 	if (success_pct && !pkVictim->IsAffectFlag(affect_flag))
 	{
-		if (number(1, 1000) <= success_pct && !pkVictim->IsImmune(immune_flag))
+		if (Random::get(1, 1000) <= success_pct && !pkVictim->IsImmune(immune_flag))
 		{
 			pkVictim->AddAffect(affect_idx, affect_point, affect_amount, affect_flag, time, 0, true);
 

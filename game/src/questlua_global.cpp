@@ -47,7 +47,7 @@ namespace quest
 		if (!lua_isnumber(L, 1) || !lua_isnumber(L, 2))
 			lua_pushnumber(L, 0);
 		else
-			lua_pushnumber(L, number((int)lua_tonumber(L, 1), (int)lua_tonumber(L, 2)));
+			lua_pushnumber(L, Random::get((int)lua_tonumber(L, 1), (int)lua_tonumber(L, 2)));
 		return 1;
 	}
 
@@ -1147,10 +1147,10 @@ namespace quest
 			{
 				const LPCHARACTER pSpawnMonster = CHARACTER_MANAGER::instance().SpawnMobRange( dwVnum,
 						pChar->GetMapIndex(),
-						pChar->GetX() - number(200, 750),
-						pChar->GetY() - number(200, 750),
-						pChar->GetX() + number(200, 750),
-						pChar->GetY() + number(200, 750),
+						pChar->GetX() - Random::get(200, 750),
+						pChar->GetY() - Random::get(200, 750),
+						pChar->GetX() + Random::get(200, 750),
+						pChar->GetY() + Random::get(200, 750),
 						true,
 						pMonster->m_table.bType == CHAR_TYPE_STONE,
 						isAggresive );
@@ -1269,7 +1269,7 @@ namespace quest
 					{
 						++warpCount;
 
-						pChar->WarpSet( number(to_x1, to_x2), number(to_y1, to_y2) );
+						pChar->WarpSet( Random::get(to_x1, to_x2), Random::get(to_y1, to_y2) );
 					}
 				}
 			}

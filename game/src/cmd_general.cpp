@@ -1906,10 +1906,10 @@ ACMD(do_monarch_mob)
 
 	tch = CHARACTER_MANAGER::instance().SpawnMobRange(vnum, 
 			ch->GetMapIndex(),
-			ch->GetX() - number(200, 750), 
-			ch->GetY() - number(200, 750), 
-			ch->GetX() + number(200, 750), 
-			ch->GetY() + number(200, 750), 
+			ch->GetX() - Random::get(200, 750),
+			ch->GetY() - Random::get(200, 750),
+			ch->GetX() + Random::get(200, 750),
+			ch->GetY() + Random::get(200, 750),
 			true,
 			pkMob->m_table.bType == CHAR_TYPE_STONE,
 			true);
@@ -2377,7 +2377,7 @@ ACMD(do_dice)
 	end = MAX(start, end);
 	start = MIN(start, end);
 
-	int n = number(start, end);
+	int n = Random::get(start, end);
 	
 	if (ch->GetParty())
 		ch->GetParty()->ChatPacketToAllMember(CHAT_TYPE_INFO, LC_TEXT("%s님이 주사위를 굴려 %d가 나왔습니다. (%d-%d)"), ch->GetName(), n, start, end);

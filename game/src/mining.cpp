@@ -103,12 +103,12 @@ namespace mining
 
 	int GetFractionCount()
 	{
-		int r = number(1, 100);
+		int r = Random::get(1, 100);
 
 		for (int i = 0; i < MAX_FRACTION_COUNT; ++i)
 		{
 			if (r <= fraction_info[i][0])
-				return number(fraction_info[i][1], fraction_info[i][2]);
+				return Random::get(fraction_info[i][1], fraction_info[i][2]);
 			else
 				r -= fraction_info[i][0];
 		}
@@ -137,8 +137,8 @@ namespace mining
 		}
 
 		PIXEL_POSITION pos;
-		pos.x = ch->GetX() + number(-200, 200);
-		pos.y = ch->GetY() + number(-200, 200);
+		pos.x = ch->GetX() + Random::get(-200, 200);
+		pos.y = ch->GetY() + Random::get(-200, 200);
 
 		item->AddToGround(ch->GetMapIndex(), pos);
 		item->StartDestroyEvent();
@@ -213,12 +213,12 @@ namespace mining
 
 	bool Pick_IsPracticeSuccess(CItem& pick)
 	{
-		return (number(1,pick.GetValue(1))==1);
+		return (Random::get(1,pick.GetValue(1))==1);
 	}
 	
 	bool Pick_IsRefineSuccess(CItem& pick)
 	{
-		return (number(1,100) <= pick.GetValue(3));
+		return (Random::get(1,100) <= pick.GetValue(3));
 	}
 
 	int RealRefinePick(LPCHARACTER ch, LPITEM item)
@@ -368,7 +368,7 @@ namespace mining
 
 		int iPct = GetOrePct(ch);
 
-		if (number(1, 100) <= iPct)
+		if (Random::get(1, 100) <= iPct)
 		{
 			OreDrop(ch, load->GetRaceNum());
 			ch->ChatPacket(CHAT_TYPE_INFO, LC_TEXT("채광에 성공하였습니다."));
@@ -426,7 +426,7 @@ namespace mining
 		if (metinstone_item)
 			ITEM_MANAGER::instance().RemoveItem(metinstone_item, "REMOVE (MELT)");
 
-		if (number(1, 100) <= pct)
+		if (Random::get(1, 100) <= pct)
 		{
 			ch->AutoGiveItem(dwRefinedVnum, 1);
 			return true;

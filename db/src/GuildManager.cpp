@@ -54,7 +54,7 @@ namespace
 	{
 		FSendPeerWar(BYTE bType, BYTE bWar, DWORD GID1, DWORD GID2)
 		{
-			if (number(0, 1))
+			if (Random::get<bool>())
 				std::swap(GID1, GID2);
 
 			memset(&p, 0, sizeof(TPacketGuildWar));

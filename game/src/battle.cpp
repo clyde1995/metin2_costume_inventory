@@ -179,7 +179,7 @@ void battle_end(LPCHARACTER ch)
 int CalcBattleDamage(int iDam, int iAttackerLev, int iVictimLev)
 {
 	if (iDam < 3)
-		iDam = number(1, 5); 
+		iDam = Random::get(1, 5);
 
 	//return CALCULATE_DAMAGE_LVDELTA(iAttackerLev, iVictimLev, iDam);
 	return iDam;
@@ -439,7 +439,7 @@ int CalcMeleeDamage(LPCHARACTER pkAttacker, LPCHARACTER pkVictim, bool bIgnoreDe
 		iDamMax = pkAttacker->GetMobDamageMax();
 	}
 
-	iDam = number(iDamMin, iDamMax) * 2;
+	iDam = Random::get(iDamMin, iDamMax) * 2;
 
 	// TESTSERVER_SHOW_ATTACKINFO
 	DEBUG_iDamCur = iDam;
@@ -568,7 +568,7 @@ int CalcArrowDamage(LPCHARACTER pkAttacker, LPCHARACTER pkVictim, LPITEM pkBow, 
 	int iDam = 0;
 
 	float fAR = CalcAttackRating(pkAttacker, pkVictim, false);
-	iDam = number(pkBow->GetValue(3), pkBow->GetValue(4)) * 2 + pkArrow->GetValue(3);
+	iDam = Random::get(pkBow->GetValue(3), pkBow->GetValue(4)) * 2 + pkArrow->GetValue(3);
 	int iAtk;
 
 	// level must be ignored when multiply by fAR, so subtract it before calculation.
@@ -617,7 +617,7 @@ void NormalAttackAffect(LPCHARACTER pkAttacker, LPCHARACTER pkVictim)
 	// 독 공격은 특이하므로 특수 처리
 	if (pkAttacker->GetPoint(POINT_POISON_PCT) && !pkVictim->IsAffectFlag(AFF_POISON))
 	{
-		if (number(1, 100) <= pkAttacker->GetPoint(POINT_POISON_PCT))
+		if (Random::get(1, 100) <= pkAttacker->GetPoint(POINT_POISON_PCT))
 			pkVictim->AttackedByPoison(pkAttacker);
 	}
 

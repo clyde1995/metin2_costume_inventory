@@ -236,8 +236,8 @@ bool CThreeWayWar::IsSungZiMapIndex(int iMapIndex) const
 
 void CThreeWayWar::RandomEventMapSet()
 {
-	const size_t pass_idx = number( 0, PassInfoMap_.size()-1 );
-	const size_t sung_idx = number( 0, SungZiInfoMap_.size()-1 );
+	const size_t pass_idx = Random::get<int>(0, PassInfoMap_.size() - 1);
+	const size_t sung_idx = Random::get<int>(0, SungZiInfoMap_.size() - 1);
 
 	quest::CQuestManager::instance().RequestSetEventFlag( "threeway_war_sungzi_idx", sung_idx );
 	quest::CQuestManager::instance().RequestSetEventFlag( "threeway_war_pass_idx", pass_idx );
@@ -541,8 +541,8 @@ void CThreeWayWar::onDead(LPCHARACTER pChar, LPCHARACTER pkKiller)
 			int x = pChar->GetX();
 			int y = pChar->GetY();
 
-			x = (thecore_random() & 1) ? x - number(200, 1000) : x + number(200, 1000);
-			y = (thecore_random() & 1) ? y - number(200, 1000) : y + number(200, 1000);
+			x = (Random::get<bool>()) ? x - Random::get(200, 1000) : x + Random::get(200, 1000);
+			y = (Random::get<bool>()) ? y - Random::get(200, 1000) : y + Random::get(200, 1000);
 
 			if (x < 0)
 				x = pChar->GetX();

@@ -50,14 +50,14 @@ void ConvertEmpireText(DWORD dwEmpireID, char* szText, size_t len, int iPct)
 
 	for (BYTE* pbText = reinterpret_cast<BYTE*>(szText) ; len > 0 && *pbText != '\0' ; --len, ++pbText)
 	{
-		if (number(1,100) > iPct)
+		if (Random::get(1,100) > iPct)
 		{
 			if (*pbText & 0x80)
 			{
 				if (g_iUseLocale)
 				{
 					static char s_cChinaTable[][3] = {"¡ò","££","£¤","¡ù","¡ð" };
-					int n = number(0, 4);
+					int n = Random::get(0, 4);
 					pbText[0] = s_cChinaTable[n][0];
 					pbText[1] = s_cChinaTable[n][1];
 				}

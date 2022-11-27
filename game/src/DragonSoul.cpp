@@ -20,7 +20,7 @@ int Gamble(std::vector<float>& vec_probs)
 	{
 		range += vec_probs[i];
 	}
-	float fProb = fnumber(0.f, range);
+	float fProb = Random::get<float>(0.f, range);
 	float sum = 0.f;
 	for (int idx = 0; idx < vec_probs.size(); idx++)
 	{
@@ -47,7 +47,7 @@ bool MakeDistinctRandomNumberSet(std::list <float> prob_lst, OUT std::vector<int
 		{
 			range += *it;
 		}
-		float r = fnumber (0.f, range);
+		float r = Random::get<float>(0.f, range);
 		float sum = 0.f;
 		int idx = 0;
 		for (std::list <float>::iterator it = prob_lst.begin(); it != prob_lst.end(); it++)
@@ -263,7 +263,7 @@ bool DSManager::PutAttributes(LPITEM pDS)
 		pDS->SetForceAttribute(i, bType, sValue);
 	}
 
-	BYTE additional_attr_num = MIN(number (add_min, add_max), 3);
+	BYTE additional_attr_num = MIN(Random::get(add_min, add_max), 3);
 
 	std::vector <int> random_set;
 	if (additional_attr_num > 0)
@@ -450,7 +450,7 @@ bool DSManager::PullOut(LPCHARACTER ch, TItemPos DestCell, LPITEM& pItem, LPITEM
 			iBonus = pExtractor->GetValue(ITEM_VALUE_DRAGON_SOUL_POLL_OUT_BONUS_IDX);
 			pExtractor->SetCount(pExtractor->GetCount() - 1);
 		}
-		fDice = fnumber(0.f, 100.f);
+		fDice = Random::get<float>(0.f, 100.f);
 		bSuccess = fDice <= (fProb * (100 + iBonus) / 100.f);
 	}
 
@@ -948,7 +948,7 @@ bool DSManager::DoRefineStrength(LPCHARACTER ch, TItemPos (&aItemPoses)[DRAGON_S
 	LPITEM pResult = NULL;
 	BYTE bSubHeader;
 
-	if (fnumber(0.f, 100.f) <= fProb)
+	if (Random::get<float>(0.f, 100.f) <= fProb)
 	{
 		pResult = ITEM_MANAGER::instance().CreateItem(MakeDragonSoulVnum(bType, bGrade, bStep, bStrength + 1));
 		if (NULL == pResult)

@@ -285,7 +285,7 @@ static void regen_spawn_dungeon(LPREGEN regen, LPDUNGEON pDungeon, bool bOnce)
 					regen->sy,
 					regen->z_section,
 					false,
-					regen->direction == 0 ? number(0, 7) * 45 : (regen->direction - 1) * 45);
+					regen->direction == 0 ? Random::get(0, 7) * 45 : (regen->direction - 1) * 45);
 
 			if (ch)
 			{
@@ -351,7 +351,7 @@ static void regen_spawn(LPREGEN regen, bool bOnce)
 					regen->sy,
 					regen->z_section,
 					false,
-					regen->direction == 0 ? number(0, 7) * 45 : (regen->direction - 1) * 45);
+					regen->direction == 0 ? Random::get(0, 7) * 45 : (regen->direction - 1) * 45);
 
 			if (ch)
 				++regen->count;
@@ -493,7 +493,7 @@ bool regen_do(const char* filename, int lMapIndex, int base_x, int base_y, LPDUN
 				info->regen = regen;
 				info->dungeon_id = pDungeon->GetId();
 
-				regen->event = event_create(dungeon_regen_event, info, PASSES_PER_SEC(number(0, 16)) + PASSES_PER_SEC(regen->time));
+				regen->event = event_create(dungeon_regen_event, info, PASSES_PER_SEC(Random::get(0, 16)) + PASSES_PER_SEC(regen->time));
 
 				pDungeon->AddRegen(regen);
 				// regen_id should be determined at this point,
@@ -694,7 +694,7 @@ bool regen_load(const char* filename, int lMapIndex, int base_x, int base_y)
 
 				info->regen = regen;
 
-				regen->event = event_create(regen_event, info, PASSES_PER_SEC(number(0, 16)) + PASSES_PER_SEC(regen->time)); 
+				regen->event = event_create(regen_event, info, PASSES_PER_SEC(Random::get(0, 16)) + PASSES_PER_SEC(regen->time));
 			}
 			//END_NO_REGEN
 		}

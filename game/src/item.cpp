@@ -1213,10 +1213,10 @@ void CItem::AlterToMagicItem()
 	// 100% 확률로 좋은 속성 하나
 	PutAttribute(aiItemMagicAttributePercentHigh);
 
-	if (number(1, 100) <= iSecondPct)
+	if (Random::get(1, 100) <= iSecondPct)
 		PutAttribute(aiItemMagicAttributePercentLow);
 
-	if (number(1, 100) <= iThirdPct)
+	if (Random::get(1, 100) <= iThirdPct)
 		PutAttribute(aiItemMagicAttributePercentLow);
 }
 

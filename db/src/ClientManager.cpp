@@ -777,7 +777,7 @@ void CClientManager::RESULT_SAFEBOX_LOAD(CPeer * pkPeer, SQLMsg * msg)
 
 						do
 						{
-							dwSkillIdx = number(0, m_vec_skillTable.size()-1);
+							dwSkillIdx = Random::get<int>(0, m_vec_skillTable.size() - 1);
 
 							dwSkillVnum = m_vec_skillTable[dwSkillIdx].dwVnum;
 

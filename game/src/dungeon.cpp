@@ -517,7 +517,7 @@ void CDungeon::SpawnMoveUnique(const char* key, DWORD vnum, const char* pos_from
 	TAreaInfo & ai_to = it_to->second;
 	int dir = ai.dir;
 	if (dir==-1)
-		dir = number(0,359);
+		dir = Random::get(0,359);
 
 	LPSECTREE_MAP pkSectreeMap = SECTREE_MANAGER::instance().GetMap(m_lMapIndex);
 	if (pkSectreeMap == NULL) {
@@ -526,10 +526,10 @@ void CDungeon::SpawnMoveUnique(const char* key, DWORD vnum, const char* pos_from
 	}
 	for (int i=0;i<100;i++)
 	{
-		int dx = number(ai.sx, ai.ex);
-		int dy = number(ai.sy, ai.ey);
-		int tx = number(ai_to.sx, ai_to.ex);
-		int ty = number(ai_to.sy, ai_to.ey);
+		int dx = Random::get(ai.sx, ai.ex);
+		int dy = Random::get(ai.sy, ai.ey);
+		int tx = Random::get(ai_to.sx, ai_to.ex);
+		int ty = Random::get(ai_to.sy, ai_to.ey);
 
 		LPCHARACTER ch = CHARACTER_MANAGER::instance().SpawnMob(vnum, m_lMapIndex, pkSectreeMap->m_setting.iBaseX+dx, pkSectreeMap->m_setting.iBaseY+dy, 0, false, dir);
 
@@ -562,7 +562,7 @@ void CDungeon::SpawnUnique(const char* key, DWORD vnum, const char* pos)
 	TAreaInfo & ai = it->second;
 	int dir = ai.dir;
 	if (dir==-1)
-		dir = number(0,359);
+		dir = Random::get(0,359);
 
 	LPSECTREE_MAP pkSectreeMap = SECTREE_MANAGER::instance().GetMap(m_lMapIndex);
 	if (pkSectreeMap == NULL) {
@@ -571,8 +571,8 @@ void CDungeon::SpawnUnique(const char* key, DWORD vnum, const char* pos)
 	}
 	for (int i=0;i<100;i++)
 	{
-		int dx = number(ai.sx, ai.ex);
-		int dy = number(ai.sy, ai.ey);
+		int dx = Random::get(ai.sx, ai.ex);
+		int dy = Random::get(ai.sy, ai.ey);
 
 		LPCHARACTER ch = CHARACTER_MANAGER::instance().SpawnMob(vnum, m_lMapIndex, pkSectreeMap->m_setting.iBaseX+dx, pkSectreeMap->m_setting.iBaseY+dy, 0, false, dir);
 
@@ -707,7 +707,7 @@ void CDungeon::Spawn(DWORD vnum, const char* pos)
 	TAreaInfo & ai = it->second;
 	int dir = ai.dir;
 	if (dir==-1)
-		dir = number(0,359);
+		dir = Random::get(0,359);
 
 	LPSECTREE_MAP pkSectreeMap = SECTREE_MANAGER::instance().GetMap(m_lMapIndex);
 	if (pkSectreeMap == NULL)
@@ -715,8 +715,8 @@ void CDungeon::Spawn(DWORD vnum, const char* pos)
 		sys_err("cannot find map by index %d", m_lMapIndex);
 		return;
 	}
-	int dx = number(ai.sx, ai.ex);
-	int dy = number(ai.sy, ai.ey);
+	int dx = Random::get(ai.sx, ai.ex);
+	int dy = Random::get(ai.sy, ai.ey);
 
 	LPCHARACTER ch = CHARACTER_MANAGER::instance().SpawnMob(vnum, m_lMapIndex, pkSectreeMap->m_setting.iBaseX+dx, pkSectreeMap->m_setting.iBaseY+dy, 0, false, dir);
 	if (ch)
@@ -900,7 +900,7 @@ void CDungeon::SpawnMoveGroup(DWORD vnum, const char* pos_from, const char* pos_
 	int dir = ai.dir;
 
 	if (dir == -1)
-		dir = number(0,359);
+		dir = Random::get(0,359);
 
 	LPSECTREE_MAP pkSectreeMap = SECTREE_MANAGER::instance().GetMap(m_lMapIndex);
 	if (pkSectreeMap == NULL) {
@@ -910,8 +910,8 @@ void CDungeon::SpawnMoveGroup(DWORD vnum, const char* pos_from, const char* pos_
 
 	while (count--)
 	{
-		int tx = number(ai_to.sx, ai_to.ex)+pkSectreeMap->m_setting.iBaseX;
-		int ty = number(ai_to.sy, ai_to.ey)+pkSectreeMap->m_setting.iBaseY;
+		int tx = Random::get(ai_to.sx, ai_to.ex)+pkSectreeMap->m_setting.iBaseX;
+		int ty = Random::get(ai_to.sy, ai_to.ey)+pkSectreeMap->m_setting.iBaseY;
 		CHARACTER_MANAGER::instance().SpawnMoveGroup(vnum, m_lMapIndex, pkSectreeMap->m_setting.iBaseX+ai.sx, pkSectreeMap->m_setting.iBaseY+ai.sy, pkSectreeMap->m_setting.iBaseX+ai.ex, pkSectreeMap->m_setting.iBaseY+ai.ey, tx, ty, NULL, true);
 	}
 }

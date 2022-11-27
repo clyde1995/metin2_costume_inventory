@@ -89,14 +89,14 @@ class CSpecialItemGroup
 			if (m_bType == PCT)
 			{
 				int count = 0;
-				if (number(1,100) <= m_vecProbs[0])
+				if (Random::get(1,100) <= m_vecProbs[0])
 				{
 					idx_vec.push_back(0);
 					count++;
 				}
 				for (uint i = 1; i < m_vecProbs.size(); i++)
 				{
-					if (number(1,100) <= m_vecProbs[i] - m_vecProbs[i-1])
+					if (Random::get(1,100) <= m_vecProbs[i] - m_vecProbs[i-1])
 					{
 						idx_vec.push_back(i);
 						count++;
@@ -113,7 +113,7 @@ class CSpecialItemGroup
 
 		int GetOneIndex() const
 		{
-			int n = number(1, m_vecProbs.back());
+			int n = Random::get(1, m_vecProbs.back());
 			itertype(m_vecProbs) it = lower_bound(m_vecProbs.begin(), m_vecProbs.end(), n);
 			return std::distance(m_vecProbs.begin(), it);
 		}
@@ -211,7 +211,7 @@ class CMobItemGroup
 
 		int GetOneIndex() const
 		{
-			int n = number(1, m_vecProbs.back());
+			int n = Random::get(1, m_vecProbs.back());
 			itertype(m_vecProbs) it = lower_bound(m_vecProbs.begin(), m_vecProbs.end(), n);
 			return std::distance(m_vecProbs.begin(), it);
 		}

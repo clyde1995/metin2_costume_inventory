@@ -243,8 +243,8 @@ CUBE_VALUE* CUBE_DATA::reward_value ()
 	DWORD	reward_index	= 0;
 
 	end_index = this->reward.size();
-	reward_index = number(0, end_index);
-	reward_index = number(0, end_index-1);
+	reward_index = Random::get(0, end_index);
+	reward_index = Random::get(0, end_index-1);
 
 	return &this->reward[reward_index];
 }
@@ -556,7 +556,7 @@ bool Cube_make (LPCHARACTER ch)
 	if (0 < cube_proto->gold)
 		ch->PointChange(POINT_GOLD, -(cube_proto->gold), false);
 
-	percent_number = number(1,100);
+	percent_number = Random::get(1,100);
 	if ( percent_number<=cube_proto->percent)
 	{
 		// ¼º°ø

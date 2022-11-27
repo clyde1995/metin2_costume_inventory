@@ -129,7 +129,7 @@ DWORD DESC_MANAGER::CreateHandshake()
 RETRY:
 	do
 	{
-		DWORD val = thecore_random() % (1024 * 1024);
+		DWORD val = Random::get(0, 1024 * 1024 - 1);
 
 		*(DWORD *) (crc_buf    ) = val;
 		*((DWORD *) crc_buf + 1) = get_global_time();
@@ -411,7 +411,7 @@ void DESC_MANAGER::GetUserCount(int & iTotal, int ** paiEmpireUserCount, int & i
 
 DWORD DESC_MANAGER::MakeRandomKey(DWORD dwHandle)
 { 
-	DWORD random_key = thecore_random(); 
+	DWORD random_key = Random::get<int>();
 	m_map_handle_random_key.insert(std::make_pair(dwHandle, random_key));
 	return random_key;
 }
@@ -444,7 +444,7 @@ DWORD DESC_MANAGER::CreateLoginKey(LPDESC d)
 
 	do
 	{
-		dwKey = number(1, INT_MAX);
+		dwKey = Random::get(1, INT_MAX);
 
 		if (m_map_pkLoginKey.find(dwKey) != m_map_pkLoginKey.end())
 			continue;

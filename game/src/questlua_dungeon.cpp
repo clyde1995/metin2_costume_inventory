@@ -834,8 +834,8 @@ namespace quest
 				}
 				else
 				{
-					float angle = number(0, 999) * M_PI * 2 / 1000;
-					float r = number(0, 999) * radius / 1000;
+					float angle = Random::get(0, 999) * M_PI * 2 / 1000;
+					float r = Random::get(0, 999) * radius / 1000;
 
 					int nx = x + (int)(r * cos(angle));
 					int ny = y + (int)(r * sin(angle));

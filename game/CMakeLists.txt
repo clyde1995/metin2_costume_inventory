@@ -42,10 +42,13 @@ if (LZO_FOUND)
   target_link_libraries (${PROJECT_NAME} ${LZO_LIBRARIES})
 endif (LZO_FOUND)
 
-
 # Pthreads
 set(THREADS_PREFER_PTHREAD_FLAG ON)
 find_package (Threads REQUIRED)
 target_link_libraries (${PROJECT_NAME} Threads::Threads)
+
+# effolkronium/random
+find_package(effolkronium_random CONFIG REQUIRED)
+target_link_libraries(${PROJECT_NAME} effolkronium_random)
 
 target_link_libraries(${PROJECT_NAME} libgame libpoly libsql libthecore liblua)

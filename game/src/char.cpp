@@ -1951,7 +1951,7 @@ void CHARACTER::SetProto(const CMob * pkMob)
 
 		info->ch = this;
 
-		m_pkMiningEvent = event_create(kill_ore_load_event, info, PASSES_PER_SEC(number(7 * 60, 15 * 60)));
+		m_pkMiningEvent = event_create(kill_ore_load_event, info, PASSES_PER_SEC(Random::get(7 * 60, 15 * 60)));
 	}
 	// END_OF_MINING
 }
@@ -3155,8 +3155,8 @@ void CHARACTER::PointChange(BYTE type, int amount, bool bAmount, bool bBroadcast
 
 					case 4:
 						{
-							int iHP = number(JobInitialPoints[GetJob()].hp_per_lv_begin, JobInitialPoints[GetJob()].hp_per_lv_end);
-							int iSP = number(JobInitialPoints[GetJob()].sp_per_lv_begin, JobInitialPoints[GetJob()].sp_per_lv_end);
+							int iHP = Random::get(JobInitialPoints[GetJob()].hp_per_lv_begin, JobInitialPoints[GetJob()].hp_per_lv_end);
+							int iSP = Random::get(JobInitialPoints[GetJob()].sp_per_lv_begin, JobInitialPoints[GetJob()].sp_per_lv_end);
 
 							m_points.iRandomHP += iHP;
 							m_points.iRandomSP += iSP;
@@ -3951,7 +3951,7 @@ void CHARACTER::mining(LPCHARACTER chLoad)
 		return;
 	}
 
-	int count = number(5, 15); // 동작 횟수, 한 동작당 2초
+	int count = Random::get(5, 15); // 동작 횟수, 한 동작당 2초
 
 	// 채광 동작을 보여줌
 	TPacketGCDigMotion p;
@@ -5465,9 +5465,9 @@ bool CHARACTER::Follow(LPCHARACTER pkChr, float fMinDistance)
 		while (--retry)
 		{
 			if (fDist < 500.0f)
-				GetDeltaByDegree((rot + number(-90, 90) + number(-90, 90)) % 360, fMinDistance, &fx, &fy);
+				GetDeltaByDegree((rot + Random::get(-90, 90) + Random::get(-90, 90)) % 360, fMinDistance, &fx, &fy);
 			else
-				GetDeltaByDegree(number(0, 359), fMinDistance, &fx, &fy);
+				GetDeltaByDegree(Random::get(0, 359), fMinDistance, &fx, &fy);
 
 			dx = x + (int) fx;
 			dy = y + (int) fy;
@@ -5878,8 +5878,8 @@ void CHARACTER::ResetPoint(int iLv)
 	SetRealPoint(POINT_IQ, JobInitialPoints[bJob].iq);
 	SetPoint(POINT_IQ, GetRealPoint(POINT_IQ));
 
-	SetRandomHP((iLv - 1) * number(JobInitialPoints[GetJob()].hp_per_lv_begin, JobInitialPoints[GetJob()].hp_per_lv_end));
-	SetRandomSP((iLv - 1) * number(JobInitialPoints[GetJob()].sp_per_lv_begin, JobInitialPoints[GetJob()].sp_per_lv_end));
+	SetRandomHP((iLv - 1) * Random::get(JobInitialPoints[GetJob()].hp_per_lv_begin, JobInitialPoints[GetJob()].hp_per_lv_end));
+	SetRandomSP((iLv - 1) * Random::get(JobInitialPoints[GetJob()].sp_per_lv_begin, JobInitialPoints[GetJob()].sp_per_lv_end));
 
 	//PointChange(POINT_STAT, ((MINMAX(1, iLv, 99) - 1) * 3) + GetPoint(POINT_LEVEL_STEP) - GetPoint(POINT_STAT));
 	PointChange(POINT_STAT, ((MINMAX(1, iLv, 90) - 1) * 3) + GetPoint(POINT_LEVEL_STEP) - GetPoint(POINT_STAT));
@@ -5917,14 +5917,14 @@ void CHARACTER::GiveRandomSkillBook()
 	{
 		BYTE bJob = 0;
 
-		if (!number(0, 1))
+		if (!Random::get<bool>())
 			bJob = GetJob() + 1;
 
 		DWORD dwSkillVnum = 0;
 
 		do
 		{
-			dwSkillVnum = number(1, 111);
+			dwSkillVnum = Random::get(1, 111);
 			const CSkillProto* pkSk = CSkillManager::instance().Get(dwSkillVnum);
 
 			if (NULL == pkSk)
@@ -6014,12 +6014,12 @@ void CHARACTER::MonsterChat(BYTE bMonsterChatType)
 
 	if (IsMonster())
 	{
-		if (number(0, 60))
+		if (Random::get(0, 60))
 			return;
 
 		snprintf(sbuf, sizeof(sbuf), 
 				"(locale.monster_chat[%i] and locale.monster_chat[%i][%d] or '')",
-				GetRaceNum(), GetRaceNum(), bMonsterChatType*3 + number(1, 3));
+				GetRaceNum(), GetRaceNum(), bMonsterChatType*3 + Random::get(1, 3));
 	}
 	else
 	{
@@ -6028,12 +6028,12 @@ void CHARACTER::MonsterChat(BYTE bMonsterChatType)
 
 		if (IsGuardNPC())
 		{
-			if (number(0, 6))
+			if (Random::get(0, 6))
 				return;
 		}
 		else
 		{
-			if (number(0, 30))
+			if (Random::get(0, 30))
 				return;
 		}
 
@@ -6219,8 +6219,8 @@ void CHARACTER::DetermineDropMetinStone()
 		const SStoneDropInfo & info = aStoneDrop[idx];
 		m_bDropMetinStonePct = info.iDropPct;
 		{
-			m_dwDropMetinStone = c_adwMetin[number(0, METIN_STONE_NUM - 1)];
-			int iGradePct = number(1, 100);
+			m_dwDropMetinStone = c_adwMetin[Random::get(0, METIN_STONE_NUM - 1)];
+			int iGradePct = Random::get(1, 100);
 			for (int iStoneLevel = 0; iStoneLevel < STONE_LEVEL_MAX_NUM; iStoneLevel ++)
 			{
 				int iLevelGradePortion = info.iLevelPct[iStoneLevel];
@@ -6327,7 +6327,7 @@ namespace {
 
 				if (3 != sscanf(pkWarp->GetName(), " %s %d %d ", szTmp, &m_lTargetX, &m_lTargetY))
 				{
-					if (number(1, 100) < 5)
+					if (Random::get(1, 100) < 5)
 						sys_err("Warp NPC name wrong : vnum(%d) name(%s)", pkWarp->GetRaceNum(), pkWarp->GetName());
 
 					m_bInvalid = true;
@@ -6889,7 +6889,7 @@ void CHARACTER::SetGodSpeed(bool mode)
 
 bool CHARACTER::IsDeathBlow() const
 {
-	if (number(1, 100) <= m_pkMobData->m_table.bDeathBlowPoint)
+	if (Random::get(1, 100) <= m_pkMobData->m_table.bDeathBlowPoint)
 	{
 		return true;
 	}
@@ -6916,7 +6916,7 @@ struct FFindReviver
 
 		if (ch->IsReviver() == true && pChar != ch && ch->IsDead() != true)
 		{
-			if (number(1, 100) <= ch->GetMobTable().bRevivePoint)
+			if (Random::get(1, 100) <= ch->GetMobTable().bRevivePoint)
 			{
 				HasReviver = true;
 				pChar = ch;
@@ -7127,7 +7127,7 @@ void CHARACTER::IncreaseComboHackCount(int k)
 	if (m_iComboHackCount >= 10)
 	{
 		if (GetDesc())
-			if (GetDesc()->DelayedDisconnect(number(2, 7)))
+			if (GetDesc()->DelayedDisconnect(Random::get(2, 7)))
 			{
 				sys_log(0, "COMBO_HACK_DISCONNECT: %s count: %d", GetName(), m_iComboHackCount);
 				LogManager::instance().HackLog("Combo", this);

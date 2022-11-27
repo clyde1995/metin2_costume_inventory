@@ -298,8 +298,8 @@ namespace quest
 		{
 			for (int loop = 0; loop < 8; ++loop)
 			{
-				float angle = number(0, 999) * M_PI * 2 / 1000;
-				float r = number(0, 999) * radius / 1000;
+				float angle = Random::get(0, 999) * M_PI * 2 / 1000;
+				float r = Random::get(0, 999) * radius / 1000;
 
 				int x = local_x + pMap->m_setting.iBaseX + (int)(r * cos(angle));
 				int y = local_y + pMap->m_setting.iBaseY + (int)(r * sin(angle));
@@ -370,8 +370,8 @@ namespace quest
 		{
 			for (int loop = 0; loop < 8; ++loop)
 			{
-				float angle = number(0, 999) * M_PI * 2 / 1000;
-				float r = number(0, 999)*radius/1000;
+				float angle = Random::get(0, 999) * M_PI * 2 / 1000;
+				float r = Random::get(0, 999)*radius/1000;
 
 				int x = local_x + pMap->m_setting.iBaseX + (int)(r * cos(angle));
 				int y = local_y + pMap->m_setting.iBaseY + (int)(r * sin(angle));

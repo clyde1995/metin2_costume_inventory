@@ -17,23 +17,6 @@ void set_global_time(time_t t)
 	sys_log(0, "GLOBAL_TIME: %s time_gap %d", time_str_buf, global_time_gap);
 }
 
-int dice(int number, int size)
-{
-	int sum = 0, val;
-
-	if (size <= 0 || number <= 0)
-		return (0);
-
-	while (number)
-	{
-		val = ((thecore_random() % size) + 1);
-		sum += val;
-		--number;
-	}
-
-	return (sum);
-}
-
 size_t str_lower(const char * src, char * dest, size_t dest_size)
 {
 	size_t len = 0;
@@ -145,37 +128,6 @@ int CalculateDuration(int iSpd, int iDur)
 		i = 100;
 
 	return iDur * i / 100;
-}
-double uniform_random(double a, double b)
-{
-	return thecore_random() / (RAND_MAX + 1.f) * (b - a) + a;
-}
-
-float gauss_random(float avg, float sigma)
-{
-	static bool haveNextGaussian = false;
-	static float nextGaussian = 0.0f;
-
-	if (haveNextGaussian) 
-	{
-		haveNextGaussian = false;
-		return nextGaussian * sigma + avg;
-	} 
-	else 
-	{
-		double v1, v2, s;
-		do { 
-			//v1 = 2 * nextDouble() - 1;   // between -1.0 and 1.0
-			//v2 = 2 * nextDouble() - 1;   // between -1.0 and 1.0
-			v1 = uniform_random(-1.f, 1.f);
-			v2 = uniform_random(-1.f, 1.f);
-			s = v1 * v1 + v2 * v2;
-		} while (s >= 1.f || fabs(s) < FLT_EPSILON);
-		double multiplier = sqrtf(-2 * logf(s)/s);
-		nextGaussian = v2 * multiplier;
-		haveNextGaussian = true;
-		return v1 * multiplier * sigma + avg;
-	}
 }
 
 int parse_time_str(const char* str)

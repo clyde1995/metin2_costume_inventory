@@ -155,7 +155,7 @@ bool	Blend_Item_load(char *file)
 
 static int FN_random_index()
 {
-	int	percent = number(1,100);
+	int	percent = Random::get(1,100);
 
 	if (percent<=10)			// level 1 :10%
 		return 0;
@@ -179,7 +179,7 @@ static int FN_random_index()
 
 static int FN_ECS_random_index()
 {
-	int	percent = number(1,100);
+	int	percent = Random::get(1,100);
 
 	if (percent<=5)			// level 1 : 5%
 		return 0;

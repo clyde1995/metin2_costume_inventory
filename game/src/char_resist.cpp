@@ -194,7 +194,7 @@ void CHARACTER::AttackedByPoison(LPCHARACTER pkAttacker)
 		if (delta > 8)
 			delta = 8;
 
-		if (number(1, 100) > poison_level_adjust[delta])
+		if (Random::get(1, 100) > poison_level_adjust[delta])
 			return;
 	}
 
@@ -254,7 +254,7 @@ bool CHARACTER::IsImmune(DWORD dwImmuneFlag)
 	if (IS_SET(m_pointsInstant.dwImmuneFlag, dwImmuneFlag))
 	{
 		int immune_pct = 90;
-		int	percent = number(1, 100);
+		int	percent = Random::get(1, 100);
 
 		if (percent <= immune_pct)	// 90% Immune
 		{

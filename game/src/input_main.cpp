@@ -1463,7 +1463,7 @@ bool CheckComboHack(LPCHARACTER ch, BYTE bArg, DWORD dwTime, bool CheckSpeedHack
 		else
 		{
 			// 말이 안되는 콤보가 왔다 해커일 가능성?
-			//if (ch->GetDesc()->DelayedDisconnect(number(2, 9)))
+			//if (ch->GetDesc()->DelayedDisconnect(Random::get(2, 9)))
 			//{
 			//	LogManager::instance().HackLog("Hacker", ch);
 			//	sys_log(0, "HACKER: %s arg %u", ch->GetName(), bArg);
@@ -1488,7 +1488,7 @@ bool CheckComboHack(LPCHARACTER ch, BYTE bArg, DWORD dwTime, bool CheckSpeedHack
 	else
 	{
 		// 말이 안되는 콤보가 왔다 해커일 가능성?
-		if (ch->GetDesc()->DelayedDisconnect(number(2, 9)))
+		if (ch->GetDesc()->DelayedDisconnect(Random::get(2, 9)))
 		{
 			LogManager::instance().HackLog("Hacker", ch);
 			sys_log(0, "HACKER: %s arg %u", ch->GetName(), bArg);
@@ -1627,12 +1627,12 @@ void CInputMain::Move(LPCHARACTER ch, const char * data)
 
 				if (test_server)
 				{
-					ch->GetDesc()->DelayedDisconnect(number(2, 8));
+					ch->GetDesc()->DelayedDisconnect(Random::get(2, 8));
 					ch->ChatPacket(CHAT_TYPE_INFO, szBuf);
 				}
 				else
 				{
-					ch->GetDesc()->DelayedDisconnect(number(150, 500));
+					ch->GetDesc()->DelayedDisconnect(Random::get(150, 500));
 				}
 			}
 
@@ -1663,13 +1663,13 @@ void CInputMain::Move(LPCHARACTER ch, const char * data)
 /*
 	if (pinfo->dwTime == 10653691) // 디버거 발견
 	{
-		if (ch->GetDesc()->DelayedDisconnect(number(15, 30)))
+		if (ch->GetDesc()->DelayedDisconnect(Random::get(15, 30)))
 			LogManager::instance().HackLog("Debugger", ch);
 
 	}
 	else if (pinfo->dwTime == 10653971) // Softice 발견
 	{
-		if (ch->GetDesc()->DelayedDisconnect(number(15, 30)))
+		if (ch->GetDesc()->DelayedDisconnect(Random::get(15, 30)))
 			LogManager::instance().HackLog("Softice", ch);
 	}
 */

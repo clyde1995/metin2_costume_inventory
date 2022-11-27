@@ -661,10 +661,10 @@ ACMD(do_mob_coward)
 	{
 		tch = CHARACTER_MANAGER::instance().SpawnMobRange(vnum, 
 				ch->GetMapIndex(),
-				ch->GetX() - number(200, 750), 
-				ch->GetY() - number(200, 750), 
-				ch->GetX() + number(200, 750), 
-				ch->GetY() + number(200, 750), 
+				ch->GetX() - Random::get(200, 750),
+				ch->GetY() - Random::get(200, 750),
+				ch->GetX() + Random::get(200, 750),
+				ch->GetY() + Random::get(200, 750),
 				true,
 				pkMob->m_table.bType == CHAR_TYPE_STONE);
 		if (tch)
@@ -743,10 +743,10 @@ ACMD(do_mob_aggresive)
 	{
 		tch = CHARACTER_MANAGER::instance().SpawnMobRange(vnum, 
 				ch->GetMapIndex(),
-				ch->GetX() - number(200, 750), 
-				ch->GetY() - number(200, 750), 
-				ch->GetX() + number(200, 750), 
-				ch->GetY() + number(200, 750), 
+				ch->GetX() - Random::get(200, 750),
+				ch->GetY() - Random::get(200, 750),
+				ch->GetX() + Random::get(200, 750),
+				ch->GetY() + Random::get(200, 750),
 				true,
 				pkMob->m_table.bType == CHAR_TYPE_STONE);
 		if (tch)
@@ -806,10 +806,10 @@ ACMD(do_mob)
 	{
 		CHARACTER_MANAGER::instance().SpawnMobRange(vnum, 
 				ch->GetMapIndex(),
-				ch->GetX() - number(200, 750), 
-				ch->GetY() - number(200, 750), 
-				ch->GetX() + number(200, 750), 
-				ch->GetY() + number(200, 750), 
+				ch->GetX() - Random::get(200, 750),
+				ch->GetY() - Random::get(200, 750),
+				ch->GetX() + Random::get(200, 750),
+				ch->GetY() + Random::get(200, 750),
 				true,
 				pkMob->m_table.bType == CHAR_TYPE_STONE);
 	}
@@ -1820,11 +1820,11 @@ ACMD(do_b1)
 
 	for (int i = 0; i < 30; ++i)
 	{
-		int rot = number(0, 359);
+		int rot = Random::get(0, 359);
 		float fx, fy;
 		GetDeltaByDegree(rot, 800, &fx, &fy);
 
-		LPCHARACTER tch = CHARACTER_MANAGER::instance().SpawnMobRange(number(701, 706), 
+		LPCHARACTER tch = CHARACTER_MANAGER::instance().SpawnMobRange(Random::get(701, 706),
 				ch->GetMapIndex(),
 				304222 + (int)fx,
 				742858 + (int)fy,
@@ -1837,7 +1837,7 @@ ACMD(do_b1)
 
 	for (int i = 0; i < 5; ++i)
 	{
-		int rot = number(0, 359);
+		int rot = Random::get(0, 359);
 		float fx, fy;
 		GetDeltaByDegree(rot, 800, &fx, &fy);
 
@@ -1889,11 +1889,11 @@ ACMD(do_b4)
 
 	for (int i = 0; i < 30; ++i)
 	{
-		int rot = number(0, 359);
+		int rot = Random::get(0, 359);
 		float fx, fy;
 		GetDeltaByDegree(rot, 1200, &fx, &fy);
 
-		LPCHARACTER tch = CHARACTER_MANAGER::instance().SpawnMobRange(number(701, 706), 
+		LPCHARACTER tch = CHARACTER_MANAGER::instance().SpawnMobRange(Random::get(701, 706),
 				ch->GetMapIndex(),
 				307900 + (int)fx,
 				744500 + (int)fy,
@@ -1906,7 +1906,7 @@ ACMD(do_b4)
 
 	for (int i = 0; i < 5; ++i)
 	{
-		int rot = number(0, 359);
+		int rot = Random::get(0, 359);
 		float fx, fy;
 		GetDeltaByDegree(rot, 1200, &fx, &fy);
 
@@ -3712,8 +3712,8 @@ ACMD(do_siege)
 	int	empire = strtol(arg1, NULL, 10);
 	int tower_count = strtol(arg2, NULL, 10);
 
-	if (empire == 0) empire = number(1, 3);
-	if (tower_count < 5 || tower_count > 10) tower_count = number(5, 10);
+	if (empire == 0) empire = Random::get(1, 3);
+	if (tower_count < 5 || tower_count > 10) tower_count = Random::get(5, 10);
 
 	TPacketGGSiege packet;
 	packet.bHeader = HEADER_GG_SIEGE;
@@ -3842,7 +3842,7 @@ ACMD(do_weeklyevent)
 		}
 		else
 		{
-			CBattleArena::instance().Start(rand()%3 + 1);
+			CBattleArena::instance().Start(Random::get(1, 3));
 		}
 		ch->ChatPacket(CHAT_TYPE_INFO, "Weekly Event Start");
 	}

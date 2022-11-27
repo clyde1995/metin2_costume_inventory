@@ -285,10 +285,10 @@ void CHARACTER::CowardEscape()
 	for (int iDistIdx = 2; iDistIdx >= 0; --iDistIdx)
 		for (int iTryCount = 0; iTryCount < 8; ++iTryCount)
 		{
-			SetRotation(number(0, 359));        // 방향은 랜덤으로 설정
+			SetRotation(Random::get(0, 359));        // 방향은 랜덤으로 설정
 
 			float fx, fy;
-			float fDist = number(iDist[iDistIdx], iDist[iDistIdx+1]);
+			float fDist = Random::get(iDist[iDistIdx], iDist[iDistIdx+1]);
 
 			GetDeltaByDegree(GetRotation(), fDist, &fx, &fy);
 
@@ -390,7 +390,7 @@ void CHARACTER::__StateIdle_Stone()
 	m_dwStateDuration = PASSES_PER_SEC(1);
 
 	int iPercent = (GetHP() * 100) / GetMaxHP();
-	DWORD dwVnum = number(MIN(GetMobTable().sAttackSpeed, GetMobTable().sMovingSpeed ), MAX(GetMobTable().sAttackSpeed, GetMobTable().sMovingSpeed));
+	DWORD dwVnum = Random::get(MIN(GetMobTable().sAttackSpeed, GetMobTable().sMovingSpeed ), MAX(GetMobTable().sAttackSpeed, GetMobTable().sMovingSpeed));
 
 	if (iPercent <= 10 && GetMaxSP() < 10)
 	{
@@ -549,7 +549,7 @@ void CHARACTER::__StateIdle_NPC()
 				const int WARP_MAP_INDEX_NUM = 7;
 				static const int c_lWarpMapIndexs[WARP_MAP_INDEX_NUM] = { 61, 62, 63, 64, 3, 23, 43 };
 				int lNextMapIndex;
-				lNextMapIndex = c_lWarpMapIndexs[number(1, WARP_MAP_INDEX_NUM) - 1];
+				lNextMapIndex = c_lWarpMapIndexs[Random::get(1, WARP_MAP_INDEX_NUM) - 1];
 
 				if (map_allow_find(lNextMapIndex))
 				{
@@ -587,17 +587,17 @@ void CHARACTER::__StateIdle_NPC()
 			{
 				if (DISTANCE_APPROX(GetX() - pkChrProtege->GetX(), GetY() - pkChrProtege->GetY()) > 500)
 				{
-					if (Follow(pkChrProtege, number(100, 300)))
+					if (Follow(pkChrProtege, Random::get(100, 300)))
 						return;
 				}
 			}
 
-			if (!number(0, 6))
+			if (!Random::get(0, 6))
 			{
-				SetRotation(number(0, 359));        // 방향은 랜덤으로 설정
+				SetRotation(Random::get(0, 359));        // 방향은 랜덤으로 설정
 
 				float fx, fy;
-				float fDist = number(200, 400);
+				float fDist = Random::get(200, 400);
 
 				GetDeltaByDegree(GetRotation(), fDist, &fx, &fy);
 
@@ -677,9 +677,9 @@ void CHARACTER::__StateIdle_Monster()
 	}
 
 	if (IsAggressive() && !victim)
-		m_dwStateDuration = PASSES_PER_SEC(number(1, 3));
+		m_dwStateDuration = PASSES_PER_SEC(Random::get(1, 3));
 	else
-		m_dwStateDuration = PASSES_PER_SEC(number(3, 5));
+		m_dwStateDuration = PASSES_PER_SEC(Random::get(3, 5));
 
 	LPCHARACTER pkChrProtege = GetProtege();
 
@@ -688,7 +688,7 @@ void CHARACTER::__StateIdle_Monster()
 	{
 		if (DISTANCE_APPROX(GetX() - pkChrProtege->GetX(), GetY() - pkChrProtege->GetY()) > 1000)
 		{
-			if (Follow(pkChrProtege, number(150, 400)))
+			if (Follow(pkChrProtege, Random::get(150, 400)))
 			{
 				MonsterLog("[IDLE] 리더로부터 너무 멀리 떨어졌다! 복귀한다.");
 				return;
@@ -701,12 +701,12 @@ void CHARACTER::__StateIdle_Monster()
 	//
 	if (!no_wander && !IS_SET(m_pointsInstant.dwAIFlag, AIFLAG_NOMOVE))
 	{
-		if (!number(0, 6))
+		if (!Random::get(0, 6))
 		{
-			SetRotation(number(0, 359));        // 방향은 랜덤으로 설정
+			SetRotation(Random::get(0, 359));        // 방향은 랜덤으로 설정
 
 			float fx, fy;
-			float fDist = number(300, 700);
+			float fDist = Random::get(300, 700);
 
 			GetDeltaByDegree(GetRotation(), fDist, &fx, &fy);
 
@@ -719,7 +719,7 @@ void CHARACTER::__StateIdle_Monster()
 			// 그래픽 팀에서 몬스터가 걷는 모습도 보고싶다고 해서 임시로 특정확률로 걷거나 뛰게 함. (게임의 전반적인 느낌이 틀려지기 때문에 일단 테스트 모드에서만 작동)
 			if (g_test_server)
 			{
-				if (number(0, 100) < 60)
+				if (Random::get(0, 100) < 60)
 					SetNowWalking(false);
 				else
 					SetNowWalking(true);
@@ -848,7 +848,7 @@ void CHARACTER::StateMove()
 			LPCHARACTER victim = GetVictim();
 
 			// 거대 거북
-			if (GetRaceNum() == 2191 && number(1, 20) == 1 && get_dword_time() - m_pkMobInst->m_dwLastWarpTime > 1000)
+			if (GetRaceNum() == 2191 && Random::get(1, 20) == 1 && get_dword_time() - m_pkMobInst->m_dwLastWarpTime > 1000)
 			{
 				// 워프 테스트
 				float fx, fy;
@@ -865,7 +865,7 @@ void CHARACTER::StateMove()
 			}
 
 			// TODO 방향전환을 해서 덜 바보가 되자!
-			if (number(0, 3) == 0)
+			if (Random::get(0, 3) == 0)
 			{
 				if (__CHARACTER_GotoNearTarget(this, victim))
 					return;
@@ -900,7 +900,7 @@ void CHARACTER::StateMove()
 
 				LPCHARACTER rider = GetRider();
 
-				m_dwStateDuration = PASSES_PER_SEC(number(1, 3));
+				m_dwStateDuration = PASSES_PER_SEC(Random::get(1, 3));
 			}
 		}
 	}
@@ -932,7 +932,7 @@ void CHARACTER::StateBattle()
 
 		SetVictim(NULL);
 
-		if (number(1, 50) != 1)
+		if (Random::get(1, 50) != 1)
 		{
 			GotoState(m_stateIdle);
 			m_dwStateDuration = 1;
@@ -964,9 +964,9 @@ void CHARACTER::StateBattle()
 					case BATTLE_TYPE_TANKER:
 						{
 							float fx, fy;
-							float fDist = number(400, 1500);
+							float fDist = Random::get(400, 1500);
 
-							GetDeltaByDegree(number(0, 359), fDist, &fx, &fy);
+							GetDeltaByDegree(Random::get(0, 359), fDist, &fx, &fy);
 
 							if (SECTREE_MANAGER::instance().IsMovablePosition(victim->GetMapIndex(),
 										victim->GetX() + (int) fx, 
@@ -1010,7 +1010,7 @@ void CHARACTER::StateBattle()
 		}
 
 		LPPARTY pParty = GetParty();
-		bool bPct = !number(0, 3);
+		bool bPct = !Random::get(0, 3);
 
 		if (bPct && pParty->CountMemberByVnum(GetSummonVnum()) < SUMMON_MONSTER_COUNT)
 		{
@@ -1043,7 +1043,7 @@ void CHARACTER::StateBattle()
 		// 보호할 것(돌, 파티장) 주변으로 간다.
 		if (pkChrProtege)
 			if (DISTANCE_APPROX(GetX() - pkChrProtege->GetX(), GetY() - pkChrProtege->GetY()) > 1000)
-				Follow(pkChrProtege, number(150, 400));
+				Follow(pkChrProtege, Random::get(150, 400));
 
 		return;
 	}
@@ -1200,19 +1200,19 @@ void CHARACTER::StateHorse()
 		if (fDist > START_RUN_DISTANCE)
 			SetNowWalking(!bRun);		// NOTE: 함수 이름보고 멈추는건줄 알았는데 SetNowWalking(false) 하면 뛰는거임.. -_-;
 
-		Follow(victim, number(MIN_APPROACH, MAX_APPROACH));
+		Follow(victim, Random::get(MIN_APPROACH, MAX_APPROACH));
 
 		m_dwStateDuration = STATE_DURATION;
 	}
 	else if (bDoMoveAlone && (get_dword_time() > m_dwLastAttackTime))
 	{
 		// wondering-.-
-		m_dwLastAttackTime = get_dword_time() + number(5000, 12000);
+		m_dwLastAttackTime = get_dword_time() + Random::get(5000, 12000);
 
-		SetRotation(number(0, 359));        // 방향은 랜덤으로 설정
+		SetRotation(Random::get(0, 359));        // 방향은 랜덤으로 설정
 
 		float fx, fy;
-		float fDist = number(200, 400);
+		float fDist = Random::get(200, 400);
 
 		GetDeltaByDegree(GetRotation(), fDist, &fx, &fy);
 

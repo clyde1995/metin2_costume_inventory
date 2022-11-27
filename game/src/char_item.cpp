@@ -909,7 +909,7 @@ bool CHARACTER::DoRefine(LPITEM item, bool bMoneyOnly)
 			RemoveSpecifyItem(prt->materials[i].vnum, prt->materials[i].count);
 	}
 
-	int prob = number(1, 100);
+	int prob = Random::get(1, 100);
 
 	if (IsRefineThroughGuild() || bMoneyOnly)
 		prob -= 10;
@@ -1110,7 +1110,7 @@ bool CHARACTER::DoRefineWithScroll(LPITEM item)
 	for (int i = 0; i < prt->material_count; ++i)
 		RemoveSpecifyItem(prt->materials[i].vnum, prt->materials[i].count);
 
-	int prob = number(1, 100);
+	int prob = Random::get(1, 100);
 	int success_prob = prt->prob;
 	bool bDestroyWhenFail = false;
 
@@ -1777,7 +1777,7 @@ bool CHARACTER::UseItemEx(LPITEM item, TItemPos DestCell)
 					return false;
 				}
 
-				LPCHARACTER campfire = CHARACTER_MANAGER::instance().SpawnMob(fishing::CAMPFIRE_MOB, GetMapIndex(), (int)(GetX()+fx), (int)(GetY()+fy), 0, false, number(0, 359));
+				LPCHARACTER campfire = CHARACTER_MANAGER::instance().SpawnMob(fishing::CAMPFIRE_MOB, GetMapIndex(), (int)(GetX()+fx), (int)(GetY()+fy), 0, false, Random::get(0, 359));
 
 				char_event_info* info = AllocEventInfo<char_event_info>();
 
@@ -2148,7 +2148,7 @@ bool CHARACTER::UseItemEx(LPITEM item, TItemPos DestCell)
 				{
 					ITEM_MANAGER::instance().RemoveItem(item);
 
-					int iReadDelay = number(SKILLBOOK_DELAY_MIN, SKILLBOOK_DELAY_MAX);
+					int iReadDelay = Random::get<int>(SKILLBOOK_DELAY_MIN, SKILLBOOK_DELAY_MAX);
 
 					if (distribution_test_server)
 						iReadDelay /= 3;
@@ -2634,7 +2634,7 @@ bool CHARACTER::UseItemEx(LPITEM item, TItemPos DestCell)
 									else
 										bi = b1;
 
-									int pct = number(1, 1000);
+									int pct = Random::get(1, 1000);
 
 									int i;
 									for (i=0;i<MAX_BAG_INFO;i++)
@@ -2780,7 +2780,7 @@ bool CHARACTER::UseItemEx(LPITEM item, TItemPos DestCell)
 											else
 												info = info_10;
 
-											int prob = number(1, 100);
+											int prob = Random::get(1, 100);
 
 											for (int i = 0; i < EVENT_STONE_MAX_INFO; ++i)
 											{
@@ -2952,7 +2952,7 @@ bool CHARACTER::UseItemEx(LPITEM item, TItemPos DestCell)
 								  else
 								  {
 								// 독다루기가 없으면 50% 즉사 50% 공격력 +2
-								if (number(0, 1))
+								if (Random::get(0, 1))
 								{
 								if (GetHP() > 100)
 								PointChange(POINT_HP, -(GetHP() - 1));
@@ -2973,7 +2973,7 @@ bool CHARACTER::UseItemEx(LPITEM item, TItemPos DestCell)
 								{
 									item->SetCount(item->GetCount() - 1);
 
-									int r = number(1, 100);
+									int r = Random::get(1, 100);
 
 									if (r <= 50)
 									{
@@ -3018,7 +3018,7 @@ bool CHARACTER::UseItemEx(LPITEM item, TItemPos DestCell)
 								break;
 
 							case 71013: // 축제용폭죽
-								CreateFly(number(FLY_FIREWORK1, FLY_FIREWORK6), this);
+								CreateFly(Random::get<int>(FLY_FIREWORK1, FLY_FIREWORK6), this);
 								item->SetCount(item->GetCount() - 1);
 								break;
 
@@ -3084,7 +3084,7 @@ bool CHARACTER::UseItemEx(LPITEM item, TItemPos DestCell)
 									{
 										ITEM_MANAGER::instance().RemoveItem(item);
 
-										int iReadDelay = number(SKILLBOOK_DELAY_MIN, SKILLBOOK_DELAY_MAX);
+										int iReadDelay = Random::get<int>(SKILLBOOK_DELAY_MIN, SKILLBOOK_DELAY_MAX);
 										if (distribution_test_server) iReadDelay /= 3;
 
 										SetSkillNextReadTime(SKILL_LEADERSHIP, get_global_time() + iReadDelay);
@@ -3126,7 +3126,7 @@ bool CHARACTER::UseItemEx(LPITEM item, TItemPos DestCell)
 									{
 										ITEM_MANAGER::instance().RemoveItem(item);
 
-										int iReadDelay = number(SKILLBOOK_DELAY_MIN, SKILLBOOK_DELAY_MAX);
+										int iReadDelay = Random::get<int>(SKILLBOOK_DELAY_MIN, SKILLBOOK_DELAY_MAX);
 										if (distribution_test_server) iReadDelay /= 3;
 
 										SetSkillNextReadTime(SKILL_COMBO, get_global_time() + iReadDelay);
@@ -3155,7 +3155,7 @@ bool CHARACTER::UseItemEx(LPITEM item, TItemPos DestCell)
 									{
 										ITEM_MANAGER::instance().RemoveItem(item);
 
-										int iReadDelay = number(SKILLBOOK_DELAY_MIN, SKILLBOOK_DELAY_MAX);
+										int iReadDelay = Random::get<int>(SKILLBOOK_DELAY_MIN, SKILLBOOK_DELAY_MAX);
 										if (distribution_test_server) iReadDelay /= 3;
 
 										SetSkillNextReadTime(dwSkillVnum, get_global_time() + iReadDelay);
@@ -3184,7 +3184,7 @@ bool CHARACTER::UseItemEx(LPITEM item, TItemPos DestCell)
 									{
 										ITEM_MANAGER::instance().RemoveItem(item);
 
-										int iReadDelay = number(SKILLBOOK_DELAY_MIN, SKILLBOOK_DELAY_MAX);
+										int iReadDelay = Random::get<int>(SKILLBOOK_DELAY_MIN, SKILLBOOK_DELAY_MAX);
 										if (distribution_test_server) iReadDelay /= 3;
 
 										SetSkillNextReadTime(dwSkillVnum, get_global_time() + iReadDelay);
@@ -3257,7 +3257,7 @@ bool CHARACTER::UseItemEx(LPITEM item, TItemPos DestCell)
 									{
 										ITEM_MANAGER::instance().RemoveItem(item);
 
-										int iReadDelay = number(SKILLBOOK_DELAY_MIN, SKILLBOOK_DELAY_MAX);
+										int iReadDelay = Random::get<int>(SKILLBOOK_DELAY_MIN, SKILLBOOK_DELAY_MAX);
 										if (distribution_test_server) iReadDelay /= 3;
 
 										SetSkillNextReadTime(dwSkillVnum, get_global_time() + iReadDelay);
@@ -3288,7 +3288,7 @@ bool CHARACTER::UseItemEx(LPITEM item, TItemPos DestCell)
 									{
 										ITEM_MANAGER::instance().RemoveItem(item);
 
-										int iReadDelay = number(SKILLBOOK_DELAY_MIN, SKILLBOOK_DELAY_MAX);
+										int iReadDelay = Random::get<int>(SKILLBOOK_DELAY_MIN, SKILLBOOK_DELAY_MAX);
 										if (distribution_test_server) iReadDelay /= 3;
 
 										SetSkillNextReadTime(dwSkillVnum, get_global_time() + iReadDelay);
@@ -3330,7 +3330,7 @@ bool CHARACTER::UseItemEx(LPITEM item, TItemPos DestCell)
 									{
 										ITEM_MANAGER::instance().RemoveItem(item);
 
-										int iReadDelay = number(SKILLBOOK_DELAY_MIN, SKILLBOOK_DELAY_MAX);
+										int iReadDelay = Random::get<int>(SKILLBOOK_DELAY_MIN, SKILLBOOK_DELAY_MAX);
 										if (distribution_test_server) iReadDelay /= 3;
 
 										SetSkillNextReadTime(dwSkillVnum, get_global_time() + iReadDelay);
@@ -3379,13 +3379,13 @@ bool CHARACTER::UseItemEx(LPITEM item, TItemPos DestCell)
 										return false;
 									}
 
-									if (number(1, 100) <= iPct)
+									if (Random::get(1, 100) <= iPct)
 									{
 										ChatPacket(CHAT_TYPE_INFO, LC_TEXT("승마 수련서를 읽어 승마 스킬 포인트를 얻었습니다."));
 										ChatPacket(CHAT_TYPE_INFO, LC_TEXT("얻은 포인트로는 승마 스킬의 레벨을 올릴 수 있습니다."));
 										PointChange(POINT_HORSE_SKILL, 1);
 
-										int iReadDelay = number(SKILLBOOK_DELAY_MIN, SKILLBOOK_DELAY_MAX);
+										int iReadDelay = Random::get<int>(SKILLBOOK_DELAY_MIN, SKILLBOOK_DELAY_MAX);
 										if (distribution_test_server) iReadDelay /= 3;
 
 										if (!test_server)
@@ -4678,7 +4678,7 @@ bool CHARACTER::UseItemEx(LPITEM item, TItemPos DestCell)
 										char buf[21];
 										snprintf(buf, sizeof(buf), "%u", item2->GetID());
 
-										if (number(1, 100) <= aiItemAttributeAddPercent[item2->GetAttributeCount()])
+										if (Random::get(1, 100) <= aiItemAttributeAddPercent[item2->GetAttributeCount()])
 										{
 											item2->AddAttribute();
 											ChatPacket(CHAT_TYPE_INFO, LC_TEXT("속성 추가에 성공하였습니다."));
@@ -4723,7 +4723,7 @@ bool CHARACTER::UseItemEx(LPITEM item, TItemPos DestCell)
 										char buf[21];
 										snprintf(buf, sizeof(buf), "%u", item2->GetID());
 
-										if (number(1, 100) <= aiItemAttributeAddPercent[item2->GetAttributeCount()])
+										if (Random::get(1, 100) <= aiItemAttributeAddPercent[item2->GetAttributeCount()])
 										{
 											item2->AddAttribute();
 											ChatPacket(CHAT_TYPE_INFO, LC_TEXT("속성 추가에 성공하였습니다."));
@@ -4771,7 +4771,7 @@ bool CHARACTER::UseItemEx(LPITEM item, TItemPos DestCell)
 										{
 											if (item2->GetAccessorySocketMaxGrade() < ITEM_ACCESSORY_SOCKET_MAX_NUM)
 											{
-												if (number(1, 100) <= 50)
+												if (Random::get(1, 100) <= 50)
 												{
 													item2->SetAccessorySocketMaxGrade(item2->GetAccessorySocketMaxGrade() + 1);
 													ChatPacket(CHAT_TYPE_INFO, LC_TEXT("소켓이 성공적으로 추가되었습니다."));
@@ -4806,7 +4806,7 @@ bool CHARACTER::UseItemEx(LPITEM item, TItemPos DestCell)
 
 										if (item2->GetAccessorySocketGrade() < item2->GetAccessorySocketMaxGrade())
 										{
-											if (number(1, 100) <= aiAccessorySocketPutPct[item2->GetAccessorySocketGrade()])
+											if (Random::get(1, 100) <= aiAccessorySocketPutPct[item2->GetAccessorySocketGrade()])
 											{
 												item2->SetAccessorySocketGrade(item2->GetAccessorySocketGrade() + 1);
 												ChatPacket(CHAT_TYPE_INFO, LC_TEXT("장착에 성공하였습니다."));
@@ -4908,7 +4908,7 @@ bool CHARACTER::UseItemEx(LPITEM item, TItemPos DestCell)
 						break;
 
 					case USE_CREATE_STONE:
-						AutoGiveItem(number(28000, 28013));
+						AutoGiveItem(Random::get(28000, 28013));
 						item->SetCount(item->GetCount() - 1);
 						break;
 
@@ -4971,7 +4971,7 @@ bool CHARACTER::UseItemEx(LPITEM item, TItemPos DestCell)
 
 							pBottle->SetCount(pBottle->GetCount() - 1);
 
-							if (number(1, 100) > item->GetValue(5))
+							if (Random::get(1, 100) > item->GetValue(5))
 							{
 								ChatPacket(CHAT_TYPE_INFO, LC_TEXT("물약 제조에 실패했습니다."));
 								return false;
@@ -5044,7 +5044,7 @@ bool CHARACTER::UseItemEx(LPITEM item, TItemPos DestCell)
 					if (item2->GetSocket(i) >= 1 && item2->GetSocket(i) <= 2 && item2->GetSocket(i) >= item->GetValue(2))
 					{
 						// 석 확률
-						if (number(1, 100) <= 30)
+						if (Random::get(1, 100) <= 30)
 						{
 							ChatPacket(CHAT_TYPE_INFO, LC_TEXT("메틴석 부착에 성공하였습니다."));
 							item2->SetSocket(i, item->GetVnum());
@@ -7017,8 +7017,8 @@ bool CHARACTER::GiveItemFromSpecialItemGroup(DWORD dwGroupNum, std::vector<DWORD
 			case CSpecialItemGroup::MOB:
 				{
 					sys_log(0, "CSpecialItemGroup::MOB %d", dwCount);
-					int x = GetX() + number(-500, 500);
-					int y = GetY() + number(-500, 500);
+					int x = GetX() + Random::get(-500, 500);
+					int y = GetY() + Random::get(-500, 500);
 
 					LPCHARACTER ch = CHARACTER_MANAGER::instance().SpawnMob(dwCount, GetMapIndex(), x, y, 0, true, -1);
 					if (ch)
@@ -7052,10 +7052,10 @@ bool CHARACTER::GiveItemFromSpecialItemGroup(DWORD dwGroupNum, std::vector<DWORD
 
 			case CSpecialItemGroup::MOB_GROUP:
 				{
-					int sx = GetX() - number(300, 500);
-					int sy = GetY() - number(300, 500);
-					int ex = GetX() + number(300, 500);
-					int ey = GetY() + number(300, 500);
+					int sx = GetX() - Random::get(300, 500);
+					int sy = GetY() - Random::get(300, 500);
+					int ex = GetX() + Random::get(300, 500);
+					int ey = GetY() + Random::get(300, 500);
 					CHARACTER_MANAGER::instance().SpawnGroup(dwCount, GetMapIndex(), sx, sy, ex, ey, NULL, true);
 
 					bSuccess = true;

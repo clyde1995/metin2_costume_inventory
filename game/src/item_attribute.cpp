@@ -138,7 +138,7 @@ void CItem::PutAttributeWithLevel(BYTE bLevel)
 	}
 
 	// 구축된 배열로 확률 계산을 통해 붙일 속성 선정
-	unsigned int prob = number(1, total);
+	unsigned int prob = Random::get(1, total);
 	int attr_idx = APPLY_NONE;
 
 	for (DWORD i = 0; i < avail.size(); ++i)
@@ -171,7 +171,7 @@ void CItem::PutAttributeWithLevel(BYTE bLevel)
 
 void CItem::PutAttribute(const int * aiAttrPercentTable)
 {
-	int iAttrLevelPercent = number(1, 100);
+	int iAttrLevelPercent = Random::get(1, 100);
 	int i;
 
 	for (i = 0; i < ITEM_ATTRIBUTE_MAX_LEVEL; ++i)
@@ -397,7 +397,7 @@ bool CItem::AddRareAttribute()
 		}
 	}
 
-	const TItemAttrTable& r = g_map_itemRare[avail[number(0, avail.size() - 1)]];
+	const TItemAttrTable& r = g_map_itemRare[avail[Random::get<int>(0, avail.size() - 1)]];
 	int nAttrLevel = 5;
 
 	if (nAttrLevel > r.bMaxLevelBySet[nAttrSet])

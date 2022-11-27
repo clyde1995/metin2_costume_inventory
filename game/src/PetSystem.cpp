@@ -141,13 +141,13 @@ DWORD CPetActor::Summon(const char* petName, LPITEM pSummonItem, bool bSpawnFar)
 
 	if (true == bSpawnFar)
 	{
-		x += (number(0, 1) * 2 - 1) * number(2000, 2500);
-		y += (number(0, 1) * 2 - 1) * number(2000, 2500);
+		x += (Random::get(0, 1) * 2 - 1) * Random::get(2000, 2500);
+		y += (Random::get(0, 1) * 2 - 1) * Random::get(2000, 2500);
 	}
 	else
 	{
-		x += number(-100, 100);
-		y += number(-100, 100);
+		x += Random::get(-100, 100);
+		y += Random::get(-100, 100);
 	}
 
 	if (0 != m_pkChar)
@@ -192,12 +192,12 @@ DWORD CPetActor::Summon(const char* petName, LPITEM pSummonItem, bool bSpawnFar)
 
 bool CPetActor::_UpdatAloneActionAI(float fMinDist, float fMaxDist)
 {
-	float fDist = number(fMinDist, fMaxDist);
-	float r = (float)number (0, 359);
+	float fDist = Random::get(fMinDist, fMaxDist);
+	float r = Random::get<float>(0, 359);
 	float dest_x = GetOwner()->GetX() + fDist * cos(r);
 	float dest_y = GetOwner()->GetY() + fDist * sin(r);
 
-	//m_pkChar->SetRotation(number(0, 359));        // 방향은 랜덤으로 설정
+	//m_pkChar->SetRotation(Random::get(0, 359));        // 방향은 랜덤으로 설정
 
 	//GetDeltaByDegree(m_pkChar->GetRotation(), fDist, &fx, &fy);
 
@@ -291,7 +291,7 @@ bool CPetActor::_UpdateFollowAI()
 	// Follow 중이지만 주인과 일정 거리 이내로 가까워졌다면 멈춤
 	else 
 		m_pkChar->SendMovePacket(FUNC_WAIT, 0, 0, 0, 0);
-	//else if (currentTime - m_dwLastActionTime > number(5000, 12000))
+	//else if (currentTime - m_dwLastActionTime > Random::get(5000, 12000))
 	//{
 	//	this->_UpdatAloneActionAI(START_FOLLOW_DISTANCE / 2, START_FOLLOW_DISTANCE);
 	//}

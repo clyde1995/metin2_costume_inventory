@@ -153,7 +153,7 @@ namespace quest
 				LPCHARACTER ch = (LPCHARACTER) ent;
 				if (ch->IsPC())
 				{
-					ch->WarpSet( m_x+(number(0,5)*100), m_y+(number(0,5)*100), m_iMapIndexTo);
+					ch->WarpSet( m_x+(Random::get(0,5)*100), m_y+(Random::get(0,5)*100), m_iMapIndexTo);
 				}
 			}
 		}

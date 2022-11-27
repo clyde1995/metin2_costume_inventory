@@ -312,7 +312,7 @@ void CBattleArena::SpawnRandomStone()
 	if ( idx < 0 || idx >= 3 ) return;
 
 	CHARACTER_MANAGER::instance().SpawnMobRange(
-		   	vnum[number(0, 6)],
+		   	vnum[Random::get(0, 6)],
 		   	m_nMapIndex,
 			region_info[idx][0], region_info[idx][1], region_info[idx][2], region_info[idx][3],
 			false, true);

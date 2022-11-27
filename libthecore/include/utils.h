@@ -1,6 +1,9 @@
 #ifndef __INC_LIBTHECORE_UTILS_H__
 #define __INC_LIBTHECORE_UTILS_H__
 
+// Random number generator
+#include "effolkronium/random.hpp"
+using Random = effolkronium::random_static;
 
 #define SAFE_FREE(p)		{ if (p) { free( (void *) p);		(p) = NULL;  } }
 #define SAFE_DELETE(p)		{ if (p) { delete (p);			(p) = NULL;  } }
@@ -45,13 +48,7 @@
     extern int MIN(int a, int b); // 둘중에 작은 값을 리턴
     extern int MINMAX(int min, int value, int max); // 최소 최대 값을 함께 비교해서 리턴
 
-    extern int		number_ex(int from, int to, const char *file, int line); // from으로 부터 to까지의 랜덤 값 리턴
-#define number(from, to) number_ex(from, to, __FILE__, __LINE__)
-
-	float	fnumber(float from, float to);
-
     extern void		thecore_sleep(struct timeval * timeout);	// timeout만큼 프로세스 쉬기
-    extern DWORD	thecore_random();				// 랜덤 함수
 
     extern float	get_float_time();
     extern DWORD	get_dword_time();

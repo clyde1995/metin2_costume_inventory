@@ -108,7 +108,7 @@ void CHARACTER::DistributeSP(LPCHARACTER pkKiller, int iMethod)
 
 	if (iMethod == 1)
 	{
-		int num = number(0, 3);
+		int num = Random::get(0, 3);
 
 		if (!num)
 		{
@@ -294,7 +294,7 @@ void CHARACTER::DeathPenalty(BYTE bTown)
 		return;
 	}
 
-   	if (number(0, 2))
+   	if (Random::get(0, 2))
 	{
 		sys_log(0, "NO_DEATH_PENALTY_LUCK(%s)", GetName());
 		ChatPacket(CHAT_TYPE_INFO, LC_TEXT("용신의 가호로 경험치가 떨어지지 않았습니다."));
@@ -579,19 +579,19 @@ void CHARACTER::RewardGold(LPCHARACTER pkAttacker)
 		iPercent = ((iGoldPercent * PERCENT_LVDELTA(pkAttacker->GetLevel(), GetLevel())) / 100);
 	//int iPercent = CALCULATE_VALUE_LVDELTA(pkAttacker->GetLevel(), GetLevel(), iGoldPercent);
 
-	if (number(1, 100) > iPercent)
+	if (Random::get(1, 100) > iPercent)
 		return;
 
 	int iGoldMultipler = GetGoldMultipler();
 
-	if (1 == number(1, 50000)) // 1/50000 확률로 돈이 10배
+	if (1 == Random::get(1, 50000)) // 1/50000 확률로 돈이 10배
 		iGoldMultipler *= 10;
-	else if (1 == number(1, 10000)) // 1/10000 확률로 돈이 5배
+	else if (1 == Random::get(1, 10000)) // 1/10000 확률로 돈이 5배
 		iGoldMultipler *= 5;
 
 	// 개인 적용
 	if (pkAttacker->GetPoint(POINT_GOLD_DOUBLE_BONUS))
-		if (number(1, 100) <= pkAttacker->GetPoint(POINT_GOLD_DOUBLE_BONUS))
+		if (Random::get(1, 100) <= pkAttacker->GetPoint(POINT_GOLD_DOUBLE_BONUS))
 			iGoldMultipler *= 2;
 
 	//
@@ -611,14 +611,14 @@ void CHARACTER::RewardGold(LPCHARACTER pkAttacker)
 	// MOB_RANK가 BOSS보다 높으면 무조건 돈폭탄
 	if (GetMobRank() >= MOB_RANK_BOSS && !IsStone() && GetMobTable().dwGoldMax != 0)
 	{
-		if (1 == number(1, iGold10DropPct))
+		if (1 == Random::get(1, iGold10DropPct))
 			iGoldMultipler *= 10; // 1% 확률로 돈 10배
 
-		int iSplitCount = number(25, 35);
+		int iSplitCount = Random::get(25, 35);
 
 		for (int i = 0; i < iSplitCount; ++i)
 		{
-			int iGold = number(GetMobTable().dwGoldMin, GetMobTable().dwGoldMax) / iSplitCount;
+			int iGold = Random::get(GetMobTable().dwGoldMin, GetMobTable().dwGoldMax) / iSplitCount;
 			if (test_server)
 				sys_log(0, "iGold %d", iGold);
 			iGold = iGold * CHARACTER_MANAGER::instance().GetMobGoldAmountRate(pkAttacker) / 100;
@@ -638,8 +638,8 @@ void CHARACTER::RewardGold(LPCHARACTER pkAttacker)
 			// NOTE: 돈 폭탄은 제 3의 손 처리를 하지 않음
 			if ((item = ITEM_MANAGER::instance().CreateItem(1, iGold)))
 			{
-				pos.x = GetX() + ((number(-14, 14) + number(-14, 14)) * 23);
-				pos.y = GetY() + ((number(-14, 14) + number(-14, 14)) * 23);
+				pos.x = GetX() + ((Random::get(-14, 14) + Random::get(-14, 14)) * 23);
+				pos.y = GetY() + ((Random::get(-14, 14) + Random::get(-14, 14)) * 23);
 
 				item->AddToGround(GetMapIndex(), pos);
 				item->StartDestroyEvent();
@@ -649,14 +649,14 @@ void CHARACTER::RewardGold(LPCHARACTER pkAttacker)
 		}
 	}
 	// 1% 확률로 돈을 10개 떨어 뜨린다. (10배 드롭임)
-	else if (1 == number(1, iGold10DropPct))
+	else if (1 == Random::get(1, iGold10DropPct))
 	{
 		//
 		// 돈 폭탄식 드롭
 		//
 		for (int i = 0; i < 10; ++i)
 		{
-			int iGold = number(GetMobTable().dwGoldMin, GetMobTable().dwGoldMax);
+			int iGold = Random::get(GetMobTable().dwGoldMin, GetMobTable().dwGoldMax);
 			iGold = iGold * CHARACTER_MANAGER::instance().GetMobGoldAmountRate(pkAttacker) / 100;
 			iGold *= iGoldMultipler;
 
@@ -668,8 +668,8 @@ void CHARACTER::RewardGold(LPCHARACTER pkAttacker)
 			// NOTE: 돈 폭탄은 제 3의 손 처리를 하지 않음
 			if ((item = ITEM_MANAGER::instance().CreateItem(1, iGold)))
 			{
-				pos.x = GetX() + (number(-7, 7) * 20);
-				pos.y = GetY() + (number(-7, 7) * 20);
+				pos.x = GetX() + (Random::get(-7, 7) * 20);
+				pos.y = GetY() + (Random::get(-7, 7) * 20);
 
 				item->AddToGround(GetMapIndex(), pos);
 				item->StartDestroyEvent();
@@ -683,17 +683,17 @@ void CHARACTER::RewardGold(LPCHARACTER pkAttacker)
 		//
 		// 일반적인 방식의 돈 드롭
 		//
-		int iGold = number(GetMobTable().dwGoldMin, GetMobTable().dwGoldMax);
+		int iGold = Random::get(GetMobTable().dwGoldMin, GetMobTable().dwGoldMax);
 		iGold = iGold * CHARACTER_MANAGER::instance().GetMobGoldAmountRate(pkAttacker) / 100;
 		iGold *= iGoldMultipler;
 
 		int iSplitCount;
 
 		if (iGold >= 3 && !LC_IsYMIR()) 
-			iSplitCount = number(1, 3);
+			iSplitCount = Random::get(1, 3);
 		else if (GetMobRank() >= MOB_RANK_BOSS)
 		{
-			iSplitCount = number(3, 10);
+			iSplitCount = Random::get(3, 10);
 
 			if ((iGold / iSplitCount) == 0)
 				iSplitCount = 1;
@@ -713,8 +713,8 @@ void CHARACTER::RewardGold(LPCHARACTER pkAttacker)
 				}
 				else if ((item = ITEM_MANAGER::instance().CreateItem(1, iGold / iSplitCount)))
 				{
-					pos.x = GetX() + (number(-7, 7) * 20);
-					pos.y = GetY() + (number(-7, 7) * 20);
+					pos.x = GetX() + (Random::get(-7, 7) * 20);
+					pos.y = GetY() + (Random::get(-7, 7) * 20);
 
 					item->AddToGround(GetMapIndex(), pos);
 					item->StartDestroyEvent();
@@ -736,10 +736,10 @@ void CHARACTER::Reward(bool bItemDrop)
 			return;
 
 		LPITEM item;
-		int iGold = number(GetMobTable().dwGoldMin, GetMobTable().dwGoldMax);
+		int iGold = Random::get(GetMobTable().dwGoldMin, GetMobTable().dwGoldMax);
 		iGold = iGold * CHARACTER_MANAGER::instance().GetMobGoldAmountRate(NULL) / 100;
 		iGold *= GetGoldMultipler();
-		int iSplitCount = number(25, 35);
+		int iSplitCount = Random::get(25, 35);
 
 		sys_log(0, "WAEGU Dead gold %d split %d", iGold, iSplitCount);
 
@@ -749,8 +749,8 @@ void CHARACTER::Reward(bool bItemDrop)
 			{
 				if (i != 0)
 				{
-					pos.x = number(-7, 7) * 20;
-					pos.y = number(-7, 7) * 20;
+					pos.x = Random::get(-7, 7) * 20;
+					pos.y = Random::get(-7, 7) * 20;
 
 					pos.x += GetX();
 					pos.y += GetY();
@@ -787,7 +787,7 @@ void CHARACTER::Reward(bool bItemDrop)
 		quest::CQuestManager::instance().Kill(pkAttacker->GetPlayerID(), GetRaceNum());
 		CHARACTER_MANAGER::instance().KillLog(GetRaceNum());
 
-		if (!number(0, 9))
+		if (!Random::get(0, 9))
 		{
 			if (pkAttacker->GetPoint(POINT_KILL_HP_RECOVERY))
 			{
@@ -847,8 +847,8 @@ void CHARACTER::Reward(bool bItemDrop)
 
 			item->StartDestroyEvent();
 
-			pos.x = number(-7, 7) * 20;
-			pos.y = number(-7, 7) * 20;
+			pos.x = Random::get(-7, 7) * 20;
+			pos.y = Random::get(-7, 7) * 20;
 			pos.x += GetX();
 			pos.y += GetY();
 
@@ -903,8 +903,8 @@ void CHARACTER::Reward(bool bItemDrop)
 					//item->SetOwnership(pkAttacker);
 					item->StartDestroyEvent();
 
-					pos.x = number(-7, 7) * 20;
-					pos.y = number(-7, 7) * 20;
+					pos.x = Random::get(-7, 7) * 20;
+					pos.y = Random::get(-7, 7) * 20;
 					pos.x += GetX();
 					pos.y += GetY();
 
@@ -945,8 +945,8 @@ void CHARACTER::Reward(bool bItemDrop)
 
 					item->StartDestroyEvent();
 
-					pos.x = number(-7, 7) * 20;
-					pos.y = number(-7, 7) * 20;
+					pos.x = Random::get(-7, 7) * 20;
+					pos.y = Random::get(-7, 7) * 20;
 					pos.x += GetX();
 					pos.y += GetY();
 
@@ -1031,8 +1031,8 @@ void CHARACTER::ItemDropPenalty(LPCHARACTER pkKiller)
 	TItemDropPenalty & r = table[iAlignIndex];
 	sys_log(0, "%s align %d inven_pct %d equip_pct %d", GetName(), iAlignIndex, r.iInventoryPct, r.iEquipmentPct);
 
-	bool bDropInventory = r.iInventoryPct >= number(1, 1000);
-	bool bDropEquipment = r.iEquipmentPct >= number(1, 100);
+	bool bDropInventory = r.iInventoryPct >= Random::get(1, 1000);
+	bool bDropEquipment = r.iEquipmentPct >= Random::get(1, 100);
 	bool bDropAntiDropUniqueItem = false;
 
 	if ((bDropInventory || bDropEquipment) && IsEquipUniqueItem(UNIQUE_ITEM_SKIP_ITEM_DROP_PENALTY))
@@ -1057,7 +1057,7 @@ void CHARACTER::ItemDropPenalty(LPCHARACTER pkKiller)
 			int iQty = MIN(vec_bSlots.size(), r.iInventoryQty);
 
 			if (iQty)
-				iQty = number(1, iQty);
+				iQty = Random::get(1, iQty);
 
 			for (i = 0; i < iQty; ++i)
 			{
@@ -1090,10 +1090,10 @@ void CHARACTER::ItemDropPenalty(LPCHARACTER pkKiller)
 			if (isDropAllEquipments)
 				iQty = vec_bSlots.size();
 			else
-				iQty = MIN(vec_bSlots.size(), number(1, r.iEquipmentQty));
+				iQty = MIN(vec_bSlots.size(), Random::get(1, r.iEquipmentQty));
 
 			if (iQty)
-				iQty = number(1, iQty);
+				iQty = Random::get(1, iQty);
 
 			for (i = 0; i < iQty; ++i)
 			{
@@ -1147,8 +1147,8 @@ void CHARACTER::ItemDropPenalty(LPCHARACTER pkKiller)
 			sys_log(0, "DROP_ITEM_PK: %s %d %d from %s", item->GetName(), pos.x, pos.y, GetName());
 			LogManager::instance().ItemLog(this, item, "DEAD_DROP", (window == INVENTORY) ? "INVENTORY" : ((window == EQUIPMENT) ? "EQUIPMENT" : ""));
 
-			pos.x = GetX() + number(-7, 7) * 20;
-			pos.y = GetY() + number(-7, 7) * 20;
+			pos.x = GetX() + Random::get(-7, 7) * 20;
+			pos.y = GetY() + Random::get(-7, 7) * 20;
 		}
 	}
 }
@@ -1338,7 +1338,7 @@ void CHARACTER::Dead(LPCHARACTER pkKiller, bool bImmediateDead)
 							iNoPenaltyProb = 20;
 					}
 
-					if (number(1, 100) < iNoPenaltyProb)
+					if (Random::get(1, 100) < iNoPenaltyProb)
 						pkKiller->ChatPacket(CHAT_TYPE_INFO, LC_TEXT("용신의 보호로 아이템이 떨어지지 않았습니다."));
 					else
 					{
@@ -1639,7 +1639,7 @@ bool CHARACTER::Damage(LPCHARACTER pAttacker, int dam, EDamageType type) // retu
 		if (bDropMoney)
 		{
 			DWORD dwGold = 1000;
-			int iSplitCount = number(10, 13);
+			int iSplitCount = Random::get(10, 13);
 
 			sys_log(0, "WAEGU DropGoldOnHit %d times", GetMaxSP());
 
@@ -1652,8 +1652,8 @@ bool CHARACTER::Damage(LPCHARACTER pAttacker, int dam, EDamageType type) // retu
 				{
 					if (i != 0)
 					{
-						pos.x = (number(-14, 14) + number(-14, 14)) * 20;
-						pos.y = (number(-14, 14) + number(-14, 14)) * 20;
+						pos.x = (Random::get(-14, 14) + Random::get(-14, 14)) * 20;
+						pos.y = (Random::get(-14, 14) + Random::get(-14, 14)) * 20;
 
 						pos.x += GetX();
 						pos.y += GetY();
@@ -1673,7 +1673,7 @@ bool CHARACTER::Damage(LPCHARACTER pAttacker, int dam, EDamageType type) // retu
 		{
 			int pct = GetSkillPower(SKILL_TERROR) / 400;
 
-			if (number(1, 100) <= pct)
+			if (Random::get(1, 100) <= pct)
 				return false;
 		}
 	}
@@ -1726,7 +1726,7 @@ bool CHARACTER::Damage(LPCHARACTER pAttacker, int dam, EDamageType type) // retu
 				//크리티컬 저항 값 적용.
 				iCriticalPct -= GetPoint(POINT_RESIST_CRITICAL);
 
-				if (number(1, 100) <= iCriticalPct)
+				if (Random::get(1, 100) <= iCriticalPct)
 				{
 					IsCritical = true;
 					dam *= 2;
@@ -1773,7 +1773,7 @@ bool CHARACTER::Damage(LPCHARACTER pAttacker, int dam, EDamageType type) // retu
 				//관통타격 저항 값 적용.
 				iPenetratePct -= GetPoint(POINT_RESIST_PENETRATE);
 
-				if (number(1, 100) <= iPenetratePct)
+				if (Random::get(1, 100) <= iPenetratePct)
 				{
 					IsPenetrate = true;
 
@@ -1798,7 +1798,7 @@ bool CHARACTER::Damage(LPCHARACTER pAttacker, int dam, EDamageType type) // retu
 		if (type == DAMAGE_TYPE_NORMAL)
 		{
 			// 근접 평타일 경우 막을 수 있음
-			if (GetPoint(POINT_BLOCK) && number(1, 100) <= GetPoint(POINT_BLOCK))
+			if (GetPoint(POINT_BLOCK) && Random::get(1, 100) <= GetPoint(POINT_BLOCK))
 			{
 				if (test_server)
 				{
@@ -1813,7 +1813,7 @@ bool CHARACTER::Damage(LPCHARACTER pAttacker, int dam, EDamageType type) // retu
 		else if (type == DAMAGE_TYPE_NORMAL_RANGE)
 		{
 			// 원거리 평타의 경우 피할 수 있음
-			if (GetPoint(POINT_DODGE) && number(1, 100) <= GetPoint(POINT_DODGE))
+			if (GetPoint(POINT_DODGE) && Random::get(1, 100) <= GetPoint(POINT_DODGE))
 			{
 				if (test_server)
 				{
@@ -1867,7 +1867,7 @@ bool CHARACTER::Damage(LPCHARACTER pAttacker, int dam, EDamageType type) // retu
 				//크리티컬 저항 값 적용.
 				iCriticalPct -= GetPoint(POINT_RESIST_CRITICAL);
 
-				if (number(1, 100) <= iCriticalPct)
+				if (Random::get(1, 100) <= iCriticalPct)
 				{
 					IsCritical = true;
 					dam *= 2;
@@ -1899,7 +1899,7 @@ bool CHARACTER::Damage(LPCHARACTER pAttacker, int dam, EDamageType type) // retu
 				//관통타격 저항 값 적용.
 				iPenetratePct -= GetPoint(POINT_RESIST_PENETRATE);
 
-				if (number(1, 100) <= iPenetratePct)
+				if (Random::get(1, 100) <= iPenetratePct)
 				{
 					IsPenetrate = true;
 
@@ -1914,7 +1914,7 @@ bool CHARACTER::Damage(LPCHARACTER pAttacker, int dam, EDamageType type) // retu
 			{
 				int pct = 1;
 
-				if (number(1, 10) <= pct)
+				if (Random::get(1, 10) <= pct)
 				{
 					int iHP = MIN(dam, MAX(0, iCurHP)) * pAttacker->GetPoint(POINT_STEAL_HP) / 100;
 
@@ -1932,7 +1932,7 @@ bool CHARACTER::Damage(LPCHARACTER pAttacker, int dam, EDamageType type) // retu
 			{
 				int pct = 1;
 
-				if (number(1, 10) <= pct)
+				if (Random::get(1, 10) <= pct)
 				{
 					int iCur;
 
@@ -1957,16 +1957,16 @@ bool CHARACTER::Damage(LPCHARACTER pAttacker, int dam, EDamageType type) // retu
 			// 돈 스틸
 			if (pAttacker->GetPoint(POINT_STEAL_GOLD))
 			{
-				if (number(1, 100) <= pAttacker->GetPoint(POINT_STEAL_GOLD))
+				if (Random::get(1, 100) <= pAttacker->GetPoint(POINT_STEAL_GOLD))
 				{
-					int iAmount = number(1, GetLevel());
+					int iAmount = Random::get(1, GetLevel());
 					pAttacker->PointChange(POINT_GOLD, iAmount);
 					DBManager::instance().SendMoneyLog(MONEY_LOG_MISC, 1, iAmount);
 				}
 			}
 
 			// 칠 때마다 HP회복
-			if (pAttacker->GetPoint(POINT_HIT_HP_RECOVERY) && number(0, 4) > 0) // 80% 확률
+			if (pAttacker->GetPoint(POINT_HIT_HP_RECOVERY) && Random::get(0, 4) > 0) // 80% 확률
 			{
 				int i = MIN(dam, iCurHP) * pAttacker->GetPoint(POINT_HIT_HP_RECOVERY) / 100;
 
@@ -1978,7 +1978,7 @@ bool CHARACTER::Damage(LPCHARACTER pAttacker, int dam, EDamageType type) // retu
 			}
 
 			// 칠 때마다 SP회복
-			if (pAttacker->GetPoint(POINT_HIT_SP_RECOVERY) && number(0, 4) > 0) // 80% 확률
+			if (pAttacker->GetPoint(POINT_HIT_SP_RECOVERY) && Random::get(0, 4) > 0) // 80% 확률
 			{
 				int i = MIN(dam, iCurHP) * pAttacker->GetPoint(POINT_HIT_SP_RECOVERY) / 100;
 
@@ -1992,7 +1992,7 @@ bool CHARACTER::Damage(LPCHARACTER pAttacker, int dam, EDamageType type) // retu
 			// 상대방의 마나를 없앤다.
 			if (pAttacker->GetPoint(POINT_MANA_BURN_PCT))
 			{
-				if (number(1, 100) <= pAttacker->GetPoint(POINT_MANA_BURN_PCT))
+				if (Random::get(1, 100) <= pAttacker->GetPoint(POINT_MANA_BURN_PCT))
 					PointChange(POINT_SP, -50);
 			}
 		}
@@ -2211,7 +2211,7 @@ bool CHARACTER::Damage(LPCHARACTER pAttacker, int dam, EDamageType type) // retu
 		{
 			if (pAttacker->IsDeathBlow())
 			{
-				if (number(1, 4) == GetJob())
+				if (Random::get(1, 4) == GetJob())
 				{
 					IsDeathBlow = true;
 					dam = dam * 4;
@@ -2357,7 +2357,7 @@ static void GiveExp(LPCHARACTER from, LPCHARACTER to, int iExp)
 
 		// 아이템 경험치 두배 속성
 		if (to->GetPoint(POINT_EXP_DOUBLE_BONUS))
-			if (number(1, 100) <= to->GetPoint(POINT_EXP_DOUBLE_BONUS))
+			if (Random::get(1, 100) <= to->GetPoint(POINT_EXP_DOUBLE_BONUS))
 				iExp += iExp * 30 / 100; // 1.3배 (30%)
 
 		// 경험의 반지 (2시간짜리)
@@ -3406,7 +3406,7 @@ struct FuncAggregateMonster
 			if (ch->GetVictim())
 				return;
 
-			if (number(1, 100) <= 50) // 임시로 50% 확률로 적을 끌어온다
+			if (Random::get(1, 100) <= 50) // 임시로 50% 확률로 적을 끌어온다
 				if (DISTANCE_APPROX(ch->GetX() - m_ch->GetX(), ch->GetY() - m_ch->GetY()) < 5000)
 					if (ch->CanBeginFight())
 						ch->BeginFight(m_ch);

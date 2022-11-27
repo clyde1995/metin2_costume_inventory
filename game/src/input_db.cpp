@@ -163,7 +163,7 @@ void CInputDB::LoginSuccess(DWORD dwHandle, const char *data)
 	{
 		TPacketGCEmpire pe;
 		pe.bHeader = HEADER_GC_EMPIRE;
-		pe.bEmpire = number(1, 3);
+		pe.bEmpire = Random::get(1, 3);
 		d->Packet(&pe, sizeof(pe));
 	}
 	else
@@ -2533,7 +2533,7 @@ void CInputDB::AddMonarchMoney(LPDESC d, const char * data )
 
 	if (ch)
 	{
-		if (number(1, 100) > 95) 
+		if (Random::get(1, 100) > 95)
 			ch->ChatPacket(CHAT_TYPE_INFO, LC_TEXT("현재 %s 국고에는 %u 의 돈이 있습니다"), EMPIRE_NAME(Empire), CMonarch::instance().GetMoney(Empire));
 	}
 }

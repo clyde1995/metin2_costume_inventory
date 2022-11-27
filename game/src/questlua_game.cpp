@@ -113,8 +113,8 @@ namespace quest
 		}
 
 		PIXEL_POSITION pos;
-		pos.x = x + number(-200, 200);
-		pos.y = y + number(-200, 200);
+		pos.x = x + Random::get(-200, 200);
+		pos.y = y + Random::get(-200, 200);
 
 		item->AddToGround(ch->GetMapIndex(), pos);
 		item->StartDestroyEvent();
@@ -161,8 +161,8 @@ namespace quest
 			item->SetOwnership( ch );
 
 		PIXEL_POSITION pos;
-		pos.x = ch->GetX() + number(-200, 200);
-		pos.y = ch->GetY() + number(-200, 200);
+		pos.x = ch->GetX() + Random::get(-200, 200);
+		pos.y = ch->GetY() + Random::get(-200, 200);
 
 		item->AddToGround(ch->GetMapIndex(), pos);
 		item->StartDestroyEvent();

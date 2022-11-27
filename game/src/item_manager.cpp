@@ -164,7 +164,7 @@ LPITEM ITEM_MANAGER::CreateItem(DWORD vnum, DWORD count, DWORD id, bool bTryMagi
 
 			do
 			{
-				dwSkillVnum = number(1, 111);
+				dwSkillVnum = Random::get(1, 111);
 
 				CSkillProto * pkSk = CSkillManager::instance().Get(dwSkillVnum);
 
@@ -349,7 +349,7 @@ LPITEM ITEM_MANAGER::CreateItem(DWORD vnum, DWORD count, DWORD id, bool bTryMagi
 			if (iRarePct == -1)
 				iRarePct = table->bAlterToMagicItemPct;
 
-			if (number(1, 100) <= iRarePct)
+			if (Random::get(1, 100) <= iRarePct)
 				item->AlterToMagicItem();
 		}
 
@@ -363,7 +363,7 @@ LPITEM ITEM_MANAGER::CreateItem(DWORD vnum, DWORD count, DWORD id, bool bTryMagi
 
 			do
 			{
-				dwSkillVnum = number(1, 111);
+				dwSkillVnum = Random::get(1, 111);
 
 				if (NULL != CSkillManager::instance().Get(dwSkillVnum))
 					break;
@@ -377,7 +377,7 @@ LPITEM ITEM_MANAGER::CreateItem(DWORD vnum, DWORD count, DWORD id, bool bTryMagi
 
 			do
 			{
-				dwSkillVnum = number(112, 119);
+				dwSkillVnum = Random::get(112, 119);
 
 				if (NULL != CSkillManager::instance().Get(dwSkillVnum))
 					break;
@@ -720,7 +720,7 @@ DWORD lotto()
 	do
 	{
 		for (int i = 0; i < 6; ++i)
-			szBuf[i] = 48 + number(1, 9);
+			szBuf[i] = 48 + Random::get(1, 9);
 
 		szBuf[6] = '\0';
 
@@ -805,9 +805,9 @@ bool ITEM_MANAGER::GetDropPct(LPCHARACTER pkChr, LPCHARACTER pkKiller, OUT int& 
 
 	BYTE bRank = pkChr->GetMobRank();
 
-	if (1 == number(1, 50000))
+	if (1 == Random::get(1, 50000))
 		iDeltaPercent += 1000;
-	else if (1 == number(1, 10000))
+	else if (1 == Random::get(1, 10000))
 		iDeltaPercent += 500;
 
 	sys_log(3, "CreateDropItem for level: %d rank: %u pct: %d", iLevel, bRank, iDeltaPercent);
@@ -864,7 +864,7 @@ bool ITEM_MANAGER::CreateDropItem(LPCHARACTER pkChr, LPCHARACTER pkKiller, std::
 		int iPercent = (c_rInfo.m_iPercent * iDeltaPercent) / 100;
 		sys_log(3, "CreateDropItem %d ~ %d %d(%d)", c_rInfo.m_iLevelStart, c_rInfo.m_iLevelEnd, c_rInfo.m_dwVnum, iPercent, c_rInfo.m_iPercent);
 
-		if (iPercent >= number(1, iRandRange))
+		if (iPercent >= Random::get(1, iRandRange))
 		{
 			TItemTable * table = GetTable(c_rInfo.m_dwVnum);
 
@@ -903,7 +903,7 @@ bool ITEM_MANAGER::CreateDropItem(LPCHARACTER pkChr, LPCHARACTER pkKiller, std::
 			{
 				int iPercent = (v[i].dwPct * iDeltaPercent) / 100;
 
-				if (iPercent >= number(1, iRandRange))
+				if (iPercent >= Random::get(1, iRandRange))
 				{
 					item = CreateItem(v[i].dwVnum, v[i].iCount, 0, true);
 
@@ -938,7 +938,7 @@ bool ITEM_MANAGER::CreateDropItem(LPCHARACTER pkChr, LPCHARACTER pkKiller, std::
 			if (pGroup && !pGroup->IsEmpty())
 			{
 				int iPercent = 40000 * iDeltaPercent / pGroup->GetKillPerDrop();
-				if (iPercent >= number(1, iRandRange))
+				if (iPercent >= Random::get(1, iRandRange))
 				{
 					const CMobItemGroup::SMobItemGroupInfo& info = pGroup->GetOne();
 					item = CreateItem(info.dwItemVnum, info.iCount, 0, true, info.iRarePct);
@@ -963,7 +963,7 @@ bool ITEM_MANAGER::CreateDropItem(LPCHARACTER pkChr, LPCHARACTER pkKiller, std::
 
 				for ( DWORD i=0; i < v.size(); i++ )
 				{
-					if ( v[i].dwPct >= (DWORD)number(1, 1000000/*iRandRange*/) )
+					if ( v[i].dwPct >= Random::get(1, 1000000) )
 					{
 						DWORD dwVnum = v[i].dwVNum;
 						item = CreateItem(dwVnum, v[i].iCount, 0, true);
@@ -990,7 +990,7 @@ bool ITEM_MANAGER::CreateDropItem(LPCHARACTER pkChr, LPCHARACTER pkKiller, std::
 				{
 					int iPercent = (v[i].dwPct * iDeltaPercent) / 100;
 
-					if (iPercent >= number(1, iRandRange))
+					if (iPercent >= Random::get(1, iRandRange))
 					{
 						DWORD dwVnum = v[i].dwVnum;
 						item = CreateItem(dwVnum, v[i].iCount, 0, true);
@@ -1010,7 +1010,7 @@ bool ITEM_MANAGER::CreateDropItem(LPCHARACTER pkChr, LPCHARACTER pkKiller, std::
 		{
 			int iPercent = (it->second * iDeltaPercent) / 100;
 
-			if (iPercent >= number(1, iRandRange))
+			if (iPercent >= Random::get(1, iRandRange))
 			{
 				item = CreateItem(pkChr->GetMobDropItemVnum(), 1, 0, true);
 				if (item) vec_item.push_back(item);
@@ -1024,7 +1024,7 @@ bool ITEM_MANAGER::CreateDropItem(LPCHARACTER pkChr, LPCHARACTER pkKiller, std::
 		{
 			int iPercent = (pkChr->GetDropMetinStonePct() * iDeltaPercent) * 400;
 
-			if (iPercent >= number(1, iRandRange))
+			if (iPercent >= Random::get(1, iRandRange))
 			{
 				item = CreateItem(pkChr->GetDropMetinStoneVnum(), 1, 0, true);
 				if (item) vec_item.push_back(item);
@@ -1033,7 +1033,7 @@ bool ITEM_MANAGER::CreateDropItem(LPCHARACTER pkChr, LPCHARACTER pkKiller, std::
 	}
 
 	if (pkKiller->IsHorseRiding() && 
-			GetDropPerKillPct(1000, 1000000, iDeltaPercent, "horse_skill_book_drop") >= number(1, iRandRange))
+			GetDropPerKillPct(1000, 1000000, iDeltaPercent, "horse_skill_book_drop") >= Random::get(1, iRandRange))
 	{
 		sys_log(0, "EVENT HORSE_SKILL_BOOK_DROP");
 
@@ -1042,7 +1042,7 @@ bool ITEM_MANAGER::CreateDropItem(LPCHARACTER pkChr, LPCHARACTER pkKiller, std::
 	}
 
 
-	if (GetDropPerKillPct(100, 1000, iDeltaPercent, "lotto_drop") >= number(1, iRandRange))
+	if (GetDropPerKillPct(100, 1000, iDeltaPercent, "lotto_drop") >= Random::get(1, iRandRange))
 	{
 		DWORD * pdw = M2_NEW DWORD[3];
 
@@ -1075,7 +1075,7 @@ bool ITEM_MANAGER::CreateDropItem(LPCHARACTER pkChr, LPCHARACTER pkKiller, std::
 		if (73 == pkKiller->GetMapIndex())
 		{
 			int per = 25;	// 0.25%
-			if (number(1, 10000) <= per)
+			if (Random::get(1, 10000) <= per)
 			{
 				LPITEM item = 0;
 				if ((item = CreateItem(71122, 1, 0, true)))
@@ -1104,7 +1104,7 @@ bool ITEM_MANAGER::CreateDropItem(LPCHARACTER pkChr, LPCHARACTER pkKiller, std::
 						break;
 
 					int per = 5;	// 0.05%
-					if (number(1, 10000) <= per)
+					if (Random::get(1, 10000) <= per)
 					{
 						LPITEM item = 0;
 						item = CreateItem(vnum, 1, 0, true);
@@ -1190,7 +1190,7 @@ static void __DropEvent_CharStone_DropItem(CHARACTER & killer, CHARACTER & victi
 	if (LC_IsCanada() == true)
 		MaxRange = 20000;
 
-	if (number(1, MaxRange) <= dropPercent)
+	if (Random::get(1, MaxRange) <= dropPercent)
 	{
 		int log_level = (test_server || killer.GetGMLevel() >= GM_LOW_WIZARD) ? 0 : 1;
 		int victim_level = victim.GetLevel();
@@ -1205,7 +1205,7 @@ static void __DropEvent_CharStone_DropItem(CHARACTER & killer, CHARACTER & victi
 		}
 
 		static const int Stones[] = { 30210, 30211, 30212, 30213, 30214, 30215, 30216, 30217, 30218, 30219, 30258, 30259, 30260, 30261, 30262, 30263 };
-		int item_vnum = Stones[number(0, _countof(Stones))];
+		int item_vnum = Stones[Random::get<int>(0, _countof(Stones))];
 
 		LPITEM p_item = NULL;
 
@@ -1307,23 +1307,23 @@ static LPITEM __DropEvent_RefineBox_GetDropItem(CHARACTER & killer, CHARACTER & 
 
 	if (killer_level <= gs_dropEvent_refineBox.low)
 	{
-		if (number (1, gs_dropEvent_refineBox.percent_low) == 1)
+		if (Random::get(1, gs_dropEvent_refineBox.percent_low) == 1)
 		{
-			return itemMgr.CreateItem(lowerBox [number (1,lowerBox_range) - 1], 1, 0, true);
+			return itemMgr.CreateItem(lowerBox[Random::get(1, lowerBox_range) - 1], 1, 0, true);
 		}
 	}
 	else if (killer_level <= gs_dropEvent_refineBox.mid)
 	{
-		if (number (1, gs_dropEvent_refineBox.percent_mid) == 1)
+		if (Random::get(1, gs_dropEvent_refineBox.percent_mid) == 1)
 		{
-			return itemMgr.CreateItem(midderBox [number (1,midderBox_range) - 1], 1, 0, true);
+			return itemMgr.CreateItem(midderBox[Random::get(1, midderBox_range) - 1], 1, 0, true);
 		}
 	}
 	else
 	{
-		if (number (1, gs_dropEvent_refineBox.percent_high) == 1)
+		if (Random::get(1, gs_dropEvent_refineBox.percent_high) == 1)
 		{
-			return itemMgr.CreateItem(higherBox [number (1,higherBox_range) - 1], 1, 0, true);
+			return itemMgr.CreateItem(higherBox[Random::get(1, higherBox_range) - 1], 1, 0, true);
 		}
 	}
 	return NULL;
@@ -1406,7 +1406,7 @@ void ITEM_MANAGER::CreateQuestDropItem(LPCHARACTER pkChr, LPCHARACTER pkKiller, 
 		DWORD	SOCK_ITEM_VNUM	= 0;
 		if (LC_IsKorea() || LC_IsYMIR())
 		{
-			SOCK_ITEM_VNUM = (number(1,100)<=50) ? 50010 : 71111;
+			SOCK_ITEM_VNUM = (Random::get(1,100)<=50) ? 50010 : 71111;
 		}
 		else
 		{
@@ -1433,7 +1433,7 @@ void ITEM_MANAGER::CreateQuestDropItem(LPCHARACTER pkChr, LPCHARACTER pkKiller, 
 			}
 
 			sys_log(0, "SOCK DROP %d %d", iPercent, iRandRange);
-			if (iPercent >= number(1, iRandRange))
+			if (iPercent >= Random::get(1, iRandRange))
 			{
 				if ((item = CreateItem(SOCK_ITEM_VNUM, 1, 0, true)))
 					vec_item.push_back(item);
@@ -1460,7 +1460,7 @@ void ITEM_MANAGER::CreateQuestDropItem(LPCHARACTER pkChr, LPCHARACTER pkKiller, 
 		{
 			int iPercent = 40000 * iDeltaPercent / iDropPerKill[pkChr->GetMobRank()];
 
-			if (iPercent >= number(1, iRandRange))
+			if (iPercent >= Random::get(1, iRandRange))
 			{
 				if ((item = CreateItem(ITEM_VNUM, 1, 0, true)))
 					vec_item.push_back(item);
@@ -1478,7 +1478,7 @@ void ITEM_MANAGER::CreateQuestDropItem(LPCHARACTER pkChr, LPCHARACTER pkKiller, 
 			{
 				const DWORD ITEM_VNUM = 30178;
 
-				if (number(1,100) <= pct)
+				if (Random::get(1,100) <= pct)
 				{
 					if ((item = CreateItem(ITEM_VNUM, 1, 0, true)))
 						vec_item.push_back(item);
@@ -1488,7 +1488,7 @@ void ITEM_MANAGER::CreateQuestDropItem(LPCHARACTER pkChr, LPCHARACTER pkKiller, 
 	}
 
 	//육각보합
-	if (GetDropPerKillPct(100, g_iUseLocale ? 2000 : 800, iDeltaPercent, "2006_drop") >= number(1, iRandRange))
+	if (GetDropPerKillPct(100, g_iUseLocale ? 2000 : 800, iDeltaPercent, "2006_drop") >= Random::get(1, iRandRange))
 	{
 		sys_log(0, "육각보합 DROP EVENT ");
 
@@ -1500,7 +1500,7 @@ void ITEM_MANAGER::CreateQuestDropItem(LPCHARACTER pkChr, LPCHARACTER pkKiller, 
 	}
 
 	//육각보합+
-	if (GetDropPerKillPct(100, g_iUseLocale ? 2000 : 800, iDeltaPercent, "2007_drop") >= number(1, iRandRange))
+	if (GetDropPerKillPct(100, g_iUseLocale ? 2000 : 800, iDeltaPercent, "2007_drop") >= Random::get(1, iRandRange))
 	{
 		sys_log(0, "육각보합 DROP EVENT ");
 
@@ -1511,7 +1511,7 @@ void ITEM_MANAGER::CreateQuestDropItem(LPCHARACTER pkChr, LPCHARACTER pkKiller, 
 	}
 
 	// 새해 폭죽 이벤트
-	if (GetDropPerKillPct(/* minimum */ 100, /* default */ 1000, iDeltaPercent, "newyear_fire") >= number(1, iRandRange))
+	if (GetDropPerKillPct(/* minimum */ 100, /* default */ 1000, iDeltaPercent, "newyear_fire") >= Random::get(1, iRandRange))
 	{
 		// 중국은 폭죽, 한국 팽이
 		const DWORD ITEM_VNUM_FIRE = g_iUseLocale ? 50107 : 50108;
@@ -1521,31 +1521,31 @@ void ITEM_MANAGER::CreateQuestDropItem(LPCHARACTER pkChr, LPCHARACTER pkKiller, 
 	}
 
 	// 새해 대보름 원소 이벤트
-	if (GetDropPerKillPct(100, 500, iDeltaPercent, "newyear_moon") >= number(1, iRandRange))
+	if (GetDropPerKillPct(100, 500, iDeltaPercent, "newyear_moon") >= Random::get(1, iRandRange))
 	{
 		sys_log(0, "EVENT NEWYEAR_MOON DROP");
 
 		const static DWORD wonso_items[6] = { 50016, 50017, 50018, 50019, 50019, 50019, };
-		DWORD dwVnum = wonso_items[number(0,5)];
+		DWORD dwVnum = wonso_items[Random::get(0, 5)];
 
 		if ((item = CreateItem(dwVnum, 1, 0, true)))
 			vec_item.push_back(item);
 	}
 
 	// 발렌타인 데이 이벤트. OGE의 요구에 따라 event 최소값을 1로 변경.(다른 이벤트는 일단 그대로 둠.)
-	if (GetDropPerKillPct(1, g_iUseLocale ? 2000 : 800, iDeltaPercent, "valentine_drop") >= number(1, iRandRange))
+	if (GetDropPerKillPct(1, g_iUseLocale ? 2000 : 800, iDeltaPercent, "valentine_drop") >= Random::get(1, iRandRange))
 	{
 		sys_log(0, "EVENT VALENTINE_DROP");
 
 		const static DWORD valentine_items[2] = { 50024, 50025 };
-		DWORD dwVnum = valentine_items[number(0, 1)];
+		DWORD dwVnum = valentine_items[Random::get(0, 1)];
 
 		if ((item = CreateItem(dwVnum, 1, 0, true)))
 			vec_item.push_back(item);
 	}
 
 	// 아이스크림 이벤트
-	if (GetDropPerKillPct(100, g_iUseLocale ? 2000 : 800, iDeltaPercent, "icecream_drop") >= number(1, iRandRange))
+	if (GetDropPerKillPct(100, g_iUseLocale ? 2000 : 800, iDeltaPercent, "icecream_drop") >= Random::get(1, iRandRange))
 	{
 		const static DWORD icecream = 50123;
 
@@ -1555,26 +1555,26 @@ void ITEM_MANAGER::CreateQuestDropItem(LPCHARACTER pkChr, LPCHARACTER pkKiller, 
 
 	// new 크리스마스 이벤트
 	// 53002 : 아기 순록 소환권
-	if ((pkKiller->CountSpecifyItem(53002) > 0) && (GetDropPerKillPct(50, 100, iDeltaPercent, "new_xmas_event") >= number(1, iRandRange)))
+	if ((pkKiller->CountSpecifyItem(53002) > 0) && (GetDropPerKillPct(50, 100, iDeltaPercent, "new_xmas_event") >= Random::get(1, iRandRange)))
 	{
 		const static DWORD xmas_sock = 50010;
 		pkKiller->AutoGiveItem (xmas_sock, 1);
 	}
 
-	if ((pkKiller->CountSpecifyItem(53007) > 0) && (GetDropPerKillPct(50, 100, iDeltaPercent, "new_xmas_event") >= number(1, iRandRange)))
+	if ((pkKiller->CountSpecifyItem(53007) > 0) && (GetDropPerKillPct(50, 100, iDeltaPercent, "new_xmas_event") >= Random::get(1, iRandRange)))
 	{
 		const static DWORD xmas_sock = 50010;
 		pkKiller->AutoGiveItem (xmas_sock, 1);
 	}
 
-	//if (pkChr->GetLevel() >= 30 && (GetDropPerKillPct(50, 100, iDeltaPercent, "ds_drop") >= number(1, iRandRange)))
+	//if (pkChr->GetLevel() >= 30 && (GetDropPerKillPct(50, 100, iDeltaPercent, "ds_drop") >= Random::get(1, iRandRange)))
 	//{
 	//	const static DWORD dragon_soul_gemstone = 30270;
 	//	if ((item = CreateItem(dragon_soul_gemstone, 1, 0, true)))
 	//		vec_item.push_back(item);
 	//}
 
-	if ( GetDropPerKillPct(100, g_iUseLocale ? 2000 : 800, iDeltaPercent, "halloween_drop") >= number(1, iRandRange) )
+	if ( GetDropPerKillPct(100, g_iUseLocale ? 2000 : 800, iDeltaPercent, "halloween_drop") >= Random::get(1, iRandRange) )
 	{
 		const static DWORD halloween_item = 30321;
 
@@ -1582,7 +1582,7 @@ void ITEM_MANAGER::CreateQuestDropItem(LPCHARACTER pkChr, LPCHARACTER pkKiller, 
 			vec_item.push_back(item);
 	}
 	
-	if ( GetDropPerKillPct(100, g_iUseLocale ? 2000 : 800, iDeltaPercent, "ramadan_drop") >= number(1, iRandRange) )
+	if ( GetDropPerKillPct(100, g_iUseLocale ? 2000 : 800, iDeltaPercent, "ramadan_drop") >= Random::get(1, iRandRange) )
 	{
 		const static DWORD ramadan_item = 30315;
 
@@ -1590,16 +1590,16 @@ void ITEM_MANAGER::CreateQuestDropItem(LPCHARACTER pkChr, LPCHARACTER pkKiller, 
 			vec_item.push_back(item);
 	}
 
-	if ( GetDropPerKillPct(100, g_iUseLocale ? 2000 : 800, iDeltaPercent, "easter_drop") >= number(1, iRandRange) )
+	if ( GetDropPerKillPct(100, g_iUseLocale ? 2000 : 800, iDeltaPercent, "easter_drop") >= Random::get(1, iRandRange) )
 	{
 		const static DWORD easter_item_base = 50160;
 
-		if ( (item=CreateItem(easter_item_base+number(0,19), 1, 0, true)) )
+		if ( (item=CreateItem(easter_item_base + Random::get(0, 19), 1, 0, true)) )
 			vec_item.push_back(item);
 	}
 
 	// 월드컵 이벤트
-	if ( GetDropPerKillPct(100, g_iUseLocale ? 2000 : 800, iDeltaPercent, "football_drop") >= number(1, iRandRange) )
+	if ( GetDropPerKillPct(100, g_iUseLocale ? 2000 : 800, iDeltaPercent, "football_drop") >= Random::get(1, iRandRange) )
 	{
 		const static DWORD football_item = 50096;
 
@@ -1608,11 +1608,11 @@ void ITEM_MANAGER::CreateQuestDropItem(LPCHARACTER pkChr, LPCHARACTER pkKiller, 
 	}
 
 	// 화이트 데이 이벤트
-	if (GetDropPerKillPct(100, g_iUseLocale ? 2000 : 800, iDeltaPercent, "whiteday_drop") >= number(1, iRandRange))
+	if (GetDropPerKillPct(100, g_iUseLocale ? 2000 : 800, iDeltaPercent, "whiteday_drop") >= Random::get(1, iRandRange))
 	{
 		sys_log(0, "EVENT WHITEDAY_DROP");
 		const static DWORD whiteday_items[2] = { ITEM_WHITEDAY_ROSE, ITEM_WHITEDAY_CANDY };
-		DWORD dwVnum = whiteday_items[number(0,1)];
+		DWORD dwVnum = whiteday_items[Random::get(0, 1)];
 
 		if ((item = CreateItem(dwVnum, 1, 0, true)))
 			vec_item.push_back(item);
@@ -1621,7 +1621,7 @@ void ITEM_MANAGER::CreateQuestDropItem(LPCHARACTER pkChr, LPCHARACTER pkKiller, 
 	// 어린이날 수수께끼 상자 이벤트
 	if (pkKiller->GetLevel()>=50)
 	{
-		if (GetDropPerKillPct(100, 1000, iDeltaPercent, "kids_day_drop_high") >= number(1, iRandRange))
+		if (GetDropPerKillPct(100, 1000, iDeltaPercent, "kids_day_drop_high") >= Random::get(1, iRandRange))
 		{
 			DWORD ITEM_QUIZ_BOX = 50034;
 
@@ -1631,7 +1631,7 @@ void ITEM_MANAGER::CreateQuestDropItem(LPCHARACTER pkChr, LPCHARACTER pkKiller, 
 	}
 	else
 	{
-		if (GetDropPerKillPct(100, 1000, iDeltaPercent, "kids_day_drop") >= number(1, iRandRange))
+		if (GetDropPerKillPct(100, 1000, iDeltaPercent, "kids_day_drop") >= Random::get(1, iRandRange))
 		{
 			DWORD ITEM_QUIZ_BOX = 50034;
 
@@ -1641,10 +1641,10 @@ void ITEM_MANAGER::CreateQuestDropItem(LPCHARACTER pkChr, LPCHARACTER pkKiller, 
 	}
 
 	// 올림픽 드롭 이벤트
-	if (pkChr->GetLevel() >= 30 && GetDropPerKillPct(50, 100, iDeltaPercent, "medal_part_drop") >= number(1, iRandRange))
+	if (pkChr->GetLevel() >= 30 && GetDropPerKillPct(50, 100, iDeltaPercent, "medal_part_drop") >= Random::get(1, iRandRange))
 	{
 		const static DWORD drop_items[] = { 30265, 30266, 30267, 30268, 30269 };
-		int i = number (0, 4);
+		int i = Random::get(0, 4);
 		item = CreateItem(drop_items[i]);
 		if (item != NULL)
 			vec_item.push_back(item);
@@ -1652,7 +1652,7 @@ void ITEM_MANAGER::CreateQuestDropItem(LPCHARACTER pkChr, LPCHARACTER pkKiller, 
 
 	// ADD_GRANDMASTER_SKILL
 	// 혼석 아이템 드롭
-	if (pkChr->GetLevel() >= 40 && pkChr->GetMobRank() >= MOB_RANK_BOSS && GetDropPerKillPct(/* minimum */ 1, /* default */ 1000, iDeltaPercent, "three_skill_item") / GetThreeSkillLevelAdjust(pkChr->GetLevel()) >= number(1, iRandRange))
+	if (pkChr->GetLevel() >= 40 && pkChr->GetMobRank() >= MOB_RANK_BOSS && GetDropPerKillPct(/* minimum */ 1, /* default */ 1000, iDeltaPercent, "three_skill_item") / GetThreeSkillLevelAdjust(pkChr->GetLevel()) >= Random::get(1, iRandRange))
 	{
 		const DWORD ITEM_VNUM = 50513;
 
@@ -1664,7 +1664,7 @@ void ITEM_MANAGER::CreateQuestDropItem(LPCHARACTER pkChr, LPCHARACTER pkKiller, 
 	//
 	// 종자 아이템 drop
 	//
-	if (GetDropPerKillPct(100, 1000, iDeltaPercent, "dragon_boat_festival_drop") >= number(1, iRandRange))
+	if (GetDropPerKillPct(100, 1000, iDeltaPercent, "dragon_boat_festival_drop") >= Random::get(1, iRandRange))
 	{
 		const DWORD ITEM_SEED = 50085;
 
@@ -1687,7 +1687,7 @@ void ITEM_MANAGER::CreateQuestDropItem(LPCHARACTER pkChr, LPCHARACTER pkKiller, 
 		};
 
 		if (iDropMultiply[pkChr->GetMobRank()] &&
-				GetDropPerKillPct(1000, 1500, iDeltaPercent, "mars_drop") >= number(1, iRandRange) * iDropMultiply[pkChr->GetMobRank()])
+				GetDropPerKillPct(1000, 1500, iDeltaPercent, "mars_drop") >= Random::get(1, iRandRange) * iDropMultiply[pkChr->GetMobRank()])
 		{
 			if ((item = CreateItem(ITEM_HANIRON, 1, 0, true)))
 				vec_item.push_back(item);

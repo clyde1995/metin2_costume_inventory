@@ -295,8 +295,8 @@ bool NewPlayerTable(TPlayerTable * table,
 	table->sp = JobInitialPoints[job].max_sp + table->iq * JobInitialPoints[job].sp_per_iq;
 	table->stamina = JobInitialPoints[job].max_stamina;
 
-	table->x 	= CREATE_START_X(bEmpire) + number(-300, 300);
-	table->y 	= CREATE_START_Y(bEmpire) + number(-300, 300);
+	table->x 	= CREATE_START_X(bEmpire) + Random::get(-300, 300);
+	table->y 	= CREATE_START_Y(bEmpire) + Random::get(-300, 300);
 	table->z	= 0;
 	table->dir	= 0;
 	table->playtime = 0;
@@ -310,8 +310,8 @@ bool NewPlayerTable(TPlayerTable * table,
 
 		for (int i = 1; i < 35; ++i)
 		{
-			int iHP = number(JobInitialPoints[job].hp_per_lv_begin, JobInitialPoints[job].hp_per_lv_end);
-			int iSP = number(JobInitialPoints[job].sp_per_lv_begin, JobInitialPoints[job].sp_per_lv_end);
+			int iHP = Random::get(JobInitialPoints[job].hp_per_lv_begin, JobInitialPoints[job].hp_per_lv_end);
+			int iSP = Random::get(JobInitialPoints[job].sp_per_lv_begin, JobInitialPoints[job].sp_per_lv_end);
 			table->sRandomHP += iHP;
 			table->sRandomSP += iSP;
 			table->stat_point += 3;
@@ -411,8 +411,8 @@ bool NewPlayerTable2(TPlayerTable * table, const char * name, BYTE race, BYTE sh
 	table->sp		= JobInitialPoints[job].max_sp + table->iq * JobInitialPoints[job].sp_per_iq;
 	table->stamina	= JobInitialPoints[job].max_stamina;
 
-	table->x		= CREATE_START_X(bEmpire) + number(-300, 300);
-	table->y		= CREATE_START_Y(bEmpire) + number(-300, 300);
+	table->x		= CREATE_START_X(bEmpire) + Random::get(-300, 300);
+	table->y		= CREATE_START_Y(bEmpire) + Random::get(-300, 300);
 	table->z		= 0;
 	table->dir		= 0;
 	table->playtime = 0;

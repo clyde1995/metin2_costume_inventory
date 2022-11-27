@@ -296,7 +296,7 @@ static DWORD FN_random_stone()
 		8027
 	};
 
-	int	index = number(0, 6);
+	int	index = Random::get(0, 6);
 
 	return vnum[index];
 }
@@ -746,7 +746,7 @@ static DWORD FN_random_tower()
 		11510
 	};
 
-	int index = number(0, 4);
+	int index = Random::get(0, 4);
 	return vnum[index];
 }
 

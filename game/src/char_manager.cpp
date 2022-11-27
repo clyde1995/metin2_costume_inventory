@@ -280,8 +280,8 @@ LPCHARACTER CHARACTER_MANAGER::SpawnMobRandomPosition(DWORD dwVnum, int lMapInde
 	int x, y;
 	for (i=0; i<2000; i++)
 	{
-		x = number(1, (pkSectreeMap->m_setting.iWidth / 100)  - 1) * 100 + pkSectreeMap->m_setting.iBaseX;
-		y = number(1, (pkSectreeMap->m_setting.iHeight / 100) - 1) * 100 + pkSectreeMap->m_setting.iBaseY;
+		x = Random::get(1, (pkSectreeMap->m_setting.iWidth / 100)  - 1) * 100 + pkSectreeMap->m_setting.iBaseX;
+		y = Random::get(1, (pkSectreeMap->m_setting.iHeight / 100) - 1) * 100 + pkSectreeMap->m_setting.iBaseY;
 		//LPSECTREE tree = SECTREE_MANAGER::instance().Get(lMapIndex, x, y);
 		LPSECTREE tree = pkSectreeMap->Find(x, y);
 
@@ -328,7 +328,7 @@ LPCHARACTER CHARACTER_MANAGER::SpawnMobRandomPosition(DWORD dwVnum, int lMapInde
 		if (ch->GetEmpire() == 0)
 			ch->SetEmpire(SECTREE_MANAGER::instance().GetEmpireFromMapIndex(lMapIndex));
 
-	ch->SetRotation(number(0, 360));
+	ch->SetRotation(Random::get(0, 360));
 
 	if (!ch->Show(lMapIndex, x, y, 0, false))
 	{
@@ -420,7 +420,7 @@ LPCHARACTER CHARACTER_MANAGER::SpawnMob(DWORD dwVnum, int lMapIndex, int x, int 
 	}
 
 	if (iRot == -1)
-		iRot = number(0, 360);
+		iRot = Random::get(0, 360);
 
 	ch->SetProto(pkMob);
 
@@ -455,8 +455,8 @@ LPCHARACTER CHARACTER_MANAGER::SpawnMobRange(DWORD dwVnum, int lMapIndex, int sx
 
 	while (i--)
 	{
-		int x = number(sx, ex);
-		int y = number(sy, ey);
+		int x = Random::get(sx, ex);
+		int y = Random::get(sy, ey);
 		/*
 		   if (bIsException)
 		   if (is_regen_exception(x, y))
@@ -518,10 +518,10 @@ bool CHARACTER_MANAGER::SpawnMoveGroup(DWORD dwVnum, int lMapIndex, int sx, int 
 			continue;
 		}
 
-		sx = tch->GetX() - number(300, 500);
-		sy = tch->GetY() - number(300, 500);
-		ex = tch->GetX() + number(300, 500);
-		ey = tch->GetY() + number(300, 500);
+		sx = tch->GetX() - Random::get(300, 500);
+		sy = tch->GetY() - Random::get(300, 500);
+		ex = tch->GetX() + Random::get(300, 500);
+		ey = tch->GetY() + Random::get(300, 500);
 
 		if (m_pkChrSelectedStone)
 			tch->SetStone(m_pkChrSelectedStone);
@@ -607,10 +607,10 @@ LPCHARACTER CHARACTER_MANAGER::SpawnGroup(DWORD dwVnum, int lMapIndex, int sx, i
 
 		tch->SetDungeon(pDungeon);
 
-		sx = tch->GetX() - number(300, 500);
-		sy = tch->GetY() - number(300, 500);
-		ex = tch->GetX() + number(300, 500);
-		ey = tch->GetY() + number(300, 500);
+		sx = tch->GetX() - Random::get(300, 500);
+		sy = tch->GetY() - Random::get(300, 500);
+		ex = tch->GetX() + Random::get(300, 500);
+		ey = tch->GetY() + Random::get(300, 500);
 
 		if (m_pkChrSelectedStone)
 			tch->SetStone(m_pkChrSelectedStone);
@@ -915,7 +915,7 @@ LPCHARACTER CHARACTER_MANAGER::FindSpecifyPC(unsigned int uiJobFlag, int lMapInd
 				continue;
 		}
 
-		if (!chFind || number(1, ++n) == 1)
+		if (!chFind || Random::get(1, ++n) == 1)
 			chFind = ch;
 	}
 

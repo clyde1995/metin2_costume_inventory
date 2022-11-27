@@ -74,7 +74,7 @@ bool CPolymorphUtils::PolymorphCharacter(LPCHARACTER pChar, LPITEM pItem, const 
 	}
 	else
 	{
-		if (number(1, 100) > iPolyPercent)
+		if (Random::get(1, 100) > iPolyPercent)
 		{
 			pChar->ChatPacket(CHAT_TYPE_INFO, LC_TEXT("µÐ°©¿¡ ½ÇÆÐ ÇÏ¿´½À´Ï´Ù"));
 			return false;

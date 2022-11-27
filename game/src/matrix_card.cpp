@@ -8,7 +8,6 @@
 #include <time.h>
 #include <unistd.h>
 
-#define thecore_random random
 #define sys_err printf
 #define sys_log printf
 
@@ -78,8 +77,8 @@ void MatrixCardRndCoordinate(unsigned int & rows, unsigned int & cols)
 {
 	for (register unsigned int i = 0; i < (ASLENGTH >> 1); i++)
 	{
-		rows |= ((thecore_random() % MAX_ROWS) & 0x000000FF) << ((4 - i - 1) * 8);
-		cols |= ((thecore_random() % MAX_COLS) & 0x000000FF) << ((4 - i - 1) * 8);
+		rows |= ((Random::get(0, MAX_ROWS - 1)) & 0x000000FF) << ((4 - i - 1) * 8);
+		cols |= ((Random::get(0, MAX_COLS - 1)) & 0x000000FF) << ((4 - i - 1) * 8);
 	}
 }
 

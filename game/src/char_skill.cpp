@@ -364,10 +364,10 @@ bool CHARACTER::LearnGrandMasterSkill(DWORD dwSkillVnum)
 		RemoveAffect(AFFECT_SKILL_BOOK_BONUS);
 	}
 
-	int n = number(1, iBookCount);
+	int n = Random::get(1, iBookCount);
 	sys_log(0, "Number(%d)", n);
 
-	DWORD nextTime = get_global_time() + number(28800, 43200);
+	DWORD nextTime = get_global_time() + Random::get(28800, 43200);
 
 	sys_log(0, "GrandMaster SkillBookCount min %d cur %d max %d (next_time=%d)", iMinReadCount, iTotalReadCount, iMaxReadCount, nextTime);
 
@@ -485,7 +485,7 @@ bool CHARACTER::LearnSkillByBook(DWORD dwSkillVnum, BYTE bProb)
 
 		sys_log(0, "LearnSkillByBook Pct %u prob %d", dwSkillVnum, bProb);
 
-		if (number(1, 100) <= bProb)
+		if (Random::get(1, 100) <= bProb)
 		{
 			if (test_server)
 				sys_log(0, "LearnSkillByBook %u SUCC", dwSkillVnum);
@@ -528,7 +528,7 @@ bool CHARACTER::LearnSkillByBook(DWORD dwSkillVnum, BYTE bProb)
 					RemoveAffect(AFFECT_SKILL_BOOK_BONUS);
 				}
 
-				if (number(1, 100) > percent)
+				if (Random::get(1, 100) > percent)
 				{
 					// 책읽기에 성공
 					if (read_count >= need_bookcount)
@@ -544,7 +544,7 @@ bool CHARACTER::LearnSkillByBook(DWORD dwSkillVnum, BYTE bProb)
 					{
 						pPC->SetFlag(flag, read_count + 1);
 
-						switch (number(1, 3))
+						switch (Random::get(1, 3))
 						{
 							case 1:
 								ChatPacket(CHAT_TYPE_TALKING, LC_TEXT("어느정도 이 기술에 대해 이해가 되었지만 조금 부족한듯 한데.."));
@@ -597,7 +597,7 @@ bool CHARACTER::LearnSkillByBook(DWORD dwSkillVnum, BYTE bProb)
 				RemoveAffect(AFFECT_SKILL_BOOK_BONUS);
 			}
 
-			if (number(1, iBookCount) == 2)
+			if (Random::get(1, iBookCount) == 2)
 				SkillLevelUp(dwSkillVnum, SKILL_UP_BY_BOOK);
 		}
 		// END_OF_INTERNATIONAL_VERSION
@@ -818,7 +818,7 @@ void CHARACTER::SkillLevelUp(DWORD dwVnum, BYTE bMethod)
 					}
 					else
 					{
-						if (number(1, 21 - MIN(20, GetSkillLevel(pkSk->dwVnum))) == 1)
+						if (Random::get(1, 21 - MIN(20, GetSkillLevel(pkSk->dwVnum))) == 1)
 							SetSkillLevel(pkSk->dwVnum, 20);
 					}
 				}
@@ -827,7 +827,7 @@ void CHARACTER::SkillLevelUp(DWORD dwVnum, BYTE bMethod)
 			case SKILL_MASTER:
 				if (GetSkillLevel(pkSk->dwVnum) >= 30)
 				{
-					if (number(1, 31 - MIN(30, GetSkillLevel(pkSk->dwVnum))) == 1)
+					if (Random::get(1, 31 - MIN(30, GetSkillLevel(pkSk->dwVnum))) == 1)
 						SetSkillLevel(pkSk->dwVnum, 30);
 				}
 				break;
@@ -948,7 +948,7 @@ struct FFindNearVictim
 		{
 			++m_count;
 
-			if ((m_count == 1) || number(1, m_count) == 1)
+			if ((m_count == 1) || Random::get(1, m_count) == 1)
 				m_pkChrNextTarget = pkChr;
 		}
 	}
@@ -1000,7 +1000,7 @@ EVENTFUNC(ChainLightningEvent)
 	if (pkChrVictim->GetParty()) // 파티 먼저
 	{
 		pkTarget = pkChrVictim->GetParty()->GetNextOwnership(NULL, pkChrVictim->GetX(), pkChrVictim->GetY());
-		if (pkTarget == pkChrVictim || !number(0, 2) || pkChr->GetChainLightingExcept().find(pkTarget) != pkChr->GetChainLightingExcept().end())
+		if (pkTarget == pkChrVictim || !Random::get(0, 2) || pkChr->GetChainLightingExcept().find(pkTarget) != pkChr->GetChainLightingExcept().end())
 			pkTarget = NULL;
 	}
 
@@ -1037,10 +1037,10 @@ void SetPolyVarForAttack(LPCHARACTER ch, CSkillProto * pkSk, LPITEM pkWeapon)
 	{
 		if (pkWeapon && pkWeapon->GetType() == ITEM_WEAPON)
 		{
-			int iWep = number(pkWeapon->GetValue(3), pkWeapon->GetValue(4));
+			int iWep = Random::get(pkWeapon->GetValue(3), pkWeapon->GetValue(4));
 			iWep += pkWeapon->GetValue(5);
 
-			int iMtk = number(pkWeapon->GetValue(1), pkWeapon->GetValue(2));
+			int iMtk = Random::get(pkWeapon->GetValue(1), pkWeapon->GetValue(2));
 			iMtk += pkWeapon->GetValue(5);
 
 			pkSk->SetPointVar("wep", iWep);
@@ -1056,7 +1056,7 @@ void SetPolyVarForAttack(LPCHARACTER ch, CSkillProto * pkSk, LPITEM pkWeapon)
 	}
 	else
 	{
-		int iWep = number(ch->GetMobDamageMin(), ch->GetMobDamageMax());
+		int iWep = Random::get(ch->GetMobDamageMin(), ch->GetMobDamageMax());
 		pkSk->SetPointVar("wep", iWep);
 		pkSk->SetPointVar("mwep", iWep);
 		pkSk->SetPointVar("mtk", iWep);
@@ -1129,7 +1129,7 @@ struct FuncSplashDamage
 		{
 			int iPenetratePct = (int) m_pkSk->kPointPoly2.Eval();
 
-			if (number(1, 100) <= iPenetratePct)
+			if (Random::get(1, 100) <= iPenetratePct)
 				bIgnoreDefense = true;
 		}
 
@@ -1139,7 +1139,7 @@ struct FuncSplashDamage
 		{
 			int iPct = (int) m_pkSk->kPointPoly2.Eval();
 
-			if (number(1, 100) <= iPct)
+			if (Random::get(1, 100) <= iPct)
 				bIgnoreTargetRating = true;
 		}
 
@@ -1405,7 +1405,7 @@ struct FuncSplashDamage
 				int iDur2 = (int) m_pkSk->kDurationPoly2.Eval();
 				iDur2 += m_pkChr->GetPoint(POINT_PARTY_BUFFER_BONUS);
 
-				if (number(1, 100) <= iAmount2)
+				if (Random::get(1, 100) <= iAmount2)
 				{
 					pkChrVictim->RemoveGoodAffect();
 					pkChrVictim->AddAffect(m_pkSk->dwVnum, POINT_NONE, 0, AFF_PABEOP, iDur2, 0, true);
@@ -1440,14 +1440,14 @@ struct FuncSplashDamage
 						iDur += bonus / 2;
 					}
 
-					if (number(1, 100) <= iDur)
+					if (Random::get(1, 100) <= iDur)
 					{
 						pkChrVictim->AttackedByFire(m_pkChr, iPct, 5);
 					}
 				}
 				else if (IS_SET(m_pkSk->dwFlag, SKILL_FLAG_POISON))
 				{
-					if (number(1, 100) <= iPct)
+					if (Random::get(1, 100) <= iPct)
 						pkChrVictim->AttackedByPoison(m_pkChr);
 				}
 			}
@@ -1634,7 +1634,7 @@ EVENTFUNC(skill_gwihwan_event)
 
 	int percent = 20 * sklv - 1;
 
-	if (number(1, 100) <= percent)
+	if (Random::get(1, 100) <= percent)
 	{
 		PIXEL_POSITION pos;
 
@@ -1773,7 +1773,7 @@ int CHARACTER::ComputeSkillAtPosition(DWORD dwVnum, const PIXEL_POSITION& posTar
 
 	if (IS_SET(pkSk->dwFlag, SKILL_FLAG_REMOVE_BAD_AFFECT))
 	{
-		if (number(1, 100) <= iAmount2)
+		if (Random::get(1, 100) <= iAmount2)
 		{
 			RemoveBadAffect();
 		}
@@ -2122,7 +2122,7 @@ int CHARACTER::ComputeSkill(DWORD dwVnum, LPCHARACTER pkVictim, BYTE bSkillLevel
 	// REMOVE_BAD_AFFECT_BUG_FIX
 	if (IS_SET(pkSk->dwFlag, SKILL_FLAG_REMOVE_BAD_AFFECT))
 	{
-		if (number(1, 100) <= iAmount2)
+		if (Random::get(1, 100) <= iAmount2)
 		{
 			pkVictim->RemoveBadAffect();
 		}
@@ -2866,7 +2866,7 @@ bool CHARACTER::CanUseMobSkill(unsigned int idx) const
 	if (m_adwMobSkillCooltime[idx] > get_dword_time())
 		return false;
 
-	if (number(0, 1))
+	if (Random::get(0, 1))
 		return false;
 
 	return true;

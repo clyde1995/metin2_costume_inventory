@@ -883,8 +883,8 @@ void CParty::SendMessage(LPCHARACTER ch, BYTE bMsg, DWORD dwArg1, DWORD dwArg2)
 
 					if ((pkChr = rMember.pCharacter) && ch != pkChr)
 					{
-						DWORD x = dwArg1 + number(-500, 500);
-						DWORD y = dwArg2 + number(-500, 500);
+						DWORD x = dwArg1 + Random::get(-500, 500);
+						DWORD y = dwArg2 + Random::get(-500, 500);
 
 						pkChr->SetVictim(NULL);
 						pkChr->SetRotationToXY(x, y);
@@ -1157,7 +1157,7 @@ void CParty::SummonToLeader(DWORD pid)
 		l->ChatPacket(CHAT_TYPE_INFO, LC_TEXT("<파티> 파티원을 현재 위치로 소환할 수 없습니다."));
 	else
 	{
-		int i = number(0, n - 1);
+		int i = Random::get(0, n - 1);
 		ch->Show(l->GetMapIndex(), x[i], y[i]);
 		ch->Stop();
 	}

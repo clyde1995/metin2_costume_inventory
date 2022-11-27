@@ -10,9 +10,9 @@ struct FSkillBreath
 	{
 		pAttacker = p;
 
-		Set1 = static_cast<EJobs>(number(0,3));
-		Set2 = static_cast<EJobs>(number(0,3));
-		gender = static_cast<ESex>(number(0,2));
+		Set1 = static_cast<EJobs>(Random::get(0,3));
+		Set2 = static_cast<EJobs>(Random::get(0,3));
+		gender = static_cast<ESex>(Random::get(0,2));
 	}
 
 	void operator()(LPENTITY ent)
@@ -53,7 +53,7 @@ struct FSkillBreath
 						}
 
 
-						int firstDamagePercent =  number(BlueDragon_GetSkillFactor(4, "Skill0", "damage", ptr, "min"), BlueDragon_GetSkillFactor(4, "Skill0", "damage", ptr, "max"));
+						int firstDamagePercent =  Random::get(BlueDragon_GetSkillFactor(4, "Skill0", "damage", ptr, "min"), BlueDragon_GetSkillFactor(4, "Skill0", "damage", ptr, "max"));
 						pct += firstDamagePercent;
 
 						if (firstDamagePercent > 0)
@@ -75,7 +75,7 @@ struct FSkillBreath
 							case JOB_MAX_NUM:	return;
 						}
 
-						int secondDamagePercent = number(BlueDragon_GetSkillFactor(4, "Skill0", "damage", ptr, "min"), BlueDragon_GetSkillFactor(4, "Skill0", "damage", ptr, "max"));
+						int secondDamagePercent = Random::get(BlueDragon_GetSkillFactor(4, "Skill0", "damage", ptr, "min"), BlueDragon_GetSkillFactor(4, "Skill0", "damage", ptr, "max"));
 						pct += secondDamagePercent;
 
 						if (secondDamagePercent > 0)
@@ -93,7 +93,7 @@ struct FSkillBreath
 							default:			return;
 						}
 
-						int thirdDamagePercent = number(BlueDragon_GetSkillFactor(4, "Skill0", "gender", ptr, "min"), BlueDragon_GetSkillFactor(4, "Skill0", "gender", ptr, "max"));
+						int thirdDamagePercent = Random::get(BlueDragon_GetSkillFactor(4, "Skill0", "gender", ptr, "min"), BlueDragon_GetSkillFactor(4, "Skill0", "gender", ptr, "max"));
 						pct += thirdDamagePercent;
 
 						if (thirdDamagePercent > 0)
@@ -117,7 +117,7 @@ struct FSkillBreath
 
 					pct += addPct;
 
-					int dam = number(BlueDragon_GetSkillFactor(3, "Skill0", "default_damage", "min"), BlueDragon_GetSkillFactor(3, "Skill0", "default_damage", "max"));
+					int dam = Random::get(BlueDragon_GetSkillFactor(3, "Skill0", "default_damage", "min"), BlueDragon_GetSkillFactor(3, "Skill0", "default_damage", "max"));
 
 					dam += (dam * addPct) / 100;
 					dam += (ch->GetMaxHP() * pct) / 100;
@@ -161,7 +161,7 @@ struct FSkillWeakBreath
 
 					int addPct = BlueDragon_GetRangeFactor("hp_damage", pAttacker->GetHPPct());
 
-					int dam = number( BlueDragon_GetSkillFactor(3, "Skill1", "default_damage", "min"), BlueDragon_GetSkillFactor(3, "Skill1", "default_damage", "max") );
+					int dam = Random::get( BlueDragon_GetSkillFactor(3, "Skill1", "default_damage", "min"), BlueDragon_GetSkillFactor(3, "Skill1", "default_damage", "max") );
 					dam += (dam * addPct) / 100;
 
 					ch->Damage( pAttacker, dam, DAMAGE_TYPE_ICE );
@@ -189,9 +189,9 @@ struct FSkillEarthQuake
 		MaxDistance = 0;
 		pFarthestChar = NULL;
 
-		Set1 = static_cast<EJobs>(number(0,3));
-		Set2 = static_cast<EJobs>(number(0,3));
-		gender = static_cast<ESex>(number(0,2));
+		Set1 = static_cast<EJobs>(Random::get(0,3));
+		Set2 = static_cast<EJobs>(Random::get(0,3));
+		gender = static_cast<ESex>(Random::get(0,2));
 	}
 
 	void operator()(LPENTITY ent)
@@ -213,7 +213,7 @@ struct FSkillEarthQuake
 						return;
 					}
 
-					int sec = number(BlueDragon_GetSkillFactor(4, "Skill2", "stun_time", "default", "min"), BlueDragon_GetSkillFactor(4, "Skill2", "stun_time", "default", "max"));
+					int sec = Random::get(BlueDragon_GetSkillFactor(4, "Skill2", "stun_time", "default", "min"), BlueDragon_GetSkillFactor(4, "Skill2", "stun_time", "default", "max"));
 
 					if (ch->GetJob() == Set1)
 					{
@@ -230,7 +230,7 @@ struct FSkillEarthQuake
 							case JOB_MAX_NUM:	return;
 						}
 
-						sec += number(BlueDragon_GetSkillFactor(4, "Skill2", "stun_time", ptr, "min"), BlueDragon_GetSkillFactor(4, "Skill2", "stun_time", ptr, "max"));
+						sec += Random::get(BlueDragon_GetSkillFactor(4, "Skill2", "stun_time", ptr, "min"), BlueDragon_GetSkillFactor(4, "Skill2", "stun_time", ptr, "max"));
 					}
 
 					if (ch->GetJob() == Set2)
@@ -248,7 +248,7 @@ struct FSkillEarthQuake
 							case JOB_MAX_NUM:	return;
 						}
 
-						sec += number(BlueDragon_GetSkillFactor(4, "Skill2", "stun_time", ptr, "min"), BlueDragon_GetSkillFactor(4, "Skill2", "stun_time", ptr, "max"));
+						sec += Random::get(BlueDragon_GetSkillFactor(4, "Skill2", "stun_time", ptr, "min"), BlueDragon_GetSkillFactor(4, "Skill2", "stun_time", ptr, "max"));
 					}
 
 					if (GET_SEX(ch) == gender)
@@ -262,12 +262,12 @@ struct FSkillEarthQuake
 							default:			return;
 						}
 
-						sec += number(BlueDragon_GetSkillFactor(4, "Skill2", "gender", ptr, "min"), BlueDragon_GetSkillFactor(4, "Skill2", "gender", ptr, "max"));
+						sec += Random::get(BlueDragon_GetSkillFactor(4, "Skill2", "gender", ptr, "min"), BlueDragon_GetSkillFactor(4, "Skill2", "gender", ptr, "max"));
 					}
 
 					int addPct = BlueDragon_GetRangeFactor("hp_damage", pAttacker->GetHPPct());
 
-					int dam = number( BlueDragon_GetSkillFactor(3, "Skill2", "default_damage", "min"), BlueDragon_GetSkillFactor(3, "Skill2", "default_damage", "max") );
+					int dam = Random::get( BlueDragon_GetSkillFactor(3, "Skill2", "default_damage", "min"), BlueDragon_GetSkillFactor(3, "Skill2", "default_damage", "max") );
 					dam += (dam * addPct) / 100;
 
 					ch->Damage( pAttacker, dam, DAMAGE_TYPE_ICE);
@@ -311,12 +311,12 @@ struct FSkillEarthQuake
 								ty = ch->GetY() + vec.y * nFlyDistance * -1;
 								break;
 							case 3:
-								tx = ch->GetX() + vec.x * number(1,100);
-								ty = ch->GetY() + vec.y * number(1,100);
+								tx = ch->GetX() + vec.x * Random::get(1,100);
+								ty = ch->GetY() + vec.y * Random::get(1,100);
 								break;
 							case 4:
-								tx = ch->GetX() + vec.x * number(1,10);
-								ty = ch->GetY() + vec.y * number(1,10);
+								tx = ch->GetX() + vec.x * Random::get(1,10);
+								ty = ch->GetY() + vec.y * Random::get(1,10);
 								break;
 						}
 					}

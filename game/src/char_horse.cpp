@@ -161,13 +161,13 @@ void CHARACTER::HorseSummon(bool bSummon, bool bFromFar, DWORD dwVnum, const cha
 
 		if (bFromFar)
 		{
-			x += (number(0, 1) * 2 - 1) * number(2000, 2500);
-			y += (number(0, 1) * 2 - 1) * number(2000, 2500);
+			x += (Random::get(0, 1) * 2 - 1) * Random::get(2000, 2500);
+			y += (Random::get(0, 1) * 2 - 1) * Random::get(2000, 2500);
 		}
 		else
 		{
-			x += number(-100, 100);
-			y += number(-100, 100);
+			x += Random::get(-100, 100);
+			y += Random::get(-100, 100);
 		}
 
 		m_chHorse = CHARACTER_MANAGER::instance().SpawnMob(
