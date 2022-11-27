@@ -5,20 +5,12 @@
 #include "effolkronium/random.hpp"
 using Random = effolkronium::random_static;
 
-#define SAFE_FREE(p)		{ if (p) { free( (void *) p);		(p) = NULL;  } }
-#define SAFE_DELETE(p)		{ if (p) { delete (p);			(p) = NULL;  } }
-#define SAFE_DELETE_ARRAY(p)	{ if (p) { delete[] (p);		(p) = NULL;  } }
-#define SAFE_RELEASE(p)		{ if (p) { (p)->Release();		(p) = NULL;  } }
+#include <algorithm>
 
 #define LOWER(c)	(((c)>='A'  && (c) <= 'Z') ? ((c)+('a'-'A')) : (c))
 #define UPPER(c)	(((c)>='a'  && (c) <= 'z') ? ((c)+('A'-'a')) : (c))
 
 #define str_cmp strcasecmp
-#define STRNCPY(dst, src, len)          do {strncpy(dst, src, len); dst[len] = '\0'; } while(0)
-
-    extern char *	str_dup(const char * source);	// 메모리 할당 해서 source 복사 한거 리턴
-    extern void		printdata(const unsigned char * data, int bytes); // data를 hex랑 ascii로 출력 (패킷 분석 등에 쓰임)
-    extern int		filesize(FILE * fp);	// 파일 크기 리턴
 
 #define core_dump()	core_dump_unix(__FILE__, __LINE__)
     extern void		core_dump_unix(const char *who, WORD line);	// 코어를 강제로 덤프
@@ -29,12 +21,6 @@ using Random = effolkronium::random_static;
 
     extern void		trim_and_lower(const char * src, char * dest, size_t dest_size);
 
-    // 문자열을 소문자로
-    extern void		lower_string(const char * src, char * dest, size_t dest_len);
-
-    // arg1이 arg2로 시작하는가? (대소문자 구별하지 않음)
-    extern int		is_abbrev(char *arg1, char *arg2);
-
     // a와 b의 시간이 얼마나 차이나는지 리턴
     extern struct timeval *	timediff(const struct timeval *a, const struct timeval *b);
 
@@ -43,10 +29,6 @@ using Random = effolkronium::random_static;
 
     // 현재 시간 curr_tm으로 부터 days가 지난 날을 리턴
     extern struct tm *		tm_calc(const struct tm *curr_tm, int days);
-
-    extern int MAX(int a, int b); // 둘중에 큰 값을 리턴
-    extern int MIN(int a, int b); // 둘중에 작은 값을 리턴
-    extern int MINMAX(int min, int value, int max); // 최소 최대 값을 함께 비교해서 리턴
 
     extern void		thecore_sleep(struct timeval * timeout);	// timeout만큼 프로세스 쉬기
 

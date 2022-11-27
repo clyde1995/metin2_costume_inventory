@@ -2133,8 +2133,8 @@ ACMD(do_inventory)
 	}
 	else
 	{
-		str_to_number(index, arg1); index = MIN(index, INVENTORY_MAX_NUM);
-		str_to_number(count, arg2); count = MIN(count, INVENTORY_MAX_NUM);
+		str_to_number(index, arg1); index = std::min<int>(index, INVENTORY_MAX_NUM);
+		str_to_number(count, arg2); count = std::min<int>(count, INVENTORY_MAX_NUM);
 	}
 
 	for (int i = 0; i < count; ++i)
@@ -2374,8 +2374,8 @@ ACMD(do_dice)
 		end = atoi(arg1);
 	}
 
-	end = MAX(start, end);
-	start = MIN(start, end);
+	end = std::max(start, end);
+	start = std::min(start, end);
 
 	int n = Random::get(start, end);
 	

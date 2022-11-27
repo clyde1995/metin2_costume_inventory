@@ -22,7 +22,7 @@ const int auctionMinFlushSec = 1800;
 
 CItemCache::CItemCache()
 {
-	m_expireTime = MIN(1800, g_iItemCacheFlushSeconds);
+	m_expireTime = std::min(1800, g_iItemCacheFlushSeconds);
 }
 
 CItemCache::~CItemCache()
@@ -158,7 +158,7 @@ void CItemCache::OnFlush()
 //
 CPlayerTableCache::CPlayerTableCache()
 {
-	m_expireTime = MIN(1800, g_iPlayerCacheFlushSeconds);
+	m_expireTime = std::min(1800, g_iPlayerCacheFlushSeconds);
 }
 
 CPlayerTableCache::~CPlayerTableCache()
@@ -184,7 +184,7 @@ const int CItemPriceListTableCache::s_nMinFlushSec = 1800;
 
 CItemPriceListTableCache::CItemPriceListTableCache()
 {
-	m_expireTime = MIN(s_nMinFlushSec, g_iItemPriceListTableCacheFlushSeconds);
+	m_expireTime = std::min(s_nMinFlushSec, g_iItemPriceListTableCacheFlushSeconds);
 }
 
 void CItemPriceListTableCache::UpdateList(const TItemPriceListTable* pUpdateList)

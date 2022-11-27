@@ -1129,16 +1129,16 @@ bool CHARACTER::DoRefineWithScroll(LPITEM item)
 		if (pkItemScroll->GetValue(0) == YONGSIN_SCROLL)
 		{
 			if (LC_IsYMIR() == true || LC_IsKorea() == true)
-				success_prob = hyuniron_prob_euckr[MINMAX(0, item->GetRefineLevel(), 8)];
+				success_prob = hyuniron_prob_euckr[std::clamp(item->GetRefineLevel(), 0, 8)];
 			else
-				success_prob = hyuniron_prob[MINMAX(0, item->GetRefineLevel(), 8)];
+				success_prob = hyuniron_prob[std::clamp(item->GetRefineLevel(), 0, 8)];
 		}
 		else if (pkItemScroll->GetValue(0) == YAGONG_SCROLL)
 		{
 			if (LC_IsYMIR() == true || LC_IsKorea() == true)
-				success_prob = yagong_prob_euckr[MINMAX(0, item->GetRefineLevel(), 8)];
+				success_prob = yagong_prob_euckr[std::clamp(item->GetRefineLevel(), 0, 8)];
 			else
-				success_prob = yagong_prob[MINMAX(0, item->GetRefineLevel(), 8)];
+				success_prob = yagong_prob[std::clamp(item->GetRefineLevel(), 0, 8)];
 		}
 		else
 		{
@@ -3144,7 +3144,7 @@ bool CHARACTER::UseItemEx(LPITEM item, TItemPos DestCell)
 										
 									}
 									DWORD dwSkillVnum = item->GetValue(0);
-									int iPct = MINMAX(0, item->GetValue(1), 100);
+									int iPct = std::clamp(item->GetValue(1), 0, 100);
 									if (GetSkillLevel(dwSkillVnum)>=20 || dwSkillVnum-SKILL_LANGUAGE1+1 == GetEmpire())
 									{
 										ChatPacket(CHAT_TYPE_INFO, LC_TEXT("이미 완벽하게 알아들을 수 있는 언어이다."));
@@ -3172,7 +3172,7 @@ bool CHARACTER::UseItemEx(LPITEM item, TItemPos DestCell)
 										
 									}
 									DWORD dwSkillVnum = item->GetValue(0);
-									int iPct = MINMAX(0, item->GetValue(1), 100);
+									int iPct = std::clamp(item->GetValue(1), 0, 100);
 
 									if (GetSkillLevel(dwSkillVnum) >= 10)
 									{
@@ -3204,7 +3204,7 @@ bool CHARACTER::UseItemEx(LPITEM item, TItemPos DestCell)
 									
 									int iSkillLevelLowLimit = item->GetValue(0);
 									int iSkillLevelHighLimit = item->GetValue(1);
-									int iPct = MINMAX(0, item->GetValue(2), 100);
+									int iPct = std::clamp(item->GetValue(2), 0, 100);
 									int iLevelLimit = item->GetValue(3);
 									DWORD dwSkillVnum = 0;
 									
@@ -3276,7 +3276,7 @@ bool CHARACTER::UseItemEx(LPITEM item, TItemPos DestCell)
 										
 									}
 									DWORD dwSkillVnum = SKILL_CREATE;
-									int iPct = MINMAX(0, item->GetValue(1), 100);
+									int iPct = std::clamp(item->GetValue(1), 0, 100);
 
 									if (GetSkillLevel(dwSkillVnum)>=40)
 									{
@@ -3318,7 +3318,7 @@ bool CHARACTER::UseItemEx(LPITEM item, TItemPos DestCell)
 										
 									}
 									DWORD dwSkillVnum = SKILL_MINING;
-									int iPct = MINMAX(0, item->GetValue(1), 100);
+									int iPct = std::clamp(item->GetValue(1), 0, 100);
 
 									if (GetSkillLevel(dwSkillVnum)>=40)
 									{
@@ -3348,7 +3348,7 @@ bool CHARACTER::UseItemEx(LPITEM item, TItemPos DestCell)
 										
 									}
 									DWORD dwSkillVnum = SKILL_HORSE;
-									int iPct = MINMAX(0, item->GetValue(1), 100);
+									int iPct = std::clamp(item->GetValue(1), 0, 100);
 
 									if (GetLevel() < 50)
 									{
@@ -3406,7 +3406,7 @@ bool CHARACTER::UseItemEx(LPITEM item, TItemPos DestCell)
 									if (GetAlignment() >= 0)
 										return false;
 
-									int delta = MIN(-GetAlignment(), item->GetValue(0));
+									int delta = std::min(-GetAlignment(), item->GetValue(0));
 
 									sys_log(0, "%s ALIGNMENT ITEM %d", GetName(), delta);
 
@@ -4232,7 +4232,7 @@ bool CHARACTER::UseItemEx(LPITEM item, TItemPos DestCell)
 								return false;
 							}
 
-							PointChange(POINT_SP_RECOVERY, item->GetValue(1) * MIN(200, (100 + GetPoint(POINT_POTION_BONUS))) / 100);
+							PointChange(POINT_SP_RECOVERY, item->GetValue(1) * std::min(200, (100 + GetPoint(POINT_POTION_BONUS))) / 100);
 							StartAffectEvent();
 							EffectPacket(SE_SPUP_BLUE);
 						}
@@ -4244,7 +4244,7 @@ bool CHARACTER::UseItemEx(LPITEM item, TItemPos DestCell)
 								return false;
 							}
 
-							PointChange(POINT_HP_RECOVERY, item->GetValue(0) * MIN(200, (100 + GetPoint(POINT_POTION_BONUS))) / 100);
+							PointChange(POINT_HP_RECOVERY, item->GetValue(0) * std::min(200, (100 + GetPoint(POINT_POTION_BONUS))) / 100);
 							StartAffectEvent();
 							EffectPacket(SE_HPUP_RED);
 						}
@@ -5597,7 +5597,7 @@ bool CHARACTER::MoveItem(TItemPos Cell, TItemPos DestCell, BYTE count)
 			sys_log(0, "%s: ITEM_STACK %s (window: %d, cell : %d) -> (window:%d, cell %d) count %d", GetName(), item->GetName(), Cell.window_type, Cell.cell, 
 				DestCell.window_type, DestCell.cell, count);
 
-			count = MIN(200 - item2->GetCount(), count);
+			count = std::min<BYTE>(200 - item2->GetCount(), count);
 
 			item->SetCount(item->GetCount() - count);
 			item2->SetCount(item2->GetCount() + count);
@@ -5815,7 +5815,7 @@ bool CHARACTER::PickupItem(DWORD dwVID)
 							if (j != ITEM_SOCKET_MAX_NUM)
 								continue;
 
-							BYTE bCount2 = MIN(200 - item2->GetCount(), bCount);
+							BYTE bCount2 = std::min<BYTE>(200 - item2->GetCount(), bCount);
 							bCount -= bCount2;
 
 							item2->SetCount(item2->GetCount() + bCount2);
@@ -6541,7 +6541,7 @@ LPITEM CHARACTER::AutoGiveItem(DWORD dwItemVnum, BYTE bCount, int iRarePct, bool
 						bCount = p->alValues[1];
 				}
 
-				BYTE bCount2 = MIN(200 - item->GetCount(), bCount);
+				BYTE bCount2 = std::min<BYTE>(200 - item->GetCount(), bCount);
 				bCount -= bCount2;
 
 				item->SetCount(item->GetCount() + bCount2);
@@ -7037,7 +7037,7 @@ bool CHARACTER::GiveItemFromSpecialItemGroup(DWORD dwGroupNum, std::vector<DWORD
 				{
 					int iDropHP = GetMaxHP()*dwCount/100;
 					sys_log(0, "CSpecialItemGroup::DRAIN_HP %d", -iDropHP);
-					iDropHP = MIN(iDropHP, GetHP()-1);
+					iDropHP = std::min(iDropHP, GetHP()-1);
 					sys_log(0, "CSpecialItemGroup::DRAIN_HP %d", -iDropHP);
 					PointChange(POINT_HP, -iDropHP);
 					bSuccess = true;
@@ -7183,7 +7183,7 @@ bool CHARACTER::ItemProcess_Polymorph(LPITEM item)
 				sys_log(0, "USE_POLYMORPH_BALL PID(%d) vnum(%d)", GetPlayerID(), dwVnum);
 
 				// 레벨 제한 체크
-				int iPolymorphLevelLimit = MAX(0, 20 - GetLevel() * 3 / 10);
+				int iPolymorphLevelLimit = std::max(0, 20 - GetLevel() * 3 / 10);
 				if (pMob->m_table.bLevel >= GetLevel() + iPolymorphLevelLimit)
 				{
 					ChatPacket(CHAT_TYPE_INFO, LC_TEXT("나보다 너무 높은 레벨의 몬스터로는 변신 할 수 없습니다."));

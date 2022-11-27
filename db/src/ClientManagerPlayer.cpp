@@ -531,11 +531,11 @@ bool CreatePlayerTableFromRes(MYSQL_RES * res, TPlayerTable * pkTab)
 			int max_point = pkTab->level - 9;
 
 			int skill_point = 
-				MIN(20, pkTab->skills[121].bLevel) +	// SKILL_LEADERSHIP			통솔력
-				MIN(20, pkTab->skills[124].bLevel) +	// SKILL_MINING				채광
-				MIN(10, pkTab->skills[131].bLevel) +	// SKILL_HORSE_SUMMON		말소환
-				MIN(20, pkTab->skills[141].bLevel) +	// SKILL_ADD_HP				HP보강
-				MIN(20, pkTab->skills[142].bLevel);		// SKILL_RESIST_PENETRATE	관통저항
+				std::min<int>(20, pkTab->skills[121].bLevel) +	// SKILL_LEADERSHIP			통솔력
+				std::min<int>(20, pkTab->skills[124].bLevel) +	// SKILL_MINING				채광
+				std::min<int>(10, pkTab->skills[131].bLevel) +	// SKILL_HORSE_SUMMON		말소환
+				std::min<int>(20, pkTab->skills[141].bLevel) +	// SKILL_ADD_HP				HP보강
+				std::min<int>(20, pkTab->skills[142].bLevel);		// SKILL_RESIST_PENETRATE	관통저항
 
 			pkTab->sub_skill_point = max_point - skill_point;
 		}

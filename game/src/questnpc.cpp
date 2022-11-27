@@ -159,7 +159,7 @@ namespace quest
 
 			istreambuf_iterator<char> ib(inf), ie;
 
-			m_mapOwnArgQuest[event_index][quest_index][state_index].resize(MAX(index + 1, m_mapOwnArgQuest[event_index][quest_index][state_index].size()));
+			m_mapOwnArgQuest[event_index][quest_index][state_index].resize(std::max<size_t>(index + 1, m_mapOwnArgQuest[event_index][quest_index][state_index].size()));
 
 			if (type_name == "when")
 			{

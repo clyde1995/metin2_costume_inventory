@@ -328,22 +328,22 @@ void CHARACTER::DeathPenalty(BYTE bTown)
 		}
 		// END_OF_NO_DEATH_PENALTY_BUG_FIX
 
-		int iLoss = ((GetNextExp() * aiExpLossPercents[MINMAX(1, GetLevel(), PLAYER_EXP_TABLE_MAX)]) / 100);
+		int iLoss = ((GetNextExp() * aiExpLossPercents[std::clamp<int>(GetLevel(), 1, PLAYER_EXP_TABLE_MAX)]) / 100);
 
 		if (true == LC_IsYMIR())
 		{
 			if (PLAYER_EXP_TABLE_MAX < GetLevel())
 			{
-				iLoss = MIN(500000, iLoss);
+				iLoss = std::min(500000, iLoss);
 			}
 			else
 			{
-				iLoss = MIN(200000, iLoss);
+				iLoss = std::min(200000, iLoss);
 			}
 		}
 		else if (true == LC_IsEurope())
 		{
-			iLoss = MIN(800000, iLoss);
+			iLoss = std::min(800000, iLoss);
 		}
 
 		if (bTown)
@@ -361,7 +361,7 @@ void CHARACTER::DeathPenalty(BYTE bTown)
 		if (IsEquipUniqueItem(UNIQUE_ITEM_TEARDROP_OF_GODNESS))
 			iLoss /= 2;
 
-		sys_log(0, "DEATH_PENALTY(%s) EXP_LOSS: %d percent %d%%", GetName(), iLoss, aiExpLossPercents[MIN(gPlayerMaxLevel, GetLevel())]);
+		sys_log(0, "DEATH_PENALTY(%s) EXP_LOSS: %d percent %d%%", GetName(), iLoss, aiExpLossPercents[std::min(gPlayerMaxLevel, GetLevel())]);
 
 		PointChange(POINT_EXP, -iLoss, true);
 	}
@@ -1054,7 +1054,7 @@ void CHARACTER::ItemDropPenalty(LPCHARACTER pkKiller)
 		{
 			random_shuffle(vec_bSlots.begin(), vec_bSlots.end());
 
-			int iQty = MIN(vec_bSlots.size(), r.iInventoryQty);
+			int iQty = std::min<int>(vec_bSlots.size(), r.iInventoryQty);
 
 			if (iQty)
 				iQty = Random::get(1, iQty);
@@ -1090,7 +1090,7 @@ void CHARACTER::ItemDropPenalty(LPCHARACTER pkKiller)
 			if (isDropAllEquipments)
 				iQty = vec_bSlots.size();
 			else
-				iQty = MIN(vec_bSlots.size(), Random::get(1, r.iEquipmentQty));
+				iQty = std::min<int>(vec_bSlots.size(), Random::get(1, r.iEquipmentQty));
 
 			if (iQty)
 				iQty = Random::get(1, iQty);
@@ -1306,7 +1306,7 @@ void CHARACTER::Dead(LPCHARACTER pkKiller, bool bImmediateDead)
 
 			if (GetEmpire() != pkKiller->GetEmpire())
 			{
-				int iEP = MIN(GetPoint(POINT_EMPIRE_POINT), pkKiller->GetPoint(POINT_EMPIRE_POINT));
+				int iEP = std::min(GetPoint(POINT_EMPIRE_POINT), pkKiller->GetPoint(POINT_EMPIRE_POINT));
 
 				PointChange(POINT_EMPIRE_POINT, -(iEP / 10));
 				pkKiller->PointChange(POINT_EMPIRE_POINT, iEP / 5);
@@ -1916,7 +1916,7 @@ bool CHARACTER::Damage(LPCHARACTER pAttacker, int dam, EDamageType type) // retu
 
 				if (Random::get(1, 10) <= pct)
 				{
-					int iHP = MIN(dam, MAX(0, iCurHP)) * pAttacker->GetPoint(POINT_STEAL_HP) / 100;
+					int iHP = std::min(dam, std::max(0, iCurHP)) * pAttacker->GetPoint(POINT_STEAL_HP) / 100;
 
 					if (iHP > 0 && GetHP() >= iHP)
 					{
@@ -1941,7 +1941,7 @@ bool CHARACTER::Damage(LPCHARACTER pAttacker, int dam, EDamageType type) // retu
 					else
 						iCur = iCurHP;
 
-					int iSP = MIN(dam, MAX(0, iCur)) * pAttacker->GetPoint(POINT_STEAL_SP) / 100;
+					int iSP = std::min(dam, std::max(0, iCur)) * pAttacker->GetPoint(POINT_STEAL_SP) / 100;
 
 					if (iSP > 0 && iCur >= iSP)
 					{
@@ -1968,7 +1968,7 @@ bool CHARACTER::Damage(LPCHARACTER pAttacker, int dam, EDamageType type) // retu
 			// 칠 때마다 HP회복
 			if (pAttacker->GetPoint(POINT_HIT_HP_RECOVERY) && Random::get(0, 4) > 0) // 80% 확률
 			{
-				int i = MIN(dam, iCurHP) * pAttacker->GetPoint(POINT_HIT_HP_RECOVERY) / 100;
+				int i = std::min(dam, iCurHP) * pAttacker->GetPoint(POINT_HIT_HP_RECOVERY) / 100;
 
 				if (i)
 				{
@@ -1980,7 +1980,7 @@ bool CHARACTER::Damage(LPCHARACTER pAttacker, int dam, EDamageType type) // retu
 			// 칠 때마다 SP회복
 			if (pAttacker->GetPoint(POINT_HIT_SP_RECOVERY) && Random::get(0, 4) > 0) // 80% 확률
 			{
-				int i = MIN(dam, iCurHP) * pAttacker->GetPoint(POINT_HIT_SP_RECOVERY) / 100;
+				int i = std::min(dam, iCurHP) * pAttacker->GetPoint(POINT_HIT_SP_RECOVERY) / 100;
 
 				if (i)
 				{
@@ -2009,7 +2009,7 @@ bool CHARACTER::Damage(LPCHARACTER pAttacker, int dam, EDamageType type) // retu
 				if (pAttacker->GetPoint(POINT_NORMAL_HIT_DAMAGE_BONUS))
 					dam = dam * (100 + pAttacker->GetPoint(POINT_NORMAL_HIT_DAMAGE_BONUS)) / 100;
 
-			dam = dam * (100 - MIN(99, GetPoint(POINT_NORMAL_HIT_DEFEND_BONUS))) / 100;
+			dam = dam * (100 - std::min(99, GetPoint(POINT_NORMAL_HIT_DEFEND_BONUS))) / 100;
 			break;
 
 		case DAMAGE_TYPE_MELEE:
@@ -2022,7 +2022,7 @@ bool CHARACTER::Damage(LPCHARACTER pAttacker, int dam, EDamageType type) // retu
 				if (pAttacker->GetPoint(POINT_SKILL_DAMAGE_BONUS))
 					dam = dam * (100 + pAttacker->GetPoint(POINT_SKILL_DAMAGE_BONUS)) / 100;
 
-			dam = dam * (100 - MIN(99, GetPoint(POINT_SKILL_DEFEND_BONUS))) / 100;
+			dam = dam * (100 - std::min(99, GetPoint(POINT_SKILL_DEFEND_BONUS))) / 100;
 			break;
 
 		default:
@@ -2049,7 +2049,7 @@ bool CHARACTER::Damage(LPCHARACTER pAttacker, int dam, EDamageType type) // retu
 		{
 			// 정신력이 모자라서 피가 더 깍여야할??
 			PointChange(POINT_SP, -GetSP());
-			dam -= iSP * 100 / MAX(GetPoint(POINT_MANASHIELD), 1);
+			dam -= iSP * 100 / std::max(GetPoint(POINT_MANASHIELD), 1);
 		}
 	}
 
@@ -2058,7 +2058,7 @@ bool CHARACTER::Damage(LPCHARACTER pAttacker, int dam, EDamageType type) // retu
 	// 
 	if (GetPoint(POINT_MALL_DEFBONUS) > 0)
 	{
-		int dec_dam = MIN(200, dam * GetPoint(POINT_MALL_DEFBONUS) / 100);
+		int dec_dam = std::min(200, dam * GetPoint(POINT_MALL_DEFBONUS) / 100);
 		dam -= dec_dam;
 	}
 
@@ -2069,7 +2069,7 @@ bool CHARACTER::Damage(LPCHARACTER pAttacker, int dam, EDamageType type) // retu
 		//
 		if (pAttacker->GetPoint(POINT_MALL_ATTBONUS) > 0)
 		{
-			int add_dam = MIN(300, dam * pAttacker->GetLimitPoint(POINT_MALL_ATTBONUS) / 100);
+			int add_dam = std::min(300, dam * pAttacker->GetLimitPoint(POINT_MALL_ATTBONUS) / 100);
 			dam += add_dam;
 		}
 
@@ -2484,7 +2484,7 @@ static void GiveExp(LPCHARACTER from, LPCHARACTER to, int iExp)
 	iExp = iExp * CHARACTER_MANAGER::instance().GetMobExpRate(to) / 100;
 
 	// 경험치 한번 획득량 제한
-	iExp = MIN(to->GetNextExp() / 10, iExp);
+	iExp = std::min<int>(to->GetNextExp() / 10, iExp);
 
 	if (test_server)
 	{
@@ -2821,7 +2821,7 @@ int CHARACTER::GetArrowAndBow(LPITEM * ppkBow, LPITEM * ppkArrow, int iArrowCoun
 		return 0;
 	}
 
-	iArrowCount = MIN(iArrowCount, pkArrow->GetCount());
+	iArrowCount = std::min<int>(iArrowCount, pkArrow->GetCount());
 
 	*ppkBow = pkBow;
 	*ppkArrow = pkArrow;
@@ -2833,7 +2833,7 @@ void CHARACTER::UseArrow(LPITEM pkArrow, DWORD dwArrowCount)
 {
 	int iCount = pkArrow->GetCount();
 	DWORD dwVnum = pkArrow->GetVnum();
-	iCount = iCount - MIN(iCount, dwArrowCount);
+	iCount = iCount - std::min<int>(iCount, dwArrowCount);
 	pkArrow->SetCount(iCount);
 
 	if (iCount == 0)
@@ -3303,7 +3303,7 @@ void CHARACTER::UpdateAlignment(int iAmount)
 
 	int i = m_iAlignment / 10;
 
-	m_iRealAlignment = MINMAX(-200000, m_iRealAlignment + iAmount, 200000);
+	m_iRealAlignment = std::clamp(m_iRealAlignment + iAmount, -200000, 200000);
 
 	if (bShow)
 	{

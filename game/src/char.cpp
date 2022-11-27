@@ -2411,7 +2411,7 @@ EVENTFUNC(recovery_event)
 		// 몬스터 회복
 		//
 		if (ch->IsAffectFlag(AFF_POISON))
-			return PASSES_PER_SEC(MAX(1, ch->GetMobTable().bRegenCycle));
+			return PASSES_PER_SEC(std::max<int>(1, ch->GetMobTable().bRegenCycle));
 
 		if (2493 == ch->GetMobTable().dwVnum)
 		{
@@ -2432,12 +2432,12 @@ EVENTFUNC(recovery_event)
 				}
 			}
 
-			ch->PointChange(POINT_HP, MAX(1, (ch->GetMaxHP() * regenPct) / 100));
+			ch->PointChange(POINT_HP, std::max(1, (ch->GetMaxHP() * regenPct) / 100));
 		}
 		else if (!ch->IsDoor())
 		{
-			ch->MonsterLog("HP_REGEN +%d", MAX(1, (ch->GetMaxHP() * ch->GetMobTable().bRegenPercent) / 100));
-			ch->PointChange(POINT_HP, MAX(1, (ch->GetMaxHP() * ch->GetMobTable().bRegenPercent) / 100));
+			ch->MonsterLog("HP_REGEN +%d", std::max(1, (ch->GetMaxHP() * ch->GetMobTable().bRegenPercent) / 100));
+			ch->PointChange(POINT_HP, std::max(1, (ch->GetMaxHP() * ch->GetMobTable().bRegenPercent) / 100));
 		}
 
 		if (ch->GetHP() >= ch->GetMaxHP())
@@ -2456,12 +2456,12 @@ EVENTFUNC(recovery_event)
 					size_t val = BlueDragon_GetIndexFactor("DragonStone", i, "val");
 					size_t cnt = SECTREE_MANAGER::instance().GetMonsterCountInMap( ch->GetMapIndex(), dwDragonStoneID );
 
-					return PASSES_PER_SEC(MAX(1, (ch->GetMobTable().bRegenCycle - (val*cnt))));
+					return PASSES_PER_SEC(std::max<int>(1, (ch->GetMobTable().bRegenCycle - (val*cnt))));
 				}
 			}
 		}
 
-		return PASSES_PER_SEC(MAX(1, ch->GetMobTable().bRegenCycle));
+		return PASSES_PER_SEC(std::max<int>(1, ch->GetMobTable().bRegenCycle));
 	}
 	else
 	{
@@ -2492,7 +2492,7 @@ EVENTFUNC(recovery_event)
 		int iAmount = 0;
 		
 		{
-			iPercent = aiRecoveryPercents[MIN(9, iSec)];
+			iPercent = aiRecoveryPercents[std::min(9, iSec)];
 			iAmount = 15 + (ch->GetMaxHP() * iPercent) / 100;
 		}
 		
@@ -2520,7 +2520,7 @@ void CHARACTER::StartRecoveryEvent()
 
 	info->ch = this;
 
-	int iSec = IsPC() ? 3 : (MAX(1, GetMobTable().bRegenCycle));
+	int iSec = IsPC() ? 3 : (std::max<int>(1, GetMobTable().bRegenCycle));
 	m_pkRecoveryEvent = event_create(recovery_event, info, PASSES_PER_SEC(iSec));
 }
 
@@ -3210,7 +3210,7 @@ void CHARACTER::PointChange(BYTE type, int amount, bool bAmount, bool bBroadcast
 
 				int prev_hp = GetHP();
 
-				amount = MIN(GetMaxHP() - GetHP(), amount);
+				amount = std::min(GetMaxHP() - GetHP(), amount);
 				SetHP(GetHP() + amount);
 				val = GetHP();
 
@@ -3226,7 +3226,7 @@ void CHARACTER::PointChange(BYTE type, int amount, bool bAmount, bool bBroadcast
 				if (IsDead() || IsStun())
 					return;
 
-				amount = MIN(GetMaxSP() - GetSP(), amount);
+				amount = std::min(GetMaxSP() - GetSP(), amount);
 				SetSP(GetSP() + amount);
 				val = GetSP();
 			}
@@ -3238,7 +3238,7 @@ void CHARACTER::PointChange(BYTE type, int amount, bool bAmount, bool bBroadcast
 					return;
 
 				int prev_val = GetStamina();
-				amount = MIN(GetMaxStamina() - GetStamina(), amount);
+				amount = std::min(GetMaxStamina() - GetStamina(), amount);
 				SetStamina(GetStamina() + amount);
 				val = GetStamina();
 				
@@ -3265,7 +3265,7 @@ void CHARACTER::PointChange(BYTE type, int amount, bool bAmount, bool bBroadcast
 				//SetMaxHP(GetMaxHP() + amount);
 				// 최대 생명력 = (기본 최대 생명력 + 추가) * 최대생명력%
 				int hp = GetRealPoint(POINT_MAX_HP);
-				int add_hp = MIN(3500, hp * GetPoint(POINT_MAX_HP_PCT) / 100);
+				int add_hp = std::min(3500, hp * GetPoint(POINT_MAX_HP_PCT) / 100);
 				add_hp += GetPoint(POINT_MAX_HP);
 				add_hp += GetPoint(POINT_PARTY_TANKER_BONUS);
 
@@ -3282,7 +3282,7 @@ void CHARACTER::PointChange(BYTE type, int amount, bool bAmount, bool bBroadcast
 				//SetMaxSP(GetMaxSP() + amount);
 				// 최대 정신력 = (기본 최대 정신력 + 추가) * 최대정신력%
 				int sp = GetRealPoint(POINT_MAX_SP);
-				int add_sp = MIN(800, sp * GetPoint(POINT_MAX_SP_PCT) / 100);
+				int add_sp = std::min(800, sp * GetPoint(POINT_MAX_SP_PCT) / 100);
 				add_sp += GetPoint(POINT_MAX_SP);
 				add_sp += GetPoint(POINT_PARTY_SKILL_MASTER_BONUS);
 
@@ -5105,7 +5105,7 @@ void CHARACTER::SetTarget(LPCHARACTER pkChrTarget)
 					int iHorseMaxHealth = owner->GetHorseMaxHealth();
 
 					if (iHorseMaxHealth)
-						p.bHPPercent = MINMAX(0,  iHorseHealth * 100 / iHorseMaxHealth, 100);
+						p.bHPPercent = std::clamp(iHorseHealth * 100 / iHorseMaxHealth, 0, 100);
 					else
 						p.bHPPercent = 100;
 				}
@@ -5113,7 +5113,7 @@ void CHARACTER::SetTarget(LPCHARACTER pkChrTarget)
 					p.bHPPercent = 100;
 			}
 			else
-				p.bHPPercent = MINMAX(0, (m_pkChrTarget->GetHP() * 100) / m_pkChrTarget->GetMaxHP(), 100);
+				p.bHPPercent = std::clamp((m_pkChrTarget->GetHP() * 100) / m_pkChrTarget->GetMaxHP(), 0, 100);
 		}
 	}
 	else
@@ -5138,7 +5138,7 @@ void CHARACTER::BroadcastTargetPacket()
 	if (IsPC())
 		p.bHPPercent = 0;
 	else
-		p.bHPPercent = MINMAX(0, (GetHP() * 100) / GetMaxHP(), 100);
+		p.bHPPercent = std::clamp((GetHP() * 100) / GetMaxHP(), 0, 100);
 
 	CHARACTER_SET::iterator it = m_set_pkChrTargetedBy.begin();
 
@@ -5727,7 +5727,7 @@ bool CHARACTER::BuildUpdatePartyPacket(TPacketGCPartyUpdate & out)
 
 	out.header		= HEADER_GC_PARTY_UPDATE;
 	out.pid		= GetPlayerID();
-	out.percent_hp	= MINMAX(0, GetHP() * 100 / GetMaxHP(), 100);
+	out.percent_hp	= std::clamp(GetHP() * 100 / GetMaxHP(), 0, 100);
 	out.role		= GetParty()->GetRole(GetPlayerID());
 
 	sys_log(1, "PARTY %s role is %d", GetName(), out.role);
@@ -5881,8 +5881,8 @@ void CHARACTER::ResetPoint(int iLv)
 	SetRandomHP((iLv - 1) * Random::get(JobInitialPoints[GetJob()].hp_per_lv_begin, JobInitialPoints[GetJob()].hp_per_lv_end));
 	SetRandomSP((iLv - 1) * Random::get(JobInitialPoints[GetJob()].sp_per_lv_begin, JobInitialPoints[GetJob()].sp_per_lv_end));
 
-	//PointChange(POINT_STAT, ((MINMAX(1, iLv, 99) - 1) * 3) + GetPoint(POINT_LEVEL_STEP) - GetPoint(POINT_STAT));
-	PointChange(POINT_STAT, ((MINMAX(1, iLv, 90) - 1) * 3) + GetPoint(POINT_LEVEL_STEP) - GetPoint(POINT_STAT));
+	//PointChange(POINT_STAT, ((std::clamp(iLv, 1, 99) - 1) * 3) + GetPoint(POINT_LEVEL_STEP) - GetPoint(POINT_STAT));
+	PointChange(POINT_STAT, ((std::clamp(iLv, 1, 90) - 1) * 3) + GetPoint(POINT_LEVEL_STEP) - GetPoint(POINT_STAT));
 
 	ComputePoints();
 
@@ -6126,7 +6126,7 @@ int CHARACTER::GetPolymorphPower() const
 		if (value)
 			return value;
 	}
-	return aiPolymorphPowerByLevel[MINMAX(0, GetSkillLevel(SKILL_POLYMORPH), 40)];
+	return aiPolymorphPowerByLevel[std::clamp(GetSkillLevel(SKILL_POLYMORPH), 0, 40)];
 }
 
 void CHARACTER::SetPolymorph(DWORD dwRaceNum, bool bMaintainStat)
@@ -7204,5 +7204,5 @@ DWORD CHARACTER::GetNextExp() const
 
 int	CHARACTER::GetSkillPowerByLevel(int level, bool bMob) const
 {
-	return CTableBySkill::instance().GetSkillPowerByLevelFromType(GetJob(), GetSkillGroup(), MINMAX(0, level, SKILL_MAX_LEVEL), bMob); 
+	return CTableBySkill::instance().GetSkillPowerByLevelFromType(GetJob(), GetSkillGroup(), std::clamp<int>(level, 0, SKILL_MAX_LEVEL), bMob);
 }

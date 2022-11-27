@@ -209,7 +209,7 @@ void DBManager::PushBilling(CLoginData * pkLD)
 
 	pkLD->SetLogonTime();
 	int lRemainSecs = pkLD->GetRemainSecs() - t.dwUseSec;
-	pkLD->SetRemainSecs(MAX(0, lRemainSecs));
+	pkLD->SetRemainSecs(std::max(0, lRemainSecs));
 
 	t.dwLoginKey = pkLD->GetKey();
 	t.bBillType = pkLD->GetBillType();
@@ -614,7 +614,7 @@ void SendBillingExpire(const char * c_pszLogin, BYTE bBillType, int iSecs, CLogi
 
 	strncpy(ptod.szLogin, c_pszLogin, sizeof(ptod.szLogin));
 	ptod.bBillType = bBillType;
-	ptod.dwRemainSeconds = MAX(0, iSecs);
+	ptod.dwRemainSeconds = std::max(0, iSecs);
 	db_clientdesc->DBPacket(HEADER_GD_BILLING_EXPIRE, 0, &ptod, sizeof(TPacketBillingExpire));
 	sys_log(0, "BILLING: EXPIRE %s type %d sec %d ptr %p", c_pszLogin, bBillType, iSecs, pkLD);
 }
@@ -927,7 +927,7 @@ void DBManager::AnalyzeReturnQuery(SQLMsg * pMsg)
 					}
 				}
 
-				SendBillingExpire(pinfo->szLogin, pinfo->bBillType, MAX(0, iRemainSecs), pkLD);
+				SendBillingExpire(pinfo->szLogin, pinfo->bBillType, std::max(0, iRemainSecs), pkLD);
 				M2_DELETE(pinfo);
 			}
 			break;

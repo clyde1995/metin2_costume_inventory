@@ -1220,8 +1220,8 @@ void CParty::ComputeRolePoint(LPCHARACTER ch, BYTE bRole, bool bAdd)
 	}
 
 	//SKILL_POWER_BY_LEVEL
-	float k = (float) ch->GetSkillPowerByLevel( MIN(SKILL_MAX_LEVEL, m_iLeadership ) )/ 100.0f;
-	//float k = (float) aiSkillPowerByLevel[MIN(SKILL_MAX_LEVEL, m_iLeadership)] / 100.0f;
+	float k = (float) ch->GetSkillPowerByLevel(std::min<int>(SKILL_MAX_LEVEL, m_iLeadership)) / 100.0f;
+	//float k = (float) aiSkillPowerByLevel[std::min<int>(SKILL_MAX_LEVEL, m_iLeadership)] / 100.0f;
 	//
 	//sys_log(0,"ComputeRolePoint %fi %d, %d ", k, SKILL_MAX_LEVEL, m_iLeadership ); 
 	//END_SKILL_POWER_BY_LEVEL
@@ -1646,7 +1646,7 @@ BYTE CParty::GetMemberMaxLevel()
 		if (!bMax)
 			bMax = it->second.bLevel;
 		else if (it->second.bLevel)
-			bMax = MAX(bMax, it->second.bLevel);
+			bMax = std::max(bMax, it->second.bLevel);
 		++it;
 	}
 	return bMax;
@@ -1668,7 +1668,7 @@ BYTE CParty::GetMemberMinLevel()
 		if (!bMin)
 			bMin = it->second.bLevel;
 		else if (it->second.bLevel)
-			bMin = MIN(bMin, it->second.bLevel);
+			bMin = std::min(bMin, it->second.bLevel);
 		++it;
 	}
 	return bMin;
@@ -1684,7 +1684,7 @@ int CParty::ComputePartyBonusExpPercent()
 	int iBonusPartyExpFromItem = 0;
 
 	// UPGRADE_PARTY_BONUS
-	int iMemberCount=MIN(8, GetNearMemberCount());
+	int iMemberCount = std::min<int>(8, GetNearMemberCount());
 
 	if (leader && (leader->IsEquipUniqueItem(UNIQUE_ITEM_PARTY_BONUS_EXP) || leader->IsEquipUniqueItem(UNIQUE_ITEM_PARTY_BONUS_EXP_MALL)
 		|| leader->IsEquipUniqueItem(UNIQUE_ITEM_PARTY_BONUS_EXP_GIFT) || leader->IsEquipUniqueGroup(10010)))

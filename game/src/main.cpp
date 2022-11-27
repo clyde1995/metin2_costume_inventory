@@ -268,7 +268,7 @@ void heartbeat(LPHEART ht, int pulse)
 
 			if (save_idx < g_vec_save.size())
 			{
-				count = MIN(100, g_vec_save.size() - save_idx);
+				count = std::min<int>(100, g_vec_save.size() - save_idx);
 
 				for (int i = 0; i < count; ++i, ++save_idx)
 					db_clientdesc->DBPacket(HEADER_GD_PLAYER_SAVE, 0, &g_vec_save[save_idx], sizeof(TPlayerTable));

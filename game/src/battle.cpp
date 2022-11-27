@@ -135,7 +135,7 @@ int battle_melee_attack(LPCHARACTER ch, LPCHARACTER victim)
 		{
 			// PC일 경우 상대가 melee 몹일 경우 몹의 공격 거리가 최대 공격 거리
 			if (false == victim->IsPC() && BATTLE_TYPE_MELEE == victim->GetMobBattleType())
-				max = MAX(300, (int) (victim->GetMobAttackRange() * 1.15f));
+				max = std::max(300, (int) (victim->GetMobAttackRange() * 1.15f));
 		}
 
 		if (distance > max)
@@ -211,8 +211,8 @@ float CalcAttackRating(LPCHARACTER pkAttacker, LPCHARACTER pkVictim, bool bIgnor
 
 	if (LC_IsYMIR()) // 천마
 	{
-		iARSrc = MIN(90, pkAttacker->GetPolymorphPoint(POINT_DX));
-		iERSrc = MIN(90, pkVictim->GetPolymorphPoint(POINT_DX));
+		iARSrc = std::min(90, pkAttacker->GetPolymorphPoint(POINT_DX));
+		iERSrc = std::min(90, pkVictim->GetPolymorphPoint(POINT_DX));
 	}
 	else 
 	{
@@ -222,8 +222,8 @@ float CalcAttackRating(LPCHARACTER pkAttacker, LPCHARACTER pkVictim, bool bIgnor
 		int victim_dx = pkVictim->GetPolymorphPoint(POINT_DX);
 		int victim_lv = pkAttacker->GetLevel();
 
-		iARSrc = MIN(90, (attacker_dx * 4	+ attacker_lv * 2) / 6);
-		iERSrc = MIN(90, (victim_dx	  * 4	+ victim_lv   * 2) / 6);
+		iARSrc = std::min(90, (attacker_dx * 4	+ attacker_lv * 2) / 6);
+		iERSrc = std::min(90, (victim_dx	  * 4	+ victim_lv   * 2) / 6);
 	}
 
 	float fAR = ((float) iARSrc + 210.0f) / 300.0f; // fAR = 0.7 ~ 1.0
@@ -479,7 +479,7 @@ int CalcMeleeDamage(LPCHARACTER pkAttacker, LPCHARACTER pkVictim, bool bIgnoreDe
 	if (pkAttacker->IsNPC())
 		iAtk = (int) (iAtk * pkAttacker->GetMobDamageMultiply());
 
-	iDam = MAX(0, iAtk - iDef);
+	iDam = std::max(0, iAtk - iDef);
 
 	if (test_server)
 	{
@@ -592,7 +592,7 @@ int CalcArrowDamage(LPCHARACTER pkAttacker, LPCHARACTER pkVictim, LPITEM pkBow, 
 	if (pkAttacker->IsNPC())
 		iAtk = (int) (iAtk * pkAttacker->GetMobDamageMultiply());
 
-	iDam = MAX(0, iAtk - iDef);
+	iDam = std::max(0, iAtk - iDef);
 
 	int iPureDam = iDam;
 

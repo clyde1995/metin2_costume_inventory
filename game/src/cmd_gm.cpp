@@ -258,7 +258,7 @@ bool FindInString(const char * c_pszFind, const char * c_pszIn)
 
 		do
 		{
-			strncpy(sz, c, MIN(sizeof(sz), (p - c) + 1));
+			strncpy(sz, c, std::min<size_t>(sizeof(sz), (p - c) + 1));
 
 			if (!strncasecmp(c_pszFind, sz, strlen(c_pszFind)))
 				return true;
@@ -391,7 +391,7 @@ ACMD(do_goto)
 		if (*arg2 && isdigit(*arg2))
 		{
 			str_to_number(empire, arg2);
-			empire = MINMAX(1, empire, 3);
+			empire = std::clamp<BYTE>(empire, 1, 3);
 		}
 		else
 			empire = ch->GetEmpire();
@@ -513,7 +513,7 @@ ACMD(do_item)
 	if (*arg2)
 	{
 		str_to_number(iCount, arg2);
-		iCount = MINMAX(1, iCount, ITEM_MAX_COUNT);
+		iCount = std::clamp<int>(iCount, 1, ITEM_MAX_COUNT);
 	}
 
 	DWORD dwVnum;
@@ -655,7 +655,7 @@ ACMD(do_mob_coward)
 	else
 		iCount = 1;
 
-	iCount = MIN(20, iCount);
+	iCount = std::min(20, iCount);
 
 	while (iCount--)
 	{
@@ -737,7 +737,7 @@ ACMD(do_mob_aggresive)
 	else
 		iCount = 1;
 
-	iCount = MIN(20, iCount);
+	iCount = std::min(20, iCount);
 
 	while (iCount--)
 	{
@@ -798,9 +798,9 @@ ACMD(do_mob)
 		iCount = 1;
 
 	if (test_server)
-		iCount = MIN(40, iCount);
+		iCount = std::min(40, iCount);
 	else
-		iCount = MIN(20, iCount);
+		iCount = std::min(20, iCount);
 
 	while (iCount--)
 	{
@@ -1547,7 +1547,7 @@ ACMD(do_advance)
 	int level = 0;
 	str_to_number(level, arg2);
 
-	tch->ResetPoint(MINMAX(0, level, PLAYER_MAX_LEVEL_CONST));
+	tch->ResetPoint(std::clamp<int>(level, 0, PLAYER_MAX_LEVEL_CONST));
 }
 
 ACMD(do_respawn)
@@ -1730,7 +1730,7 @@ ACMD(do_event_flag)
 			!strcmp(arg1, "mob_gold_buyer") ||
 			!strcmp(arg1, "mob_gold_pct_buyer")
 	   )
-		value = MINMAX(0, value, 1000);
+		value = std::clamp(value, 0, 1000);
 
 	//quest::CQuestManager::instance().SetEventFlag(arg1, atoi(arg2));
 	quest::CQuestManager::instance().RequestSetEventFlag(arg1, value);
@@ -2158,7 +2158,7 @@ ACMD(do_level)
 
 	int	level = 0;
 	str_to_number(level, arg2);
-	ch->ResetPoint(MINMAX(1, level, PLAYER_MAX_LEVEL_CONST));
+	ch->ResetPoint(std::clamp<int>(level, 1, PLAYER_MAX_LEVEL_CONST));
 
 	ch->ClearSkill();
 	ch->ClearSubSkill();
@@ -2513,7 +2513,7 @@ ACMD(do_priv_empire)
 	str_to_number(empire, arg1);
 	str_to_number(type,	arg2);
 	str_to_number(value,	arg3);
-	value = MINMAX(0, value, 1000);
+	value = std::clamp(value, 0, 1000);
 	str_to_number(duration, arg4);
 
 	if (empire < 0 || 3 < empire)
@@ -3159,7 +3159,7 @@ ACMD(do_horse_level)
 	}
 
 	str_to_number(level, arg2);
-	level = MINMAX(0, level, HORSE_MAX_LEVEL);
+	level = std::clamp(level, 0, HORSE_MAX_LEVEL);
 
 	ch->ChatPacket(CHAT_TYPE_INFO, "horse level set (%s: %d)", victim->GetName(), level);
 
@@ -3172,7 +3172,7 @@ ACMD(do_horse_level)
 	char arg1[256];
 	one_argument(argument, arg1, sizeof(arg1));
 
-	int level = MINMAX(0, atoi(arg1), HORSE_MAX_LEVEL);
+	int level = std::clamp<int>(atoi(arg1), 0, HORSE_MAX_LEVEL);
 
 	ch->ChatPacket(CHAT_TYPE_INFO, "horse level set to %d.", level);
 	ch->SetHorseLevel(level);

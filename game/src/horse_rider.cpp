@@ -166,7 +166,7 @@ void CHorseRider::UpdateHorseStamina(int iStamina, bool bSend)
 {
 	int level = GetHorseLevel();
 
-	m_Horse.sStamina = MINMAX(0, m_Horse.sStamina + iStamina, c_aHorseStat[level].iMaxStamina);
+	m_Horse.sStamina = std::clamp(m_Horse.sStamina + iStamina, 0, c_aHorseStat[level].iMaxStamina);
 
 	if (GetHorseStamina() == 0 && IsHorseRiding())
 	{
@@ -347,7 +347,7 @@ void CHorseRider::UpdateHorseHealth(int iHealth, bool bSend)
 {
 	int level = GetHorseLevel();
 
-	m_Horse.sHealth = MINMAX(0, m_Horse.sHealth + iHealth, c_aHorseStat[level].iMaxHealth);
+	m_Horse.sHealth = std::clamp(m_Horse.sHealth + iHealth, 0, c_aHorseStat[level].iMaxHealth);
 
 	if (level && m_Horse.sHealth == 0)
 		HorseDie();
@@ -366,7 +366,7 @@ void CHorseRider::HorseDie()
 
 void CHorseRider::SetHorseLevel(int iLevel)
 {
-	m_Horse.bLevel = iLevel = MINMAX(0, iLevel, HORSE_MAX_LEVEL);
+	m_Horse.bLevel = iLevel = std::clamp(iLevel, 0, HORSE_MAX_LEVEL);
 
 	m_Horse.sStamina = c_aHorseStat[iLevel].iMaxStamina;
 	m_Horse.sHealth = c_aHorseStat[iLevel].iMaxHealth;

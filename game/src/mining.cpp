@@ -157,7 +157,7 @@ namespace mining
 		if (!pick || pick->GetType() != ITEM_PICK)
 			return 0;
 
-		return defaultPct + SkillLevelAddPct[MINMAX(0, iSkillLevel, 40)] + PickGradeAddPct[MINMAX(0, pick->GetRefineLevel(), 9)];
+		return defaultPct + SkillLevelAddPct[std::clamp(iSkillLevel, 0, 40)] + PickGradeAddPct[std::clamp(pick->GetRefineLevel(), 0, 9)];
 	}
 
 	EVENTINFO(mining_event_info)

@@ -169,7 +169,7 @@ int Start()
 
 	if (CConfig::instance().GetValue("LOG_KEEP_DAYS", &tmpValue))
 	{
-		tmpValue = MINMAX(3, tmpValue, 30);
+		tmpValue = std::clamp(tmpValue, 3, 30);
 		log_set_expiration_days(tmpValue);
 		fprintf(stderr, "Setting log keeping days to %d\n", tmpValue);
 	}

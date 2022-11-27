@@ -526,7 +526,7 @@ dev_log(LOG_DEB0, "DC : '%s'", msg.c_str());
 					is >> strPrivEmpire >> empire >> type >> value >> duration;
 
 					// 최대치 10배
-					value = MINMAX(0, value, 1000);
+					value = std::clamp(value, 0, 1000);
 					stResult = "PRIV_EMPIRE FAIL";
 
 					if (!is.fail())

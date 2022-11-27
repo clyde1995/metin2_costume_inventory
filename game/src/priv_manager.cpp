@@ -32,8 +32,8 @@ void CPrivManager::RequestGiveGuildPriv(DWORD guild_id, BYTE type, int value, ti
 		return;
 	}
 
-	value = MINMAX(0, value, 50);
-	duration_sec = MINMAX(0, duration_sec, 60*60*24*7);
+	value = std::clamp(value, 0, 50);
+	duration_sec = std::clamp<time_t>(duration_sec, 0, 60*60*24*7);
 
 	TPacketGiveGuildPriv p;
 	p.type = type;
@@ -52,8 +52,8 @@ void CPrivManager::RequestGiveEmpirePriv(BYTE empire, BYTE type, int value, time
 		return;
 	}
 
-	value = MINMAX(0, value, 200);
-	duration_sec = MINMAX(0, duration_sec, 60*60*24*7);
+	value = std::clamp(value, 0, 200);
+	duration_sec = std::clamp<time_t>(duration_sec, 0, 60*60*24*7);
 
 	TPacketGiveEmpirePriv p;
 	p.type = type;
@@ -72,7 +72,7 @@ void CPrivManager::RequestGiveCharacterPriv(DWORD pid, BYTE type, int value)
 		return;
 	}
 
-	value = MINMAX(0, value, 100);
+	value = std::clamp(value, 0, 100);
 
 	TPacketGiveCharacterPriv p;
 	p.type = type;
@@ -92,8 +92,8 @@ void CPrivManager::GiveGuildPriv(DWORD guild_id, BYTE type, int value, BYTE bLog
 
 	sys_log(0,"Set Guild Priv: guild_id(%u) type(%d) value(%d) duration_sec(%d)", guild_id, type, value, end_time_sec - get_global_time());
 
-	value = MINMAX(0, value, 50);
-	end_time_sec = MINMAX(0, end_time_sec, get_global_time()+60*60*24*7);
+	value = std::clamp(value, 0, 50);
+	end_time_sec = std::clamp<time_t>(end_time_sec, 0, get_global_time()+60*60*24*7);
 
 	m_aPrivGuild[type][guild_id].value = value;
 	m_aPrivGuild[type][guild_id].end_time_sec = end_time_sec;
@@ -132,7 +132,7 @@ void CPrivManager::GiveCharacterPriv(DWORD pid, BYTE type, int value, BYTE bLog)
 
 	sys_log(0,"Set Character Priv %u %d %d", pid, type, value);
 
-	value = MINMAX(0, value, 100);
+	value = std::clamp(value, 0, 100);
 
 	m_aPrivChar[type][pid] = value;
 
@@ -150,8 +150,8 @@ void CPrivManager::GiveEmpirePriv(BYTE empire, BYTE type, int value, BYTE bLog, 
 
 	sys_log(0, "Set Empire Priv: empire(%d) type(%d) value(%d) duration_sec(%d)", empire, type, value, end_time_sec-get_global_time());
 
-	value = MINMAX(0, value, 200);
-	end_time_sec = MINMAX(0, end_time_sec, get_global_time()+60*60*24*7);
+	value = std::clamp(value, 0, 200);
+	end_time_sec = std::clamp<time_t>(end_time_sec, 0, get_global_time()+60*60*24*7);
 
 	SPrivEmpireData& rkPrivEmpireData=m_aakPrivEmpireData[type][empire];
 	rkPrivEmpireData.m_value = value;
@@ -235,11 +235,11 @@ int CPrivManager::GetPriv(LPCHARACTER ch, BYTE type)
 		int val;
 
 		// 개인, 제국, 길드, 전체 중 큰 값을 취한다.
-		val = MAX(val_ch, GetPrivByEmpire(0, type));
-		val = MAX(val, GetPrivByEmpire(ch->GetEmpire(), type));
+		val = std::max(val_ch, GetPrivByEmpire(0, type));
+		val = std::max(val, GetPrivByEmpire(ch->GetEmpire(), type));
 
 		if (ch->GetGuild())
-			val = MAX(val, GetPrivByGuild(ch->GetGuild()->GetID(), type));
+			val = std::max(val, GetPrivByGuild(ch->GetGuild()->GetID(), type));
 
 		return val;
 	}

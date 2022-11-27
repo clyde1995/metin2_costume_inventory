@@ -702,7 +702,7 @@ void CClientManager::RESULT_SAFEBOX_LOAD(CPeer * pkPeer, SQLMsg * msg)
 		if (pSet && !m_vec_itemTable.empty())
 		{
 
-			CGrid grid(5, MAX(1, pi->pSafebox->bSize) * 9);
+			CGrid grid(5, std::max<int>(1, pi->pSafebox->bSize) * 9);
 			bool bEscape = false;
 
 			for (DWORD i = 0; i < s_items.size(); ++i)
@@ -1624,7 +1624,7 @@ void CClientManager::UpdatePlayerCache()
 
 void CClientManager::SetCacheFlushCountLimit(int iLimit)
 {
-	m_iCacheFlushCountLimit = MAX(10, iLimit);
+	m_iCacheFlushCountLimit = std::max(10, iLimit);
 	sys_log(0, "CACHE_FLUSH_LIMIT_PER_SECOND: %d", m_iCacheFlushCountLimit);
 }
 
@@ -3065,8 +3065,8 @@ int CClientManager::Process()
 		//30분마다 변경
 		if (((thecore_pulse() % (60 * 30 * 10)) == 0))
 		{
-			g_iPlayerCacheFlushSeconds = MAX(60, rand() % 180);
-			g_iItemCacheFlushSeconds = MAX(60, rand() % 180);
+			g_iPlayerCacheFlushSeconds = std::max(60, rand() % 180);
+			g_iItemCacheFlushSeconds = std::max(60, rand() % 180);
 			sys_log(0, "[SAVE_TIME]Change saving time item %d player %d", g_iPlayerCacheFlushSeconds, g_iItemCacheFlushSeconds);
 		}
 		*/
@@ -3130,7 +3130,7 @@ int CClientManager::Process()
 			DWORD dwCount = CClientManager::instance().GetUserCount();
 
 			g_dwUsageAvg += dwCount;
-			g_dwUsageMax = MAX(g_dwUsageMax, dwCount);
+			g_dwUsageMax = std::max(g_dwUsageMax, dwCount);
 
 			memset(&thecore_profiler[0], 0, sizeof(thecore_profiler));
 

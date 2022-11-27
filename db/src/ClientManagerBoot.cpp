@@ -1178,7 +1178,7 @@ void parse_pair_number_string(const char * c_pszString, std::vector<std::pair<in
 	{
 		if (isdigit(*t))
 		{
-			strncpy(szNum, t, MIN(sizeof(szNum), (p-t)+1));
+			strncpy(szNum, t, std::min<size_t>(sizeof(szNum), (p-t)+1));
 
 			comma = strchr(szNum, ',');
 
@@ -1236,7 +1236,7 @@ bool CClientManager::InitializeObjectProto()
 		m_vec_kObjectProto.clear();
 	}
 
-	m_vec_kObjectProto.reserve(MAX(0, pRes->uiNumRows));
+	m_vec_kObjectProto.reserve(std::max<size_t>(0, pRes->uiNumRows));
 
 	MYSQL_ROW	data;
 
@@ -1277,7 +1277,7 @@ bool CClientManager::InitializeObjectProto()
 			str_to_number(t.dwDependOnGroupVnum, data[col++]);
 
 			t.lNPCX = 0;
-			t.lNPCY = MAX(t.lRegion[1], t.lRegion[3])+300;
+			t.lNPCY = std::max(t.lRegion[1], t.lRegion[3])+300;
 			// END_OF_ADD_BUILDING_NPC
 
 			sys_log(0, "OBJ_PROTO: vnum %lu price %lu mat %lu %lu",

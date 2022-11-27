@@ -184,7 +184,7 @@ bool DSManager::RefreshItemAttributes(LPITEM pDS)
 	}
 	fWeight /= 100.f;
 
-	int n = MIN(basic_apply_num, vec_basic_applys.size());
+	int n = std::min<int>(basic_apply_num, vec_basic_applys.size());
 	for (int i = 0; i < n; i++)
 	{	
 		const SApply& basic_apply = vec_basic_applys[i];
@@ -253,7 +253,7 @@ bool DSManager::PutAttributes(LPITEM pDS)
 	}
 	fWeight /= 100.f;
 
-	int n = MIN(basic_apply_num, vec_basic_applys.size());
+	int n = std::min<int>(basic_apply_num, vec_basic_applys.size());
 	for (int i = 0; i < n; i++)
 	{	
 		const SApply& basic_apply = vec_basic_applys[i];
@@ -263,7 +263,7 @@ bool DSManager::PutAttributes(LPITEM pDS)
 		pDS->SetForceAttribute(i, bType, sValue);
 	}
 
-	BYTE additional_attr_num = MIN(Random::get(add_min, add_max), 3);
+	BYTE additional_attr_num = std::min(Random::get(add_min, add_max), 3);
 
 	std::vector <int> random_set;
 	if (additional_attr_num > 0)
@@ -355,7 +355,7 @@ bool DSManager::ExtractDragonHeart(LPCHARACTER ch, LPITEM pItem, LPITEM pExtract
 	}
 
 	float fCharge = vec_chargings[idx] * (100 + iBonus) / 100.f;
-	fCharge = std::MINMAX <float> (0.f, fCharge, 100.f);
+	fCharge = std::clamp<float>(fCharge, 0.f, 100.f);
 
 	if (fCharge < FLT_EPSILON)
 	{

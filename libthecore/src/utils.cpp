@@ -10,56 +10,6 @@
 
 static struct timeval null_time = { 0, 0 };
 
-#define ishprint(x)     ((((x) & 0xE0) > 0x90) || isprint(x))
-
-void printdata(const unsigned char *data, int bytes)
-{
-    int                 i, j, k;
-    const unsigned char       *p;
-
-    fprintf(stderr, "------------------------------------------------------------------\n");
-    j = bytes;
-    while (1)
-    {
-	k       = j >= 16 ? 16 : j;
-
-	p       = data;
-	for (i = 0; i < 16; i++)
-	{
-	    if (i >= k)
-		fprintf(stderr, "   ");
-	    else
-		fprintf(stderr, "%02x ", *p);
-	    p++;
-	}
-
-	fprintf(stderr, "| ");
-
-	p       = data;
-	for (i = 0; i < k; i++)
-	{
-	    if (i >= k)
-		fprintf(stderr, " ");
-	    else
-	    {
-		fprintf(stderr, "%c", ishprint(*p) && ishprint(*(p+1)) ? *p : '.');
-	    }
-	    p++;
-	}
-
-	fprintf(stderr, "\n");
-
-	j       -= 16;
-	data    += 16;
-
-	if (j <= 0)
-	    break;
-    }
-
-    fprintf(stderr, "------------------------------------------------------------------\n");
-}
-
-
 struct timeval * timediff(const struct timeval *a, const struct timeval *b)
 {
     static struct timeval rslt;
@@ -166,73 +116,6 @@ void trim_and_lower(const char * src, char * dest, size_t dest_size)
     }
 }
 
-void lower_string(const char *src, char *dest, size_t dest_size)
-{
-    const char* tmp = src;
-    size_t len = 0;
-
-    if (!dest || dest_size == 0)
-	return;
-
-    if (!src)
-    {
-	*dest = '\0';
-	return;
-    }
-
-    // \0 확보
-    --dest_size;
-
-    while (*tmp && len < dest_size)
-    {
-	*(dest++) = LOWER(*tmp); // LOWER는 매크로라 ++ 쓰면 안됨
-	++tmp;
-	++len;
-    }
-
-    *dest = '\0';
-}
-
-char *str_dup(const char *source)
-{
-    char *new_line;
-
-    CREATE(new_line, char, strlen(source) + 1);
-    return (strcpy(new_line, source));
-}
-
-/* arg1 이 arg2 의 앞단과 같을 때 1 을 리턴한다. */
-int is_abbrev(char *arg1, char *arg2)
-{
-    if (!*arg1)
-	return 0;
-
-    for (; *arg1 && *arg2; arg1++, arg2++)
-	if (LOWER(*arg1) != LOWER(*arg2))
-	    return 0;
-
-    if (!*arg1)
-	return 1;
-    else
-	return 0;
-}
-
-
-int filesize(FILE *fp)
-{
-    int pos;
-    int size;
-
-    pos = ftell(fp);
-
-    fseek(fp, 0, SEEK_END);
-    size = ftell(fp);
-    fseek(fp, pos, SEEK_SET);
-
-    return (size);
-}
-
-
 /* "Name : 비엽" 과 같이 "항목 : 값" 으로 이루어진 문자열에서 
    항목을 token 으로, 값을 value 로 복사하여 리턴한다. */
 void parse_token(char *src, char *token, char *value)
@@ -325,24 +208,6 @@ struct tm * tm_calc(const struct tm * curr_tm, int days)
     }
 
     return (&new_tm);
-}
-
-int MIN(int a, int b)
-{
-    return a < b ? a : b;
-}
-
-int MAX(int a, int b)
-{
-    return a > b ? a : b;
-}
-
-int MINMAX(int min, int value, int max)
-{
-    register int tv;
-
-    tv = (min > value ? min : value);
-    return (max < tv) ? max : tv;
 }
 
 #ifndef __WIN32__

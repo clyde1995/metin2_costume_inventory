@@ -446,7 +446,7 @@ void CGuild::SendListPacket(LPCHARACTER ch)
 
 		buf.write(&(it->second), sizeof(DWORD)*3+1);
 
-		strncpy(c, it->second.name.c_str(), MIN(sizeof(c), it->second.name.length() + 1));
+		strncpy(c, it->second.name.c_str(), std::min(sizeof(c), it->second.name.length() + 1));
 
 		buf.write(c, CHARACTER_NAME_MAX_LEN+1 );
 
@@ -604,7 +604,7 @@ void CGuild::LoadGuildData(SQLMsg* pmsg)
 	else
 		memset(m_data.abySkill, 0, sizeof(BYTE) * GUILD_SKILL_COUNT);
 
-	m_data.power = MAX(0, strtoul(row[6], (char **) NULL, 10));
+	m_data.power = std::max<int>(0, strtoul(row[6], (char **) NULL, 10));
 
 	str_to_number(m_data.ladder_point, row[7]);
 
@@ -1411,7 +1411,7 @@ void CGuild::ComputeGuildPoints()
 {
 	m_data.max_power = GUILD_BASE_POWER + (m_data.level-1) * GUILD_POWER_PER_LEVEL;
 
-	m_data.power = MINMAX(0, m_data.power, m_data.max_power);
+	m_data.power = std::clamp(m_data.power, 0, m_data.max_power);
 }
 
 int CGuild::GetSkillLevel(DWORD vnum)
@@ -1489,7 +1489,7 @@ void CGuild::GuildPointChange(BYTE type, int amount, bool save)
 		case POINT_SP:
 			m_data.power += amount;
 
-			m_data.power = MINMAX(0, m_data.power, m_data.max_power);
+			m_data.power = std::clamp(m_data.power, 0, m_data.max_power);
 
 			if (save)
 			{
@@ -1800,7 +1800,7 @@ void CGuild::AdvanceLevel(int iLevel)
 	if (m_data.level == iLevel)
 		return;
 
-	m_data.level = MIN(GUILD_MAX_LEVEL, iLevel);
+	m_data.level = std::min<BYTE>(GUILD_MAX_LEVEL, iLevel);
 }
 
 void CGuild::RequestDepositMoney(LPCHARACTER ch, int iGold)

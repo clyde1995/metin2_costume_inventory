@@ -224,10 +224,10 @@ void CItem::UpdatePacket()
 
 DWORD CItem::GetCount()
 {
-	if (GetType() == ITEM_ELK) return MIN(m_dwCount, INT_MAX);
+	if (GetType() == ITEM_ELK) return std::min<DWORD>(m_dwCount, INT_MAX);
 	else
 	{
-		return MIN(m_dwCount, 200);
+		return std::min<DWORD>(m_dwCount, 200);
 	}
 }
 
@@ -235,11 +235,11 @@ bool CItem::SetCount(DWORD count)
 {
 	if (GetType() == ITEM_ELK)
 	{
-		m_dwCount = MIN(count, INT_MAX);
+		m_dwCount = std::min<DWORD>(count, INT_MAX);
 	}
 	else
 	{
-		m_dwCount = MIN(count, ITEM_MAX_COUNT);
+		m_dwCount = std::min<DWORD>(count, ITEM_MAX_COUNT);
 	}
 
 	if (count == 0 && m_pOwner)
@@ -630,7 +630,7 @@ void CItem::ModifyPoints(bool bAdd)
 	}
 	else
 	{
-		accessoryGrade = MIN(GetAccessorySocketGrade(), ITEM_ACCESSORY_SOCKET_MAX_NUM);
+		accessoryGrade = std::min<int>(GetAccessorySocketGrade(), ITEM_ACCESSORY_SOCKET_MAX_NUM);
 	}
 
 	for (int i = 0; i < ITEM_APPLY_MAX_NUM; ++i)
@@ -647,7 +647,7 @@ void CItem::ModifyPoints(bool bAdd)
 		else
 		{
 			if (0 != accessoryGrade)
-				value += MAX(accessoryGrade, value * aiAccessorySocketEffectivePct[accessoryGrade] / 100);
+				value += std::max(accessoryGrade, value * aiAccessorySocketEffectivePct[accessoryGrade] / 100);
 
 			m_pOwner->ApplyPoint(m_pProto->aApplies[i].bType, bAdd ? value : -value);
 		}
@@ -1340,7 +1340,7 @@ EVENTFUNC(timer_based_on_wear_expire_event)
 		return 0;
 	}
 	pkItem->SetSocket(ITEM_SOCKET_REMAIN_SEC, remain_time);
-	return PASSES_PER_SEC (MIN (60, remain_time));
+	return PASSES_PER_SEC (std::min<int>(60, remain_time));
 }
 
 void CItem::SetUniqueExpireEvent(LPEVENT pkEvent)
@@ -1433,7 +1433,7 @@ void CItem::StartUniqueExpireEvent()
 	if (iSec == 0)
 		iSec = 60;
 	else
-		iSec = MIN(iSec, 60);
+		iSec = std::min(iSec, 60);
 
 	SetSocket(ITEM_SOCKET_UNIQUE_SAVE_TIME, 0);
 
@@ -1525,7 +1525,7 @@ bool CItem::IsAccessoryForSocket()
 
 void CItem::SetAccessorySocketGrade(int iGrade) 
 { 
-	SetSocket(0, MINMAX(0, iGrade, GetAccessorySocketMaxGrade())); 
+	SetSocket(0, std::clamp(iGrade, 0, GetAccessorySocketMaxGrade()));
 
 	int iDownTime = aiAccessorySocketDegradeTime[GetAccessorySocketGrade()];
 
@@ -1537,7 +1537,7 @@ void CItem::SetAccessorySocketGrade(int iGrade)
 
 void CItem::SetAccessorySocketMaxGrade(int iMaxGrade) 
 { 
-	SetSocket(1, MINMAX(0, iMaxGrade, ITEM_ACCESSORY_SOCKET_MAX_NUM)); 
+	SetSocket(1, std::clamp<int>(iMaxGrade, 0, ITEM_ACCESSORY_SOCKET_MAX_NUM));
 }
 
 void CItem::SetAccessorySocketDownGradeTime(DWORD time) 
@@ -1603,7 +1603,7 @@ void CItem::StartAccessorySocketExpireEvent()
 	if (iSec <= 1)
 		iSec = 5;
 	else
-		iSec = MIN(iSec, 60);
+		iSec = std::min(iSec, 60);
 
 	item_vid_event_info* info = AllocEventInfo<item_vid_event_info>();
 	info->item_vid = GetVID();
@@ -1881,17 +1881,17 @@ void CItem::CopySocketTo(LPITEM pItem)
 
 int CItem::GetAccessorySocketGrade()
 {
-   	return MINMAX(0, GetSocket(0), GetAccessorySocketMaxGrade()); 
+   	return std::clamp<int>(GetSocket(0), 0, GetAccessorySocketMaxGrade());
 }
 
 int CItem::GetAccessorySocketMaxGrade()
 {
-   	return MINMAX(0, GetSocket(1), ITEM_ACCESSORY_SOCKET_MAX_NUM);
+   	return std::clamp<int>(GetSocket(1), 0, ITEM_ACCESSORY_SOCKET_MAX_NUM);
 }
 
 int CItem::GetAccessorySocketDownGradeTime()
 {
-	return MINMAX(0, GetSocket(2), aiAccessorySocketDegradeTime[GetAccessorySocketGrade()]);
+	return std::clamp<int>(GetSocket(2), 0, aiAccessorySocketDegradeTime[GetAccessorySocketGrade()]);
 }
 
 void CItem::AttrLog()

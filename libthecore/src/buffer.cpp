@@ -162,7 +162,7 @@ void buffer_reset(LPBUFFER buffer)
 void buffer_write(LPBUFFER& buffer, const void *src, int length)
 {
 	if (buffer->write_point_pos + length >= buffer->mem_size)
-		buffer_realloc(buffer, buffer->mem_size + length + MIN(10240, length));
+		buffer_realloc(buffer, buffer->mem_size + length + std::min(10240, length));
 
 	memcpy(buffer->write_point, src, length);
 	buffer_write_proceed(buffer, length);

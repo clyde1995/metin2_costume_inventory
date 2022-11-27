@@ -6,7 +6,7 @@ TEMP_BUFFER::TEMP_BUFFER(int Size, bool bForceDelete)
 	forceDelete = bForceDelete;
 
 	if (forceDelete)
-		Size = MAX(Size, 1024 * 128);
+		Size = std::max(Size, 1024 * 128);
 
 	buf = buffer_new(Size);
 }

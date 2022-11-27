@@ -695,7 +695,7 @@ void config_init(const string& st_localeServiceName)
 		TOKEN("mark_min_level")
 		{
 			str_to_number(guild_mark_min_level, value_string);
-			guild_mark_min_level = MINMAX(0, guild_mark_min_level, GUILD_MAX_LEVEL);
+			guild_mark_min_level = std::clamp<BYTE>(guild_mark_min_level, 0, GUILD_MAX_LEVEL);
 			continue;
 		}
 
@@ -709,7 +709,7 @@ void config_init(const string& st_localeServiceName)
 		{
 			int i = 0;
 			str_to_number(i, value_string);
-			log_set_expiration_days(MINMAX(1, i, 90));
+			log_set_expiration_days(std::clamp(i, 1, 90));
 			continue;
 		}
 
@@ -988,13 +988,13 @@ void config_init(const string& st_localeServiceName)
 		TOKEN("spam_block_score")
 		{
 			str_to_number(g_uiSpamBlockScore, value_string);
-			g_uiSpamBlockScore = MAX(1, g_uiSpamBlockScore);
+			g_uiSpamBlockScore = std::max<int>(1, g_uiSpamBlockScore);
 		}
 
 		TOKEN("spam_block_reload_cycle")
 		{
 			str_to_number(g_uiSpamReloadCycle, value_string);
-			g_uiSpamReloadCycle = MAX(60, g_uiSpamReloadCycle); // 최소 1분
+			g_uiSpamReloadCycle = std::max<int>(60, g_uiSpamReloadCycle); // 최소 1분
 		}
 
 		TOKEN("check_multihack")
@@ -1025,7 +1025,7 @@ void config_init(const string& st_localeServiceName)
 		{
 			str_to_number(gPlayerMaxLevel, value_string);
 
-			gPlayerMaxLevel = MINMAX(1, gPlayerMaxLevel, PLAYER_MAX_LEVEL_CONST);
+			gPlayerMaxLevel = std::clamp<int>(gPlayerMaxLevel, 1, PLAYER_MAX_LEVEL_CONST);
 
 			fprintf(stderr, "PLAYER_MAX_LEVEL: %d\n", gPlayerMaxLevel);
 		}

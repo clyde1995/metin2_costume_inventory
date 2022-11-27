@@ -75,7 +75,7 @@ EVENTFUNC(target_event)
 	int iDist = 5000;
 
 	if (info->iMapIndex != pkChr->GetMapIndex())
-		return MINMAX(passes_per_sec / 2, iDist / (1500 / passes_per_sec), passes_per_sec * 5);
+		return std::clamp(iDist / (1500 / passes_per_sec), passes_per_sec / 2, passes_per_sec * 5);
 
 	switch (info->iType)
 	{
@@ -128,7 +128,7 @@ EVENTFUNC(target_event)
 	if (!bRet)
 		return passes_per_sec;
 	else
-		return MINMAX(passes_per_sec / 2, iDist / (1500 / passes_per_sec), passes_per_sec * 5);
+		return std::clamp(iDist / (1500 / passes_per_sec), passes_per_sec / 2, passes_per_sec * 5);
 }
 
 void CTargetManager::CreateTarget(DWORD dwPID,

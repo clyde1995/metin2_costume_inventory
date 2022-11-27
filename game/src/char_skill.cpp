@@ -125,7 +125,7 @@ bool TSkillUseInfo::UseSkill(bool isGrandMaster, DWORD vid, DWORD dwCooltime, in
 
 int CHARACTER::GetChainLightningMaxCount() const
 { 
-	return aiChainLightningCountBySkillLevel[MIN(SKILL_MAX_LEVEL, GetSkillLevel(SKILL_CHAIN))];
+	return aiChainLightningCountBySkillLevel[std::min<int>(SKILL_MAX_LEVEL, GetSkillLevel(SKILL_CHAIN))];
 }
 
 void CHARACTER::SetAffectedEunhyung() 
@@ -178,7 +178,7 @@ void CHARACTER::SetSkillLevel(DWORD dwVnum, BYTE bLev)
 		return;
 	}
 
-	m_pSkillLevels[dwVnum].bLevel = MIN(40, bLev);
+	m_pSkillLevels[dwVnum].bLevel = std::min<BYTE>(40, bLev);
 
 	if (bLev >= 40)
 		m_pSkillLevels[dwVnum].bMasterType = SKILL_PERFECT_MASTER;
@@ -320,7 +320,7 @@ bool CHARACTER::LearnGrandMasterSkill(DWORD dwSkillVnum)
 	// 여기서 확률을 계산합니다.
 	BYTE bLastLevel = GetSkillLevel(dwSkillVnum);
 
-	int idx = MIN(9, GetSkillLevel(dwSkillVnum) - 30);
+	int idx = std::min(9, GetSkillLevel(dwSkillVnum) - 30);
 
 	sys_log(0, "LearnGrandMasterSkill %s table idx %d value %d", GetName(), idx, aiGrandMasterSkillBookCountForLevelUp[idx]);
 
@@ -500,7 +500,7 @@ bool CHARACTER::LearnSkillByBook(DWORD dwSkillVnum, BYTE bProb)
 	}
 	else
 	{
-		int idx = MIN(9, GetSkillLevel(dwSkillVnum) - 20);
+		int idx = std::min(9, GetSkillLevel(dwSkillVnum) - 20);
 
 		sys_log(0, "LearnSkillByBook %s table idx %d value %d", GetName(), idx, aiSkillBookCountForLevelUp[idx]);
 
@@ -818,7 +818,7 @@ void CHARACTER::SkillLevelUp(DWORD dwVnum, BYTE bMethod)
 					}
 					else
 					{
-						if (Random::get(1, 21 - MIN(20, GetSkillLevel(pkSk->dwVnum))) == 1)
+						if (Random::get(1, 21 - std::min(20, GetSkillLevel(pkSk->dwVnum))) == 1)
 							SetSkillLevel(pkSk->dwVnum, 20);
 					}
 				}
@@ -827,7 +827,7 @@ void CHARACTER::SkillLevelUp(DWORD dwVnum, BYTE bMethod)
 			case SKILL_MASTER:
 				if (GetSkillLevel(pkSk->dwVnum) >= 30)
 				{
-					if (Random::get(1, 31 - MIN(30, GetSkillLevel(pkSk->dwVnum))) == 1)
+					if (Random::get(1, 31 - std::min(30, GetSkillLevel(pkSk->dwVnum))) == 1)
 						SetSkillLevel(pkSk->dwVnum, 30);
 				}
 				break;
@@ -2648,7 +2648,7 @@ int CHARACTER::GetUsedSkillMasterType(DWORD dwVnum)
 	if (rInfo.isGrandMaster)
 		return GetSkillMasterType(dwVnum);
 
-	return MIN(GetSkillMasterType(dwVnum), SKILL_MASTER);
+	return std::min<int>(GetSkillMasterType(dwVnum), SKILL_MASTER);
 }
 
 int CHARACTER::GetSkillMasterType(DWORD dwVnum) const
@@ -2708,7 +2708,7 @@ int CHARACTER::GetSkillLevel(DWORD dwVnum) const
 		return 0;
 	}
 
-	return MIN(SKILL_MAX_LEVEL, m_pSkillLevels ? m_pSkillLevels[dwVnum].bLevel : 0);
+	return std::min<int>(SKILL_MAX_LEVEL, m_pSkillLevels ? m_pSkillLevels[dwVnum].bLevel : 0);
 }
 
 EVENTFUNC(skill_muyoung_event)

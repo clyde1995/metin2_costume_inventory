@@ -198,7 +198,7 @@ bool CSafebox::MoveItem(BYTE bCell, BYTE bDestCell, BYTE count)
 			if (count == 0)
 				count = item->GetCount();
 
-			count = MIN(200 - item2->GetCount(), count);
+			count = std::min<BYTE>(200 - item2->GetCount(), count);
 
 			if (item->GetCount() >= count)
 				Remove(bCell);

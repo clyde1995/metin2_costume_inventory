@@ -64,7 +64,7 @@ namespace marriage
 
 	int TMarriage::GetMarriageGrade()
 	{
-		int point = MINMAX(50, GetMarriagePoint(), 100);
+		int point = std::clamp(GetMarriagePoint(), 50, 100);
 		if (point < 65)
 			return 0;
 		else if (point < 80)
@@ -80,7 +80,7 @@ namespace marriage
 		{
 			int value = quest::CQuestManager::instance().GetEventFlag("lovepoint");
 			if (value)
-				return MINMAX(0, value, 100);
+				return std::clamp(value, 0, 100);
 		}
 
 		int point_per_day = MARRIAGE_POINT_PER_DAY;
@@ -112,7 +112,7 @@ namespace marriage
 		// 날짜에 의한 영향 60% 하루당 6%
 		// 전투에 의한 영향 60%
 		// 토탈 100%
-		return MIN(50 + MIN(days * point_per_day, max_limit) + MIN(love_point / 1000000, max_limit), 100);
+		return std::min(50 + std::min(days * point_per_day, max_limit) + std::min(love_point / 1000000, max_limit), 100);
 	}
 
 	bool TMarriage::IsNear()
@@ -433,7 +433,7 @@ namespace marriage
 			bSave = true;
 			love_point += point;
 
-			love_point = MIN( love_point, 2000000000 );
+			love_point = std::min( love_point, 2000000000 );
 
 			if (test_server)
 			{

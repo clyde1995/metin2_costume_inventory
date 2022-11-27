@@ -1875,7 +1875,7 @@ void CInputDB::BillingExpire(const char * c_pData)
 
 	if (p->dwRemainSeconds <= 60)
 	{
-		int i = MAX(5, p->dwRemainSeconds);
+		int i = std::max<int>(5, p->dwRemainSeconds);
 		sys_log(0, "BILLING_EXPIRE: %s %u", p->szLogin, p->dwRemainSeconds);
 		d->DelayedDisconnect(i);
 	}

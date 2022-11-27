@@ -211,7 +211,7 @@ int CGuildManager::GetRanking(DWORD dwGID)
 	if (it == map_kLadderPointRankingByGID.end())
 		return GUILD_RANK_MAX_NUM;
 
-	return MINMAX(0, it->second, GUILD_RANK_MAX_NUM);
+	return std::clamp(it->second, 0, GUILD_RANK_MAX_NUM);
 }
 
 void CGuildManager::ResultRanking(MYSQL_RES * pRes)
@@ -1013,7 +1013,7 @@ bool CGuildManager::ReserveWar(TPacketGuildWar * p)
 	// 파워 계산
 	TGuild & k1 = TouchGuild(GID1);
 
-	lvp = c_aiScoreByLevel[MIN(GUILD_MAX_LEVEL, k1.level)];
+	lvp = c_aiScoreByLevel[std::min<size_t>(GUILD_MAX_LEVEL, k1.level)];
 	rkp = c_aiScoreByRanking[GetRanking(GID1)];
 	alv = GetAverageGuildMemberLevel(GID1);
 	mc = GetGuildMemberCount(GID1);
@@ -1029,7 +1029,7 @@ bool CGuildManager::ReserveWar(TPacketGuildWar * p)
 	// 파워 계산
 	TGuild & k2 = TouchGuild(GID2);
 
-	lvp = c_aiScoreByLevel[MIN(GUILD_MAX_LEVEL, k2.level)];
+	lvp = c_aiScoreByLevel[std::min<size_t>(GUILD_MAX_LEVEL, k2.level)];
 	rkp = c_aiScoreByRanking[GetRanking(GID2)];
 	alv = GetAverageGuildMemberLevel(GID2);
 	mc = GetGuildMemberCount(GID2);
