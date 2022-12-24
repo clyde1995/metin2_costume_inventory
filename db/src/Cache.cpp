@@ -138,7 +138,7 @@ void CItemCache::OnFlush()
 					p->aAttr[6].bType, p->aAttr[6].sValue);
 		}
 
-		char szItemQuery[QUERY_MAX_LEN + QUERY_MAX_LEN];
+		char szItemQuery[QUERY_MAX_LEN + QUERY_MAX_LEN + 100];
 		snprintf(szItemQuery, sizeof(szItemQuery), "REPLACE INTO item%s (%s) VALUES(%s)", GetTablePostfix(), szColumns, szValues);
 
 		if (g_test_server)	

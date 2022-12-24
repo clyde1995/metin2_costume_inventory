@@ -352,8 +352,8 @@ typedef struct SPacketDGCreateSuccess
 
 typedef struct TPlayerItemAttribute
 {
-	BYTE	bType;
-	WORD	sValue;
+	uint8_t	bType;
+	int16_t	sValue;
 } TPlayerItemAttribute;
 
 typedef struct SPlayerItem
