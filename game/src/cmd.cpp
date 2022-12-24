@@ -129,7 +129,6 @@ ACMD(do_attract_ranger);
 ACMD(do_pull_monster);
 ACMD(do_setblockmode);
 ACMD(do_priv_empire);
-ACMD(do_priv_guild);
 ACMD(do_mount_test);
 ACMD(do_unmount);
 ACMD(do_observer);
@@ -411,7 +410,6 @@ struct command_info cmd_info[] =
 	{ "polymorph",	do_polymorph,		0,			POS_DEAD,	GM_LOW_WIZARD	},
 	{ "polyitem",	do_polymorph_item,	0,			POS_DEAD,	GM_HIGH_WIZARD },
 	{ "priv_empire",	do_priv_empire,		0,			POS_DEAD,	GM_HIGH_WIZARD	},
-	{ "priv_guild",	do_priv_guild,		0,			POS_DEAD,	GM_HIGH_WIZARD	},
 	{ "mount_test",	do_mount_test,		0,			POS_DEAD,	GM_IMPLEMENTOR	},
 	{ "unmount",	do_unmount,		0,			POS_DEAD,	GM_PLAYER	},
 	{ "private",	do_private,		0,			POS_DEAD,	GM_IMPLEMENTOR	},
