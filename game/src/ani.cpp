@@ -157,27 +157,27 @@ DWORD ANI::load_one_weapon(const char *dir_name, int weapon, BYTE combo, bool ho
 	switch (weapon)
 	{
 		case WEAPON_SWORD:
-			strncpy(format, "%s/%sonehand_sword/combo_%02d.msa", sizeof(format));
+			strlcpy(format, "%s/%sonehand_sword/combo_%02d.msa", sizeof(format));
 			break;
 
 		case WEAPON_DAGGER:
-			strncpy(format, "%s/%sdualhand_sword/combo_%02d.msa", sizeof(format));
+			strlcpy(format, "%s/%sdualhand_sword/combo_%02d.msa", sizeof(format));
 			break;
 
 		case WEAPON_BOW:
-			strncpy(format, "%s/%sbow/attack.msa", sizeof(format));
+			strlcpy(format, "%s/%sbow/attack.msa", sizeof(format));
 			break;
 
 		case WEAPON_TWO_HANDED:
-			strncpy(format, "%s/%stwohand_sword/combo_%02d.msa", sizeof(format));
+			strlcpy(format, "%s/%stwohand_sword/combo_%02d.msa", sizeof(format));
 			break;
 
 		case WEAPON_BELL:
-			strncpy(format, "%s/%sbell/combo_%02d.msa", sizeof(format));
+			strlcpy(format, "%s/%sbell/combo_%02d.msa", sizeof(format));
 			break;
 
 		case WEAPON_FAN:
-			strncpy(format, "%s/%sfan/combo_%02d.msa", sizeof(format));
+			strlcpy(format, "%s/%sfan/combo_%02d.msa", sizeof(format));
 			break;
 
 		default:

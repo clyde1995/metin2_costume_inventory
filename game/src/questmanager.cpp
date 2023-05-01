@@ -1155,7 +1155,7 @@ namespace quest
 	void CQuestManager::RequestSetEventFlag(const string& name, int value)
 	{
 		TPacketSetEventFlag p;
-		strncpy(p.szFlagName, name.c_str(), sizeof(p.szFlagName));
+		strlcpy(p.szFlagName, name.c_str(), sizeof(p.szFlagName));
 		p.lValue = value;
 		db_clientdesc->DBPacket(HEADER_GD_SET_EVENT_FLAG, 0, &p, sizeof(TPacketSetEventFlag));
 	}

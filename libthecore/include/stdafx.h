@@ -26,6 +26,8 @@
 #include <sys/signal.h>
 #include <sys/wait.h>
 
+#include <bsd/string.h>
+
 #include <pthread.h>
 #include <semaphore.h>
 

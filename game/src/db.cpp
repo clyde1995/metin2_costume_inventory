@@ -219,9 +219,9 @@ void DBManager::PushBilling(CLoginData * pkLD)
 	if (t.bBillType == BILLING_IP_FREE || t.bBillType == BILLING_IP_TIME || t.bBillType == BILLING_IP_DAY)
 		snprintf(t.szLogin, sizeof(t.szLogin), "%u", pkLD->GetBillID());
 	else
-		strncpy(t.szLogin, pkLD->GetLogin(), sizeof(t.szLogin));
+		strlcpy(t.szLogin, pkLD->GetLogin(), sizeof(t.szLogin));
 
-	strncpy(t.szIP, pkLD->GetIP(), sizeof(t.szIP));
+	strlcpy(t.szIP, pkLD->GetIP(), sizeof(t.szIP));
 
 	m_vec_kUseTime.push_back(t);
 }
@@ -426,7 +426,7 @@ void DBManager::SendLoginPing(const char * c_pszLogin)
 	TPacketGGLoginPing ptog;
 
 	ptog.bHeader = HEADER_GG_LOGIN_PING;
-	strncpy(ptog.szLogin, c_pszLogin, sizeof(ptog.szLogin));
+	strlcpy(ptog.szLogin, c_pszLogin, sizeof(ptog.szLogin));
 
 	if (!g_pkAuthMasterDesc)  // If I am master, broadcast to others
 	{
@@ -451,7 +451,7 @@ void DBManager::SendAuthLogin(LPDESC d)
 	ptod.dwID = r.id;
 	
 	trim_and_lower(r.login, ptod.szLogin, sizeof(ptod.szLogin));
-	strncpy(ptod.szSocialID, r.social_id, sizeof(ptod.szSocialID));
+	strlcpy(ptod.szSocialID, r.social_id, sizeof(ptod.szSocialID));
 	ptod.dwLoginKey = d->GetLoginKey();
 	ptod.bBillType = pkLD->GetBillType();
 	ptod.dwBillID = pkLD->GetBillID();
@@ -542,7 +542,7 @@ bool GetGameTimeIP(MYSQL_RES * pRes, BYTE & bBillType, DWORD & dwBillID, int & s
 	str_to_number(day_seconds, row[col++]);
 
 	char szIP[MAX_HOST_LENGTH + 1];
-	strncpy(szIP, c_pszIP, sizeof(szIP));
+	strlcpy(szIP, c_pszIP, sizeof(szIP));
 
 	char * p = strrchr(szIP, '.');
 	++p;
@@ -612,7 +612,7 @@ void SendBillingExpire(const char * c_pszLogin, BYTE bBillType, int iSecs, CLogi
 {
 	TPacketBillingExpire ptod;
 
-	strncpy(ptod.szLogin, c_pszLogin, sizeof(ptod.szLogin));
+	strlcpy(ptod.szLogin, c_pszLogin, sizeof(ptod.szLogin));
 	ptod.bBillType = bBillType;
 	ptod.dwRemainSeconds = std::max(0, iSecs);
 	db_clientdesc->DBPacket(HEADER_GD_BILLING_EXPIRE, 0, &ptod, sizeof(TPacketBillingExpire));
@@ -666,7 +666,7 @@ void DBManager::AnalyzeReturnQuery(SQLMsg * pMsg)
 					   	break; 
 					}
 					
-					strncpy(szEncrytPassword, row[col++], sizeof(szEncrytPassword));
+					strlcpy(szEncrytPassword, row[col++], sizeof(szEncrytPassword));
 
 					if (!row[col]) 
 					{
@@ -675,7 +675,7 @@ void DBManager::AnalyzeReturnQuery(SQLMsg * pMsg)
 					   	break;
 				   	}
 				
-					strncpy(szPassword, row[col++], sizeof(szPassword));
+					strlcpy(szPassword, row[col++], sizeof(szPassword));
 
 					if (!row[col]) 
 					{
@@ -684,7 +684,7 @@ void DBManager::AnalyzeReturnQuery(SQLMsg * pMsg)
 					}
 					else
 					{
-						strncpy(szMatrixCode, row[col++], sizeof(szMatrixCode));
+						strlcpy(szMatrixCode, row[col++], sizeof(szMatrixCode));
 					}
 
 					if (!row[col])
@@ -694,7 +694,7 @@ void DBManager::AnalyzeReturnQuery(SQLMsg * pMsg)
 						break;
 				   	}
 
-					strncpy(szSocialID, row[col++], sizeof(szSocialID));
+					strlcpy(szSocialID, row[col++], sizeof(szSocialID));
 
 					if (!row[col])
 				   	{
@@ -712,7 +712,7 @@ void DBManager::AnalyzeReturnQuery(SQLMsg * pMsg)
 						break;
 				   	}
 
-					strncpy(szStatus, row[col++], sizeof(szStatus));
+					strlcpy(szStatus, row[col++], sizeof(szStatus));
 
 					BYTE bNotAvail = 0;
 					str_to_number(bNotAvail, row[col++]);
@@ -810,8 +810,8 @@ void DBManager::AnalyzeReturnQuery(SQLMsg * pMsg)
 
 						r.id = dwID;
 						trim_and_lower(pinfo->login, r.login, sizeof(r.login));
-						strncpy(r.passwd, pinfo->passwd, sizeof(r.passwd));
-						strncpy(r.social_id, szSocialID, sizeof(r.social_id));
+						strlcpy(r.passwd, pinfo->passwd, sizeof(r.passwd));
+						strlcpy(r.social_id, szSocialID, sizeof(r.social_id));
 						DESC_MANAGER::instance().ConnectAccount(r.login, d);
 
 						d->SetMatrixCode(szMatrixCode);
@@ -1178,10 +1178,10 @@ void VCardUse(LPCHARACTER CardOwner, LPCHARACTER CardTaker, LPITEM item)
 	TPacketGDVCard p;
 
 	p.dwID = item->GetSocket(0);
-	strncpy(p.szSellCharacter, CardOwner->GetName(), sizeof(p.szSellCharacter));
-	strncpy(p.szSellAccount, CardOwner->GetDesc()->GetAccountTable().login, sizeof(p.szSellAccount));
-	strncpy(p.szBuyCharacter, CardTaker->GetName(), sizeof(p.szBuyCharacter));
-	strncpy(p.szBuyAccount, CardTaker->GetDesc()->GetAccountTable().login, sizeof(p.szBuyAccount));
+	strlcpy(p.szSellCharacter, CardOwner->GetName(), sizeof(p.szSellCharacter));
+	strlcpy(p.szSellAccount, CardOwner->GetDesc()->GetAccountTable().login, sizeof(p.szSellAccount));
+	strlcpy(p.szBuyCharacter, CardTaker->GetName(), sizeof(p.szBuyCharacter));
+	strlcpy(p.szBuyAccount, CardTaker->GetDesc()->GetAccountTable().login, sizeof(p.szBuyAccount));
 
 	db_clientdesc->DBPacket(HEADER_GD_VCARD, 0, &p, sizeof(TPacketGDVCard));
 
@@ -1209,7 +1209,7 @@ void DBManager::RequestBlockException(const char *login, int cmd)
 	TPacketBlockException packet;
 
 	packet.cmd = cmd;
-	strncpy(packet.login, login, sizeof(packet.login));
+	strlcpy(packet.login, login, sizeof(packet.login));
 	db_clientdesc->DBPacket(HEADER_GD_BLOCK_EXCEPTION, 0, &packet, sizeof(packet));
 }
 

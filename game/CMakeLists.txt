@@ -47,6 +47,9 @@ set(THREADS_PREFER_PTHREAD_FLAG ON)
 find_package (Threads REQUIRED)
 target_link_libraries (${PROJECT_NAME} Threads::Threads)
 
+# LibBSD
+target_link_libraries(${PROJECT_NAME} bsd)
+
 # effolkronium/random
 find_package(effolkronium_random CONFIG REQUIRED)
 target_link_libraries(${PROJECT_NAME} effolkronium_random)

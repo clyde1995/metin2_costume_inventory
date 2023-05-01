@@ -8,6 +8,8 @@
 
 #include <libthecore/include/stdafx.h>
 
+#include <bsd/string.h>
+
 #include <common/singleton.h>
 #include <common/utils.h>
 #include <common/service.h>

@@ -427,14 +427,14 @@ static void __LocaleService_Init_JAPAN()
 
 static void __LocaleService_Init_English()
 {
-	g_stLocale = "";
+	g_stLocale = "latin1";
 	g_stServiceBasePath = "locale/english";
 	g_stQuestDir = "locale/english/quest";
 	g_stServiceMapPath = "locale/english/map";
 
 	g_setQuestObjectDir.clear();
 	g_setQuestObjectDir.insert("locale/english/quest/object");
-	g_stLocaleFilename = "locale/english/eng_string.txt";
+	g_stLocaleFilename = "locale/english/locale_string.txt";
 
 	g_iUseLocale = true;
 	check_name = check_name_alphabet;
@@ -1300,6 +1300,7 @@ bool LC_IsEurope()
 
 	switch ((int) val)
 	{
+		case LC_ENGLISH:
 		case LC_GERMANY:
 		case LC_FRANCE:
 		case LC_ITALY:

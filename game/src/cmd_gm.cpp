@@ -165,7 +165,7 @@ ACMD(do_transfer)
 			TPacketGGTransfer pgg;
 
 			pgg.bHeader = HEADER_GG_TRANSFER;
-			strncpy(pgg.szName, arg1, sizeof(pgg.szName));
+			strlcpy(pgg.szName, arg1, sizeof(pgg.szName));
 			pgg.lX = ch->GetX();
 			pgg.lY = ch->GetY();
 
@@ -258,7 +258,7 @@ bool FindInString(const char * c_pszFind, const char * c_pszIn)
 
 		do
 		{
-			strncpy(sz, c, std::min<size_t>(sizeof(sz), (p - c) + 1));
+			strlcpy(sz, c, std::min<size_t>(sizeof(sz), (p - c) + 1));
 
 			if (!strncasecmp(c_pszFind, sz, strlen(c_pszFind)))
 				return true;
@@ -266,7 +266,7 @@ bool FindInString(const char * c_pszFind, const char * c_pszIn)
 			c = p + 1;
 		} while ((p = strchr(c, '|')));
 
-		strncpy(sz, c, sizeof(sz));
+		strlcpy(sz, c, sizeof(sz));
 
 		if (!strncasecmp(c_pszFind, sz, strlen(c_pszFind)))
 			return true;
@@ -974,17 +974,17 @@ ACMD(do_state)
 	snprintf(buf, sizeof(buf), "%s's State: ", tch->GetName());
 
 	if (tch->IsPosition(POS_FIGHTING))
-		strncat(buf, "Battle", sizeof(buf) - strlen(buf) - 1);
+		strlcat(buf, "Battle", sizeof(buf) - strlen(buf) - 1);
 	else if (tch->IsPosition(POS_DEAD))
-		strncat(buf, "Dead", sizeof(buf) - strlen(buf) - 1);
+        strlcat(buf, "Dead", sizeof(buf) - strlen(buf) - 1);
 	else
-		strncat(buf, "Standing", sizeof(buf) - strlen(buf) - 1);
+        strlcat(buf, "Standing", sizeof(buf) - strlen(buf) - 1);
 
 	if (ch->GetShop())
-		strncat(buf, ", Shop", sizeof(buf) - strlen(buf) - 1);
+        strlcat(buf, ", Shop", sizeof(buf) - strlen(buf) - 1);
 
 	if (ch->GetExchange())
-		strncat(buf, ", Exchange", sizeof(buf) - strlen(buf) - 1);
+        strlcat(buf, ", Exchange", sizeof(buf) - strlen(buf) - 1);
 
 	ch->ChatPacket(CHAT_TYPE_INFO, "%s", buf);
 
@@ -1599,7 +1599,7 @@ ACMD(do_makeguild)
 	memset(&cp, 0, sizeof(cp));
 
 	cp.master = ch;
-	strncpy(cp.name, arg1, sizeof(cp.name));
+	strlcpy(cp.name, arg1, sizeof(cp.name));
 
 	if (!check_name(cp.name))
 	{
@@ -2672,7 +2672,7 @@ ACMD(do_vote_block_chat)
 			TPacketGGBlockChat p;
 
 			p.bHeader = HEADER_GG_BLOCK_CHAT;
-			strncpy(p.szName, name, sizeof(p.szName));
+			strlcpy(p.szName, name, sizeof(p.szName));
 			p.lBlockDuration = lBlockDuration;
 			P2P_MANAGER::instance().Send(&p, sizeof(TPacketGGBlockChat));
 		}
@@ -2680,7 +2680,7 @@ ACMD(do_vote_block_chat)
 		{
 			TPacketBlockChat p;
 
-			strncpy(p.szName, name, sizeof(p.szName));
+			strlcpy(p.szName, name, sizeof(p.szName));
 			p.lDuration = lBlockDuration;
 			db_clientdesc->DBPacket(HEADER_GD_BLOCK_CHAT, ch ? ch->GetDesc()->GetHandle() : 0, &p, sizeof(p));
 
@@ -2742,7 +2742,7 @@ ACMD(do_block_chat)
 			TPacketGGBlockChat p;
 
 			p.bHeader = HEADER_GG_BLOCK_CHAT;
-			strncpy(p.szName, name, sizeof(p.szName));
+			strlcpy(p.szName, name, sizeof(p.szName));
 			p.lBlockDuration = lBlockDuration;
 			P2P_MANAGER::instance().Send(&p, sizeof(TPacketGGBlockChat));
 		}
@@ -2750,7 +2750,7 @@ ACMD(do_block_chat)
 		{
 			TPacketBlockChat p;
 
-			strncpy(p.szName, name, sizeof(p.szName));
+			strlcpy(p.szName, name, sizeof(p.szName));
 			p.lDuration = lBlockDuration;
 			db_clientdesc->DBPacket(HEADER_GD_BLOCK_CHAT, ch ? ch->GetDesc()->GetHandle() : 0, &p, sizeof(p));
 		}

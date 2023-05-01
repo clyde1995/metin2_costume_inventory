@@ -117,7 +117,7 @@ bool CConfig::LoadFile(const char* filename)
 		switch (mode)
 		{
 			case 0:
-				strncpy(comment, szTmp, sizeof(comment));
+				strlcpy(comment, szTmp, sizeof(comment));
 				++mode;
 				break;
 
@@ -229,7 +229,7 @@ bool CConfig::GetValue(const char * key, char *dest, size_t destSize)
 	if (!Search(key))
 		return false;
 
-	strncpy(dest, Get(key), destSize);
+	strlcpy(dest, Get(key), destSize);
 
 	if (!*dest)
 		return false;
