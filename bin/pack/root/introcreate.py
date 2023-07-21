@@ -298,7 +298,7 @@ class CreateCharacterWindow(ui.Window):
 	def EnableWindow(self):
 		self.reservingRaceIndex = -1
 		self.reservingShapeIndex = -1
- 		self.btnCreate.Enable()
+		self.btnCreate.Enable()
 		self.btnCancel.Enable()
 		self.btnPrev.Enable()
 		self.btnNext.Enable()
@@ -442,7 +442,7 @@ class CreateCharacterWindow(ui.Window):
 			return
 
 		textName = self.editCharacterName.GetText()
-		if FALSE == self.__CheckCreateCharacter(textName):
+		if False == self.__CheckCreateCharacter(textName):
 			return
 
 		if musicInfo.selectMusic != "":
@@ -483,7 +483,7 @@ class CreateCharacterWindow(ui.Window):
 		self.__SelectSlot(slotIndex)
 
 	def PrevDescriptionPage(self):
-		if TRUE == event.IsWait(self.descIndex):
+		if True == event.IsWait(self.descIndex):
 			if event.GetVisibleStartLine(self.descIndex)-5 >= 0:
 				event.SetVisibleStartLine(self.descIndex, event.GetVisibleStartLine(self.descIndex)-5)
 				event.Skip(self.descIndex)
@@ -491,7 +491,7 @@ class CreateCharacterWindow(ui.Window):
 			event.Skip(self.descIndex)
 
 	def NextDescriptionPage(self):
-		if TRUE == event.IsWait(self.descIndex):
+		if True == event.IsWait(self.descIndex):
 			event.SetVisibleStartLine(self.descIndex, event.GetVisibleStartLine(self.descIndex)+5)
 			event.Skip(self.descIndex)
 		else:
@@ -500,17 +500,17 @@ class CreateCharacterWindow(ui.Window):
 	def __CheckCreateCharacter(self, name):
 		if len(name) == 0:
 			self.PopupMessage(localeInfo.CREATE_INPUT_NAME, self.EnableWindow)
-			return FALSE
+			return False
 
 		if name.find(localeInfo.CREATE_GM_NAME)!=-1:
 			self.PopupMessage(localeInfo.CREATE_ERROR_GM_NAME, self.EnableWindow)
-			return FALSE
+			return False
 
 		if net.IsInsultIn(name):
 			self.PopupMessage(localeInfo.CREATE_ERROR_INSULT_NAME, self.EnableWindow)
-			return FALSE
+			return False
 
-		return TRUE		
+		return True		
 
 	def ResetStat(self):
 		for i in xrange(4):
@@ -549,7 +549,7 @@ class CreateCharacterWindow(ui.Window):
 		if 60 == key:
 			self.__SelectGender(WOMAN_PAGE)
 
-		return TRUE
+		return True
 
 	def OnUpdate(self):
 		chr.Update()
@@ -624,7 +624,7 @@ class CreateCharacterWindow(ui.Window):
 
 	def OnPressExitKey(self):
 		self.CancelCreate()
-		return TRUE
+		return True
 
 	def OverInStatButton(self, stat):
 		if not self.STAT_DESCRIPTION.has_key(stat):
@@ -646,7 +646,7 @@ if __name__ == "__main__":
 	import networkModule
 
 	app.SetMouseHandler(mouseModule.mouseController)
-	app.SetHairColorEnable(TRUE)
+	app.SetHairColorEnable(True)
 	wndMgr.SetMouseHandler(mouseModule.mouseController)
 	wndMgr.SetScreenSize(systemSetting.GetWidth(), systemSetting.GetHeight())
 	app.Create(localeInfo.APP_TITLE, systemSetting.GetWidth(), systemSetting.GetHeight(), 1)

@@ -90,7 +90,7 @@
 18077	Großer Bären-Gürtel+7	
 18078	Großer Bären-Gürtel+8	
 18079	Großer Bären-Gürtel+9	
-18900	Rotflammenstein	
+18900	Rotflammenstein	Verstärkt die Boni deines Gürtels.
 22000	Schriftrolle Stadt	Die Schriftrolle ermöglicht es dir, dich zurück in die Stadt zu teleportieren.
 22010	Schriftrolle des Ortes	Die Schriftrolle ermöglicht dir den Rücktransport zu dem Ort, den du dir zuletzt gemerkt hast.
 25040	Segensschriftrolle	Beseitigt das Risiko, einen Gegenstand zu zerstören, wenn seine Verbesserung fehlschlägt. In diesem Fall wird lediglich seine Qualität um 1 verringert.
@@ -390,6 +390,9 @@
 30327	Arachnidenflöte	Das Lied dieses Instruments lockt die Spinnenbaroness an.
 30329	Goldenes Zahnrad	Löst den verborgenen Mechanismus in der Stele der Isfet aus.
 30330	Stein der Maat	Maat sorgt als Göttin der Gerechtigkeit für Ordnung im Chaos.
+30331	Frostschlüssel	Der Schlüssel ist so kalt wie Eis und öffnet den Zugang zum dritten Stock von Nemeres Warte. Kann nur von Schamanen benutzt werden.
+30332	Nordstern	Siegelstein aus purem Eis. Öffnet den Zugang zum sechsten Stock von Nemeres Warte.
+30333	Eisblumenschlüssel	Der Schlüssel aus Eis öffnet den Zugang zum neunten Stock von Nemeres Warte. Kann nur von Schamanen oder Ninjas benutzt werden.
 30500	Rubin-Gravurmesser	Werkzeug zur Veredelung deiner Waffe
 30501	Goldschelle	Element zur Veredelung deiner Waffe
 30502	Rubinverzierung	Element zur Veredelung deiner Waffe
@@ -432,23 +435,23 @@
 30539	Siehe Kommentar	
 30540	Siehe Kommentar	
 30541	Siehe Kommentar	
-30542	Simpler Silberring	
-30543	Simpler Bronzering	
-30544	Simpler Holzring	
-30545	Simpler Blauer Ring	
-30546	Simpler Grüner Ring	
-30547	Simpler Roter Ring	
-30548	Siehe Kommentar	
-30549	Siehe Kommentar	
-30550	Siehe Kommentar	
-30551	Siehe Kommentar	
-30552	Siehe Kommentar	
-30553	Siehe Kommentar	
+30542	Einfacher Silberring	
+30543	Einfacher Bronzering	
+30544	Einfacher Holzring	
+30545	Einfacher Saphirring	
+30546	Einfacher Smaragdring	
+30547	Einfacher Rubinring	
+30548	Einfacher Gürtel (gelb)	
+30549	Einfacher Gürtel (braun)	
+30550	Blauer Riemen	Grundmaterial zur Herstellung von Gürteln
+30551	Einfacher Gürtel (schw.)	
+30552	Einfacher Gürtel (lila)	
+30553	Einfacher Gürtel (grün)	
 30554	Glänzender Sand (orange)	
 30555	Glänzender Sand(schwarz)	
 30556	Glänzender Sand (blau)	
 30557	Glänzender Sand (grün)	
-30558	Leuchtender Rotlöwe	
+30558	Leuchtendrotes Garn	
 30559	Glänzender Sand (purpur)	
 30560	Siehe Kommentar	
 30561	Siehe Kommentar	
@@ -554,24 +557,25 @@
 31075	Stachelhalsband	Halsschmuck des Martyaxwar. Ein Brief ist auf der Innenseite versteckt.
 31076	Sonnenkräuter	Diese Kräuter wachsen an heißen, trockenen Orten.
 31077	Fundamentsteinpulver	Zu feinem Pulver gemahlene Fundamentsteine
-31078	Reines Lumen	Neutralisiert die Kraft der Schwarzen Materie.
-31079	Brief an Yak-Hwan	Die letzten Worte des Spähers, versiegelt in einem Halsband.
+31078	Reines Lumen	Weiße Energie, neutralisiert die Kraft der Schwarzen Materie.
+31079	Brief an Yak-Hwan	Die letzten Worte des Spähers, versteckt in einem Halsband.
 31080	Blut des Flammenkönigs	Heiß wie Lava fließt das Blut durch die Adern des Dämons.
 31081	Schwarze Materie	Die dunkelste Art von Energie verleiht Dämonen enorme Kräfte.
-31082	Magmaring	Ein Ring aus flüssigem Magma, der die Herzen von Flammendämonen umgibt
+31082	Magmaring	Ein Ring aus Magma, der die Herzen von Flammendämonen umgibt.
 31083	Ring des Samael	Mächtiges Artefakt um einen Verbannungsritus zu vollziehen.
 31084	Nimbustinktur	
-31085	Schwerwasser	
-31086	Knochenpulver	
-31087	Flammen des Feuergeist	
-31088	Flammentrank	
-31089	Siehe Kommentar	
-31090	Frostkönig Hanmais Herz	
+31085	Schweres Wasser	
+31086	Knochenstaub	
+31087	Feuergeist-Flamme	
+31088	Feuertrank	
+31089	Magischer Eisblock	
+31090	Nemeres Herz	
 31091	Blut des Flammenkönigs	Heiß wie Lava fließt das Blut durch die Adern des Dämons.
 31092	Kältemonster-Hautfetzen	
 35000	Medizinische Kräuter+	Eine Sammlung getrockneter Heilkräuter. Leider etwas staubig.
 35001	Leber eines Tigers+	Die rotbraune, handgroße Leber einer ausgewachsenen Raubkatze.
-38010	Yang-Bündel	Yang-Erlös aus der Item-Börse
+38010	Yang-Paket	Löse das Paket ein, um deine Kriegskassen mit Yang aufzufüllen. Nicht handelbar.
+38011	Yang-Paket	Löse das Paket ein, um deine Kriegskassen mit Yang aufzufüllen. Nicht handelbar.
 38050	Truhe der Macht	Die Truhe ist erstaunlich leicht, als wäre sie leer ...
 38051	Königstiger-Kristall	Es bedarf erheblicher magischer Künste, böse Tiergeister zu bändigen. Dieser Kristall enthält eines von fünf möglichen Königstiger-Siegeln.
 38052	Truhe der Könige	Diese prunkvolle Truhe verbirgt einen wahrhaft königlichen Schatz in ihrem Inneren. Dieses Item ist handelbar.
@@ -776,8 +780,8 @@
 41152	Rentierkostüm+ (w)	Kostüm für sie aus weichem Plüsch mit Puschelschwanz und Glocke. Verleiht dir mind. einen zufälligen Bonus. Item ist handelbar.
 41153	AC Miryang (m)	Fußballtrikotsatz in Schwarz-Rot für ihn
 41154	AC Miryang (w)	Fußballtrikotsatz in Schwarz-Rot für sie
-41155	AFC Yayang (m)	Fußballtrikotsatz in Weiß-Rot für ihn
-41156	AFC Yayang (w)	Fußballtrikotsatz in Weiß-Rot für sie
+41155	AFC Jayang (m)	Fußballtrikotsatz in Weiß-Rot für ihn
+41156	AFC Jayang (w)	Fußballtrikotsatz in Weiß-Rot für sie
 41157	RSC Schlangenfeld (m)	Fußballtrikotsatz in Violett-Weiß für ihn
 41158	RSC Schlangenfeld (w)	Fußballtrikotsatz in Violett-Weiß für sie
 41159	Yongan FC (m)	Fußballtrikotsatz in Rot-Weiß für ihn
@@ -840,8 +844,8 @@
 41216	FC St. Seungryong (w)	Fußballtrikotsatz in Blau für sie
 41217	AC Miryang+ (m)	Fußballtrikotsatz in Schwarz-Rot für ihn. Verleiht dir mindestens einen zufälligen Bonus.
 41218	AC Miryang+ (w)	Fußballtrikotsatz in Schwarz-Rot für sie. Verleiht dir mindestens einen zufälligen Bonus.
-41219	AFC Yayang+ (m)	Fußballtrikotsatz in Weiß-Rot für ihn. Verleiht dir mindestens einen zufälligen Bonus.
-41220	AFC Yayang+ (w)	Fußballtrikotsatz in Weiß-Rot für sie. Verleiht dir mindestens einen zufälligen Bonus.
+41219	AFC Jayang+ (m)	Fußballtrikotsatz in Weiß-Rot für ihn. Verleiht dir mindestens einen zufälligen Bonus.
+41220	AFC Jayang+ (w)	Fußballtrikotsatz in Weiß-Rot für sie. Verleiht dir mindestens einen zufälligen Bonus.
 41221	RSC Schlangenfeld+ (m)	Fußballtrikotsatz in Violett-Weiß für ihn. Verleiht dir mindestens einen zufälligen Bonus.
 41222	RSC Schlangenfeld+ (w)	Fußballtrikotsatz in Violett-Weiß für sie. Verleiht dir mindestens einen zufälligen Bonus.
 41223	Yongan FC+ (m)	Fußballtrikotsatz in Rot-Weiß für ihn. Verleiht dir mindestens einen zufälligen Bonus.
@@ -918,22 +922,154 @@
 41304	Häschenkostüm+ (blau)	Hasenkostüm aus blauem Plüsch für sie. Verleiht dir mind. einen zufälligen Bonus.
 41305	Häschenkostüm+ (grün)	Hasenkostüm aus grünem Plüsch für sie. Verleiht dir mind. einen zufälligen Bonus.
 41306	Häschenkostüm+ (pink)	Hasenkostüm aus pinkfarbenem Plüsch für sie. Verleiht dir mind. einen zufälligen Bonus.
-41307	Black Snake Costüme	Black Snake Costüme
-41308	Black Snake Costüme	Black Snake Costüme
-41309	Black Snake Costüme	Black Snake Costüme
-41310	Black Snake Costüme	Black Snake Costüme
+41307	Kobragewand (m)	Schwarzschimmerndes Gewand mit Schlangensymbolen
+41308	Kobragewand (w)	Schwarzschimmerndes Gewand mit Schlangensymbolen
+41309	Kobragewand+ (m)	Schwarzschimmerndes Gewand mit Schlangensymbolen. Verleiht dir mindestens einen zufälligen Bonus.
+41310	Kobragewand+ (w)	Schwarzschimmerndes Gewand mit Schlangensymbolen. Verleiht dir mindestens einen zufälligen Bonus.
 41311	Wüstenkämpfer (schwarz)	Schwarzes Kriegsgewand für Männer.
 41312	Wüstenkämpferin (schw.)	Schwarzes Kriegsgewand für Frauen.
 41313	Wüstenkämpfer+ (schwarz)	Schwarzes Kriegsgewand für Männer. Verleiht dir mindestens einen zufälligen Bonus.
 41314	Wüstenkämpferin+ (schw.)	Schwarzes Kriegsgewand für Frauen. Verleiht dir mindestens einen zufälligen Bonus.
-41315	Devils Armor M	Devils Armor M
-41316	Devils Armor F	Devils Armor F
-41317	Devils Armor M	Devils Armor M
-41318	Devils Armor F	Devils Armor F
+41315	Azraels Rüstung (m)	Stählerne Rüstung des berüchtigten Dämonenfürsten
+41316	Azraels Rüstung (w)	Stählerne Rüstung des berüchtigten Dämonenfürsten
+41317	Azraels Rüstung+ (m)	Stählerne Rüstung des berüchtigten Dämonenfürsten. Verleiht dir mindestens einen zufälligen Bonus.
+41318	Azraels Rüstung+ (w)	Stählerne Rüstung des berüchtigten Dämonenfürsten. Verleiht dir mindestens einen zufälligen Bonus.
 41320	Jack-Pumpkin-Anzug (m)	Schaurig-schönes Halloweenkostüm
 41321	Jack-Pumpkin-Kleid (w)	Schaurig-schönes Halloweenkostüm
 41322	Jack-Pumpkin-Anzug+ (m)	Schaurig-schönes Halloweenkostüm. Verleiht dir mind. einen zufälligen Bonus. Item ist handelbar.
 41323	Jack-Pumpkin-Kleid+ (w)	Schaurig-schönes Halloweenkostüm. Verleiht dir mind. einen zufälligen Bonus. Item ist handelbar.
+41324	Mondsternkämpfer	Kriegsgewand mit Mondstern-Emblem für Männer
+41325	Mondsternkämpferin	Kriegsgewand mit Mondstern-Emblem für Frauen
+41326	Mondsternkämpfer+	Kriegsgewand mit Mondstern-Emblem für Männer. Verleiht dir mindestens einen zufälligen Bonus.
+41327	Mondsternkämpferin+	Kriegsgewand mit Mondstern-Emblem für Frauen. Verleiht dir mindestens einen zufälligen Bonus.
+41328	WM-Trikot ALG (m)	WM-Trikotsatz im Stil der algerischen Fußballnationalmannschaft
+41329	WM-Trikot ALG (w)	WM-Trikotsatz im Stil der algerischen Fußballnationalmannschaft
+41330	WM-Trikot ARG (m)	WM-Trikotsatz im Stil der argentinischen Fußballnationalmannschaft
+41331	WM-Trikot ARG (w)	WM-Trikotsatz im Stil der argentinischen Fußballnationalmannschaft
+41332	WM-Trikot AUS (m)	WM-Trikotsatz im Stil der australischen Fußballnationalmannschaft
+41333	WM-Trikot AUS (w)	WM-Trikotsatz im Stil der australischen Fußballnationalmannschaft
+41334	WM-Trikot BEL (m)	WM-Trikotsatz im Stil der belgischen Fußballnationalmannschaft
+41335	WM-Trikot BEL (w)	WM-Trikotsatz im Stil der belgischen Fußballnationalmannschaft
+41336	WM-Trikot BIH (m)	WM-Trikotsatz im Stil der bosnisch-herzegowinischen Fußballnationalmannschaft
+41337	WM-Trikot BIH (w)	WM-Trikotsatz im Stil der bosnisch-herzegowinischen Fußballnationalmannschaft
+41338	WM-Trikot BRA (m)	WM-Trikotsatz im Stil der brasilianischen Fußballnationalmannschaft
+41339	WM-Trikot BRA (w)	WM-Trikotsatz im Stil der brasilianischen Fußballnationalmannschaft
+41340	WM-Trikot CMR (m)	WM-Trikotsatz im Stil der kamerunischen Fußballnationalmannschaft
+41341	WM-Trikot CMR (w)	WM-Trikotsatz im Stil der kamerunischen Fußballnationalmannschaft
+41342	WM-Trikot CHI (m)	WM-Trikotsatz im Stil der chilenischen Fußballnationalmannschaft
+41343	WM-Trikot CHI (w)	WM-Trikotsatz im Stil der chilenischen Fußballnationalmannschaft
+41344	WM-Trikot COL (m)	WM-Trikotsatz im Stil der kolumbianischen Fußballnationalmannschaft
+41345	WM-Trikot COL (w)	WM-Trikotsatz im Stil der kolumbianischen Fußballnationalmannschaft
+41346	WM-Trikot CRC (m)	WM-Trikotsatz im Stil der costa-ricanischen Fußballnationalmannschaft
+41347	WM-Trikot CRC (w)	WM-Trikotsatz im Stil der costa-ricanischen Fußballnationalmannschaft
+41348	WM-Trikot CIV (m)	WM-Trikotsatz im Stil der ivorischen Fußballnationalmannschaft
+41349	WM-Trikot CIV (w)	WM-Trikotsatz im Stil der ivorischen Fußballnationalmannschaft
+41350	WM-Trikot CRO (m)	WM-Trikotsatz im Stil der kroatischen Fußballnationalmannschaft
+41351	WM-Trikot CRO (w)	WM-Trikotsatz im Stil der kroatischen Fußballnationalmannschaft
+41352	WM-Trikot ECU (m)	WM-Trikotsatz im Stil der ecuadorianischen Fußballnationalmannschaft
+41353	WM-Trikot ECU (w)	WM-Trikotsatz im Stil der ecuadorianischen Fußballnationalmannschaft
+41354	WM-Trikot ENG (m)	WM-Trikotsatz im Stil der englischen Fußballnationalmannschaft
+41355	WM-Trikot ENG (w)	WM-Trikotsatz im Stil der englischen Fußballnationalmannschaft
+41356	WM-Trikot FRA (m)	WM-Trikotsatz im Stil der französischen Fußballnationalmannschaft
+41357	WM-Trikot FRA (w)	WM-Trikotsatz im Stil der französischen Fußballnationalmannschaft
+41358	WM-Trikot GER (m)	WM-Trikotsatz im Stil der deutschen Fußballnationalmannschaft
+41359	WM-Trikot GER (w)	WM-Trikotsatz im Stil der deutschen Fußballnationalmannschaft
+41360	WM-Trikot GHA (m)	WM-Trikotsatz im Stil der ghanaischen Fußballnationalmannschaft
+41361	WM-Trikot GHA (w)	WM-Trikotsatz im Stil der ghanaischen Fußballnationalmannschaft
+41362	WM-Trikot GRE (m)	WM-Trikotsatz im Stil der griechischen Fußballnationalmannschaft
+41363	WM-Trikot GRE (w)	WM-Trikotsatz im Stil der griechischen Fußballnationalmannschaft
+41364	WM-Trikot HON (m)	WM-Trikotsatz im Stil der honduranischen Fußballnationalmannschaft
+41365	WM-Trikot HON (w)	WM-Trikotsatz im Stil der honduranischen Fußballnationalmannschaft
+41366	WM-Trikot IRN (m)	WM-Trikotsatz im Stil der iranischen Fußballnationalmannschaft
+41367	WM-Trikot IRN (w)	WM-Trikotsatz im Stil der iranischen Fußballnationalmannschaft
+41368	WM-Trikot ITA (m)	WM-Trikotsatz im Stil der italienischen Fußballnationalmannschaft
+41369	WM-Trikot ITA (w)	WM-Trikotsatz im Stil der italienischen Fußballnationalmannschaft
+41370	WM-Trikot JPN (m)	WM-Trikotsatz im Stil der japanischen Fußballnationalmannschaft
+41371	WM-Trikot JPN (w)	WM-Trikotsatz im Stil der japanischen Fußballnationalmannschaft
+41372	WM-Trikot KOR (m)	WM-Trikotsatz im Stil der koreanischen Fußballnationalmannschaft
+41373	WM-Trikot KOR (w)	WM-Trikotsatz im Stil der koreanischen Fußballnationalmannschaft
+41374	WM-Trikot MEX (m)	WM-Trikotsatz im Stil der mexikanischen Fußballnationalmannschaft
+41375	WM-Trikot MEX (w)	WM-Trikotsatz im Stil der mexikanischen Fußballnationalmannschaft
+41376	WM-Trikot NED (m)	WM-Trikotsatz im Stil der niederländischen Fußballnationalmannschaft
+41377	WM-Trikot NED (w)	WM-Trikotsatz im Stil der niederländischen Fußballnationalmannschaft
+41378	WM-Trikot NGA (m)	WM-Trikotsatz im Stil der nigerianischen Fußballnationalmannschaft
+41379	WM-Trikot NGA (w)	WM-Trikotsatz im Stil der nigerianischen Fußballnationalmannschaft
+41380	WM-Trikot POR (m)	WM-Trikotsatz im Stil der portugiesischen Fußballnationalmannschaft
+41381	WM-Trikot POR (w)	WM-Trikotsatz im Stil der portugiesischen Fußballnationalmannschaft
+41382	WM-Trikot RUS (m)	WM-Trikotsatz im Stil der russischen Fußballnationalmannschaft
+41383	WM-Trikot RUS (w)	WM-Trikotsatz im Stil der russischen Fußballnationalmannschaft
+41384	WM-Trikot ESP (m)	WM-Trikotsatz im Stil der spanischen Fußballnationalmannschaft
+41385	WM-Trikot ESP (w)	WM-Trikotsatz im Stil der spanischen Fußballnationalmannschaft
+41386	WM-Trikot SUI (m)	WM-Trikotsatz im Stil der schweizerischen Fußballnationalmannschaft
+41387	WM-Trikot SUI (w)	WM-Trikotsatz im Stil der schweizerischen Fußballnationalmannschaft
+41388	WM-Trikot URU (m)	WM-Trikotsatz im Stil der uruguayischen Fußballnationalmannschaft
+41389	WM-Trikot URU (w)	WM-Trikotsatz im Stil der uruguayischen Fußballnationalmannschaft
+41390	WM-Trikot USA (m)	WM-Trikotsatz im Stil der amerikanischen Fußballnationalmannschaft
+41391	WM-Trikot USA (w)	WM-Trikotsatz im Stil der amerikanischen Fußballnationalmannschaft
+41392	WM-Trikot ALG (m/Bonus)	WM-Trikotsatz im Stil der algerischen Fußballnationalmannschaft. Verleiht dir mind. einen zufälligen Bonus.
+41393	WM-Trikot ALG (w/Bonus)	WM-Trikotsatz im Stil der algerischen Fußballnationalmannschaft. Verleiht dir mind. einen zufälligen Bonus.
+41394	WM-Trikot ARG (m/Bonus)	WM-Trikotsatz im Stil der argentinischen Fußballnationalmannschaft. Verleiht dir mind. einen zufälligen Bonus.
+41395	WM-Trikot ARG (w/Bonus)	WM-Trikotsatz im Stil der argentinischen Fußballnationalmannschaft. Verleiht dir mind. einen zufälligen Bonus.
+41396	WM-Trikot AUS (m/Bonus)	WM-Trikotsatz im Stil der australischen Fußballnationalmannschaft. Verleiht dir mind. einen zufälligen Bonus.
+41397	WM-Trikot AUS (w/Bonus)	WM-Trikotsatz im Stil der australischen Fußballnationalmannschaft. Verleiht dir mind. einen zufälligen Bonus.
+41398	WM-Trikot BEL (m/Bonus)	WM-Trikotsatz im Stil der belgischen Fußballnationalmannschaft. Verleiht dir mind. einen zufälligen Bonus.
+41399	WM-Trikot BEL (w/Bonus)	WM-Trikotsatz im Stil der belgischen Fußballnationalmannschaft. Verleiht dir mind. einen zufälligen Bonus.
+41400	WM-Trikot BIH (m/Bonus)	WM-Trikotsatz im Stil der bosnisch-herzegowinischen Fußballnationalmannschaft. Verleiht dir mind. einen zufälligen Bonus.
+41401	WM-Trikot BIH (w/Bonus)	WM-Trikotsatz im Stil der bosnisch-herzegowinischen Fußballnationalmannschaft. Verleiht dir mind. einen zufälligen Bonus.
+41402	WM-Trikot BRA (m/Bonus)	WM-Trikotsatz im Stil der brasilianischen Fußballnationalmannschaft. Verleiht dir mind. einen zufälligen Bonus.
+41403	WM-Trikot BRA (w/Bonus)	WM-Trikotsatz im Stil der brasilianischen Fußballnationalmannschaft. Verleiht dir mind. einen zufälligen Bonus.
+41404	WM-Trikot CMR (m/Bonus)	WM-Trikotsatz im Stil der kamerunischen Fußballnationalmannschaft. Verleiht dir mind. einen zufälligen Bonus.
+41405	WM-Trikot CMR (w/Bonus)	WM-Trikotsatz im Stil der kamerunischen Fußballnationalmannschaft. Verleiht dir mind. einen zufälligen Bonus.
+41406	WM-Trikot CHI (m/Bonus)	WM-Trikotsatz im Stil der chilenischen Fußballnationalmannschaft. Verleiht dir mind. einen zufälligen Bonus.
+41407	WM-Trikot CHI (w/Bonus)	WM-Trikotsatz im Stil der chilenischen Fußballnationalmannschaft. Verleiht dir mind. einen zufälligen Bonus.
+41408	WM-Trikot COL (m/Bonus)	WM-Trikotsatz im Stil der kolumbianischen Fußballnationalmannschaft. Verleiht dir mind. einen zufälligen Bonus.
+41409	WM-Trikot COL (w/Bonus)	WM-Trikotsatz im Stil der kolumbianischen Fußballnationalmannschaft. Verleiht dir mind. einen zufälligen Bonus.
+41410	WM-Trikot CRC (m/Bonus)	WM-Trikotsatz im Stil der costa-ricanischen Fußballnationalmannschaft. Verleiht dir mind. einen zufälligen Bonus.
+41411	WM-Trikot CRC (w/Bonus)	WM-Trikotsatz im Stil der costa-ricanischen Fußballnationalmannschaft. Verleiht dir mind. einen zufälligen Bonus.
+41412	WM-Trikot CIV (m/Bonus)	WM-Trikotsatz im Stil der ivorischen Fußballnationalmannschaft. Verleiht dir mind. einen zufälligen Bonus.
+41413	WM-Trikot CIV (w/Bonus)	WM-Trikotsatz im Stil der ivorischen Fußballnationalmannschaft. Verleiht dir mind. einen zufälligen Bonus.
+41414	WM-Trikot CRO (m/Bonus)	WM-Trikotsatz im Stil der kroatischen Fußballnationalmannschaft. Verleiht dir mind. einen zufälligen Bonus.
+41415	WM-Trikot CRO (w/Bonus)	WM-Trikotsatz im Stil der kroatischen Fußballnationalmannschaft. Verleiht dir mind. einen zufälligen Bonus.
+41416	WM-Trikot ECU (m/Bonus)	WM-Trikotsatz im Stil der ecuadorianischen Fußballnationalmannschaft. Verleiht dir mind. einen zufälligen Bonus.
+41417	WM-Trikot ECU (w/Bonus)	WM-Trikotsatz im Stil der ecuadorianischen Fußballnationalmannschaft. Verleiht dir mind. einen zufälligen Bonus.
+41418	WM-Trikot ENG (m/Bonus)	WM-Trikotsatz im Stil der englischen Fußballnationalmannschaft. Verleiht dir mind. einen zufälligen Bonus.
+41419	WM-Trikot ENG (w/Bonus)	WM-Trikotsatz im Stil der englischen Fußballnationalmannschaft. Verleiht dir mind. einen zufälligen Bonus.
+41420	WM-Trikot FRA (m/Bonus)	WM-Trikotsatz im Stil der französischen Fußballnationalmannschaft. Verleiht dir mind. einen zufälligen Bonus.
+41421	WM-Trikot FRA (w/Bonus)	WM-Trikotsatz im Stil der französischen Fußballnationalmannschaft. Verleiht dir mind. einen zufälligen Bonus.
+41422	WM-Trikot GER (m/Bonus)	WM-Trikotsatz im Stil der deutschen Fußballnationalmannschaft. Verleiht dir mind. einen zufälligen Bonus.
+41423	WM-Trikot GER (w/Bonus)	WM-Trikotsatz im Stil der deutschen Fußballnationalmannschaft. Verleiht dir mind. einen zufälligen Bonus.
+41424	WM-Trikot GHA (m/Bonus)	WM-Trikotsatz im Stil der ghanaischen Fußballnationalmannschaft. Verleiht dir mind. einen zufälligen Bonus.
+41425	WM-Trikot GHA (w/Bonus)	WM-Trikotsatz im Stil der ghanaischen Fußballnationalmannschaft. Verleiht dir mind. einen zufälligen Bonus.
+41426	WM-Trikot GRE (m/Bonus)	WM-Trikotsatz im Stil der griechischen Fußballnationalmannschaft. Verleiht dir mind. einen zufälligen Bonus.
+41427	WM-Trikot GRE (w/Bonus)	WM-Trikotsatz im Stil der griechischen Fußballnationalmannschaft. Verleiht dir mind. einen zufälligen Bonus.
+41428	WM-Trikot HON (m/Bonus)	WM-Trikotsatz im Stil der honduranischen Fußballnationalmannschaft. Verleiht dir mind. einen zufälligen Bonus.
+41429	WM-Trikot HON (w/Bonus)	WM-Trikotsatz im Stil der honduranischen Fußballnationalmannschaft. Verleiht dir mind. einen zufälligen Bonus.
+41430	WM-Trikot IRN (m/Bonus)	WM-Trikotsatz im Stil der iranischen Fußballnationalmannschaft. Verleiht dir mind. einen zufälligen Bonus.
+41431	WM-Trikot IRN (w/Bonus)	WM-Trikotsatz im Stil der iranischen Fußballnationalmannschaft. Verleiht dir mind. einen zufälligen Bonus.
+41432	WM-Trikot ITA (m/Bonus)	WM-Trikotsatz im Stil der italienischen Fußballnationalmannschaft. Verleiht dir mind. einen zufälligen Bonus.
+41433	WM-Trikot ITA (w/Bonus)	WM-Trikotsatz im Stil der italienischen Fußballnationalmannschaft. Verleiht dir mind. einen zufälligen Bonus.
+41434	WM-Trikot JPN (m/Bonus)	WM-Trikotsatz im Stil der japanischen Fußballnationalmannschaft. Verleiht dir mind. einen zufälligen Bonus.
+41435	WM-Trikot JPN (w/Bonus)	WM-Trikotsatz im Stil der japanischen Fußballnationalmannschaft. Verleiht dir mind. einen zufälligen Bonus.
+41436	WM-Trikot KOR (m/Bonus)	WM-Trikotsatz im Stil der koreanischen Fußballnationalmannschaft. Verleiht dir mind. einen zufälligen Bonus.
+41437	WM-Trikot KOR (w/Bonus)	WM-Trikotsatz im Stil der koreanischen Fußballnationalmannschaft. Verleiht dir mind. einen zufälligen Bonus.
+41438	WM-Trikot MEX (m/Bonus)	WM-Trikotsatz im Stil der mexikanischen Fußballnationalmannschaft. Verleiht dir mind. einen zufälligen Bonus.
+41439	WM-Trikot MEX (w/Bonus)	WM-Trikotsatz im Stil der mexikanischen Fußballnationalmannschaft. Verleiht dir mind. einen zufälligen Bonus.
+41440	WM-Trikot NED (m/Bonus)	WM-Trikotsatz im Stil der niederländischen Fußballnationalmannschaft. Verleiht dir mind. einen zufälligen Bonus.
+41441	WM-Trikot NED (w/Bonus)	WM-Trikotsatz im Stil der niederländischen Fußballnationalmannschaft. Verleiht dir mind. einen zufälligen Bonus.
+41442	WM-Trikot NGA (m/Bonus)	WM-Trikotsatz im Stil der nigerianischen Fußballnationalmannschaft. Verleiht dir mind. einen zufälligen Bonus.
+41443	WM-Trikot NGA (w/Bonus)	WM-Trikotsatz im Stil der nigerianischen Fußballnationalmannschaft. Verleiht dir mind. einen zufälligen Bonus.
+41444	WM-Trikot POR (m/Bonus)	WM-Trikotsatz im Stil der portugiesischen Fußballnationalmannschaft. Verleiht dir mind. einen zufälligen Bonus.
+41445	WM-Trikot POR (w/Bonus)	WM-Trikotsatz im Stil der portugiesischen Fußballnationalmannschaft. Verleiht dir mind. einen zufälligen Bonus.
+41446	WM-Trikot RUS (m/Bonus)	WM-Trikotsatz im Stil der russischen Fußballnationalmannschaft. Verleiht dir mind. einen zufälligen Bonus.
+41447	WM-Trikot RUS (w/Bonus)	WM-Trikotsatz im Stil der russischen Fußballnationalmannschaft. Verleiht dir mind. einen zufälligen Bonus.
+41448	WM-Trikot ESP (m/Bonus)	WM-Trikotsatz im Stil der spanischen Fußballnationalmannschaft. Verleiht dir mind. einen zufälligen Bonus.
+41449	WM-Trikot ESP (w/Bonus)	WM-Trikotsatz im Stil der spanischen Fußballnationalmannschaft. Verleiht dir mind. einen zufälligen Bonus.
+41450	WM-Trikot SUI (m/Bonus)	WM-Trikotsatz im Stil der schweizerischen Fußballnationalmannschaft. Verleiht dir mind. einen zufälligen Bonus.
+41451	WM-Trikot SUI (w/Bonus)	WM-Trikotsatz im Stil der schweizerischen Fußballnationalmannschaft. Verleiht dir mind. einen zufälligen Bonus.
+41452	WM-Trikot URU (m/Bonus)	WM-Trikotsatz im Stil der uruguayischen Fußballnationalmannschaft. Verleiht dir mind. einen zufälligen Bonus.
+41453	WM-Trikot URU (w/Bonus)	WM-Trikotsatz im Stil der uruguayischen Fußballnationalmannschaft. Verleiht dir mind. einen zufälligen Bonus.
+41454	WM-Trikot USA (m/Bonus)	WM-Trikotsatz im Stil der amerikanischen Fußballnationalmannschaft. Verleiht dir mind. einen zufälligen Bonus.
+41455	WM-Trikot USA (w/Bonus)	WM-Trikotsatz im Stil der amerikanischen Fußballnationalmannschaft. Verleiht dir mind. einen zufälligen Bonus.
 45001	Häschenohren (braun)	Braune Hasenohren für sie
 45002	Hasenohren (braun)	Braune Mütze mit Hasenohren für ihn
 45003	Kopftuch (m)	Eine Kopfbedeckung aus feinstem Stoff für Männer.
@@ -1048,30 +1184,40 @@
 45132	Häschenohren+ (blau)	Blaue Hasenohren für sie. Verleiht dir mind. einen zufälligen Bonus.
 45133	Häschenohren+ (grün)	Grüne Hasenohren für sie. Verleiht dir mind. einen zufälligen Bonus.
 45134	Häschenohren+ (pink)	Pinkfarbene Hasenohren für sie. Verleiht dir mind. einen zufälligen Bonus.
-45135	Black Snake hair item	Black Snake hair item
-45136	Black Snake hair item	Black Snake hair item
-45137	Black Snake hair item	Black Snake hair item
-45138	Black Snake hair item	Black Snake hair item
+45135	Kobrafrisur (m)	Zum Kobragewand passende Kopfbedeckung
+45136	Kobrafrisur (w)	Zum Kobragewand passende Kopfbedeckung
+45137	Kobrafrisur+ (m)	Zum Kobragewand passende Kopfbedeckung. Verleiht dir mindestens einen zufälligen Bonus.
+45138	Kobrafrisur+ (w)	Zum Kobragewand passende Kopfbedeckung. Verleiht dir mindestens einen zufälligen Bonus.
 45139	Tengu-Maske	Kunstvoll geschnitzte Maske einer japanischen Gottheit
 45140	Venezianische Maske	Prachtvolle Maske des venezianischen Karnevals
 45141	Kifwebe-Maske	Aufwendig geschnitzte Holzmaske mit schwarzer Stoffkapuze
 45142	Maya-Maske	Furchterregende Maske der Mayakrieger
-45143	Tengu-Maske+	Kunstvoll geschnitzte Maske einer japanischen Gottheit. Verleiht dir mindestens einen zufälligen Bonus.
-45144	Venezianische Maske+	Prachtvolle Maske des venezianischen Karnevals. Verleiht dir mindestens einen zufälligen Bonus.
-45145	Kifwebe-Maske+	Aufwendig geschnitzte Holzmaske mit schwarzer Stoffkapuze. Verleiht dir mindestens einen zufälligen Bonus.
-45146	Maya-Maske+	Furchterregende Maske der Mayakrieger. Verleiht dir mindestens einen zufälligen Bonus.
+45143	Tengu-Maske+	Kunstvoll geschnitzte Maske einer japanischen Gottheit. Verleiht dir mindestens zwei Boni.
+45144	Venezianische Maske+	Prachtvolle Maske des venezianischen Karnevals. Verleiht dir mindestens zwei Boni.
+45145	Kifwebe-Maske+	Aufwendig geschnitzte Holzmaske mit schwarzer Stoffkapuze. Verleiht dir mindestens zwei Boni.
+45146	Maya-Maske+	Furchterregende Maske der Mayakrieger. Verleiht dir mindestens zwei Boni.
 45147	Schwarzer Turban (m)	Eine Kopfbedeckung aus schwarzem Stoff für Männer.
 45148	Schwarzer Turban (w)	Eine Kopfbedeckung aus schwarzem Stoff für Frauen.
 45149	Schwarzer Turban+ (m)	Eine Kopfbedeckung aus schwarzem Stoff für Männer. Verleiht dir mindestens einen zufälligen Bonus.
 45150	Schwarzer Turban+ (w)	Eine Kopfbedeckung aus schwarzem Stoff für Frauen. Verleiht dir mindestens einen zufälligen Bonus.
-45151	Devils hair M	Devils hair M
-45152	Devils hair F	Devils hair F
-45153	Devils hair M	Devils hair M
-45154	Devils hair f	Devils hair f
+45151	Azraels Helm (m)	Kopfbedeckung mit der Fratze des berüchtigten Dämonenfürsten.
+45152	Azraels Helm (w)	Kopfbedeckung mit der Fratze des berüchtigten Dämonenfürsten.
+45153	Azraels Helm+ (m)	Kopfbedeckung mit der Fratze des berüchtigten Dämonenfürsten. Verleiht dir mindestens einen zufälligen Bonus.
+45154	Azraels Helm+ (w)	Kopfbedeckung mit der Fratze des berüchtigten Dämonenfürsten. Verleiht dir mindestens einen zufälligen Bonus.
 45156	Jack-Pumpkin-Kopf (m)	Schaurig-schöne Halloweenmaske
 45157	Jack-Pumpkin-Kopf (w)	Schaurig-schöne Halloweenmaske
 45158	Jack-Pumpkin-Kopf+ (m)	Schaurig-schöne Halloweenmaske. Verleiht dir mind. einen zufälligen Bonus. Item ist handelbar.
 45159	Jack-Pumpkin-Kopf+ (w)	Schaurig-schöne Halloweenmaske. Verleiht dir mind. einen zufälligen Bonus. Item ist handelbar.
+45160	Mondsternfrisur (m)	Hochgebundene Rastazöpfe, rot-weiß eingefärbt.
+45161	Mondsternfrisur (w)	Hochgebundene Rastazöpfe, rot-weiß eingefärbt, mit Stirnband.
+45162	Mondsternfrisur+ (m)	Hochgebundene Rastazöpfe, rot-weiß eingefärbt. Verleihen dir mindestens einen zufälligen Bonus.
+45163	Mondsternfrisur+ (w)	Hochgebundene Rastazöpfe, rot-weiß eingefärbt, mit Stirnband. Verleihen dir mindestens einen zufälligen Bonus.
+45164	Schneehasenmütze	Kopfbedeckung in Form eines Schneehasen
+45165	Eisbärenmütze	Kopfbedeckung in Form eines Eisbären
+45166	Schneeleopardenmütze	Kopfbedeckung in Form eines Schneeleoparden
+45167	Schneehasenmütze+	Kopfbedeckung in Form eines Schneehasen. Verleiht dir mindestens einen zufälligen Bonus.
+45168	Eisbärenmütze+	Kopfbedeckung in Form eines Eisbären. Verleiht dir mindestens einen zufälligen Bonus.
+45169	Schneeleopardenmütze+	Kopfbedeckung in Form eines Schneeleoparden. Verleiht dir mindestens einen zufälligen Bonus.
 50001	Glücksbuch	Ein Buch mit Glückszahlen. Die Lotterie wird von der Regierung durchgeführt.
 50002	Goldring	Ein einfacher Goldring, der im Verkauf einen hohen Preis erzielen kann.
 50003	Fertigkeitszurücksetzung	Ermöglicht es, die aktuellen Fertigkeiten zugunsten neuer zurück zu setzen.
@@ -1114,7 +1260,6 @@
 50058	Kraut d. normalen Affen	Ein legendäres Kraut, mit dem fortgeschrittene Reiter ihr Kampfpferd wiederbeleben können. Um an die Pflanzen zu gelangen, muss man an den Affen im mittleren Dungeon vorbeikommen.
 50059	Kraut d. schweren Affen	Ein legendäres Kraut, mit dem Reit-Profis ihr Militärpferd wiederbeleben können. Um an die Pflanzen zu gelangen, muss man an den Affen im Expertendungeon vorbeikommen.
 50060	Buch der Reitkunst	Das erfolgreiche Lesen dieses Buches ermöglicht die Steigerung deiner Reitfähigkeiten. Nach dem Lesen verschwindet das Buch.
-50063	Bär-Pferdebuch	Sobald du die Qualifikationsprüfung der Profis beim Stallburschen bestanden hast, ermöglicht dir diese Lizenz, deinen Bär zu rufen.
 50067	Rolle der Evolution	Machtvolle, uralte Schriftolle aus Pergament. Dient der Verbesserung eines Jungtiers zum Wilden Reittier.
 50068	Rolle der Mutation	Machtvolle, uralte Schriftolle aus Pergament. Dient der Verbesserung des Wilden Reittiers zum Tapferen Reittier.
 50070	Oberork-Truhe	Die Truhe des Orkhäuptlings. Das schwere Schloss weist darauf hin, dass sie etwas Wertvolles enthalten muss.
@@ -1126,7 +1271,7 @@
 50076	Truhe Wüstenschildkröte	Die Truhe der Riesenwüstenschildkröte. Das schwere Schloss weist darauf hin, dass sie etwas Wertvolles enthalten muss.
 50077	Neunschwanztruhe	Die Truhe des Neunschwanzes. Das schwere Schloss weist darauf hin, dass sie etwas Wertvolles enthalten muss.
 50078	Truhe des gelben Tigers	Die Truhe des gelben Tigergeistes. Das schwere Schloss weist darauf hin, dass sie etwas Wertvolles enthalten muss.
-50079	Flammenkönigtruhe	Die Truhe des Flammenkönigs. Das schwere Schloss weist darauf hin, dass sie etwas Wertvolles enthalten muss. 	
+50079	Flammenkönigtruhe	Die Truhe des Flammenkönigs. Das schwere Schloss weist darauf hin, dass sie etwas Wertvolles enthalten muss.	
 50080	Truhe des roten Drachen	Die Truhe des roten Drachen. Das schwere Schloss weist darauf hin, dass sie etwas Wertvolles enthalten muss.
 50081	Dämonenkönigtruhe	Die Truhe des Dämonenkönigs. Das schwere Schloss weist darauf hin, dass sie etwas Wertvolles enthalten muss.
 50082	Sensenmanntruhe	Die Truhe des Sensenmanns. Das schwere Schloss weist darauf hin, dass sie etwas Wertvolles enthalten muss.
@@ -1227,6 +1372,9 @@
 50258	Cor Draconis (Antik)	Das kristallene Drachenherz birgt die Seele, den Drachenstein, in sich.
 50259	Cor Draconis (Legendär)	Das kristallene Drachenherz birgt die Seele, den Drachenstein, in sich.
 50260	Cor Draconis (Roh)	Das kristallene Drachenherz birgt die Seele, den Drachenstein, in sich.
+50263	Pergament der Bindung	Mit diesem Vertrag bindest du ein Item deiner Wahl fest an die Seele deines Charakters. Solang er besteht, kann das Item nicht gehandelt, fallen gelassen oder verzaubert werden.
+50264	Pergament der Lösung	Dieses Item löst die Bindung eines Gegenstandes an deine Seele wieder auf.
+50265	Goldener Fußball	Der Ball ist rund und golden.
 50300	Fertigkeitsbuch	Erhöht das Level der Meisterfertigkeit.
 50301	Sun-zi-Kriegskunst	Das erste der drei Bücher der Kriegsstrategie - es verstärkt die Führungskraft seines Besitzers. Das Buch verschwindet nach dem Lesen.
 50302	Wu-zi-Kriegskunst	Das zweite der drei Bücher der Kriegsstrategie - es verstärkt die Führungskraft seines Besitzers. Das Buch verschwindet nach dem Lesen.
@@ -1330,7 +1478,7 @@
 50701	Pfirsichblüte	Früher wurden Pfirsichblumen verwendet, um Hautcreme herzustellen.	Forschung
 50702	Glockenblume	Diese weit verbreitete Blume ist sehr wirksam gegen Husten und Erkältung.	Forschung
 50703	Kakiblüte	Der Sage nach werden Frauen einen Sohn gebären, wenn sie sich mit Kakiblüten schmücken.	Forschung
-50704	Gango-Wurzel	Die Wurzel stärkt das Immunsystem und somit die Widerstandskraft des Körpers. 	Forschung
+50704	Gango-Wurzel	Die Wurzel stärkt das Immunsystem und somit die Widerstandskraft des Körpers.	Forschung
 50705	Flieder	Die Pflanze steigert die menschliche Konzentrationsfähigkeit sowie die Gedächtnisleistung.	Forschung
 50706	Tue-Pilz	Dieser Pilz wird nur selten in der Heilmedizin benutzt. Man sagt, er helfe gegen Schlaflosigkeit.	Forschung
 50707	Alpenrose	Die kräftig leuchtenden Blüten dieser Pflanze stärken das Immunsystem.	Forschung
@@ -1339,18 +1487,18 @@
 50710	Distel	Die mit Dornen bewehrte Pflanze unterstützt den Knochenbau.	Forschung
 50711	Dattel	Die aromatische Frucht der Dattelpalme zählt in vielen Gegenden zu den grundlegenden Nahrungsmitteln.	Forschung
 50712	Sam-Zi Pflanze	Bei fachkundiger Zubereitung kann aus dieser Pflanze ein stärkender Trank gewonnen werden.	Forschung
-50721	Pfirsichblüte	Früher wurden Pfirsichblumen verwendet, um Hautcreme herzustellen. 	Trankherstellung
-50722	Glockenblume	Diese weit verbreitete Blume ist sehr wirksam gegen Husten und Erkältung. 	Trankherstellung
-50723	Kakiblüte	Der Sage nach werden Frauen einen Sohn gebären, wenn sie sich mit Kakiblüten schmücken. 	Trankherstellung
-50724	Gango-Wurzel	Die Wurzel stärkt das Immunsystem und somit die Widerstandskraft des Körpers.  	Trankherstellung
-50725	Flieder	Die Pflanze steigert die menschliche Konzentrationsfähigkeit sowie die Gedächtnisleistung. 	Trankherstellung
-50726	Tue-Pilz	Dieser Pilz wird nur selten in der Heilmedizin benutzt. Man sagt, er helfe gegen Schlaflosigkeit. 	Trankherstellung
-50727	Alpenrose	Die kräftig leuchtenden Blüten dieser Pflanze stärken das Immunsystem. 	Trankherstellung
-50728	Maulbeeren	Die Früchte der sommergrünen Bäume wirken kräftigend und anregend auf den Organismus. 	Trankherstellung
-50729	Löwenzahn	Die wohlschmeckenden Pflanzen wurden früher bei Augenkrankheiten verwendet. Heute setzt man sie gegen Halsschmerzen ein. 	Trankherstellung
-50730	Distel	Die mit Dornen bewehrte Pflanze unterstützt den Knochenbau. 	Trankherstellung
-50731	Dattel	Die aromatische Frucht der Dattelpalme zählt in vielen Gegenden zu den grundlegenden Nahrungsmitteln. 	Trankherstellung
-50732	Sam-Zi Pflanze	Bei fachkundiger Zubereitung kann aus dieser Pflanze ein stärkender Trank gewonnen werden. 	Trankherstellung
+50721	Pfirsichblüte	Früher wurden Pfirsichblumen verwendet, um Hautcreme herzustellen.	Trankherstellung
+50722	Glockenblume	Diese weit verbreitete Blume ist sehr wirksam gegen Husten und Erkältung.	Trankherstellung
+50723	Kakiblüte	Der Sage nach werden Frauen einen Sohn gebären, wenn sie sich mit Kakiblüten schmücken.	Trankherstellung
+50724	Gango-Wurzel	Die Wurzel stärkt das Immunsystem und somit die Widerstandskraft des Körpers.	Trankherstellung
+50725	Flieder	Die Pflanze steigert die menschliche Konzentrationsfähigkeit sowie die Gedächtnisleistung.	Trankherstellung
+50726	Tue-Pilz	Dieser Pilz wird nur selten in der Heilmedizin benutzt. Man sagt, er helfe gegen Schlaflosigkeit.	Trankherstellung
+50727	Alpenrose	Die kräftig leuchtenden Blüten dieser Pflanze stärken das Immunsystem.	Trankherstellung
+50728	Maulbeeren	Die Früchte der sommergrünen Bäume wirken kräftigend und anregend auf den Organismus.	Trankherstellung
+50729	Löwenzahn	Die wohlschmeckenden Pflanzen wurden früher bei Augenkrankheiten verwendet. Heute setzt man sie gegen Halsschmerzen ein.	Trankherstellung
+50730	Distel	Die mit Dornen bewehrte Pflanze unterstützt den Knochenbau.	Trankherstellung
+50731	Dattel	Die aromatische Frucht der Dattelpalme zählt in vielen Gegenden zu den grundlegenden Nahrungsmitteln.	Trankherstellung
+50732	Sam-Zi Pflanze	Bei fachkundiger Zubereitung kann aus dieser Pflanze ein stärkender Trank gewonnen werden.	Trankherstellung
 50801	Pfirsichblütensaft	Der aus Pfirsichblüten gewonnene Saft unterstützt die körperliche Leistungsfähigkeit.
 50802	Glockenblumensaft	Der aus Glockenblumen gewonnene Saft erhöht deine Stärke 3 Minuten lang um 5 Punkte.
 50803	Kakiblütensaft	Der aus Kakiblüten gewonnene Saft stärkt die Konzentration.
@@ -1529,111 +1677,126 @@
 51644	Edle Drachentruhe+	Die azurblaue Truhe enthält elf mächtige Cor Draconis des Rangs "edel" sowie eine grüne Drachenbohne.
 51645	Ed. Drachentruhe+ (bunt)	Die azurblaue Truhe enthält jeweils einen mächtigen Cor Draconis jeder Farbe des Rangs "edel" sowie eine grüne Drachenbohne.
 51646	Edl. Drachentruhe (bunt)	Die azurblaue Truhe enthält jeweils einen edlen Cor Draconis jeder Farbe sowie eine grüne Drachenbohne.
-52001	Junger Keiler (Siegel)	Das Siegel ruft deinen Jungen Keiler herbei. Nach seiner Kampfausbildung verleiht er seinem Reiter bis zu 25% Stärke gegen Monster.
-52002	Junger Keiler (Siegel)	Das Siegel ruft deinen Jungen Keiler herbei. Nach seiner Kampfausbildung erhöht er das Sammeln von Erfahrung um bis zu 25%.
-52003	Junger Keiler (Siegel)	Das Siegel ruft deinen Jungen Keiler herbei. Nach seiner Kampfausbildung erhöht er die TP seines Reiters um bis zu 1500.
-52004	Junger Keiler (Siegel)	Das Siegel ruft deinen Jungen Keiler herbei. Nach seiner Kampfausbildung erhöht er den Verteidigungswert seines Reiters um bis zu 200.
-52005	Junger Keiler (Siegel)	Das Siegel ruft deinen Jungen Keiler herbei. Nach seiner Kampfausbildung erhöht er den Angriffswert seines Reiters um bis zu 150.
-52006	Wilder Keiler (Siegel)	Das Siegel ruft deinen Wilden Keiler herbei. Er verleiht seinem Reiter +5% Stärke gegen Monster.
-52007	Wilder Keiler (Siegel)	Das Siegel ruft deinen Wilden Keiler herbei. Er erhöht das Sammeln von Erfahrung um 5%.
-52008	Wilder Keiler (Siegel)	Das Siegel ruft deinen Wilden Keiler herbei. Er erhöht die TP seines Reiters um 500.
-52009	Wilder Keiler (Siegel)	Das Siegel ruft deinen Wilden Keiler herbei. Er erhöht den Verteidigungswert seines Reiters um 100.
-52010	Wilder Keiler (Siegel)	Das Siegel ruft deinen Wilden Keiler herbei. Er erhöht den Angriffswert seines Reiters um 75.
+52001	Junger Keiler (Siegel)	Das Siegel ruft deinen Jungen Keiler herbei. Nach seiner Kampfausbildung verleiht er seinem Reiter bis zu 5% Stärke gegen Monster.
+52002	Junger Keiler (Siegel)	Das Siegel ruft deinen Jungen Keiler herbei. Nach seiner Kampfausbildung erhöht er das Sammeln von Erfahrung um bis zu 5%.
+52003	Junger Keiler (Siegel)	Das Siegel ruft deinen Jungen Keiler herbei. Nach seiner Kampfausbildung erhöht er die TP seines Reiters um bis zu 500.
+52004	Junger Keiler (Siegel)	Das Siegel ruft deinen Jungen Keiler herbei. Nach seiner Kampfausbildung erhöht er den Verteidigungswert seines Reiters um bis zu 150.
+52005	Junger Keiler (Siegel)	Das Siegel ruft deinen Jungen Keiler herbei. Nach seiner Kampfausbildung erhöht er den Angriffswert seines Reiters um bis zu 100.
+52006	Wilder Keiler (Siegel)	Das Siegel ruft deinen Wilden Keiler herbei. Er verleiht seinem Reiter +3% Stärke gegen Monster.
+52007	Wilder Keiler (Siegel)	Das Siegel ruft deinen Wilden Keiler herbei. Er erhöht das Sammeln von Erfahrung um 3%.
+52008	Wilder Keiler (Siegel)	Das Siegel ruft deinen Wilden Keiler herbei. Er erhöht die TP seines Reiters um 250.
+52009	Wilder Keiler (Siegel)	Das Siegel ruft deinen Wilden Keiler herbei. Er erhöht den Verteidigungswert seines Reiters um 50.
+52010	Wilder Keiler (Siegel)	Das Siegel ruft deinen Wilden Keiler herbei. Er erhöht den Angriffswert seines Reiters um 30.
 52011	Tapferer Keiler (Siegel)	Das Siegel ruft deinen Tapferen Keiler herbei. Er verleiht seinem Reiter +5% Stärke gegen Monster.
 52012	Tapferer Keiler (Siegel)	Das Siegel ruft deinen Tapferen Keiler herbei. Er erhöht das Sammeln von Erfahrung um 5%.
-52013	Tapferer Keiler (Siegel)	Das Siegel ruft deinen Tapferen Keiler herbei. Er erhöht die TP seines Reiters um 1500.
-52014	Tapferer Keiler (Siegel)	Das Siegel ruft deinen Tapferen Keiler herbei. Er erhöht den Verteidigungswert seines Reiters um 200.
-52015	Tapferer Keiler (Siegel)	Das Siegel ruft deinen Tapferen Keiler herbei. Er erhöht den Angriffswert seines Reiters um 150.
-52016	Junger Wolf (Siegel)	Das Siegel ruft deinen Jungen Wolf herbei. Nach seiner Kampfausbildung verleiht er seinem Reiter bis zu 25% Stärke gegen Monster.
-52017	Junger Wolf (Siegel)	Das Siegel ruft deinen Jungen Wolf herbei. Nach seiner Kampfausbildung erhöht er das Sammeln von Erfahrung um bis zu 25%.
-52018	Junger Wolf (Siegel)	Das Siegel ruft deinen Jungen Wolf herbei. Nach seiner Kampfausbildung erhöht er die TP seines Reiters um bis zu 1500.
-52019	Junger Wolf (Siegel)	Das Siegel ruft deinen Jungen Wolf herbei. Nach seiner Kampfausbildung erhöht er den Verteidigungswert seines Reiters um bis zu 200.
-52020	Junger Wolf (Siegel)	Das Siegel ruft deinen Jungen Wolf herbei. Nach seiner Kampfausbildung erhöht er den Angriffswert seines Reiters um bis zu 150.
-52021	Wilder Wolf (Siegel)	Das Siegel ruft deinen Wilden Wolf herbei. Er verleiht seinem Reiter +5% Stärke gegen Monster.
-52022	Wilder Wolf (Siegel)	Das Siegel ruft deinen Wilden Wolf herbei. Er erhöht das Sammeln von Erfahrung um 5%.
-52023	Wilder Wolf (Siegel)	Das Siegel ruft deinen Wilden Wolf herbei. Er erhöht die TP seines Reiters um 500.
-52024	Wilder Wolf (Siegel)	Das Siegel ruft deinen Wilden Wolf herbei. Er erhöht den Verteidigungswert seines Reiters um 100.
-52025	Wilder Wolf (Siegel)	Das Siegel ruft deinen Wilden Wolf herbei. Er erhöht den Angriffswert seines Reiters um 100.
-52026	Tapferer Wolf (Siegel)	Das Siegel ruft deinen Tapferen Wolf herbei. Er verleiht seinem Reiter +25% Stärke gegen Monster.
-52027	Tapferer Wolf (Siegel)	Das Siegel ruft deinen Tapferen Wolf herbei. Er erhöht das Sammeln von Erfahrung um 25%.
-52028	Tapferer Wolf (Siegel)	Das Siegel ruft deinen Tapferen Wolf herbei. Er erhöht die TP seines Reiters um 1500.
-52029	Tapferer Wolf (Siegel)	Das Siegel ruft deinen Tapferen Wolf herbei. Er erhöht den Verteidigungswert seines Reiters um 200.
-52030	Tapferer Wolf (Siegel)	Das Siegel ruft deinen Tapferen Wolf herbei. Er erhöht den Angriffswert seines Reiters um 150.
-52031	Junger Löwe (Siegel)	Das Siegel ruft deinen Jungen Löwen herbei. Nach seiner Kampfausbildung verleiht er seinem Reiter bis zu 25% Stärke gegen Monster.
-52032	Junger Löwe (Siegel)	Das Siegel ruft deinen Jungen Löwen herbei. Nach seiner Kampfausbildung erhöht er das Sammeln von Erfahrung um bis zu 25%.
-52033	Junger Löwe (Siegel)	Das Siegel ruft deinen Jungen Löwen herbei. Nach seiner Kampfausbildung erhöht er die TP seines Reiters um bis zu 1500.
-52034	Junger Löwe (Siegel)	Das Siegel ruft deinen Jungen Löwen herbei. Nach seiner Kampfausbildung erhöht er den Verteidigungswert seines Reiters um bis zu 200.
-52035	Junger Löwe (Siegel)	Das Siegel ruft deinen Jungen Löwen herbei. Nach seiner Kampfausbildung erhöht er den Angriffswert seines Reiters um bis zu 150.
-52036	Wilder Löwe (Siegel)	Das Siegel ruft deinen Wilden Löwen herbei. Er verleiht seinem Reiter +5% Stärke gegen Monster.
-52037	Wilder Löwe (Siegel)	Das Siegel ruft deinen Wilden Löwen herbei. Er erhöht das Sammeln von Erfahrung um 5%.
-52038	Wilder Löwe (Siegel)	Das Siegel ruft deinen Wilden Löwen herbei. Er erhöht die TP seines Reiters um 500.
-52039	Wilder Löwe (Siegel)	Das Siegel ruft deinen Wilden Löwen herbei. Er erhöht den Verteidigungswert seines Reiters um 100.
-52040	Wilder Löwe (Siegel)	Das Siegel ruft deinen Wilden Löwen herbei. Er erhöht den Angriffswert seines Reiters um 100.
-52041	Tapferer Löwe (Siegel)	Das Siegel ruft deinen Tapferen Löwen herbei. Er verleiht seinem Reiter +25% Stärke gegen Monster.
-52042	Tapferer Löwe (Siegel)	Das Siegel ruft deinen Tapferen Löwen herbei. Er erhöht das Sammeln von Erfahrung um 25%.
-52043	Tapferer Löwe (Siegel)	Das Siegel ruft deinen Tapferen Löwen herbei. Er erhöht die TP seines Reiters um 1500.
-52044	Tapferer Löwe (Siegel)	Das Siegel ruft deinen Tapferen Löwen herbei. Er erhöht den Verteidigungswert seines Reiters um 200.
-52045	Tapferer Löwe (Siegel)	Das Siegel ruft deinen Tapferen Löwen herbei. Er erhöht den Angriffswert seines Reiters um 150.
-52046	Junger Tiger (Siegel)	Das Siegel ruft deinen Jungen Tiger herbei. Nach seiner Kampfausbildung verleiht er seinem Reiter bis zu 25% Stärke gegen Monster.
-52047	Junger Tiger (Siegel)	Das Siegel ruft deinen Jungen Tiger herbei. Nach seiner Kampfausbildung erhöht er das Sammeln von Erfahrung um bis zu 25%.
-52048	Junger Tiger (Siegel)	Das Siegel ruft deinen Jungen Tiger herbei. Nach seiner Kampfausbildung erhöht er die TP seines Reiters um bis zu 1500.
-52049	Junger Tiger (Siegel)	Das Siegel ruft deinen Jungen Tiger herbei. Nach seiner Kampfausbildung erhöht er den Verteidigungswert seines Reiters um bis zu 200.
-52050	Junger Tiger (Siegel)	Das Siegel ruft deinen Jungen Tiger herbei. Nach seiner Kampfausbildung erhöht er den Angriffswert seines Reiters um bis zu 150.
-52051	Wilder Tiger (Siegel)	Das Siegel ruft deinen Wilden Tiger herbei. Er verleiht seinem Reiter +5% Stärke gegen Monster.
-52052	Wilder Tiger (Siegel)	Das Siegel ruft deinen Wilden Tiger herbei. Er erhöht das Sammeln von Erfahrung um 5%.
-52053	Wilder Tiger (Siegel)	Das Siegel ruft deinen Wilden Tiger herbei. Er erhöht die TP seines Reiters um 500.
-52054	Wilder Tiger (Siegel)	Das Siegel ruft deinen Wilden Tiger herbei. Er erhöht den Verteidigungswert seines Reiters um 100.
-52055	Wilder Tiger (Siegel)	Das Siegel ruft deinen Wilden Tiger herbei. Er erhöht den Angriffswert seines Reiters um 100.
-52056	Tapferer Tiger (Siegel)	Das Siegel ruft deinen Tapferen Tiger herbei. Er verleiht seinem Reiter +25% Stärke gegen Monster.
-52057	Tapferer Tiger (Siegel)	Das Siegel ruft deinen Tapferen Tiger herbei. Er erhöht das Sammeln von Erfahrung um 25%.
-52058	Tapferer Tiger (Siegel)	Das Siegel ruft deinen Tapferen Tiger herbei. Er erhöht die TP seines Reiters um 1500.
-52059	Tapferer Tiger (Siegel)	Das Siegel ruft deinen Tapferen Tiger herbei. Er erhöht den Verteidigungswert seines Reiters um 200.
-52060	Tapferer Tiger (Siegel)	Das Siegel ruft deinen Tapferen Tiger herbei. Er erhöht den Angriffswert seines Reiters um 150.
-52061	Junges Rentier-Siegel	Das Siegel ruft dein Junges Rentier (m) herbei. Nach seiner Kampfausbildung verleiht es seinem Reiter bis zu 25% Stärke gegen Monster.
-52062	Junges Rentier-Siegel	Das Siegel ruft dein Junges Rentier (m) herbei. Nach seiner Kampfausbildung erhöht es das Sammeln von Erfahrung um bis zu 25%.
-52063	Junges Rentier-Siegel	Das Siegel ruft dein Junges Rentier (m) herbei. Nach seiner Kampfausbildung erhöht es die TP seines Reiters um bis zu 1500.
-52064	Junges Rentier-Siegel	Das Siegel ruft dein Junges Rentier (m) herbei. Nach seiner Kampfausbildung erhöht es den Verteidigungswert seines Reiters um bis zu 200.
-52065	Junges Rentier-Siegel	Das Siegel ruft dein Junges Rentier (m) herbei. Nach seiner Kampfausbildung erhöht es den Angriffswert seines Reiters um bis zu 150.
-52066	Wildes Rentier-Siegel	Das Siegel ruft dein Wildes Rentier (m) herbei. Es verleiht seinem Reiter +5% Stärke gegen Monster.
-52067	Wildes Rentier-Siegel	Das Siegel ruft dein Wildes Rentier (m) herbei. Es erhöht das Sammeln von Erfahrung um 5%.
-52068	Wildes Rentier-Siegel	Das Siegel ruft dein Wildes Rentier (m) herbei. Es erhöht die TP seines Reiters um 500.
-52069	Wildes Rentier-Siegel	Das Siegel ruft dein Wildes Rentier (m) herbei. Es erhöht den Verteidigungswert seines Reiters um 100.
-52070	Wildes Rentier-Siegel	Das Siegel ruft dein Wildes Rentier (m) herbei. Es erhöht den Angriffswert seines Reiters um 100.
-52071	Tapferes Rentier-Siegel	Das Siegel ruft dein Tapferes Rentier (m) herbei. Er verleiht seinem Reiter +25% Stärke gegen Monster.
-52072	Tapferes Rentier-Siegel	Dieses Siegel ruft dein Tapferes Rentier (m) herbei. Er erhöht das Sammeln von Erfahrung um 25%.
-52073	Tapferes Rentier-Siegel	Das Siegel ruft dein Tapferes Rentier (m) herbei. Es erhöht die TP seines Reiters um 1500.
-52074	Tapferes Rentier-Siegel	Das Siegel ruft dein Tapferes Rentier (m) herbei. Es erhöht den Verteidigungswert seines Reiters um 200.
-52075	Tapferes Rentier-Siegel	Das Siegel ruft dein Tapferes Rentier (m) herbei. Es erhöht den Angriffswert seines Reiters um 150.
-52076	Junges Rentier-Siegel	Das Siegel ruft dein Junges Rentier (w) herbei. Nach seiner Kampfausbildung verleiht es seinem Reiter bis zu 25% Stärke gegen Monster.
-52077	Junges Rentier-Siegel	Das Siegel ruft dein Junges Rentier (w) herbei. Nach seiner Kampfausbildung erhöht es das Sammeln von Erfahrung um bis zu 25%.
-52078	Junges Rentier-Siegel	Das Siegel ruft dein Junges Rentier (w) herbei. Nach seiner Kampfausbildung erhöht es die TP seines Reiters um bis zu 1500.
-52079	Junges Rentier-Siegel	Das Siegel ruft dein Junges Rentier (w) herbei. Nach seiner Kampfausbildung erhöht es den Verteidigungswert seines Reiters um bis zu 200.
-52080	Junges Rentier-Siegel	Das Siegel ruft dein Junges Rentier (w) herbei. Nach seiner Kampfausbildung erhöht es den Angriffswert seines Reiters um bis zu 150.
-52081	Wildes Rentier-Siegel	Dieses Siegel ruft dein Wildes Rentier (w) herbei. Es verleiht seinem Reiter +5% Stärke gegen Monster.
-52082	Wildes Rentier-Siegel	Das Siegel ruft dein Wildes Rentier (w) herbei. Es erhöht das Sammeln von Erfahrung um 5%.
-52083	Wildes Rentier-Siegel	Das Siegel ruft dein Wildes Rentier (w) herbei. Es erhöht die TP seines Reiters um 500.
-52084	Wildes Rentier-Siegel	Das Siegel ruft dein Wildes Rentier (w) herbei. Es erhöht den Verteidigungswert seines Reiters um 100.
-52085	Wildes Rentier-Siegel	Das Siegel ruft dein Wildes Rentier (w) herbei. Es erhöht den Angriffswert seines Reiters um 100.
-52086	Tapferes Rentier-Siegel	Das Siegel ruft dein Tapferes Rentier (w) herbei. Er verleiht seinem Reiter +25% Stärke gegen Monster.
-52087	Tapferes Rentier-Siegel	Dieses Siegel ruft dein Tapferes Rentier (w) herbei. Er erhöht das Sammeln von Erfahrung um 25%.
-52088	Tapferes Rentier-Siegel	Das Siegel ruft dein Tapferes Rentier (w) herbei. Er erhöht die TP seines Reiters um 1500.
-52089	Tapferes Rentier-Siegel	Das Siegel ruft dein Tapferes Rentier (w) herbei. Es erhöht den Verteidigungswert seines Reiters um 200.
-52090	Tapferes Rentier-Siegel	Das Siegel ruft dein Tapferes Rentier (w) herbei. Es erhöht den Angriffswert seines Reiters um 150.
-52091	Junger Dragor-Siegel	Das Siegel ruft deinen Jungen Dragor herbei. Nach seiner Kampfausbildung verleiht er seinem Reiter bis zu 25% Stärke gegen Monster.
-52092	Junger Dragor-Siegel	Das Siegel ruft deinen Jungen Dragor herbei. Nach seiner Kampfausbildung erhöht er das Sammeln von Erfahrung um bis zu 25%.
-52093	Junger Dragor-Siegel	Das Siegel ruft deinen Jungen Dragor herbei. Nach seiner Kampfausbildung erhöht er die TP seines Reiters um bis zu 1500.
-52094	Junger Dragor-Siegel	Das Siegel ruft deinen Jungen Dragor herbei. Nach seiner Kampfausbildung erhöht er den Verteidigungswert seines Reiters um bis zu 200.
-52095	Junger Dragor-Siegel	Das Siegel ruft deinen Jungen Dragor herbei. Nach seiner Kampfausbildung erhöht er den Angriffswert seines Reiters um bis zu 150.
-52096	Wilder Dragor-Siegel	Das Siegel ruft deinen Wilden Dragor herbei. Er verleiht seinem Reiter +5% Stärke gegen Monster.
-52097	Wilder Dragor-Siegel	Das Siegel ruft deinen Wilden Dragor herbei. Er erhöht das Sammeln von Erfahrung um 5%.
-52098	Wilder Dragor-Siegel	Das Siegel ruft deinen Wilden Dragor herbei. Er erhöht die TP seines Reiters um 500.
-52099	Wilder Dragor-Siegel	Das Siegel ruft deinen Wilden Dragor herbei. Er erhöht den Verteidigungswert seines Reiters um 100.
-52100	Wilder Dragor-Siegel	Das Siegel ruft deinen Wilden Dragor herbei. Er erhöht den Angriffswert seines Reiters um 100.
-52101	Tapferer Dragor-Siegel	Das Siegel ruft deinen Tapferen Dragor herbei. Er verleiht seinem Reiter +25% Stärke gegen Monster.
-52102	Tapferer Dragor-Siegel	Das Siegel ruft deinen Tapferen Dragor herbei. Er erhöht das Sammeln von Erfahrung um 25%.
-52103	Tapferer Dragor-Siegel	Das Siegel ruft deinen Tapferen Dragor herbei. Er erhöht die TP seines Reiters um 1500.
-52104	Tapferer Dragor-Siegel	Das Siegel ruft deinen Tapferen Dragor herbei. Er erhöht den Verteidigungswert seines Reiters um 200.
-52105	Tapferer Dragor-Siegel	Das Siegel ruft deinen Tapferen Dragor herbei. Er erhöht den Angriffswert seines Reiters um 150.
+52013	Tapferer Keiler (Siegel)	Das Siegel ruft deinen Tapferen Keiler herbei. Er erhöht die TP seines Reiters um 500.
+52014	Tapferer Keiler (Siegel)	Das Siegel ruft deinen Tapferen Keiler herbei. Er erhöht den Verteidigungswert seines Reiters um 150.
+52015	Tapferer Keiler (Siegel)	Das Siegel ruft deinen Tapferen Keiler herbei. Er erhöht den Angriffswert seines Reiters um 100.
+52016	Junger Wolf (Siegel)	Das Siegel ruft deinen Jungen Wolf herbei. Nach seiner Kampfausbildung verleiht er seinem Reiter bis zu 5% Stärke gegen Monster.
+52017	Junger Wolf (Siegel)	Das Siegel ruft deinen Jungen Wolf herbei. Nach seiner Kampfausbildung erhöht er das Sammeln von Erfahrung um bis zu 5%.
+52018	Junger Wolf (Siegel)	Das Siegel ruft deinen Jungen Wolf herbei. Nach seiner Kampfausbildung erhöht er die TP seines Reiters um bis zu 500.
+52019	Junger Wolf (Siegel)	Das Siegel ruft deinen Jungen Wolf herbei. Nach seiner Kampfausbildung erhöht er den Verteidigungswert seines Reiters um bis zu 150.
+52020	Junger Wolf (Siegel)	Das Siegel ruft deinen Jungen Wolf herbei. Nach seiner Kampfausbildung erhöht er den Angriffswert seines Reiters um bis zu 100.
+52021	Wilder Wolf (Siegel)	Das Siegel ruft deinen Wilden Wolf herbei. Er verleiht seinem Reiter +3% Stärke gegen Monster.
+52022	Wilder Wolf (Siegel)	Das Siegel ruft deinen Wilden Wolf herbei. Er erhöht das Sammeln von Erfahrung um 3%.
+52023	Wilder Wolf (Siegel)	Das Siegel ruft deinen Wilden Wolf herbei. Er erhöht die TP seines Reiters um 250.
+52024	Wilder Wolf (Siegel)	Das Siegel ruft deinen Wilden Wolf herbei. Er erhöht den Verteidigungswert seines Reiters um 50.
+52025	Wilder Wolf (Siegel)	Das Siegel ruft deinen Wilden Wolf herbei. Er erhöht den Angriffswert seines Reiters um 30.
+52026	Tapferer Wolf (Siegel)	Das Siegel ruft deinen Tapferen Wolf herbei. Er verleiht seinem Reiter +5% Stärke gegen Monster.
+52027	Tapferer Wolf (Siegel)	Das Siegel ruft deinen Tapferen Wolf herbei. Er erhöht das Sammeln von Erfahrung um 5%.
+52028	Tapferer Wolf (Siegel)	Das Siegel ruft deinen Tapferen Wolf herbei. Er erhöht die TP seines Reiters um 500.
+52029	Tapferer Wolf (Siegel)	Das Siegel ruft deinen Tapferen Wolf herbei. Er erhöht den Verteidigungswert seines Reiters um 150.
+52030	Tapferer Wolf (Siegel)	Das Siegel ruft deinen Tapferen Wolf herbei. Er erhöht den Angriffswert seines Reiters um 100.
+52031	Junger Löwe (Siegel)	Das Siegel ruft deinen Jungen Löwen herbei. Nach seiner Kampfausbildung verleiht er seinem Reiter bis zu 5% Stärke gegen Monster.
+52032	Junger Löwe (Siegel)	Das Siegel ruft deinen Jungen Löwen herbei. Nach seiner Kampfausbildung erhöht er das Sammeln von Erfahrung um bis zu 5%.
+52033	Junger Löwe (Siegel)	Das Siegel ruft deinen Jungen Löwen herbei. Nach seiner Kampfausbildung erhöht er die TP seines Reiters um bis zu 500.
+52034	Junger Löwe (Siegel)	Das Siegel ruft deinen Jungen Löwen herbei. Nach seiner Kampfausbildung erhöht er den Verteidigungswert seines Reiters um bis zu 150.
+52035	Junger Löwe (Siegel)	Das Siegel ruft deinen Jungen Löwen herbei. Nach seiner Kampfausbildung erhöht er den Angriffswert seines Reiters um bis zu 100.
+52036	Wilder Löwe (Siegel)	Das Siegel ruft deinen Wilden Löwen herbei. Er verleiht seinem Reiter +3% Stärke gegen Monster.
+52037	Wilder Löwe (Siegel)	Das Siegel ruft deinen Wilden Löwen herbei. Er erhöht das Sammeln von Erfahrung um 3%.
+52038	Wilder Löwe (Siegel)	Das Siegel ruft deinen Wilden Löwen herbei. Er erhöht die TP seines Reiters um 250.
+52039	Wilder Löwe (Siegel)	Das Siegel ruft deinen Wilden Löwen herbei. Er erhöht den Verteidigungswert seines Reiters um 50.
+52040	Wilder Löwe (Siegel)	Das Siegel ruft deinen Wilden Löwen herbei. Er erhöht den Angriffswert seines Reiters um 30.
+52041	Tapferer Löwe (Siegel)	Das Siegel ruft deinen Tapferen Löwen herbei. Er verleiht seinem Reiter +5% Stärke gegen Monster.
+52042	Tapferer Löwe (Siegel)	Das Siegel ruft deinen Tapferen Löwen herbei. Er erhöht das Sammeln von Erfahrung um 5%.
+52043	Tapferer Löwe (Siegel)	Das Siegel ruft deinen Tapferen Löwen herbei. Er erhöht die TP seines Reiters um 500.
+52044	Tapferer Löwe (Siegel)	Das Siegel ruft deinen Tapferen Löwen herbei. Er erhöht den Verteidigungswert seines Reiters um 150.
+52045	Tapferer Löwe (Siegel)	Das Siegel ruft deinen Tapferen Löwen herbei. Er erhöht den Angriffswert seines Reiters um 100.
+52046	Junger Tiger (Siegel)	Das Siegel ruft deinen Jungen Tiger herbei. Nach seiner Kampfausbildung verleiht er seinem Reiter bis zu 5% Stärke gegen Monster.
+52047	Junger Tiger (Siegel)	Das Siegel ruft deinen Jungen Tiger herbei. Nach seiner Kampfausbildung erhöht er das Sammeln von Erfahrung um bis zu 5%.
+52048	Junger Tiger (Siegel)	Das Siegel ruft deinen Jungen Tiger herbei. Nach seiner Kampfausbildung erhöht er die TP seines Reiters um bis zu 500.
+52049	Junger Tiger (Siegel)	Das Siegel ruft deinen Jungen Tiger herbei. Nach seiner Kampfausbildung erhöht er den Verteidigungswert seines Reiters um bis zu 150.
+52050	Junger Tiger (Siegel)	Das Siegel ruft deinen Jungen Tiger herbei. Nach seiner Kampfausbildung erhöht er den Angriffswert seines Reiters um bis zu 100.
+52051	Wilder Tiger (Siegel)	Das Siegel ruft deinen Wilden Tiger herbei. Er verleiht seinem Reiter +3% Stärke gegen Monster.
+52052	Wilder Tiger (Siegel)	Das Siegel ruft deinen Wilden Tiger herbei. Er erhöht das Sammeln von Erfahrung um 3%.
+52053	Wilder Tiger (Siegel)	Das Siegel ruft deinen Wilden Tiger herbei. Er erhöht die TP seines Reiters um 250.
+52054	Wilder Tiger (Siegel)	Das Siegel ruft deinen Wilden Tiger herbei. Er erhöht den Verteidigungswert seines Reiters um 50.
+52055	Wilder Tiger (Siegel)	Das Siegel ruft deinen Wilden Tiger herbei. Er erhöht den Angriffswert seines Reiters um 30.
+52056	Tapferer Tiger (Siegel)	Das Siegel ruft deinen Tapferen Tiger herbei. Er verleiht seinem Reiter +5% Stärke gegen Monster.
+52057	Tapferer Tiger (Siegel)	Das Siegel ruft deinen Tapferen Tiger herbei. Er erhöht das Sammeln von Erfahrung um 5%.
+52058	Tapferer Tiger (Siegel)	Das Siegel ruft deinen Tapferen Tiger herbei. Er erhöht die TP seines Reiters um 500.
+52059	Tapferer Tiger (Siegel)	Das Siegel ruft deinen Tapferen Tiger herbei. Er erhöht den Verteidigungswert seines Reiters um 150.
+52060	Tapferer Tiger (Siegel)	Das Siegel ruft deinen Tapferen Tiger herbei. Er erhöht den Angriffswert seines Reiters um 100.
+52061	Junges Rentier-Siegel	Das Siegel ruft dein Junges Rentier (m) herbei. Nach seiner Kampfausbildung verleiht es seinem Reiter bis zu 5% Stärke gegen Monster.
+52062	Junges Rentier-Siegel	Das Siegel ruft dein Junges Rentier (m) herbei. Nach seiner Kampfausbildung erhöht es das Sammeln von Erfahrung um bis zu 5%.
+52063	Junges Rentier-Siegel	Das Siegel ruft dein Junges Rentier (m) herbei. Nach seiner Kampfausbildung erhöht es die TP seines Reiters um bis zu 500.
+52064	Junges Rentier-Siegel	Das Siegel ruft dein Junges Rentier (m) herbei. Nach seiner Kampfausbildung erhöht es den Verteidigungswert seines Reiters um bis zu 150.
+52065	Junges Rentier-Siegel	Das Siegel ruft dein Junges Rentier (m) herbei. Nach seiner Kampfausbildung erhöht es den Angriffswert seines Reiters um bis zu 100.
+52066	Wildes Rentier-Siegel	Das Siegel ruft dein Wildes Rentier (m) herbei. Es verleiht seinem Reiter +3% Stärke gegen Monster.
+52067	Wildes Rentier-Siegel	Das Siegel ruft dein Wildes Rentier (m) herbei. Es erhöht das Sammeln von Erfahrung um 3%.
+52068	Wildes Rentier-Siegel	Das Siegel ruft dein Wildes Rentier (m) herbei. Es erhöht die TP seines Reiters um 250.
+52069	Wildes Rentier-Siegel	Das Siegel ruft dein Wildes Rentier (m) herbei. Es erhöht den Verteidigungswert seines Reiters um 50.
+52070	Wildes Rentier-Siegel	Das Siegel ruft dein Wildes Rentier (m) herbei. Es erhöht den Angriffswert seines Reiters um 30.
+52071	Tapferes Rentier-Siegel	Das Siegel ruft dein Tapferes Rentier (m) herbei. Es verleiht seinem Reiter +5% Stärke gegen Monster.
+52072	Tapferes Rentier-Siegel	Dieses Siegel ruft dein Tapferes Rentier (m) herbei. Es erhöht das Sammeln von Erfahrung um 5%.
+52073	Tapferes Rentier-Siegel	Das Siegel ruft dein Tapferes Rentier (m) herbei. Es erhöht die TP seines Reiters um 500.
+52074	Tapferes Rentier-Siegel	Das Siegel ruft dein Tapferes Rentier (m) herbei. Es erhöht den Verteidigungswert seines Reiters um 150.
+52075	Tapferes Rentier-Siegel	Das Siegel ruft dein Tapferes Rentier (m) herbei. Es erhöht den Angriffswert seines Reiters um 100.
+52076	Junges Rentier-Siegel	Das Siegel ruft dein Junges Rentier (w) herbei. Nach seiner Kampfausbildung verleiht es seinem Reiter bis zu 5% Stärke gegen Monster.
+52077	Junges Rentier-Siegel	Das Siegel ruft dein Junges Rentier (w) herbei. Nach seiner Kampfausbildung erhöht es das Sammeln von Erfahrung um bis zu 5%.
+52078	Junges Rentier-Siegel	Das Siegel ruft dein Junges Rentier (w) herbei. Nach seiner Kampfausbildung erhöht es die TP seines Reiters um bis zu 500.
+52079	Junges Rentier-Siegel	Das Siegel ruft dein Junges Rentier (w) herbei. Nach seiner Kampfausbildung erhöht es den Verteidigungswert seines Reiters um bis zu 150.
+52080	Junges Rentier-Siegel	Das Siegel ruft dein Junges Rentier (w) herbei. Nach seiner Kampfausbildung erhöht es den Angriffswert seines Reiters um bis zu 100.
+52081	Wildes Rentier-Siegel	Dieses Siegel ruft dein Wildes Rentier (w) herbei. Es verleiht seinem Reiter +3% Stärke gegen Monster.
+52082	Wildes Rentier-Siegel	Das Siegel ruft dein Wildes Rentier (w) herbei. Es erhöht das Sammeln von Erfahrung um 3%.
+52083	Wildes Rentier-Siegel	Das Siegel ruft dein Wildes Rentier (w) herbei. Es erhöht die TP seines Reiters um 250.
+52084	Wildes Rentier-Siegel	Das Siegel ruft dein Wildes Rentier (w) herbei. Es erhöht den Verteidigungswert seines Reiters um 50.
+52085	Wildes Rentier-Siegel	Das Siegel ruft dein Wildes Rentier (w) herbei. Es erhöht den Angriffswert seines Reiters um 30.
+52086	Tapferes Rentier-Siegel	Das Siegel ruft dein Tapferes Rentier (w) herbei. Es verleiht seinem Reiter +5% Stärke gegen Monster.
+52087	Tapferes Rentier-Siegel	Dieses Siegel ruft dein Tapferes Rentier (w) herbei. Es erhöht das Sammeln von Erfahrung um 5%.
+52088	Tapferes Rentier-Siegel	Das Siegel ruft dein Tapferes Rentier (w) herbei. Es erhöht die TP seines Reiters um 500.
+52089	Tapferes Rentier-Siegel	Das Siegel ruft dein Tapferes Rentier (w) herbei. Es erhöht den Verteidigungswert seines Reiters um 150.
+52090	Tapferes Rentier-Siegel	Das Siegel ruft dein Tapferes Rentier (w) herbei. Es erhöht den Angriffswert seines Reiters um 100.
+52091	Junger Dragor-Siegel	Das Siegel ruft deinen Jungen Dragor herbei. Nach seiner Kampfausbildung verleiht er seinem Reiter bis zu 5% Stärke gegen Monster.
+52092	Junger Dragor-Siegel	Das Siegel ruft deinen Jungen Dragor herbei. Nach seiner Kampfausbildung erhöht er das Sammeln von Erfahrung um bis zu 5%.
+52093	Junger Dragor-Siegel	Das Siegel ruft deinen Jungen Dragor herbei. Nach seiner Kampfausbildung erhöht er die TP seines Reiters um bis zu 500.
+52094	Junger Dragor-Siegel	Das Siegel ruft deinen Jungen Dragor herbei. Nach seiner Kampfausbildung erhöht er den Verteidigungswert seines Reiters um bis zu 150.
+52095	Junger Dragor-Siegel	Das Siegel ruft deinen Jungen Dragor herbei. Nach seiner Kampfausbildung erhöht er den Angriffswert seines Reiters um bis zu 100.
+52096	Wilder Dragor-Siegel	Das Siegel ruft deinen Wilden Dragor herbei. Er verleiht seinem Reiter +3% Stärke gegen Monster.
+52097	Wilder Dragor-Siegel	Das Siegel ruft deinen Wilden Dragor herbei. Er erhöht das Sammeln von Erfahrung um 3%.
+52098	Wilder Dragor-Siegel	Das Siegel ruft deinen Wilden Dragor herbei. Er erhöht die TP seines Reiters um 250.
+52099	Wilder Dragor-Siegel	Das Siegel ruft deinen Wilden Dragor herbei. Er erhöht den Verteidigungswert seines Reiters um 50.
+52100	Wilder Dragor-Siegel	Das Siegel ruft deinen Wilden Dragor herbei. Er erhöht den Angriffswert seines Reiters um 30.
+52101	Tapferer Dragor-Siegel	Das Siegel ruft deinen Tapferen Dragor herbei. Er verleiht seinem Reiter +5% Stärke gegen Monster.
+52102	Tapferer Dragor-Siegel	Das Siegel ruft deinen Tapferen Dragor herbei. Er erhöht das Sammeln von Erfahrung um 5%.
+52103	Tapferer Dragor-Siegel	Das Siegel ruft deinen Tapferen Dragor herbei. Er erhöht die TP seines Reiters um 500.
+52104	Tapferer Dragor-Siegel	Das Siegel ruft deinen Tapferen Dragor herbei. Er erhöht den Verteidigungswert seines Reiters um 150.
+52105	Tapferer Dragor-Siegel	Das Siegel ruft deinen Tapferen Dragor herbei. Er erhöht den Angriffswert seines Reiters um 100.
+52106	Junger Moa (Siegel)	Das Siegel ruft deinen Jungen Moa herbei. Nach seiner Kampfausbildung verleiht er seinem Reiter bis zu 5% Stärke gegen Monster.
+52107	Junger Moa (Siegel)	Das Siegel ruft deinen Jungen Moa herbei. Nach seiner Kampfausbildung erhöht er das Sammeln von Erfahrung um bis zu 5%.
+52108	Junger Moa (Siegel)	Das Siegel ruft deinen Jungen Moa herbei. Nach seiner Kampfausbildung erhöht er die TP seines Reiters um bis zu 500.
+52109	Junger Moa (Siegel)	Das Siegel ruft deinen Jungen Moa herbei. Nach seiner Kampfausbildung erhöht er den Verteidigungswert seines Reiters um bis zu 150.
+52110	Junger Moa (Siegel)	Das Siegel ruft deinen Jungen Moa herbei. Nach seiner Kampfausbildung erhöht er den Angriffswert seines Reiters um bis zu 100.
+52111	Wilder Moa (Siegel)	Das Siegel ruft deinen Wilden Moa herbei. Er verleiht seinem Reiter +3% Stärke gegen Monster.
+52112	Wilder Moa (Siegel)	Das Siegel ruft deinen Wilden Moa herbei. Er erhöht das Sammeln von Erfahrung um 3%.
+52113	Wilder Moa (Siegel)	Das Siegel ruft deinen Wilden Moa herbei. Er erhöht die TP seines Reiters um 250.
+52114	Wilder Moa (Siegel)	Das Siegel ruft deinen Wilden Moa herbei. Er erhöht den Verteidigungswert seines Reiters um 50.
+52115	Wilder Moa (Siegel)	Das Siegel ruft deinen Wilden Moa herbei. Er erhöht den Angriffswert seines Reiters um 30.
+52116	Tapferer Moa (Siegel)	Das Siegel ruft deinen Tapferen Moa herbei. Er verleiht seinem Reiter +5% Stärke gegen Monster.
+52117	Tapferer Moa (Siegel)	Das Siegel ruft deinen Tapferen Moa herbei. Er erhöht das Sammeln von Erfahrung um 5%.
+52118	Tapferer Moa (Siegel)	Das Siegel ruft deinen Tapferen Moa herbei. Er erhöht die TP seines Reiters um 500.
+52119	Tapferer Moa (Siegel)	Das Siegel ruft deinen Tapferen Moa herbei. Er erhöht den Verteidigungswert seines Reiters um 150.
+52120	Tapferer Moa (Siegel)	Das Siegel ruft deinen Tapferen Moa herbei. Er erhöht den Angriffswert seines Reiters um 100.
 52701	Löwen-Urkunde	Besitz-Urkunde über einen Jungen Löwen.
 52702	Tiger-Urkunde	Besitz-Urkunde über einen Jungen Tiger.
 52703	Keiler-Urkunde	Besitz-Urkunde über einen Jungen Keiler.
@@ -1641,38 +1804,36 @@
 52705	Rentier-Urkunde (m)	Besitz-Urkunde über ein Junges Rentier (m).
 52706	Rentier-Urkunde (w)	Besitz-Urkunde über ein Junges Rentier (w).
 52707	Dragor-Urkunde	Besitz-Urkunde über einen Jungen Dragor
+52708	Moa-Urkunde	Diese Urkunde weist dich als Besitzer eines Jungen Moa aus.
 53001	Feuerphönix-Siegel	Mit diesem Siegel rufst du deinen Freund, den Feuerphönix, herbei.
 53002	Rentierjunges-Siegel	Mit diesem Siegel rufst du das niedliche Rentierjunge herbei.
 53003	Eisphönix-Siegel	Mit diesem Siegel rufst du deinen Freund, den Eisphönix, herbei.
-53004	Baby-Azrael (gold)	Die Mini-Version des Dämonenherrschers ist äußerst anhänglich.
-53005	Baby-Azrael	Die Mini-Version des Dämonenherrschers ist äußerst anhänglich.
-53006	Rufus-Siegel	Mit diesem Siegel rufst du deinen Wolfswelpen, Rufus, herbei.
-53007	Leonidas-Siegel	Mit diesem Siegel rufst du dein Löwenbaby, Leonidas, herbei.
-53008	Khan-Siegel	Mit diesem Siegel rufst du dein Tigerjunges, Khan, herbei.
-53009	Porky-Siegel	Mit diesem Siegel rufst du deinen Frischling, Porkie, herbei.
-53010	Bambi-Siegel	Mit diesem Siegel rufst du dein Rentierjunges, Bambi, herbei.
-53011	Knuud-Siegel	Mit diesem Siegel rufst du dein niedliches Eisbärenbaby herbei.
-53012	Bao Bao-Siegel	Mit diesem Siegel rufst du dein niedliches Pandababy herbei.
-53013	Rufus-Siegel (Schwarz)	Mit diesem Siegel rufst du deinen Wolfswelpen, Rufus, herbei.
-53014	Rufus-Siegel (Blau)	Mit diesem Siegel rufst du deinen Wolfswelpen, Rufus, herbei.
-53015	Rufus-Siegel (Gold)	Mit diesem Siegel rufst du deinen Wolfswelpen, Rufus, herbei.
-53016	Rufus-Siegel (Weiss)	Mit diesem Siegel rufst du deinen Wolfswelpen, Rufus, herbei.
-53017	Leonidas-Siegel (Schwarz)	Mit diesem Siegel rufst du dein Löwenbaby, Leonidas, herbei.
-53018	Leonidas-Siegel (Blau)	Mit diesem Siegel rufst du dein Löwenbaby, Leonidas, herbei.
-53019	Leonidas-Siegel (Gold)	Mit diesem Siegel rufst du dein Löwenbaby, Leonidas, herbei.
-53020	Leonidas-Siegel (Weiss)	Mit diesem Siegel rufst du dein Löwenbaby, Leonidas, herbei.
-53021	Porky-Siegel (Schwarz)	Mit diesem Siegel rufst du deinen Frischling, Porkie, herbei.
-53022	Porky-Siegel (Blau)	Mit diesem Siegel rufst du deinen Frischling, Porkie, herbei.
-53023	Porky-Siegel (Gold)	Mit diesem Siegel rufst du deinen Frischling, Porkie, herbei.
-53024	Porky-Siegel (Weiss)	Mit diesem Siegel rufst du deinen Frischling, Porkie, herbei.
-53025	Khan-Siegel (Schwarz)	Mit diesem Siegel rufst du dein Tigerjunges, Khan, herbei.
-53026	Khan-Siegel (Blau)	Mit diesem Siegel rufst du dein Tigerjunges, Khan, herbei.
-53027	Khan-Siegel (Gold)	Mit diesem Siegel rufst du dein Tigerjunges, Khan, herbei.
-53028	Khan-Siegel (Weiss)	Mit diesem Siegel rufst du dein Tigerjunges, Khan, herbei.
-53029	Grüner Phönix-Siegel	Mit diesem Siegel rufst du deinen Freund, den Grünen Phönix, herbei.
-53030	Henkerchen-Siegel	Dieses Siegel ruft dein dickes Henkerchen in schwarzer Rüstung herbei.
-53031	Henkerchen-Siegel (gold)	Dieses Siegel ruft dein dickes Henkerchen in goldener Rüstung herbei.
-53032	Boney-Siegel	Dieses Siegel ruft dein knochiges Pet herbei.
+53005	Baby-Azrael	Die Mini-Version des Dämonenherrschers ist äußerst anhänglich und bringt dir ab der 2. Ebene des Dämonenturms und der Devil's Catacomb einen Bonus von 1500 TP und +15 % Schaden.
+53006	Baby-Azrael (gold)	Die Mini-Version des Dämonenherrschers ist äußerst anhänglich und bringt dir ab der 2. Ebene des Dämonenturms und der Devil's Catacomb einen Bonus von 1500 TP und +15 % Schaden.
+53007	Bambi-Siegel	Mit diesem Siegel rufst du dein Rentierjunges, Bambi, herbei.
+53008	Knuud-Siegel	Mit diesem Siegel rufst du dein niedliches Eisbärenbaby herbei.
+53009	Bao Bao-Siegel	Mit diesem Siegel rufst du dein niedliches Pandababy herbei.
+53010	Leonidas-Siegel	Mit diesem Siegel rufst du dein Löwenbaby, Leonidas, herbei.
+53011	Khan-Siegel	Mit diesem Siegel rufst du dein Tigerjunges, Khan, herbei.
+53012	Porkie-Siegel	Mit diesem Siegel rufst du deinen Frischling, Porkie, herbei.
+53013	Rufus-Siegel	Mit diesem Siegel rufst du deinen Wolfswelpen, Rufus, herbei.
+53014	Henkerchen-Siegel	Dieses Siegel ruft dein dickes Henkerchen in schwarzer Rüstung herbei.
+53015	Henkerchen-Siegel (gold)	Dieses Siegel ruft dein dickes Henkerchen in goldener Rüstung herbei.
+53016	Boney-Siegel	Dieses Siegel ruft dein knochiges Pet herbei.
+53017	Jadephönix-Siegel	Dieses Siegel ruft den anmutigen Jadephönix herbei.
+53018	Schnee-Leonidas (Siegel)	Mit diesem Siegel rufst du dein Pet herbei.
+53019	Arktis-Khan (Siegel)	Mit diesem Siegel rufst du dein Pet herbei.
+53020	Polar-Porkie (Siegel)	Mit diesem Siegel rufst du dein Pet herbei.
+53021	Frost-Rufus (Siegel)	Mit diesem Siegel rufst du dein Pet herbei.
+53022	Sheldon-Siegel	Das Siegel lässt dein Pet Sheldon aus dem Ei schlüpfen.
+53023	Cooper-Siegel	Das Siegel lässt dein Pet Cooper herbeihoppeln.
+53024	Pantherbaby (7 Tage)	Dieses Siegel ruft dein schwarzes Pantherbaby herbei.
+53025	Leopardenbaby (7 Tage)	Dieses Siegel ruft dein süßes Leopardenbaby herbei.
+53026	Pepita-Siegel	Mit diesem Siegel rufst du deinen Phönix Pepita herbei.
+53218	Pantherbaby (30 Tage)	Dieses Siegel ruft dein schwarzes Pantherbaby herbei.
+53219	Pantherbaby (120 Tage)	Dieses Siegel ruft dein schwarzes Pantherbaby herbei.
+53220	Leopardenbaby (30 Tage)	Dieses Siegel ruft dein süßes Leopardenbaby herbei.
+53221	Leopardenbaby (120 Tage)	Dieses Siegel ruft dein süßes Leopardenbaby herbei.
 53501	Feuerphönix-Käfig	In diesem Käfig wartet der Feuerphönix darauf, dass du ihn heraus lässt.
 53502	Truhe des Rentierjungen	In dieser Truhe wartet das Rentierjunge ungeduldig darauf, dass du es rauslässt.
 53503	Eisphönix-Käfig	In diesem Käfig wartet der Eisphönix darauf, dass du ihn heraus lässt.
@@ -1680,7 +1841,14 @@
 53505	Hörner-Aufbewahrungsfach	
 53506	Azrael Box	Azrael Box wo er gefangen ist und die flasch rauskommt
 53516	Knochentruhe	Enthält einen zufälligen Gegenstand. Mit etwas Glück befindet sich Skeletthund Boney darin.
-53517	green phoenix box	green phoenix box
+53517	Jadekäfig	In diesem Käfig wartet der seltene Jadephönix darauf, dass du ihn befreist.
+53518	Schnee-Leonidas	In der Truhe befindet sich das Siegel des Schnee-Leonidas.
+53519	Arktis-Khan	In der Truhe befindet sich das Siegel des Arktis-Khan.
+53520	Polar-Porkie	In der Truhe befindet sich das Siegel des Polar-Porkies.
+53521	Frost-Rufus	In der Truhe befindet sich das Siegel des Frost-Rufus.
+53522	Sheldons Nest	In diesem Nest hat sich dein Pet Sheldon versteckt.
+53523	Hasenkäfig	In diesem Käfig versteckt sich der kleine Hase Cooper.
+53526	Pepita-Dose	Öffne diese Dose, um das Siegel der Pepita zu erhalten.
 60001	Galle	Eine zähe Körperflüssigkeit, die aus der Leber gewonnen wird.
 60002	Brief des Lagerwächters	Das Pergament trägt die energische Schrift des Lagerwächters.
 60003	Heldensymbol	Ein Gegenstand, der nicht leichtfertig weitergereicht wird.
@@ -1779,8 +1947,8 @@
 71048	Wandelzauber	Dieser Zauber kann das Geschlecht deines Spielercharakters ändern.
 71049	Seidenbündel	Mit diesem Bündel kannst du 10 Tage lang kostenlos private Läden eröffnen.
 71050	Geschwindigkeitstrank	Erhöht 30 Minuten lang deine Bewegungsgeschwindigkeit um 60.
-71051	Gegenstand verhexen	Entfernt den Spezial-Bonus eines deiner Gegenstände und fügt einen neuen hinzu.
-71052	Gegenstand segnen	Fügt einem deiner Gegenstände einen neuen Spezial-Bonus hinzu, falls noch keiner vorhanden war.
+71051	Gegenstand verhexen	Fügt einem deiner Gegenstände einen neuen Spezial-Bonus hinzu, falls noch keiner vorhanden war.
+71052	Gegenstand segnen	Entfernt den Spezial-Bonus eines deiner Gegenstände und fügt einen neuen hinzu.
 71054	Tinktur der Reiche	Bietet die Möglichkeit, in einem anderen Reich ins Exil zu gehen.
 71055	Tinktur des Namens	Gibt dir die Möglichkeit, einen neuen Namen für deinen Charakter zu wählen.
 71056	Tinktur des Himmels	Erhöht die Wahrscheinlichkeit, einen Geiststein erfolgreich zu verbessern.
@@ -1820,7 +1988,7 @@
 71092	Buch der Verwandlung	Das erfolgreiche Studium des Buches erhöht die Verwandlungsfertigkeit. Das Buch verschwindet nach dem Lesen.
 71093	Verwandlungskugel	Mit Hilfe dieser Kugel kannst du dich in ein Monster verwandeln.
 71094	Konzentriertes Lesen	Erhöht die Chance auf eine Verbesserung deines Talents beim Lesen des nächsten Buches (oder Seelensteins) um den Faktor 2,5.
-71095	Passierschein	Du darfst eine weitere Ebene des Spinnendungeons betreten, wenn du diesen Passierschein dem zuständigen Wächter vorlegst.
+71095	Passierschein	Du darfst eine weitere Ebene des Spinnendungeons sowie die Rotdrachenfestung betreten, wenn du diesen Passierschein dem zuständigen Wächter vorlegst.
 71096	Tafel zum Durchgehen	Diese Medaille ermöglicht die eine Torpassage.
 71099	Ring der Nachfolge	Ermächtigt den Anführer einer Gilde seinen Nachfolger zu bestimmen und übergibt die Führung an diesen.
 71100	Lehrwechselzertifikat	Du kannst deine Lehre hinter dir lassen und eine neue beginnen. Dazu musst du dich mindestens auf Level 31 befinden.
@@ -1867,7 +2035,7 @@
 71127	Sturmtiger-Siegel	Böse Tiergeister zu bändigen, bedarf erheblicher magischer Künste. Entsprechend beeindruckend ist das Ergebnis.
 71128	Schlachtenlöwen-Siegel	Böse Tiergeister zu bändigen, bedarf erheblicher magischer Künste. Entsprechend beeindruckend ist das Ergebnis.
 71129	Drachenkralle	Der Anblick dieser furchterregenden Kralle weckt Erinnerungen...
-71130	Passierschein	Du darfst eine weitere Ebene des Spinnendungeons betreten, wenn du diesen Passierschein dem zuständigen Wächter vorlegst. Dieses Item ist handelbar.
+71130	Passierschein	Du darfst eine weitere Ebene des Spinnendungeons sowie die Rotdrachenfestung betreten, wenn du diesen Passierschein dem zuständigen Wächter vorlegst. Dieses Item ist handelbar.
 71131	Rappen-Siegel	Pferdesiegel für einen edlen Rappen.
 71132	Rappen-Siegel	Pferdesiegel für einen edlen Rappen.
 71133	Rappen-Siegel	Pferdesiegel für einen edlen Rappen.
@@ -1880,7 +2048,7 @@
 71140	Königstiger-Siegel(grün)	Der Zauber des Siegels ruft dein Reittier, den majestätischen Königstiger (grün), herbei.
 71141	Königstiger-Siegel(grau)	Der Zauber des Siegels ruft dein Reittier, den majestätischen Königstiger (grau), herbei.
 71142	Königstiger-Siegel(weiß)	Der Zauber des Siegels ruft dein Reittier, den majestätischen Königstiger (weiß), herbei.
-71143	Ring der Freude	Ring mit einer wertvollen Verzierung aus Jade und Türkis.
+71143	Ring der Freude	Der Ring mit einer wertvollen Verzierung aus Jade und Türkis besitzt folgende Boni:  +50% Erfahrungspunkte  +20% Angriffsgeschwindigkeit  +20% Zaubergeschwindigkeit  +30% Stark gegen Monster  +10% Maximum-TP  +10% Maximum-MP
 71144	Weihnachtstruhe	Das liebevoll verpackte Weihnachtsgeschenk enthält eine festliche Überraschung.
 71145	Amulett der Ewigen Liebe	Ein silberner Kettenanhänger in Herzform, besetzt mit magischen Edelsteinen.
 71146	Amors Truhe (rosa)	Truhe in Herzform mit 10-fach überraschendem Inhalt. Lässt sich alle 30 Min. erneut öffnen.
@@ -1901,12 +2069,14 @@
 71161	Equus Purpur	Siegel für eines der wunderschönen und äußerst seltenen Purpurpferde.
 71164	Komet-Siegel	Mit diesem Siegel rufst du dein Rentier, Komet, herbei.
 71166	Panzerpanda-Siegel	Mit diesem Siegel rufst du deinen gepanzerten Panda herbei.
-71171	Unicorn white	Unicorn white
-71172	Unicorn black	Unicorn black
+71171	Einhorn-Siegel	Mit diesem Siegel rufst du dein Einhorn herbei.
+71172	Nachtmahr-Siegel	Mit diesem Siegel rufst du dein Nachtmahr herbei.
 71173	Teleportationsrolle	Diese Rolle bringt dich direkt vor die Tore der Rotdrachenfestung.
 71174	Passierschein	Du darfst die Rotdrachenfestung betreten, wenn du diesen Passierschein dem zuständigen Wächter vorlegst.
 71175	Passierschein	Du darfst die Rotdrachenfestung betreten, wenn du diesen Passierschein dem zuständigen Wächter vorlegst.
-72001	Erfahrungsring	Erhöht das Sammeln von Erfahrung 10 Stunden lang um 50%.
+71176	Schwarzer Panther	Dieses Siegel ruft deinen geheimnisvollen schwarzen Panther herbei.
+71177	Leoparden-Siegel	Dieses Siegel ruft deinen mutigen Leoparden herbei.
+72001	Erfahrungsring	Erhöht das Sammeln von Erfahrung eine Stunde lang um 50%.
 72002	Erfahrungsring	Erhöht das Sammeln von Erfahrung 30 Minuten lang um 50%.
 72003	Erfahrungsring	Erhöht das Sammeln von Erfahrung 3 Stunden lang um 50%.
 72004	Handschuhe des Diebes	Verdoppelt 10 Stunden lang deine Chance, Gegenstände zu erbeuten.
@@ -2210,7 +2380,7 @@
 76016	Segensschriftrolle	Beseitigt das Risiko, einen Gegenstand zu zerstören, wenn seine Verbesserung fehlschlägt. In diesem Fall wird lediglich seine Qualität um 1 verringert. Nicht handelbar.
 76017	Trank des Angriffs +10	Erhöht deine Angriffsgeschwindigkeit für 30 Minuten um 10%. Nicht handelbar.
 76018	Trank des Angriffs +15	Erhöht deine Angriffsgeschwindigkeit 30 Minuten lang um 15%. Nicht handelbar.
-76019	Passierschein	Du darfst eine weitere Ebene des Spinnendungeons betreten, wenn du diesen Passierschein dem zuständigen Wächter vorlegst. Nicht handelbar.
+76019	Passierschein	Du darfst eine weitere Ebene des Spinnendungeons sowie die Rotdrachenfestung betreten, wenn du diesen Passierschein dem zuständigen Wächter vorlegst. Nicht handelbar.
 76020	Elixier des Forschers	Steigert die Qualität gesammelter Forschungsobjekte und damit auch ihre Annahmewahrscheinlichkeit. Nicht handelbar.
 76021	Elixier der Sonne (K)	Füllt deine TP automatisch auf. Enthält 100.000 TP. Nicht handelbar.
 76022	Elixier der Sonne (M)	Füllt deine TP automatisch auf. Enthält 3.000.000 TP. Nicht handelbar.

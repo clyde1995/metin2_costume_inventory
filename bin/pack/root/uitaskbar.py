@@ -150,7 +150,7 @@ class EnergyBar(ui.ScriptWindow):
 
 	## Gauge
 	def RefreshStatus(self):
- 		pointEnergy = player.GetStatus (player.ENERGY)
+		pointEnergy = player.GetStatus (player.ENERGY)
 		leftTimeEnergy = player.GetStatus (player.ENERGY_END_TIME) - app.GetGlobalTimeStamp()
 		# 충기환 지속 시간 = 2시간.
 		self.SetEnergy (pointEnergy, leftTimeEnergy, 7200)
@@ -169,11 +169,11 @@ class EnergyBar(ui.ScriptWindow):
 			self.energyHungry.Show()
 		else:
 			self.energyFull.Show()
-
-		self.tooltipEnergy.SetText("                                  " + localeInfo.SecondToHM(leftTime) + " - Energie +" + str(point) + "%")
+			
+		self.tooltipEnergy.SetText("%s" % (localeInfo.TOOLTIP_ENERGY(point)))
 
 	def OnUpdate(self):
-		if TRUE == self.energyGaugeToolTip.IsIn():
+		if True == self.energyGaugeToolTip.IsIn():
 			self.RefreshStatus()
 			self.tooltipEnergy.Show()
 		else:
@@ -203,7 +203,7 @@ class ExpandedTaskBar(ui.ScriptWindow):
 		super(ExpandedTaskBar, self).SetTop()	
 		for button in self.toggleButtonDict.values():
 			button.SetTop()
- 	
+	
 	def Show(self):
 		ui.ScriptWindow.Show(self)
 	
@@ -218,7 +218,7 @@ class ExpandedTaskBar(ui.ScriptWindow):
 
 	def OnPressEscapeKey(self):
 		self.Close()
-		return TRUE
+		return True
 	
 class TaskBar(ui.ScriptWindow):
 
@@ -228,7 +228,7 @@ class TaskBar(ui.ScriptWindow):
 	BUTTON_SYSTEM = 3
 	BUTTON_CHAT = 4
 	BUTTON_EXPAND = 4
-	IS_EXPANDED = FALSE
+	IS_EXPANDED = False
 
 	MOUSE_BUTTON_LEFT = 0
 	MOUSE_BUTTON_RIGHT = 1
@@ -251,12 +251,13 @@ class TaskBar(ui.ScriptWindow):
 		"d:/ymir work/ui/game/taskbar/4.sub",
 	]
 
-    #gift icon show and hide
+	#gift icon show and hide
 	def ShowGift(self):
-	    self.wndGiftBox.Show()
+		if not localeInfo.IsBRAZIL():
+			self.wndGiftBox.Show()
 	
 	def HideGift(self):
-	    self.wndGiftBox.Hide()
+		self.wndGiftBox.Hide()
 
 	class TextToolTip(ui.Window):
 		def __init__(self):
@@ -296,7 +297,7 @@ class TaskBar(ui.ScriptWindow):
 			self.SetCoverButton(slotIndex,	"d:/ymir work/ui/public/slot_cover_button_01.sub",\
 											"d:/ymir work/ui/public/slot_cover_button_02.sub",\
 											"d:/ymir work/ui/public/slot_cover_button_03.sub",\
-											"d:/ymir work/ui/public/slot_cover_button_04.sub", TRUE, FALSE)
+											"d:/ymir work/ui/public/slot_cover_button_04.sub", True, False)
 			self.SetSize(32, 32)
 
 		def __del__(self):
@@ -443,7 +444,7 @@ class TaskBar(ui.ScriptWindow):
 			toggleButtonDict[TaskBar.BUTTON_CHAT]=self.GetChild("ChatButton")
 		except:
 			toggleButtonDict[TaskBar.BUTTON_EXPAND]=self.GetChild("ExpandButton")
-			TaskBar.IS_EXPANDED = TRUE
+			TaskBar.IS_EXPANDED = True
 		
 
 		if localeInfo.IsARABIC():
@@ -469,18 +470,6 @@ class TaskBar(ui.ScriptWindow):
 		self.GetChild("QuickPageUpButton").SetEvent(ui.__mem_func__(self.__OnClickQuickPageUpButton))
 		self.GetChild("QuickPageDownButton").SetEvent(ui.__mem_func__(self.__OnClickQuickPageDownButton))
 
-		########Anti Exp Button by Sanii##########
-		
-		#self.antiexp		= self.GetChild("AntiButton")
-		#self.antiexp.SetEvent(ui.__mem_func__(self.AntiExp))
-		
-		#if constInfo.ANTI_EXP_STATE == 1:
-			#self.antiexp.SetText("-")
-			#self.antiexp.SetToolTipText("Anti-Erfahrung deaktivieren")
-		#else:
-			#self.antiexp.SetText("+")
-			#self.antiexp.SetToolTipText("Anti-Erfahrung aktivieren")
-		
 		mouseLeftButtonModeButton = self.GetChild("LeftMouseButton")
 		mouseRightButtonModeButton = self.GetChild("RightMouseButton")
 		mouseLeftButtonModeButton.SetEvent(ui.__mem_func__(self.ToggleLeftMouseButtonModeWindow))		
@@ -530,6 +519,7 @@ class TaskBar(ui.ScriptWindow):
 			self.rampageGauge2 = self.GetChild("RampageGauge2")
 			self.rampageGauge2.OnMouseOverOut = ui.__mem_func__(self.__RampageGauge_OverOut)
 			self.rampageGauge2.OnMouseLeftButtonUp = ui.__mem_func__(self.__RampageGauge_Click)
+			print "[DEBUG]: constInfo.IN_GAME_SHOP_ENABLE / self.rampageGauge1",constInfo.IN_GAME_SHOP_ENABLE, self.rampageGauge1
 			self.__RampageGauge_OverOut()
 
 		self.hpGauge = self.GetChild("HPGauge")
@@ -543,7 +533,7 @@ class TaskBar(ui.ScriptWindow):
 		self.stGaugeBoard=self.GetChild("STGauge_Board")
 		self.expGaugeBoard=self.GetChild("EXP_Gauge_Board")
 		
-	    #giftbox object
+		#giftbox object
 		wndGiftBox = GiftBox()
 		wndGiftBox.LoadWindow()
 		self.wndGiftBox = wndGiftBox
@@ -652,7 +642,7 @@ class TaskBar(ui.ScriptWindow):
 		self.mouseImage.Show()
 
 	def HideMouseImage(self):
-		player.SetQuickCameraMode(FALSE)
+		player.SetQuickCameraMode(False)
 		self.mouseImage.Hide()
 
 	## Gauge
@@ -834,7 +824,7 @@ class TaskBar(ui.ScriptWindow):
 			itemIndex = player.GetItemIndex(slotNumber)
 			return item.CanAddToQuickSlotItem(itemIndex)
 
-		return TRUE
+		return True
 
 	def AddQuickSlot(self, localSlotIndex):
 		AttachedSlotType = mouseModule.mouseController.GetAttachedType()
@@ -848,7 +838,7 @@ class TaskBar(ui.ScriptWindow):
 
 			player.RequestAddLocalQuickSlot(localSlotIndex, AttachedSlotType, AttachedItemIndex)
 
-		elif TRUE == self.canAddQuickSlot(AttachedSlotType, AttachedSlotNumber):
+		elif True == self.canAddQuickSlot(AttachedSlotType, AttachedSlotNumber):
 
 			## Online Code
 			player.RequestAddLocalQuickSlot(localSlotIndex, AttachedSlotType, AttachedSlotNumber)
@@ -858,12 +848,12 @@ class TaskBar(ui.ScriptWindow):
 
 	def SelectEmptyQuickSlot(self, slotIndex):
 
-		if TRUE == mouseModule.mouseController.isAttached():
+		if True == mouseModule.mouseController.isAttached():
 			self.AddQuickSlot(slotIndex)
 
 	def SelectItemQuickSlot(self, localQuickSlotIndex):
 
-		if TRUE == mouseModule.mouseController.isAttached():
+		if True == mouseModule.mouseController.isAttached():
 			self.AddQuickSlot(localQuickSlotIndex)
 
 		else:
@@ -872,7 +862,7 @@ class TaskBar(ui.ScriptWindow):
 
 	def UnselectItemQuickSlot(self, localSlotIndex):
 
-		if FALSE == mouseModule.mouseController.isAttached():
+		if False == mouseModule.mouseController.isAttached():
 			player.RequestUseLocalQuickSlot(localSlotIndex)
 			return
 
@@ -985,22 +975,22 @@ class TaskBar(ui.ScriptWindow):
 			self.lastUpdateQuickSlot = app.GetGlobalTime()
 			self.RefreshQuickSlot()
 
-		if TRUE == self.hpGaugeBoard.IsIn():
+		if True == self.hpGaugeBoard.IsIn():
 			self.tooltipHP.Show()
 		else:
 			self.tooltipHP.Hide()
 
-		if TRUE == self.mpGaugeBoard.IsIn():
+		if True == self.mpGaugeBoard.IsIn():
 			self.tooltipSP.Show()
 		else:
 			self.tooltipSP.Hide()
 
-		if TRUE == self.stGaugeBoard.IsIn():
+		if True == self.stGaugeBoard.IsIn():
 			self.tooltipST.Show()
 		else:
 			self.tooltipST.Hide()
 		
-		if TRUE == self.expGaugeBoard.IsIn():
+		if True == self.expGaugeBoard.IsIn():
 			self.tooltipEXP.Show()
 		else:
 			self.tooltipEXP.Hide()
@@ -1010,7 +1000,7 @@ class TaskBar(ui.ScriptWindow):
 
 		wndMouseButtonMode = self.mouseModeButtonList[self.MOUSE_BUTTON_LEFT]
 
-		if TRUE == wndMouseButtonMode.IsShow():
+		if True == wndMouseButtonMode.IsShow():
 
 			wndMouseButtonMode.Hide()
 
@@ -1021,7 +1011,7 @@ class TaskBar(ui.ScriptWindow):
 
 		wndMouseButtonMode = self.mouseModeButtonList[self.MOUSE_BUTTON_RIGHT]
 
-		if TRUE == wndMouseButtonMode.IsShow():
+		if True == wndMouseButtonMode.IsShow():
 
 			wndMouseButtonMode.Hide()
 			self.CloseSelectSkill()
@@ -1058,7 +1048,7 @@ class TaskBar(ui.ScriptWindow):
 					continue
 
 				## FIXME : 스킬 하나당 슬롯 하나씩 할당하는건 아무리 봐도 부하가 크다.
-				##         이 부분은 시간을 나면 고치도록. - [levites]
+				##		 이 부분은 시간을 나면 고치도록. - [levites]
 				skillButton = self.SkillButton()
 				skillButton.SetSkill(startNumber+i)
 				skillButton.SetPosition(x, y)
@@ -1146,22 +1136,4 @@ class TaskBar(ui.ScriptWindow):
 		self.curSkillButton.SetSkill(skillSlotNumber)
 		self.curSkillButton.Show()
 		self.curMouseModeButton[self.MOUSE_BUTTON_RIGHT].Hide()
-		
-		
-	########Anti Exp Button by Sanii##########		
-	def AntiExp(self):
-		import constInfo
-		import event
-		import net
-		qid = constInfo.ANTI_EXP
-		state = constInfo.ANTI_EXP_STATE
-		if state == 0:
-			self.antiexp.SetText("-")
-			self.antiexp.SetToolTipText("Anti-Erfahrung deaktivieren")
-			event.QuestButtonClick(qid)
-		else:
-			self.antiexp.SetText("+")
-			self.antiexp.SetToolTipText("Anti-Erfahrung aktivieren")
-			event.QuestButtonClick(qid)
-	##########################################
 

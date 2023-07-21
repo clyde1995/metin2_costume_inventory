@@ -15,8 +15,6 @@ CANNOT_SKILL_DEST_IN_SAFE	Der Gegner ist zu weit weg.
 CANNOT_SKILL_EQUIP_FISHING_ROD	Ich benötige eine Angelrute.
 CANNOT_SKILL_HAVE_TO_RIDE	Ich brauche ein Pferd, um das zu verwenden.
 CANNOT_SKILL_NEED_EMPTY_BOTTLE	Ich habe keine leere Flasche.
-LOGIN_FAILURE_WRONG_SOCIALID	Wrong security code.
-LOGIN_FAILURE_SHUTDOWN_TIME	Go to bed ...
 CANNOT_SKILL_NEED_POISON_BOTTLE	Ich habe keine Giftflasche.
 CANNOT_SKILL_NEED_TARGET	Wer ist das Ziel?
 CANNOT_SKILL_NOT_ENOUGH_HP	Ich habe nicht genug TP!
@@ -260,7 +258,7 @@ MALL_CANNOT_INSERT	Du kannst den Gegenstand nicht platzieren.
 MALL_PASSWORD_TITLE	Kennwort
 MAP_A1	Gebiet Yongan
 MAP_A2	Tal von Seungryong
-MAP_A3	Gebiet Yayang
+MAP_A3	Gebiet Jayang
 MAP_AG	Jungrang
 MAP_B1	Gebiet Joan
 MAP_B2	Tal von Imji
@@ -352,15 +350,15 @@ PARTY_SET_DEFENDER	Als Verteidiger festlegen.
 PARTY_SET_NORMAL	Einstellung widerrufen.
 PARTY_SET_SKILL_MASTER	Als Fertigkeitsmeister festlegen.
 PARTY_SET_TANKER	Als Nahkämpfer festlegen.
-PARTY_SKILL_ATTACKER	Basis-Angriffswert Angreifer +%,0f
-PARTY_SKILL_BERSERKER	Angriffsgeschwindigkeit Berserker +%,0f
-PARTY_SKILL_BUFFER	Fertigkeitsdauer Blocker +%,0f
-PARTY_SKILL_DEFENDER	Verteidigung Verteidiger +%,0f
-PARTY_SKILL_HP_REGEN	TP-Regeneration +%,0f%%
+PARTY_SKILL_ATTACKER	Basis-Angriffswert Angreifer +%.0f
+PARTY_SKILL_BERSERKER	Angriffsgeschwindigkeit Berserker +%.0f
+PARTY_SKILL_BUFFER	Fertigkeitsdauer Blocker +%.0f
+PARTY_SKILL_DEFENDER	Verteidigung Verteidiger +%.0f
+PARTY_SKILL_HP_REGEN	TP-Regeneration +%.0f%%
 PARTY_SKILL_PARTY_AREA	Gruppenreichweite +%d%%
-PARTY_SKILL_SKILL_MASTER	Max. MP Fertigkeitsmeister +%,0f
-PARTY_SKILL_SP_REGEN	MP-Regeneration +%,0f%%
-PARTY_SKILL_TANKER	Max. TP Nahkämpfer +%,0f
+PARTY_SKILL_SKILL_MASTER	Max. MP Fertigkeitsmeister +%.0f
+PARTY_SKILL_SP_REGEN	MP-Regeneration +%.0f%%
+PARTY_SKILL_TANKER	Max. TP Nahkämpfer +%.0f
 PARTY_SKILL_WARP	In der Lage, Gruppenmitglieder herbeizurufen.
 PASSWORD_TITLE	Lagerkennwort
 PICK_ITEM_TITLE	Gegenstandsnr.
@@ -649,7 +647,7 @@ TOOLTIP_FISHINGROD_LEVEL	Level: %d
 TOOLTIP_FISHINGROD_UPGRADE1	Dem Fischer geben,
 TOOLTIP_FISHINGROD_UPGRADE2	um eine bessere
 TOOLTIP_FISHINGROD_UPGRADE3	Angelrute zu erhalten.
-TOOLTIP_FISH_LEN	Länge: %,2fcm
+TOOLTIP_FISH_LEN	Länge: %.2fcm
 TOOLTIP_HELMET	Helm
 TOOLTIP_HP_REGEN	TP-Regeneration +%d%%	SA
 TOOLTIP_INT	Intelligenz +%d	SA
@@ -760,6 +758,7 @@ TOOLTIP_RESIST_FIRE	Feuerwiderstand %d%%	SA
 TOOLTIP_RESIST_ICE	Eiswiderstand +%d%%	SA
 TOOLTIP_RESIST_MAGIC	Magiewiderstand %d%%	SA
 TOOLTIP_REST_USABLE_COUNT	Verbleibend: %d
+TOOLTIP_SEALED	Seelengebunden
 TOOLTIP_SELLPRICE	Preis: %s
 TOOLTIP_SHAMAN	Schamane
 TOOLTIP_SHIELD	Schild
@@ -791,6 +790,7 @@ TOOLTIP_SURA	Sura
 TOOLTIP_TIME_CHARGER_FIX	Zeitaufladung %d Sek.	SA
 TOOLTIP_TIME_CHARGER_PER	Zeitaufladung %d%%	SA
 TOOLTIP_UNIQUE	Einzigartig
+TOOLTIP_UNSEAL_LEFT_TIME	Seelenlösung in: %dH %dM
 TOOLTIP_WARRIOR	Krieger
 TOOLTIP_WEAPON	Waffe
 TOOLTIP_WRISTLET	Armband

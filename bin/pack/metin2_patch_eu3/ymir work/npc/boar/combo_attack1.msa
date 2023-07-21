@@ -3,8 +3,3 @@ ScriptType               MotionData
 MotionFileName           "D:\Ymir Work\npc\boar\combo_attack1.GR2"
 MotionDuration           1.000000
 
-ScriptType               MotionData
-
-MotionFileName           "D:\Ymir Work\npc\boar\combo_attack1.GR2"
-MotionDuration           1.000000
-

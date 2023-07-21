@@ -114,10 +114,85 @@ window = {
 					"down_image" : "d:/ymir work/ui/public/large_button_03.sub",
 				},
 
+				## MiddleTab1
+				{
+					"name" : "MiddleTab1",
+					"type" : "radio_button",
 
+					"x" : 21,
+					"y" : 295,
 
+					"width" : 61,
+					"height" : 21,
 
+					"default_image" : "d:/ymir work/ui/public/middle_button_01.sub",
+					"over_image" : "d:/ymir work/ui/public/middle_button_02.sub",
+					"down_image" : "d:/ymir work/ui/public/middle_button_03.sub",
+				},
 
+				## MiddleTab2
+				{
+					"name" : "MiddleTab2",
+					"type" : "radio_button",
+
+					"x" : 104,
+					"y" : 295,
+
+					"width" : 61,
+					"height" : 21,
+
+					"default_image" : "d:/ymir work/ui/public/middle_button_01.sub",
+					"over_image" : "d:/ymir work/ui/public/middle_button_02.sub",
+					"down_image" : "d:/ymir work/ui/public/middle_button_03.sub",
+				},
+
+				## SmallTab1
+				{
+					"name" : "SmallTab1",
+					"type" : "radio_button",
+
+					"x" : 21,
+					"y" : 295,
+
+					"width" : 43,
+					"height" : 21,
+
+					"default_image" : "d:/ymir work/ui/public/small_button_01.sub",
+					"over_image" : "d:/ymir work/ui/public/small_button_02.sub",
+					"down_image" : "d:/ymir work/ui/public/small_button_03.sub",
+				},
+
+				## SmallTab2
+				{
+					"name" : "SmallTab2",
+					"type" : "radio_button",
+
+					"x" : 71,
+					"y" : 295,
+
+					"width" : 43,
+					"height" : 21,
+
+					"default_image" : "d:/ymir work/ui/public/small_button_01.sub",
+					"over_image" : "d:/ymir work/ui/public/small_button_02.sub",
+					"down_image" : "d:/ymir work/ui/public/small_button_03.sub",
+				},
+
+				## SmallTab3
+				{
+					"name" : "SmallTab3",
+					"type" : "radio_button",
+
+					"x" : 120,
+					"y" : 295,
+
+					"width" : 43,
+					"height" : 21,
+
+					"default_image" : "d:/ymir work/ui/public/small_button_01.sub",
+					"over_image" : "d:/ymir work/ui/public/small_button_02.sub",
+					"down_image" : "d:/ymir work/ui/public/small_button_03.sub",
+				},
 			),
 		},
 	),

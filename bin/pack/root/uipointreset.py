@@ -67,8 +67,8 @@ class PointResetDialog(ui.ScriptWindow):
 	def Close(self):
 		self.ConfirmDialog.Hide()
 		self.Hide()
-		return TRUE
+		return True
 
 	def OnPressEscapeKey(self):
 		self.Close()
-		return TRUE
+		return True

@@ -7,7 +7,7 @@ Group HairData
 {
 	PathName	"d:/ymir Work/pc/assassin/"
 
-	HairDataCount 			70
+	HairDataCount 			75
 	Group HairData00
 	{	
 		HairIndex			0
@@ -499,13 +499,49 @@ Group HairData
 		SourceSkin			"hair/hair_34_1.dds"
 		TargetSkin			"hair/hair_34_1.dds"
 	}
+	Group HairData70
+	{
+		HairIndex			5062
+		Model				"hair/hair_35_1.gr2"
+		SourceSkin			"hair/hair_35_1.dds"
+		TargetSkin			"hair/hair_35_1.dds"
+	}
+	Group HairData71
+	{
+		HairIndex			5063
+		Model				"hair/hair_37_1.gr2"
+		SourceSkin			"hair/hair_37_1.dds"
+		TargetSkin			"hair/hair_37_1.dds"
+	}
+	Group HairData72
+	{
+		HairIndex			5064
+		Model				"hair/hair_36_1.gr2"
+		SourceSkin			"hair/hair_36_1.dds"
+		TargetSkin			"hair/hair_36_1.dds"
+	}
+	Group HairData73
+	{
+		HairIndex			5065
+		Model				"hair/hair_38_1.gr2"
+		SourceSkin			"hair/hair_38_1.dds"
+		TargetSkin			"hair/hair_38_1.dds"
+	}
+	Group HairData74
+	{
+		HairIndex			5022
+		Model				"hair/hair_12_1.gr2"
+		SourceSkin			"hair/hair_12_1.dds"
+		TargetSkin			"hair/hair_12_1.dds"
+	}
+
 }
 
 Group ShapeData
 {
 	PathName	"d:/ymir Work/pc/assassin/"
 
-	ShapeDataCount				112
+	ShapeDataCount				146
 
 	Group ShapeData00
 	{
@@ -1308,6 +1344,245 @@ Group ShapeData
 		SourceSkin			"assassin_halloween2.dds"
 		TargetSkin			"assassin_halloween2.dds"	
 	}
+	Group ShapeData112
+	{
+		ShapeIndex			40119
+		Model				"assassin_assasin1.gr2"
+		SourceSkin			"assassin_assasin1.dds"
+		TargetSkin			"assassin_assassin3.dds"	
+	}
+	Group ShapeData113
+	{
+		ShapeIndex			40060
+		Model				"assasin_capoeira1.GR2"
+		SourceSkin			"assasin_capoeira1.dds"
+		TargetSkin			"assasin_capoeira1.dds"	
+	}
+	Group ShapeData114
+	{
+		ShapeIndex			40121
+		Model				"assassin_soccer1_Germany.GR2"
+		SourceSkin			"assassin_soccer1_Germany.dds"
+		TargetSkin			"assassin_WC01.dds"	
+	}
+	Group ShapeData115
+	{
+		ShapeIndex			40123
+		Model				"assassin_soccer1_Germany.GR2"
+		SourceSkin			"assassin_soccer1_Germany.dds"
+		TargetSkin			"assassin_WC02.dds"	
+	}
+	Group ShapeData116
+	{
+		ShapeIndex			40125
+		Model				"assassin_soccer1_Germany.GR2"
+		SourceSkin			"assassin_soccer1_Germany.dds"
+		TargetSkin			"assassin_WC03.dds"	
+	}
+	Group ShapeData117
+	{
+		ShapeIndex			40127
+		Model				"assassin_soccer1_Germany.GR2"
+		SourceSkin			"assassin_soccer1_Germany.dds"
+		TargetSkin			"assassin_WC04.dds"	
+	}
+	Group ShapeData118
+	{
+		ShapeIndex			40129
+		Model				"assassin_soccer1_Germany.GR2"
+		SourceSkin			"assassin_soccer1_Germany.dds"
+		TargetSkin			"assassin_WC05.dds"	
+	}
+	Group ShapeData119
+	{
+		ShapeIndex			40131
+		Model				"assassin_soccer1_Germany.GR2"
+		SourceSkin			"assassin_soccer1_Germany.dds"
+		TargetSkin			"assassin_WC06.dds"	
+	}
+	Group ShapeData120
+	{
+		ShapeIndex			40133
+		Model				"assassin_soccer1_Germany.GR2"
+		SourceSkin			"assassin_soccer1_Germany.dds"
+		TargetSkin			"assassin_WC07.dds"	
+	}
+	Group ShapeData121
+	{
+		ShapeIndex			40135
+		Model				"assassin_soccer1_Germany.GR2"
+		SourceSkin			"assassin_soccer1_Germany.dds"
+		TargetSkin			"assassin_WC08.dds"	
+	}
+	Group ShapeData122
+	{
+		ShapeIndex			40137
+		Model				"assassin_soccer1_Germany.GR2"
+		SourceSkin			"assassin_soccer1_Germany.dds"
+		TargetSkin			"assassin_WC09.dds"	
+	}
+	Group ShapeData123
+	{
+		ShapeIndex			40139
+		Model				"assassin_soccer1_Germany.GR2"
+		SourceSkin			"assassin_soccer1_Germany.dds"
+		TargetSkin			"assassin_WC10.dds"	
+	}
+	Group ShapeData124
+	{
+		ShapeIndex			40141
+		Model				"assassin_soccer1_Germany.GR2"
+		SourceSkin			"assassin_soccer1_Germany.dds"
+		TargetSkin			"assassin_WC11.dds"	
+	}
+	Group ShapeData125
+	{
+		ShapeIndex			40143
+		Model				"assassin_soccer1_Germany.GR2"
+		SourceSkin			"assassin_soccer1_Germany.dds"
+		TargetSkin			"assassin_WC12.dds"	
+	}
+	Group ShapeData126
+	{
+		ShapeIndex			40145
+		Model				"assassin_soccer1_Germany.GR2"
+		SourceSkin			"assassin_soccer1_Germany.dds"
+		TargetSkin			"assassin_WC13.dds"	
+	}
+	Group ShapeData127
+	{
+		ShapeIndex			40147
+		Model				"assassin_soccer1_Germany.GR2"
+		SourceSkin			"assassin_soccer1_Germany.dds"
+		TargetSkin			"assassin_WC14.dds"	
+	}
+	Group ShapeData128
+	{
+		ShapeIndex			40149
+		Model				"assassin_soccer1_Germany.GR2"
+		SourceSkin			"assassin_soccer1_Germany.dds"
+		TargetSkin			"assassin_WC15.dds"	
+	}
+	Group ShapeData129
+	{
+		ShapeIndex			40151
+		Model				"assassin_soccer1_Germany.GR2"
+		SourceSkin			"assassin_soccer1_Germany.dds"
+		TargetSkin			"assassin_WC16.dds"	
+	}
+	Group ShapeData130
+	{
+		ShapeIndex			40153
+		Model				"assassin_soccer1_Germany.GR2"
+		SourceSkin			"assassin_soccer1_Germany.dds"
+		TargetSkin			"assassin_WC17.dds"	
+	}
+	Group ShapeData131
+	{
+		ShapeIndex			40155
+		Model				"assassin_soccer1_Germany.GR2"
+		SourceSkin			"assassin_soccer1_Germany.dds"
+		TargetSkin			"assassin_WC18.dds"	
+	}
+	Group ShapeData132
+	{
+		ShapeIndex			40157
+		Model				"assassin_soccer1_Germany.GR2"
+		SourceSkin			"assassin_soccer1_Germany.dds"
+		TargetSkin			"assassin_WC19.dds"	
+	}
+	Group ShapeData133
+	{
+		ShapeIndex			40159
+		Model				"assassin_soccer1_Germany.GR2"
+		SourceSkin			"assassin_soccer1_Germany.dds"
+		TargetSkin			"assassin_WC20.dds"	
+	}
+	Group ShapeData134
+	{
+		ShapeIndex			40161
+		Model				"assassin_soccer1_Germany.GR2"
+		SourceSkin			"assassin_soccer1_Germany.dds"
+		TargetSkin			"assassin_WC21.dds"	
+	}
+	Group ShapeData135
+	{
+		ShapeIndex			40163
+		Model				"assassin_soccer1_Germany.GR2"
+		SourceSkin			"assassin_soccer1_Germany.dds"
+		TargetSkin			"assassin_WC22.dds"	
+	}
+	Group ShapeData136
+	{
+		ShapeIndex			40165
+		Model				"assassin_soccer1_Germany.GR2"
+		SourceSkin			"assassin_soccer1_Germany.dds"
+		TargetSkin			"assassin_WC23.dds"	
+	}
+	Group ShapeData137
+	{
+		ShapeIndex			40167
+		Model				"assassin_soccer1_Germany.GR2"
+		SourceSkin			"assassin_soccer1_Germany.dds"
+		TargetSkin			"assassin_WC24.dds"	
+	}
+	Group ShapeData138
+	{
+		ShapeIndex			40169
+		Model				"assassin_soccer1_Germany.GR2"
+		SourceSkin			"assassin_soccer1_Germany.dds"
+		TargetSkin			"assassin_WC25.dds"	
+	}
+	Group ShapeData139
+	{
+		ShapeIndex			40171
+		Model				"assassin_soccer1_Germany.GR2"
+		SourceSkin			"assassin_soccer1_Germany.dds"
+		TargetSkin			"assassin_WC26.dds"	
+	}
+	Group ShapeData140
+	{
+		ShapeIndex			40173
+		Model				"assassin_soccer1_Germany.GR2"
+		SourceSkin			"assassin_soccer1_Germany.dds"
+		TargetSkin			"assassin_WC27.dds"	
+	}
+	Group ShapeData141
+	{
+		ShapeIndex			40175
+		Model				"assassin_soccer1_Germany.GR2"
+		SourceSkin			"assassin_soccer1_Germany.dds"
+		TargetSkin			"assassin_WC28.dds"	
+	}
+	Group ShapeData142
+	{
+		ShapeIndex			40177
+		Model				"assassin_soccer1_Germany.GR2"
+		SourceSkin			"assassin_soccer1_Germany.dds"
+		TargetSkin			"assassin_WC29.dds"	
+	}
+	Group ShapeData143
+	{
+		ShapeIndex			40179
+		Model				"assassin_soccer1_Germany.GR2"
+		SourceSkin			"assassin_soccer1_Germany.dds"
+		TargetSkin			"assassin_WC30.dds"	
+	}
+	Group ShapeData144
+	{
+		ShapeIndex			40181
+		Model				"assassin_soccer1_Germany.GR2"
+		SourceSkin			"assassin_soccer1_Germany.dds"
+		TargetSkin			"assassin_WC31.dds"	
+	}
+	Group ShapeData145
+	{
+		ShapeIndex			40183
+		Model				"assassin_soccer1_Germany.GR2"
+		SourceSkin			"assassin_soccer1_Germany.dds"
+		TargetSkin			"assassin_WC32.dds"	
+	}
+
 }
 
 Group AttachingData

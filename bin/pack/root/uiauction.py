@@ -106,19 +106,19 @@ class AuctionWindow(ui.ScriptWindow):
 			itemSlotImage = ui.MakeSlotBar(page, 10, yPos, 97, 97)
 			page.Children.append(itemSlotImage)
 
-			itemName = ui.MakeTextLine(page, FALSE, 117, yPos + 14)
+			itemName = ui.MakeTextLine(page, False, 117, yPos + 14)
 			page.Children.append(itemName)
 			## Temporary
 			itemName.SetText("선녀의 비녀")
 			## Temporary
 
-			curPrice = ui.MakeTextLine(page, FALSE, 117, yPos + 31)
+			curPrice = ui.MakeTextLine(page, False, 117, yPos + 31)
 			page.Children.append(curPrice)
 			## Temporary
 			curPrice.SetText("현재가 : 20억 1234만 1234냥")
 			## Temporary
 
-			lastTime = ui.MakeTextLine(page, FALSE, 117, yPos + 48)
+			lastTime = ui.MakeTextLine(page, False, 117, yPos + 48)
 			page.Children.append(lastTime)
 			## Temporary
 			lastTime.SetText("낙찰까지 남은 시간 : 19분 28초")

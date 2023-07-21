@@ -1,5 +1,6 @@
 import item
 
+# default_grade_need_count = [3, 3, 3, 3]
 default_grade_need_count = [15, 10, 5, 3]
 default_grade_fee = [30000, 50000, 70000, 100000]
 default_step_need_count = [4, 3, 2, 1]

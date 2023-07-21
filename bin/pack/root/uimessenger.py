@@ -36,7 +36,7 @@ class MessengerItem(ui.Window):
 		self.lovePoint = -1
 		self.lovePointToolTip = None
 
-		self.isSelected = FALSE
+		self.isSelected = False
 
 		self.getParentEvent = getParentEvent
 
@@ -53,10 +53,10 @@ class MessengerItem(ui.Window):
 		self.lovePoint = lovePoint
 
 	def Select(self):
-		self.isSelected = TRUE
+		self.isSelected = True
 
 	def UnSelect(self):
-		self.isSelected = FALSE
+		self.isSelected = False
 
 	def GetName(self):
 		return self.name
@@ -66,13 +66,13 @@ class MessengerItem(ui.Window):
 
 	# Whisper
 	def CanWhisper(self):
-		return FALSE
+		return False
 
 	def IsOnline(self):
-		return FALSE
+		return False
 
 	def IsMobile(self):
-		return FALSE
+		return False
 
 	def OnWhisper(self):
 		pass
@@ -82,14 +82,14 @@ class MessengerItem(ui.Window):
 
 	# Remove
 	def CanRemove(self):
-		return FALSE
+		return False
 
 	def OnRemove(self):
-		return FALSE
+		return False
 
 	# Warp
 	def CanWarp(self):
-		return FALSE
+		return False
 
 	def OnWarp(self):
 		pass
@@ -133,7 +133,7 @@ class MessengerMemberItem(MessengerItem):
 		MessengerItem.__init__(self, getParentEvent)
 		self.key = None
 		self.state = self.STATE_OFFLINE
-		self.mobileFlag = FALSE
+		self.mobileFlag = False
 		self.Offline()
 
 	def GetStepWidth(self):
@@ -147,15 +147,15 @@ class MessengerMemberItem(MessengerItem):
 
 	def IsOnline(self):
 		if self.STATE_ONLINE == self.state:
-			return TRUE
+			return True
 
-		return FALSE
+		return False
 
 	def IsMobile(self):
 		if self.STATE_MOBILE == self.state:
-			return TRUE
+			return True
 
-		return FALSE
+		return False
 
 	def Online(self):
 		self.image.LoadImage(self.IMAGE_FILE_NAME["ONLINE"])
@@ -178,9 +178,9 @@ class MessengerMemberItem(MessengerItem):
 
 	def CanWhisper(self):
 		if self.IsOnline():
-			return TRUE
+			return True
 
-		return FALSE
+		return False
 
 	def OnWhisper(self):
 		if self.IsOnline():
@@ -204,7 +204,7 @@ class MessengerGroupItem(MessengerItem):
 						"CLOSE" : "d:/ymir work/ui/game/windows/messenger_list_close.sub", }
 
 	def __init__(self, getParentEvent):
-		self.isOpen = FALSE
+		self.isOpen = False
 		self.memberList = []
 
 		MessengerItem.__init__(self, getParentEvent)
@@ -242,11 +242,11 @@ class MessengerGroupItem(MessengerItem):
 
 	def Open(self):
 		self.image.LoadImage(self.IMAGE_FILE_NAME["OPEN"])
-		self.isOpen = TRUE
+		self.isOpen = True
 
 	def Close(self):
 		self.image.LoadImage(self.IMAGE_FILE_NAME["CLOSE"])
-		self.isOpen = FALSE
+		self.isOpen = False
 
 		map(ui.Window.Hide, self.memberList)
 
@@ -266,12 +266,12 @@ class MessengerFriendItem(MessengerMemberItem):
 		MessengerMemberItem.__init__(self, getParentEvent)
 
 	def CanRemove(self):
-		return TRUE
+		return True
 
 	def OnRemove(self):
 		messenger.RemoveFriend(self.key)
 		net.SendMessengerRemovePacket(self.key, self.name)
-		return TRUE
+		return True
 
 class MessengerGuildItem(MessengerMemberItem):
 
@@ -280,8 +280,8 @@ class MessengerGuildItem(MessengerMemberItem):
 
 	def CanWarp(self):
 		if not self.IsOnline():
-			return FALSE
-		return TRUE
+			return False
+		return True
 
 	def OnWarp(self):
 		net.SendGuildUseSkillPacket(155, self.key)
@@ -289,17 +289,17 @@ class MessengerGuildItem(MessengerMemberItem):
 	def CanRemove(self):
 		for i in xrange(guild.ENEMY_GUILD_SLOT_MAX_COUNT):
 			if guild.GetEnemyGuildName(i) != "":
-				return FALSE
+				return False
 
 		if guild.MainPlayerHasAuthority(guild.AUTH_REMOVE_MEMBER):
 			if guild.IsMemberByName(self.name):
-				return TRUE
+				return True
 
-		return FALSE
+		return False
 
 	def OnRemove(self):
 		net.SendGuildRemoveMemberPacket(self.key)
-		return TRUE
+		return True
 
 class MessengerFriendGroup(MessengerGroupItem):
 
@@ -370,7 +370,7 @@ class MessengerWindow(ui.ScriptWindow):
 
 		self.showingPageSize = 0
 		self.startLine = 0
-		self.hasMobilePhoneNumber = TRUE
+		self.hasMobilePhoneNumber = True
 
 		self.isLoaded = 0
 
@@ -460,7 +460,7 @@ class MessengerWindow(ui.ScriptWindow):
 	def OnCloseQuestionDialog(self):
 		self.questionDialog.Close()
 		self.questionDialog = None
-		return TRUE
+		return True
 
 	def Close(self):
 		self.questionDialog = None
@@ -587,7 +587,7 @@ class MessengerWindow(ui.ScriptWindow):
 			return
 		self.questionDialog.Close()
 		self.questionDialog = None
-		return TRUE
+		return True
 
 	def OnInputMobilePhoneNumber(self):
 		if not uiGameOption.MOBILE:
@@ -601,7 +601,7 @@ class MessengerWindow(ui.ScriptWindow):
 		text.replace('-', '')
 		net.SendChatPacket("/mobile " + text)
 		self.OnCloseInputDialog()
-		return TRUE
+		return True
 
 	def OnInputMobileMessage(self):
 		if not uiGameOption.MOBILE:
@@ -614,12 +614,12 @@ class MessengerWindow(ui.ScriptWindow):
 
 		net.SendMobileMessagePacket(self.inputDialog.name, text)
 		self.OnCloseInputDialog()
-		return TRUE
+		return True
 
 	def OnCloseInputDialog(self):
 		self.inputDialog.Close()
 		self.inputDialog = None
-		return TRUE
+		return True
 
 	def OnPressGuildButton(self):
 		self.guildButtonEvent()
@@ -638,12 +638,12 @@ class MessengerWindow(ui.ScriptWindow):
 			net.SendMessengerAddByNamePacket(text)
 		self.friendNameBoard.Close()
 		self.friendNameBoard = None
-		return TRUE
+		return True
 
 	def OnCancelAddFriend(self):
 		self.friendNameBoard.Close()
 		self.friendNameBoard = None
-		return TRUE
+		return True
 
 	def OnPressWhisperButton(self):
 		if self.selectedItem:
@@ -683,7 +683,7 @@ class MessengerWindow(ui.ScriptWindow):
 
 	def OnPressEscapeKey(self):
 		self.Close()
-		return TRUE
+		return True
 
 	## CallBack
 	def OnSelectItem(self, item):

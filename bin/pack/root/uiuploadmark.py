@@ -143,7 +143,7 @@ class MarkSelectDialog(ui.ScriptWindow):
 
 	def OnPressEscapeKey(self):
 		self.Close()
-		return TRUE
+		return True
 
 	def SAFE_SetSelectEvent(self, event):
 		self.selectEvent=ui.__mem_func__(event)
@@ -268,7 +268,7 @@ class SymbolSelectDialog(ui.ScriptWindow):
 
 	def OnPressEscapeKey(self):
 		self.Close()
-		return TRUE
+		return True
 
 	def SAFE_SetSelectEvent(self, event):
 		self.selectEvent=ui.__mem_func__(event)

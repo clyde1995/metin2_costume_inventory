@@ -71,11 +71,11 @@ class PasswordDialog(ui.ScriptWindow):
 	def OnAccept(self):
 		net.SendChatPacket(self.sendMessage + self.passwordValue.GetText())
 		self.CloseDialog()
-		return TRUE
+		return True
 
 	def OnCancel(self):
 		self.CloseDialog()
-		return TRUE
+		return True
 
 class ChangePasswordDialog(ui.ScriptWindow):
 	def __init__(self):
@@ -174,14 +174,14 @@ class ChangePasswordDialog(ui.ScriptWindow):
 			self.dlgMessage.SetCenterPosition()
 			self.dlgMessage.SetTop()
 			self.dlgMessage.Show()
-			return TRUE
+			return True
 		net.SendChatPacket("/safebox_change_password %s %s" % (oldPasswordText, newPasswordText))
 		self.Close()
-		return TRUE
+		return True
 
 	def OnCancel(self):
 		self.Close()
-		return TRUE
+		return True
 
 	def OnCloseMessageDialog(self):
 		self.newPassword.SetText("")
@@ -470,11 +470,11 @@ class SafeboxWindow(ui.ScriptWindow):
 
 	def OverInItem(self, slotIndex):
 		slotIndex = self.__LocalPosToGlobalPos(slotIndex)
-		self.wndItem.SetUsableItem(FALSE)
+		self.wndItem.SetUsableItem(False)
 		self.__ShowToolTip(slotIndex)
 
 	def OverOutItem(self):
-		self.wndItem.SetUsableItem(FALSE)
+		self.wndItem.SetUsableItem(False)
 		if self.tooltipItem:
 			self.tooltipItem.HideToolTip()
 
@@ -486,7 +486,7 @@ class SafeboxWindow(ui.ScriptWindow):
 
 	def OnPressEscapeKey(self):
 		self.Close()
-		return TRUE
+		return True
 
 	def OnUpdate(self):
 
@@ -642,13 +642,13 @@ class MallWindow(ui.ScriptWindow):
 		self.__ShowToolTip(slotIndex)
 
 	def OverOutItem(self):
-		self.wndItem.SetUsableItem(FALSE)
+		self.wndItem.SetUsableItem(False)
 		if self.tooltipItem:
 			self.tooltipItem.HideToolTip()
 
 	def OnPressEscapeKey(self):
 		self.Close()
-		return TRUE
+		return True
 
 	def OnUpdate(self):
 
@@ -671,10 +671,10 @@ if __name__ == "__main__":
 	import background
 	import player
 
-	#wndMgr.SetOutlineFlag(TRUE)
+	#wndMgr.SetOutlineFlag(True)
 
 	app.SetMouseHandler(mouseModule.mouseController)
-	app.SetHairColorEnable(TRUE)
+	app.SetHairColorEnable(True)
 	wndMgr.SetMouseHandler(mouseModule.mouseController)
 	wndMgr.SetScreenSize(systemSetting.GetWidth(), systemSetting.GetHeight())
 	app.Create("METIN2 CLOSED BETA", systemSetting.GetWidth(), systemSetting.GetHeight(), 1)

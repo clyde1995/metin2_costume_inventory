@@ -121,4 +121,4 @@ class EquipmentDialog(ui.ScriptWindow):
 
 	def OnPressEscapeKey(self):
 		self.Close()
-		return TRUE
+		return True

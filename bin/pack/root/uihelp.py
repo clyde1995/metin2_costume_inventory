@@ -92,20 +92,20 @@ class HelpWindow(ui.ScriptWindow):
 		if app.DIK_H == key and 0 != self.eventClose:
 			self.eventClose()
 			
-		return TRUE
+		return True
 
 	def OnIMEReturn(self):
-		return TRUE
+		return True
 
 	def OnPressEscapeKey(self):
 		if 0 != self.eventClose:
 			self.eventClose()
-		return TRUE
+		return True
 
 	def OnPressExitKey(self):
 		if 0 != self.eventClose:
 			self.eventClose()
-		return TRUE
+		return True
 
 	def __SelectPage(self, pageIndex):
 		for page in self.pages.values():
@@ -126,7 +126,7 @@ if __name__ == "__main__":
 	import ui
 
 	app.SetMouseHandler(mouseModule.mouseController)
-	app.SetHairColorEnable(TRUE)
+	app.SetHairColorEnable(True)
 	wndMgr.SetMouseHandler(mouseModule.mouseController)
 	wndMgr.SetScreenSize(systemSetting.GetWidth(), systemSetting.GetHeight())
 	app.Create(localeInfo.APP_TITLE, systemSetting.GetWidth(), systemSetting.GetHeight(), 1)

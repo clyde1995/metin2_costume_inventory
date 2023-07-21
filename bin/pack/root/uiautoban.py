@@ -126,7 +126,7 @@ class AutoBanQuizWindow(ui.ScriptWindow):
 		net.SendChatPacket("/autoban_refresh")				
 
 	def OnPressEscapeKey(self):
-		return TRUE
+		return True
 
 	def OnUpdate(self):		
 		restTime = self.endTime - app.GetTime()
@@ -147,7 +147,7 @@ if __name__ == "__main__":
 	import localeInfo
 
 	app.SetMouseHandler(mouseModule.mouseController)
-	app.SetHairColorEnable(TRUE)
+	app.SetHairColorEnable(True)
 	wndMgr.SetMouseHandler(mouseModule.mouseController)
 	wndMgr.SetScreenSize(systemSetting.GetWidth(), systemSetting.GetHeight())
 	app.Create("METIN2", systemSetting.GetWidth(), systemSetting.GetHeight(), 1)

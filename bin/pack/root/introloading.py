@@ -63,7 +63,7 @@ class LoadingWindow(ui.ScriptWindow):
 		try:
 			pyScrLoader = ui.PythonScriptLoader()
 			
-			if localeInfo.IsYMIR() or localeInfo.IsWE_KOREA() or localeInfo.IsCANADA() or localeInfo.IsBRAZIL() or localeInfo.IsEUROPE():
+			if localeInfo.IsYMIR() or localeInfo.IsWE_KOREA() or localeInfo.IsCANADA() or localeInfo.IsBRAZIL() or localeInfo.IsEUROPE() or localeInfo.IsJAPAN():
 				pyScrLoader.LoadScriptFile(self, uiScriptLocale.LOCALE_UISCRIPT_PATH + "LoadingWindow.py")
 			else:			
 				pyScrLoader.LoadScriptFile(self, "UIScript/LoadingWindow.py")
@@ -81,52 +81,84 @@ class LoadingWindow(ui.ScriptWindow):
 
 		self.errMsg.Hide()
 
-		if localeInfo.IsHONGKONG():
-			imgFileNameDict = {
-				0 : app.GetLocalePath() + "/ui/loading/loading0.sub",
-				1 : app.GetLocalePath() + "/ui/loading/loading1.sub",
-				2 : app.GetLocalePath() + "/ui/loading/loading2.sub",
-				3 : app.GetLocalePath() + "/ui/loading/loading3.sub",
-				4 : app.GetLocalePath() + "/ui/loading/loading4.sub",
-				5 : app.GetLocalePath() + "/ui/loading/loading5.sub",
-				6 : app.GetLocalePath() + "/ui/loading/loading6.sub"
-			}
-		elif localeInfo.IsCIBN10():
-			imgFileNameDict = {
-				0 : app.GetLocalePath() + "/ui/loading/loading0.jpg",
-				1 : app.GetLocalePath() + "/ui/loading/loading1.jpg",
-				2 : app.GetLocalePath() + "/ui/loading/loading2.jpg",
-				3 : app.GetLocalePath() + "/ui/loading/loading3.jpg",
-				4 : app.GetLocalePath() + "/ui/loading/loading4.jpg",
-				5 : app.GetLocalePath() + "/ui/loading/loading5.jpg",
-				6 : app.GetLocalePath() + "/ui/loading/loading6.jpg",
-				7 : app.GetLocalePath() + "/ui/loading/loading7.jpg",
-			}
-		elif localeInfo.IsYMIR() or localeInfo.IsWE_KOREA() or localeInfo.IsCANADA() or localeInfo.IsBRAZIL() or localeInfo.IsEUROPE() or localeInfo.IsJAPAN():
-			imgFileNameDict = {
-				0 : uiScriptLocale.LOCALE_UISCRIPT_PATH + "loading/loading0.sub",
-				1 : uiScriptLocale.LOCALE_UISCRIPT_PATH + "loading/loading1.sub",
-				2 : uiScriptLocale.LOCALE_UISCRIPT_PATH + "loading/loading2.sub",
-				3 : uiScriptLocale.LOCALE_UISCRIPT_PATH + "loading/loading3.sub",
+		# if localeInfo.IsHONGKONG():
+			# imgFileNameDict = {
+				# 0 : app.GetLocalePath() + "/ui/loading/loading0.sub",
+				# 1 : app.GetLocalePath() + "/ui/loading/loading1.sub",
+				# 2 : app.GetLocalePath() + "/ui/loading/loading2.sub",
+				# 3 : app.GetLocalePath() + "/ui/loading/loading3.sub",
+				# 4 : app.GetLocalePath() + "/ui/loading/loading4.sub",
+				# 5 : app.GetLocalePath() + "/ui/loading/loading5.sub",
+				# 6 : app.GetLocalePath() + "/ui/loading/loading6.sub"
+			# }
+		# elif localeInfo.IsCIBN10():
+			# imgFileNameDict = {
+				# 0 : app.GetLocalePath() + "/ui/loading/loading0.jpg",
+				# 1 : app.GetLocalePath() + "/ui/loading/loading1.jpg",
+				# 2 : app.GetLocalePath() + "/ui/loading/loading2.jpg",
+				# 3 : app.GetLocalePath() + "/ui/loading/loading3.jpg",
+				# 4 : app.GetLocalePath() + "/ui/loading/loading4.jpg",
+				# 5 : app.GetLocalePath() + "/ui/loading/loading5.jpg",
+				# 6 : app.GetLocalePath() + "/ui/loading/loading6.jpg",
+				# 7 : app.GetLocalePath() + "/ui/loading/loading7.jpg",
+			# }
+		# elif localeInfo.IsYMIR() or localeInfo.IsWE_KOREA() or localeInfo.IsCANADA() or localeInfo.IsBRAZIL() or localeInfo.IsEUROPE() or localeInfo.IsJAPAN():
+			# imgFileNameDict = {
+				# 0 : uiScriptLocale.LOCALE_UISCRIPT_PATH + "loading/loading0.sub",
+				# 1 : uiScriptLocale.LOCALE_UISCRIPT_PATH + "loading/loading1.sub",
+				# 2 : uiScriptLocale.LOCALE_UISCRIPT_PATH + "loading/loading2.sub",
+				# 3 : uiScriptLocale.LOCALE_UISCRIPT_PATH + "loading/loading3.sub",
 
-			}
-		elif constInfo.SUB2_LOADING_ENABLE:
-			imgFileNameDict = {
-				0 : "d:/ymir work/uiloading/background_loading_warrior.sub",
-				1 : "d:/ymir work/uiloading/background_loading_assassin.sub",
-				2 : "d:/ymir work/uiloading/background_loading_shaman.sub",
-				3 : "d:/ymir work/uiloading/background_loading_sura.sub",
-				4 : "d:/ymir work/uiloading/background_loading_assassin2.sub",
-				5 : "d:/ymir work/uiloading/background_loading_sura2.sub",
-				6 : "d:/ymir work/uiloading/background_loading_assassin3.sub",
-				7 : "d:/ymir work/uiloading/background_loading_assassin3.sub",
-			}
-		else:
-			imgFileNameDict = {
-				0 : "d:/ymir work/ui/intro/pattern/background_loading_warrior.jpg",
-				1 : "d:/ymir work/ui/intro/pattern/background_loading_assassin.jpg",
-				2 : "d:/ymir work/ui/intro/pattern/background_loading_shaman.jpg",
-			}
+			# }
+		# elif constInfo.SUB2_LOADING_ENABLE:
+			# imgFileNameDict = {
+				# 0 : "d:/ymir work/uiloading/background_loading_warrior.sub",
+				# 1 : "d:/ymir work/uiloading/background_loading_assassin.sub",
+				# 2 : "d:/ymir work/uiloading/background_loading_shaman.sub",
+				# 3 : "d:/ymir work/uiloading/background_loading_sura.sub",
+				# 4 : "d:/ymir work/uiloading/background_loading_assassin2.sub",
+				# 5 : "d:/ymir work/uiloading/background_loading_sura2.sub",
+				# 6 : "d:/ymir work/uiloading/background_loading_assassin3.sub",
+				# 7 : "d:/ymir work/uiloading/background_loading_assassin3.sub",
+			# }
+		# else:
+			# imgFileNameDict = {
+				# 0 : "d:/ymir work/ui/intro/pattern/background_loading_warrior.jpg",
+				# 1 : "d:/ymir work/ui/intro/pattern/background_loading_assassin.jpg",
+				# 2 : "d:/ymir work/ui/intro/pattern/background_loading_shaman.jpg",
+			# }
+			
+		# Loading merged together
+		imgFileNameDict = {
+			# Base
+			0 : "d:/ymir work/uiloading/base/background_loading_warrior.sub",
+			1 : "d:/ymir work/uiloading/base/background_loading_shaman.sub",
+			2 : "d:/ymir work/uiloading/base/background_loading_sura.sub",
+			3 : "d:/ymir work/uiloading/base/background_loading_assassin.sub",
+			4 : "d:/ymir work/uiloading/base/background_loading_assassin2.sub",
+			5 : "d:/ymir work/uiloading/base/background_loading_assassin3.sub",
+			6 : "d:/ymir work/uiloading/base/background_loading_sura2.sub",
+			7 : "d:/ymir work/uiloading/base/background_loading_assassin3.sub",
+			# Grotto
+			8 : "d:/ymir work/uiloading/grotto/background_loading_samahi1.sub",
+			9 : "d:/ymir work/uiloading/grotto/background_loading_warrior5.sub",
+			10 : "d:/ymir work/uiloading/grotto/background_loading_warriorghist1.sub",
+			# Catacomb
+			11 : "d:/ymir work/uiloading/catacomb/loading0.sub",
+			12 : "d:/ymir work/uiloading/catacomb/loading1.sub",
+			13 : "d:/ymir work/uiloading/catacomb/loading2.sub",
+			14 : "d:/ymir work/uiloading/catacomb/loading3.sub",
+			# Dark Dragons
+			15 : "d:/ymir work/uiloading/dark_dragons/loading0.sub",
+			16 : "d:/ymir work/uiloading/dark_dragons/loading1.sub",
+			17 : "d:/ymir work/uiloading/dark_dragons/loading2.sub",
+			18 : "d:/ymir work/uiloading/dark_dragons/loading3.sub",
+			# Purgatory
+			19 : "d:/ymir work/uiloading/purgatory/loading0.sub",
+			20 : "d:/ymir work/uiloading/purgatory/loading1.sub",
+			21 : "d:/ymir work/uiloading/purgatory/loading2.sub",
+			22 : "d:/ymir work/uiloading/purgatory/loading3.sub",
+		}
 
 		try:
 			imgFileName = imgFileNameDict[app.GetRandom(0, len(imgFileNameDict) - 1)]
@@ -165,7 +197,7 @@ class LoadingWindow(ui.ScriptWindow):
 	def OnPressEscapeKey(self):
 		app.SetFrameSkip(1)
 		self.stream.SetLoginPhase()
-		return TRUE
+		return True
 
 	def __SetNext(self, next):
 		if next:

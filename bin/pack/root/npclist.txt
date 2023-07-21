@@ -7,9 +7,6 @@
 0	horse2_normal 	horse2
 0	horse2_member 	horse2
 0	horse2_master 	horse2
-0	horse3_normal	bear
-0	horse3_member	bear
-0	horse3_master	bear
 0	boar	boar
 0	dog_god	dog_god
 0	fire_tiger	fire_tiger
@@ -117,25 +114,20 @@
 0	redthief2_officer_young2	redthief2_officer_young1
 0	unicorn1	unicorn
 0	phoenix3	phoenix2
-0	pwahuang1_2	pwahuang1
-0	reindeer_young1_christmas1	reindeer_young
-0	dog_young1_1	dog_young1
-0	dog_young1_2	dog_young1
-0	dog_young1_3	dog_young1
-0	dog_young1_4	dog_young1
-0	lion_young1_1	lion_young1
-0	lion_young1_2	lion_young1
-0	lion_young1_3	lion_young1
-0	lion_young1_4	lion_young1
-0	pig_young1_1	pig_young1
-0	pig_young1_2	pig_young1
-0	pig_young1_3	pig_young1
-0	pig_young1_4	pig_young1
-0	tiger_young1_1	tiger_young1
-0	tiger_young1_2	tiger_young1
-0	tiger_young1_3	tiger_young1
-0	tiger_young1_4	tiger_young1
-0	panda_young1_1	panda_young1
+0	pig_young1_white	pig_young1
+0	dog_young1_white	dog_young1
+0	tiger_young1_white	tiger_young1
+0	lion_young1_white	lion_young1
+0	turkey_1	turkey
+0	turkey_2	turkey
+0	turkey_3	turkey
+0	dinosaur_1	dinosaur
+0	dinosaur_2	dinosaur
+0	dinosaur_3	dinosaur
+0	leopard_black	leopard
+0	leopard_yellow	leopard
+0	leopard_young1_black	leopard_young1
+0	leopard_young1_yellow	leopard_young1
 101	stray_dog	
 102	wolf	
 103	wolf	
@@ -683,6 +675,57 @@
 5161	stone_monkey	
 5162	gold_monkey	
 5163	god_monkey	
+6001	fire_ghost1	
+6002	fire_tiger_boss1	
+6003	fire_man1	
+6004	fire_knight1	
+6005	fire_king1	
+6006	firegolem_soldier	
+6007	firegolem_magician	
+6008	firegolem_general	
+6009	firegolem_boss	
+6051	firegolem_boss	
+6091	yamachun_boss	
+6101	ice_snow_monster1	
+6102	ice_snow_insect1	
+6103	ice_snow_man1	
+6104	ice_snow_giant_man1	
+6105	ice_snow_golem1	
+6106	icegolem_soldier	
+6107	icegolem_magician	
+6108	icegolem_general	
+6109	icegolem_boss	
+6151	icegolem_boss	
+6191	hanma_boss
+6201	cyclops_soldier	
+6202	cyclops_soldier2	
+6203	cyclops_magic	
+6204	cyclops_officer	
+6205	cyclops_general	
+6206	giant_soldier	
+6207	giant_soldier2	
+6208	giant_magic	
+6209	giant_officer	
+6210	giant_general	
+6291	cyclops_boss	
+6293	cyclops_boss2	
+6292	giant_boss	
+6294	giant_boss2	
+6301	lemures_soldier	
+6302	lemures_soldier2	
+6303	lemures_magic	
+6304	lemures_officer	
+6305	lemures_general	
+6306	ogre_soldier	
+6307	ogre_bow	
+6308	ogre_officer	
+6309	ogre_magic	
+6310	ogre_general	
+6391	lemures_boss	
+6392	lemures_boss2	
+6393	ogre_boss	
+6394	ogre_boss2	
+6395	japanese_pirate	
 7001	monkey	
 7002	monkey_range	
 7003	monkey	
@@ -778,7 +821,26 @@
 7094	ent_guru	
 7095	ent_hu	
 7096	ent_red	
-7097	ent_black	
+7097	ent_black
+7101	#season1/npc/goldenfrog/	
+7102	#season1/npc/goldenfrog/	
+7103	#season1/npc/goldenfrog/	
+7104	#season1/npc/goldenfrog/	
+7105	#season1/npc/goldenfrog/	
+7106	#season2/npc/signal_fire/	
+7107	#season2/npc/signal_fire/	
+7108	monkey	
+7109	monkey_range	
+7110	monkey	
+7111	monkey	
+7112	stone_monkey	
+7113	gold_monkey	
+7114	gold_monkey	
+7115	nersluck_1	
+7116	nersluck_2	
+7117	nersluck_3	
+7118	fox_ninetail	
+7119	yellow_tigerman
 8001	metinstone_01	
 8002	metinstone_02	
 8003	metinstone_03	
@@ -835,6 +897,10 @@
 8054	metinstone_13	
 8055	metinstone_14	
 8056	metinstone_15	
+8057	metinstone_12	
+8058	metinstone_13	
+8059	metinstone_14	
+8060	metinstone_15	
 8101	metinstone_01	
 8102	metinstone_02	
 8103	metinstone_03	
@@ -1224,10 +1290,7 @@
 20123	fire_tiger_green	
 20124	fire_tiger_pied	
 20125	fire_tiger_white	
-20126	santa
-20127	horse3_normal
-20128	horse3_member
-20129	horse3_master
+20126	santa	
 20201	boar_0	
 20202	dog_god_0	
 20203	fire_tiger_0	
@@ -1247,9 +1310,19 @@
 20217	reindeer_female2	
 20218	reindeer_female3	
 20219	horse_halloween1	
-20220	reindeer_male1_christmas1
+20220	reindeer_male1_christmas1	
 20221	bear	
 20222	panda	
+20223	dinosaur_1	
+20224	dinosaur_2	
+20225	dinosaur_3	
+20226	unicorn	
+20227	unicorn1	
+20228	turkey_1	
+20229	turkey_2	
+20230	turkey_3
+20231	leopard_black
+20232	leopard_yellow
 20300	sinsu_patrol_spear	
 20301	sinsu_patrol_spear	
 20302	sinsu_patrol_spear	
@@ -1323,6 +1396,9 @@
 20394	jinno_patrol_spear	
 20395	jinno_patrol_spear	
 20396	redguild_soldier	
+20397	ICE_lionstone	
+20398	ice_keybox	
+20399	ice_stonepillar	
 30000	privateshop	
 30001	privateshop2	
 30101	zombie_key_stone	
@@ -1362,75 +1438,36 @@
 33006	starveling4	
 33007	starveling5	
 33008	halloween1	
-34001	phoenix1
-34002	reindeer_young1
-34003	phoenix2
-34004	pwahuang1
-34005	pig_young1
-34006	dog_young1
-34007	tiger_young1
-34008	lion_young1
-34009	pwahuang1_2
-34010	reindeer_young1_christmas1
-34011	panda_young1_1
-34012	panda_young1
-34013	dog_young1_1
-34014	dog_young1_2
-34015	dog_young1_3
-34016	dog_young1_4
-34017	lion_young1_1
-34018	lion_young1_2
-34019	lion_young1_3
-34020	lion_young1_4
-34021	pig_young1_1
-34022	pig_young1_2
-34023	pig_young1_3
-34024	pig_young1_4
-34025	tiger_young1_1
-34026	tiger_young1_2
-34027	tiger_young1_3
-34028	tiger_young1_4
-34030	phoenix3
-34031	redthief2_officer_young1
-34032	redthief2_officer_young2
-34033	halloween_bonedog1
+34001	phoenix1	
+34002	reindeer_young1	
+34003	phoenix2	
+34004	pwahuang1	
+34005	pig_young1	
+34006	dog_young1	
+34007	tiger_young1	
+34008	lion_young1	
+34009	pwahuang1_2	
+34010	reindeer_young1_christmas1	
+34011	bear_young1	
+34012	panda_young1	
+34013	redthief2_officer_young1	
+34014	redthief2_officer_young2	
+34015	halloween_bonedog1	
+34016	phoenix3	
+34017	pig_young1_white	
+34018	dog_young1_white	
+34019	tiger_young1_white	
+34020	lion_young1_white	
+34021	egg_pet	
+34022	rabbit_pet
+34023	leopard_young1_black
+34024	leopard_young1_yellow
+34025	phoenix1
 50000	goods	
 50001	goods	
 50002	goods	
-6001	fire_ghost1	
-6002	fire_tiger_boss1	
-6003	fire_man1	
-6004	fire_knight1	
-6005	fire_king1	
-6006	firegolem_soldier	
-6007	firegolem_magician	
-6008	firegolem_general	
-6009	firegolem_boss	
-6051	firegolem_boss	
-6091	yamachun_boss	
-6101	ice_snow_monster1	
-6102	ice_snow_insect1	
-6103	ice_snow_man1	
-6104	ice_snow_giant_man1	
-6105	ice_snow_golem1	
-6106	icegolem_soldier	
-6107	icegolem_magician	
-6108	icegolem_general	
-6109	icegolem_boss	
-6151	icegolem_boss	
-6191	hanma_boss	
-8057	metinstone_12	
-8058	metinstone_13	
-20397	ICE_lionstone	
-20398	ice_keybox	
-20399	ice_stonepillar	
-0	dinosaur_1	dinosaur
-0	dinosaur_2	dinosaur
-0	dinosaur_3	dinosaur
-20223	dinosaur_1	
-20224	dinosaur_2	
-20225	dinosaur_3
-20226	unicorn
-20227	unicorn1
-34015	halloween_bonedog1
-34016	phoenix3	
+33009	alchemist	
+33010	alchemist	
+33011	alchemist	
+33012	alchemist	
+33013	alchemist	

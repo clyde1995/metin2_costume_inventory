@@ -1,3 +1,4 @@
+import dbg
 import ui
 import snd
 import systemSetting
@@ -9,6 +10,7 @@ import constInfo
 import chrmgr
 import player
 import musicInfo
+
 import uiSelectMusic
 import background
 
@@ -219,16 +221,16 @@ class OptionDialog(ui.ScriptWindow):
 	def OnCloseInputDialog(self):
 		self.inputDialog.Close()
 		self.inputDialog = None
-		return TRUE
+		return True
 
 	def OnCloseQuestionDialog(self):
 		self.questionDialog.Close()
 		self.questionDialog = None
-		return TRUE
+		return True
 
 	def OnPressEscapeKey(self):
 		self.Close()
-		return TRUE
+		return True
 	
 	def Show(self):
 		ui.ScriptWindow.Show(self)

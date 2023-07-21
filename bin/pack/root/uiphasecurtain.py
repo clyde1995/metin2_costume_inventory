@@ -12,7 +12,7 @@ class PhaseCurtain(ui.Bar):
 		self.curAlpha = 0.0
 		self.event = 0
 		self.args = -1
-		self.FadeInFlag = FALSE
+		self.FadeInFlag = False
 		self.SetWindowName("PhaseCurtain")
 		self.AddFlag("float")
 
@@ -33,7 +33,7 @@ class PhaseCurtain(ui.Bar):
 
 	def FadeIn(self):
 		self.event = 0
-		self.FadeInFlag = TRUE
+		self.FadeInFlag = True
 
 	def SetAlpha(self, alpha):
 		self.SetSize(wndMgr.GetScreenWidth(), wndMgr.GetScreenHeight())
@@ -60,13 +60,13 @@ class PhaseCurtain(ui.Bar):
 				else:
 					event()
 
-		elif TRUE == self.FadeInFlag:
+		elif True == self.FadeInFlag:
 
 			self.curAlpha -= self.speed
 			if self.curAlpha <= 0.0:
 				self.curAlpha = 0.0
 				self.eventFadeIn = 0
-				self.FadeInFlag = FALSE
+				self.FadeInFlag = False
 				self.Hide()
 
 		self.SetAlpha(self.curAlpha)

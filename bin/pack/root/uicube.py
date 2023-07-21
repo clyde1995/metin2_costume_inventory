@@ -80,7 +80,7 @@ class CubeResultWindow(ui.ScriptWindow):
 	def OnPressEscapeKey(self):
 		if 0 != self.eventClose:
 			self.eventClose()
-		return TRUE
+		return True
 
 
 class CubeWindow(ui.ScriptWindow):
@@ -89,7 +89,7 @@ class CubeWindow(ui.ScriptWindow):
 		ui.ScriptWindow.__init__(self)
 		self.xShopStart = 0
 		self.yShopStart = 0
-		self.isUsable	= FALSE
+		self.isUsable	= False
 
 	def __del__(self):
 		ui.ScriptWindow.__del__(self)
@@ -211,12 +211,12 @@ class CubeWindow(ui.ScriptWindow):
 		self.needMoney = None
 
 	def __OverOutMaterialSlot(self):
-		self.tooltipItem.SetCannotUseItemForceSetDisableColor(TRUE)
+		self.tooltipItem.SetCannotUseItemForceSetDisableColor(True)
 		self.tooltipItem.HideToolTip()
 
 	def __OverInCubeResultSlot(self, trash, resultIndex):
 		self.tooltipItem.ClearToolTip()
-		self.tooltipItem.SetCannotUseItemForceSetDisableColor(TRUE)
+		self.tooltipItem.SetCannotUseItemForceSetDisableColor(True)
 
 		metinSlot = []
 		for i in xrange(player.METIN_SOCKET_MAX_NUM):
@@ -246,7 +246,7 @@ class CubeWindow(ui.ScriptWindow):
 			return
 
 		for itemVnum, itemCount in materialInfo[materialIndex]:
-			bAddedNow = FALSE	# 이번에 클릭함으로써 아이템이 추가되었나?
+			bAddedNow = False	# 이번에 클릭함으로써 아이템이 추가되었나?
 			item.SelectItem(itemVnum)
 			itemSizeX, itemSizeY = item.GetItemSize()
 
@@ -258,18 +258,18 @@ class CubeWindow(ui.ScriptWindow):
 
 					if vnum == itemVnum and count >= itemCount:
 						# 이미 같은 아이템이 등록되어 있는지 검사하고, 없다면 추가함
-						bAlreadyExists = FALSE
+						bAlreadyExists = False
 						for slotPos, invenPos in self.cubeItemInfo.items():
 							if invenPos == i:
-								bAlreadyExists = TRUE
+								bAlreadyExists = True
 
-						if TRUE == bAlreadyExists:
+						if True == bAlreadyExists:
 							continue #continue inventory iterating
 
 						#print "Cube Status : ", self.cubeItemInfo
 
 						# 여기 진입하면 큐브에 등록되지 않은 아이템이므로, 빈 큐브 슬롯에 해당 아이템 추가
-						bCanAddSlot = FALSE
+						bCanAddSlot = False
 						for slotPos in xrange(self.cubeSlot.GetSlotCount()):
 							# 이 큐브 슬롯이 비어있는가?
 							if not slotPos in self.cubeItemInfo:
@@ -295,43 +295,43 @@ class CubeWindow(ui.ScriptWindow):
 								# 1칸짜리 아이템은 바로 윗줄에 한칸짜리 아이템이 있어야 함
 								if 1 == itemSizeY: 
 									if 0 == currentSlotLine:
-										bCanAddSlot = TRUE
+										bCanAddSlot = True
 									elif 1 == currentSlotLine and 1 == upperColumnItemSizeY:
-										bCanAddSlot = TRUE
+										bCanAddSlot = True
 									elif 2 == currentSlotLine:
-										bCanAddSlot = TRUE
+										bCanAddSlot = True
 								# 2칸짜리 아이템은 위아래가 비어있어야 함
 								elif 2 == itemSizeY:
 									if 0 == currentSlotLine and not cubeColumn + self.CUBE_SLOT_COUNTX in self.cubeItemInfo:
-										bCanAddSlot = TRUE
+										bCanAddSlot = True
 									elif 1 == currentSlotLine and 1 == upperColumnItemSizeY and not cubeColumn + (self.CUBE_SLOT_COUNTX * 2) in self.cubeItemInfo:
-										bCanAddSlot = TRUE
+										bCanAddSlot = True
 								# 3칸짜리 아이템은 해당 Column 자체가 모두 비어있어야 함
 								else:
 									if not cubeColumn in self.cubeItemInfo and not cubeColumn + self.CUBE_SLOT_COUNTX in self.cubeItemInfo and not cubeColumn + (self.CUBE_SLOT_COUNTX * 2) in self.cubeItemInfo:
-										bCanAddSlot = TRUE
+										bCanAddSlot = True
 
-								if TRUE == bCanAddSlot:
+								if True == bCanAddSlot:
 									self.cubeItemInfo[slotPos] = i
 									self.cubeSlot.SetItemSlot(slotPos, vnum, count)
 									net.SendChatPacket("/cube add %d %d" % (slotPos, i))
 									
-									bAddedNow = TRUE
+									bAddedNow = True
 
-							if TRUE == bAddedNow:
+							if True == bAddedNow:
 								break #break cube slot iterating
 
-						if TRUE == bAddedNow:
+						if True == bAddedNow:
 							break #break inventory iterating
 
-				if TRUE == bAddedNow:
+				if True == bAddedNow:
 					break #break material iterating
 
 				
 
 	def __OverInMaterialSlot(self, trash, resultIndex, col):
 		self.tooltipItem.ClearToolTip()
-		self.tooltipItem.SetCannotUseItemForceSetDisableColor(FALSE)
+		self.tooltipItem.SetCannotUseItemForceSetDisableColor(False)
 
 		resultIndex = resultIndex + self.firstSlotIndex
 
@@ -365,7 +365,7 @@ class CubeWindow(ui.ScriptWindow):
 		self.Refresh()
 		self.Show()
 
-		self.isUsable	= TRUE
+		self.isUsable	= True
 		(self.xShopStart, self.yShopStart, z) = player.GetMainCharacterPosition()
 
 	def UpdateInfo(self, gold, itemVnum, count):
@@ -376,7 +376,7 @@ class CubeWindow(ui.ScriptWindow):
 
 	def OnPressEscapeKey(self):
 		self.__OnCloseButtonClick()
-		return TRUE
+		return True
 	
 	def Close(self):
 		if self.tooltipItem:
@@ -473,7 +473,7 @@ class CubeWindow(ui.ScriptWindow):
 
 	def __OnCloseButtonClick(self):
 		if self.isUsable:
-			self.isUsable = FALSE
+			self.isUsable = False
 
 			print "큐브 닫기"
 			net.SendChatPacket("/cube close")
@@ -556,7 +556,7 @@ if __name__ == "__main__":
 	import localeInfo
 
 	app.SetMouseHandler(mouseModule.mouseController)
-	app.SetHairColorEnable(TRUE)
+	app.SetHairColorEnable(True)
 	wndMgr.SetMouseHandler(mouseModule.mouseController)
 	wndMgr.SetScreenSize(systemSetting.GetWidth(), systemSetting.GetHeight())
 	app.Create(localeInfo.APP_TITLE, systemSetting.GetWidth(), systemSetting.GetHeight(), 1)

@@ -8,7 +8,7 @@ metin2_map_b1	0	102400	4	5
 metin2_map_b3	102400	204800	4	4
 metin2_map_c1	921600	204800	4	5
 metin2_map_c3	819200	204800	4	4
-metin2_map_deviltower1	128000	793600	3	3
+metin2_map_deviltower1	204800	665600	3	3
 metin2_map_milgyo	537600	51200	4	4
 metin2_map_n_desert_01	204800	486400	6	6
 metin2_map_n_flame_01	588800	614400	6	6

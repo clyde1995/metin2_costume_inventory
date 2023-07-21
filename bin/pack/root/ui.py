@@ -6,7 +6,7 @@ import wndMgr
 import item
 import skill
 import localeInfo
-
+import dbg
 # MARK_BUG_FIX
 import guild
 # END_OF_MARK_BUG_FIX
@@ -52,57 +52,48 @@ app.SetDefaultFontName(localeInfo.UI_DEF_FONT)
 ## "OnKeyUp"
 ## "OnTop"
 ## "OnIMEUpdate" ## IME Only
-## "OnIMETab"    ## IME Only
+## "OnIMETab"	## IME Only
 ## "OnIMEReturn" ## IME Only
 ##############################
 ## Window Manager Event List##
 
 
 class __mem_func__:
-    class __noarg_call__:
-        def __init__(self, cls, obj, func):
-            self.cls=cls
-            self.obj=proxy(obj)
-            self.func=proxy(func)
+	class __noarg_call__:
+		def __init__(self, cls, obj, func):
+			self.cls=cls
+			self.obj=proxy(obj)
+			self.func=proxy(func)
 
-        def __call__(self, *arg):
-            return self.func(self.obj)
+		def __call__(self, *arg):
+			return self.func(self.obj)
 
-    class __arg_call__:
-        def __init__(self, cls, obj, func):
-            self.cls=cls
-            self.obj=proxy(obj)
-            self.func=proxy(func)
+	class __arg_call__:
+		def __init__(self, cls, obj, func):
+			self.cls=cls
+			self.obj=proxy(obj)
+			self.func=proxy(func)
 
-        def __call__(self, *arg):
-            return self.func(self.obj, *arg)
+		def __call__(self, *arg):
+			return self.func(self.obj, *arg)
 
-    def __init__(self, mfunc):
-        if mfunc.im_func.func_code.co_argcount>1:
-            self.call=__mem_func__.__arg_call__(mfunc.im_class, mfunc.im_self, mfunc.im_func)
-        else:
-            self.call=__mem_func__.__noarg_call__(mfunc.im_class, mfunc.im_self, mfunc.im_func)
+	def __init__(self, mfunc):
+		if mfunc.im_func.func_code.co_argcount>1:
+			self.call=__mem_func__.__arg_call__(mfunc.im_class, mfunc.im_self, mfunc.im_func)
+		else:
+			self.call=__mem_func__.__noarg_call__(mfunc.im_class, mfunc.im_self, mfunc.im_func)
 
-    def __call__(self, *arg):
-        return self.call(*arg)
+	def __call__(self, *arg):
+		return self.call(*arg)
 
 
 class Window(object):
-
-	def SetClickEvent(self, event):
-		self.clickEvent = __mem_func__(event)
-
-	def OnMouseLeftButtonDown(self):
-		if self.clickEvent:
-			self.clickEvent()
-
 	def NoneMethod(cls):
 		pass
 
 	NoneMethod = classmethod(NoneMethod)
 
 	def __init__(self, layer = "UI"):
-		self.clickEvent = None
 		self.hWnd = None
 		self.parentWindow = 0
 		self.onMouseLeftButtonUpEvent = None
@@ -236,6 +227,7 @@ class Window(object):
 			self.onMouseLeftButtonUpEvent()
 
 class ListBoxEx(Window):
+
 	class Item(Window):
 		def __init__(self):
 			Window.__init__(self)
@@ -458,7 +450,7 @@ class TextLine(Window):
 		wndMgr.SetLimitWidth(self.hWnd, width)
 
 	def SetMultiLine(self):
-		wndMgr.SetMultiLine(self.hWnd, TRUE)
+		wndMgr.SetMultiLine(self.hWnd, True)
 
 	def SetHorizontalAlignArabic(self):
 		wndMgr.SetHorizontalAlign(self.hWnd, wndMgr.TEXT_HORIZONTAL_ALIGN_ARABIC)
@@ -481,13 +473,13 @@ class TextLine(Window):
 	def SetVerticalAlignCenter(self):
 		wndMgr.SetVerticalAlign(self.hWnd, wndMgr.TEXT_VERTICAL_ALIGN_CENTER)
 
-	def SetSecret(self, Value=TRUE):
+	def SetSecret(self, Value=True):
 		wndMgr.SetSecret(self.hWnd, Value)
 
-	def SetOutline(self, Value=TRUE):
+	def SetOutline(self, Value=True):
 		wndMgr.SetOutline(self.hWnd, Value)
 
-	def SetFeather(self, value=TRUE):
+	def SetFeather(self, value=True):
 		wndMgr.SetFeather(self.hWnd, value)
 
 	def SetFontName(self, fontName):
@@ -545,10 +537,10 @@ class EditLine(TextLine):
 		self.eventReturn = Window.NoneMethod
 		self.eventEscape = Window.NoneMethod
 		self.eventTab = None
-		self.numberMode = FALSE
-		self.useIME = TRUE
+		self.numberMode = False
+		self.useIME = True
 
-		self.bCodePage = FALSE
+		self.bCodePage = False
 
 		self.candidateWindowClass = None
 		self.candidateWindow = None
@@ -604,7 +596,7 @@ class EditLine(TextLine):
 		ime.SetUserMax(self.userMax)
 
 	def SetNumberMode(self):
-		self.numberMode = TRUE
+		self.numberMode = True
 
 	#def AddExceptKey(self, key):
 	#	ime.AddExceptKey(key)
@@ -645,7 +637,7 @@ class EditLine(TextLine):
 			ime.EnableIME()
 		else:
 			ime.DisableIME()
-		wndMgr.ShowCursor(self.hWnd, TRUE)
+		wndMgr.ShowCursor(self.hWnd, True)
 
 	def OnKillFocus(self):
 		self.SetText(ime.GetText(self.bCodePage))
@@ -666,11 +658,11 @@ class EditLine(TextLine):
 		gx, gy = self.GetGlobalPosition()
 		self.candidateWindow.SetCandidatePosition(gx, gy, len(self.GetText()))
 
-		return TRUE
+		return True
 
 	def OnIMECloseCandidateList(self):
 		self.candidateWindow.Hide()
-		return TRUE
+		return True
 
 	def OnIMEOpenReadingWnd(self):
 		gx, gy = self.GetGlobalPosition()
@@ -685,11 +677,11 @@ class EditLine(TextLine):
 			self.readingWnd.SetTextColor(0xffff0000)
 		self.readingWnd.SetSize(readinglen * 6 + 4, 19)
 		self.readingWnd.Show()
-		return TRUE
+		return True
 
 	def OnIMECloseReadingWnd(self):
 		self.readingWnd.Hide()
-		return TRUE
+		return True
 
 	def OnIMEUpdate(self):
 		snd.PlaySound("sound/ui/type.wav")
@@ -698,91 +690,91 @@ class EditLine(TextLine):
 	def OnIMETab(self):
 		if self.eventTab:
 			self.eventTab()
-			return TRUE
+			return True
 
-		return FALSE
+		return False
 
 	def OnIMEReturn(self):
 		snd.PlaySound("sound/ui/click.wav")
 		self.eventReturn()
 
-		return TRUE
+		return True
 
 	def OnPressEscapeKey(self):
 		self.eventEscape()
-		return TRUE
+		return True
 
 	def OnKeyDown(self, key):
 		if app.DIK_F1 == key:
-			return FALSE
+			return False
 		if app.DIK_F2 == key:
-			return FALSE
+			return False
 		if app.DIK_F3 == key:
-			return FALSE
+			return False
 		if app.DIK_F4 == key:
-			return FALSE
+			return False
 		if app.DIK_LALT == key:
-			return FALSE
+			return False
 		if app.DIK_SYSRQ == key:
-			return FALSE
+			return False
 		if app.DIK_LCONTROL == key:
-			return FALSE
+			return False
 		if app.DIK_V == key:
 			if app.IsPressed(app.DIK_LCONTROL):
 				ime.PasteTextFromClipBoard()
 
-		return TRUE
+		return True
 
 	def OnKeyUp(self, key):
 		if app.DIK_F1 == key:
-			return FALSE
+			return False
 		if app.DIK_F2 == key:
-			return FALSE
+			return False
 		if app.DIK_F3 == key:
-			return FALSE
+			return False
 		if app.DIK_F4 == key:
-			return FALSE
+			return False
 		if app.DIK_LALT == key:
-			return FALSE
+			return False
 		if app.DIK_SYSRQ == key:
-			return FALSE
+			return False
 		if app.DIK_LCONTROL == key:
-			return FALSE
+			return False
 
-		return TRUE
+		return True
 
 	def OnIMEKeyDown(self, key):		
 		# Left
 		if app.VK_LEFT == key:
 			ime.MoveLeft()
-			return TRUE
+			return True
 		# Right
 		if app.VK_RIGHT == key:
 			ime.MoveRight()
-			return TRUE
+			return True
 
 		# Home
 		if app.VK_HOME == key:
 			ime.MoveHome()
-			return TRUE
+			return True
 		# End
 		if app.VK_END == key:
 			ime.MoveEnd()
-			return TRUE
+			return True
 
 		# Delete
 		if app.VK_DELETE == key:
 			ime.Delete()
 			TextLine.SetText(self, ime.GetText(self.bCodePage))
-			return TRUE
+			return True
 			
-		return TRUE
+		return True
 
 	#def OnMouseLeftButtonDown(self):
 	#	self.SetFocus()
 	def OnMouseLeftButtonDown(self):
-		if FALSE == self.IsIn():
-			return FALSE
+		if False == self.IsIn():
+			return False
 
 		self.SetFocus()
 		PixelPosition = wndMgr.GetCursorPosition(self.hWnd)
@@ -1053,34 +1045,34 @@ class RadioButtonGroup:
 		for button, ue, de in self.buttonGroup:
 			button.__del__()
  	
- 	def Show(self):
- 		for (button, selectEvent, unselectEvent) in self.buttonGroup:
+	def Show(self):
+		for (button, selectEvent, unselectEvent) in self.buttonGroup:
 			button.Show()
  	
- 	def Hide(self):
- 		for (button, selectEvent, unselectEvent) in self.buttonGroup:
+	def Hide(self):
+		for (button, selectEvent, unselectEvent) in self.buttonGroup:
 			button.Hide()
  	
- 	def SetText(self, idx, text):
- 		if idx >= len(self.buttonGroup):
+	def SetText(self, idx, text):
+		if idx >= len(self.buttonGroup):
 			return
 		(button, selectEvent, unselectEvent) = self.buttonGroup[idx]
 		button.SetText(text)
  	
- 	def OnClick(self, btnIdx):
- 		if btnIdx == self.selectedBtnIdx:
- 			return
- 		(button, selectEvent, unselectEvent) = self.buttonGroup[self.selectedBtnIdx]
- 		if unselectEvent:
- 			unselectEvent()
- 		button.SetUp()
+	def OnClick(self, btnIdx):
+		if btnIdx == self.selectedBtnIdx:
+			return
+		(button, selectEvent, unselectEvent) = self.buttonGroup[self.selectedBtnIdx]
+		if unselectEvent:
+			unselectEvent()
+		button.SetUp()
  		
- 		self.selectedBtnIdx = btnIdx
- 		(button, selectEvent, unselectEvent) = self.buttonGroup[btnIdx]
- 		if selectEvent:
- 			selectEvent()
+		self.selectedBtnIdx = btnIdx
+		(button, selectEvent, unselectEvent) = self.buttonGroup[btnIdx]
+		if selectEvent:
+			selectEvent()
 
- 		button.Down()
+		button.Down()
  		
 	def AddButton(self, button, selectEvent, unselectEvent):
 		i = len(self.buttonGroup)
@@ -1134,7 +1126,7 @@ class DragButton(Button):
 		Button.__init__(self)
 		self.AddFlag("movable")
 
-		self.callbackEnable = TRUE
+		self.callbackEnable = True
 		self.eventMove = lambda: None
 
 	def __del__(self):
@@ -1152,10 +1144,10 @@ class DragButton(Button):
 		wndMgr.SetRestrictMovementArea(self.hWnd, x, y, width, height)
 
 	def TurnOnCallBack(self):
-		self.callbackEnable = TRUE
+		self.callbackEnable = True
 
 	def TurnOffCallBack(self):
-		self.callbackEnable = FALSE
+		self.callbackEnable = False
 
 	def OnMove(self):
 		if self.callbackEnable:
@@ -1278,8 +1270,8 @@ class SlotWindow(Window):
 						overName="d:/ymir work/ui/public/slot_cover_button_02.sub",\
 						downName="d:/ymir work/ui/public/slot_cover_button_03.sub",\
 						disableName="d:/ymir work/ui/public/slot_cover_button_04.sub",\
-						LeftButtonEnable = FALSE,\
-						RightButtonEnable = TRUE):
+						LeftButtonEnable = False,\
+						RightButtonEnable = True):
 		wndMgr.SetCoverButton(self.hWnd, slotIndex, upName, overName, downName, disableName, LeftButtonEnable, RightButtonEnable)
 
 	def EnableCoverButton(self, slotIndex):
@@ -1288,7 +1280,7 @@ class SlotWindow(Window):
 	def DisableCoverButton(self, slotIndex):
 		wndMgr.DisableCoverButton(self.hWnd, slotIndex)
 		
-	def SetAlwaysRenderCoverButton(self, slotIndex, bAlwaysRender = True):
+	def SetAlwaysRenderCoverButton(self, slotIndex, bAlwaysRender = TRUE):
 		wndMgr.SetAlwaysRenderCoverButton(self.hWnd, slotIndex, bAlwaysRender)
 
 	def AppendSlotButton(self, upName, overName, downName):
@@ -1367,11 +1359,11 @@ class SlotWindow(Window):
 		return wndMgr.GetSlotCount(self.hWnd)
 
 	def SetUseMode(self, flag):
-		"TRUE일때만 ItemToItem 이 가능한지 보여준다"
+		"True일때만 ItemToItem 이 가능한지 보여준다"
 		wndMgr.SetUseMode(self.hWnd, flag)
 
 	def SetUsableItem(self, flag): 
-		"TRUE면 현재 가리킨 아이템이 ItemToItem 적용 가능하다"
+		"True면 현재 가리킨 아이템이 ItemToItem 적용 가능하다"
 		wndMgr.SetUsableItem(self.hWnd, flag)
 
 	## Slot
@@ -1985,7 +1977,7 @@ class ScrollBar(Window):
 		self.pageSize = 1
 		self.curPos = 0.0
 		self.eventScroll = lambda *arg: None
-		self.lockFlag = FALSE
+		self.lockFlag = False
 		self.scrollStep = 0.20
 
 
@@ -2105,10 +2097,10 @@ class ScrollBar(Window):
 		self.SetPos(newPos)
 
 	def LockScroll(self):
-		self.lockFlag = TRUE
+		self.lockFlag = True
 
 	def UnlockScroll(self):
-		self.lockFlag = FALSE
+		self.lockFlag = False
 
 class ThinScrollBar(ScrollBar):
 
@@ -2262,9 +2254,6 @@ class SliderBar(Window):
 
 class ListBox(Window):
 
-	def GetSelectedItemText(self):
-		return self.textDict.get(self.selectedLine, "")
-
 	TEMPORARY_PLACE = 3
 
 	def __init__(self, layer = "UI"):
@@ -2276,7 +2265,7 @@ class ListBox(Window):
 		self.stepSize = 17
 		self.basePos = 0
 		self.showLineCount = 0
-		self.itemCenterAlign = TRUE
+		self.itemCenterAlign = True
 		self.itemList = []
 		self.keyDict = {}
 		self.textDict = {}
@@ -2563,11 +2552,11 @@ class ComboBox(Window):
 		self.y = 0
 		self.width = 0
 		self.height = 0
-		self.isSelected = FALSE
-		self.isOver = FALSE
-		self.isListOpened = FALSE
+		self.isSelected = False
+		self.isOver = False
+		self.isListOpened = False
 		self.event = lambda *arg: None
-		self.enable = TRUE
+		self.enable = True
 
 		self.textLine = MakeTextLine(self)
 		self.textLine.SetText(localeInfo.UI_ITEM)
@@ -2603,10 +2592,10 @@ class ComboBox(Window):
 		self.listBox.SetWidth(self.width)
 
 	def Enable(self):
-		self.enable = TRUE
+		self.enable = True
 
 	def Disable(self):
-		self.enable = FALSE
+		self.enable = False
 		self.textLine.SetText("")
 		self.CloseListBox()
 
@@ -2633,7 +2622,7 @@ class ComboBox(Window):
 		self.event(index)
 
 	def CloseListBox(self):
-		self.isListOpened = FALSE
+		self.isListOpened = False
 		self.listBox.Hide()
 
 	def OnMouseLeftButtonDown(self):
@@ -2641,20 +2630,20 @@ class ComboBox(Window):
 		if not self.enable:
 			return
 
-		self.isSelected = TRUE
+		self.isSelected = True
 
 	def OnMouseLeftButtonUp(self):
 
 		if not self.enable:
 			return
 
-		self.isSelected = FALSE
+		self.isSelected = False
 
 		if self.isListOpened:
 			self.CloseListBox()
 		else:
 			if self.listBox.GetItemCount() > 0:
-				self.isListOpened = TRUE
+				self.isListOpened = True
 				self.listBox.Show()
 				self.__ArrangeListBox()
 
@@ -2664,9 +2653,9 @@ class ComboBox(Window):
 			return
 
 		if self.IsIn():
-			self.isOver = TRUE
+			self.isOver = True
 		else:
-			self.isOver = FALSE
+			self.isOver = False
 
 	def OnRender(self):
 		self.x, self.y = self.GetGlobalPosition()
@@ -2716,6 +2705,7 @@ class ScriptWindow(Window):
 
 	def GetChild2(self, name):
 		return self.ElementDictionary.get(name, None)
+
 
 class PythonScriptLoader(object):
 
@@ -2810,7 +2800,7 @@ class PythonScriptLoader(object):
 			window.SetSize(w, h)
 		else:
 			window.SetSize(int(Body["width"]), int(Body["height"]))
-			if TRUE == Body.has_key("style"):
+			if True == Body.has_key("style"):
 				for StyleList in Body["style"]:
 					window.AddFlag(StyleList)
 		
@@ -2822,12 +2812,12 @@ class PythonScriptLoader(object):
 		if localeInfo.IsARABIC():
 			parent.AddFlag( "rtl" )
 
-		if TRUE == dicChildren.has_key("style"):
+		if True == dicChildren.has_key("style"):
 			for style in dicChildren["style"]:
 				parent.AddFlag(style)
 
-		if FALSE == dicChildren.has_key("children"):
-			return FALSE
+		if False == dicChildren.has_key("children"):
+			return False
 
 		Index = 0
 
@@ -2844,7 +2834,7 @@ class PythonScriptLoader(object):
 			except KeyError:								
 				Type = ElementValue["type"] = "window"				
 
-			if FALSE == self.CheckKeyList(Name, ElementValue, self.DEFAULT_KEY_LIST):
+			if False == self.CheckKeyList(Name, ElementValue, self.DEFAULT_KEY_LIST):
 				del parent.Children[Index]
 				continue
 
@@ -3011,11 +3001,11 @@ class PythonScriptLoader(object):
 	def CheckKeyList(self, name, value, key_list):
 
 		for DataKey in key_list:
-			if FALSE == value.has_key(DataKey):
+			if False == value.has_key(DataKey):
 				print "Failed to find data key", "[" + name + "/" + DataKey + "]"
-				return FALSE
+				return False
 
-		return TRUE
+		return True
 
 	def LoadDefaultData(self, window, value, parentWindow):
 		loc_x = int(value["x"])
@@ -3056,13 +3046,13 @@ class PythonScriptLoader(object):
 	## Window
 	def LoadElementWindow(self, window, value, parentWindow):
 
-		if FALSE == self.CheckKeyList(value["name"], value, self.WINDOW_KEY_LIST):
-			return FALSE
+		if False == self.CheckKeyList(value["name"], value, self.WINDOW_KEY_LIST):
+			return False
 
 		window.SetSize(int(value["width"]), int(value["height"]))
 		self.LoadDefaultData(window, value, parentWindow)
 
-		return TRUE
+		return True
 
 	## Button
 	def LoadElementButton(self, window, value, parentWindow):
@@ -3070,17 +3060,17 @@ class PythonScriptLoader(object):
 		if value.has_key("width") and value.has_key("height"):
 			window.SetSize(int(value["width"]), int(value["height"]))
 
-		if TRUE == value.has_key("default_image"):
+		if True == value.has_key("default_image"):
 			window.SetUpVisual(value["default_image"])
-		if TRUE == value.has_key("over_image"):
+		if True == value.has_key("over_image"):
 			window.SetOverVisual(value["over_image"])
-		if TRUE == value.has_key("down_image"):
+		if True == value.has_key("down_image"):
 			window.SetDownVisual(value["down_image"])
-		if TRUE == value.has_key("disable_image"):
+		if True == value.has_key("disable_image"):
 			window.SetDisableVisual(value["disable_image"])
 
-		if TRUE == value.has_key("text"):
-			if TRUE == value.has_key("text_height"):
+		if True == value.has_key("text"):
+			if True == value.has_key("text_height"):
 				window.SetText(value["text"], value["text_height"])
 			else:
 				window.SetText(value["text"])
@@ -3088,44 +3078,44 @@ class PythonScriptLoader(object):
 			if value.has_key("text_color"):
 				window.SetTextColor(value["text_color"])
 
-		if TRUE == value.has_key("tooltip_text"):
-			if TRUE == value.has_key("tooltip_x") and TRUE == value.has_key("tooltip_y"):
+		if True == value.has_key("tooltip_text"):
+			if True == value.has_key("tooltip_x") and True == value.has_key("tooltip_y"):
 				window.SetToolTipText(value["tooltip_text"], int(value["tooltip_x"]), int(value["tooltip_y"]))
 			else:
 				window.SetToolTipText(value["tooltip_text"])
 
 		self.LoadDefaultData(window, value, parentWindow)
 
-		return TRUE
+		return True
 
 	## Mark
 	def LoadElementMark(self, window, value, parentWindow):
 
-		#if FALSE == self.CheckKeyList(value["name"], value, self.MARK_KEY_LIST):
-		#	return FALSE
+		#if False == self.CheckKeyList(value["name"], value, self.MARK_KEY_LIST):
+		#	return False
 
 		self.LoadDefaultData(window, value, parentWindow)
 
-		return TRUE
+		return True
 
 	## Image
 	def LoadElementImage(self, window, value, parentWindow):
 
-		if FALSE == self.CheckKeyList(value["name"], value, self.IMAGE_KEY_LIST):
-			return FALSE
+		if False == self.CheckKeyList(value["name"], value, self.IMAGE_KEY_LIST):
+			return False
 
 		window.LoadImage(value["image"])
 		self.LoadDefaultData(window, value, parentWindow)
 
-		return TRUE
+		return True
 
 	## AniImage
 	def LoadElementAniImage(self, window, value, parentWindow):
 
-		if FALSE == self.CheckKeyList(value["name"], value, self.ANI_IMAGE_KEY_LIST):
-			return FALSE
+		if False == self.CheckKeyList(value["name"], value, self.ANI_IMAGE_KEY_LIST):
+			return False
 
-		if TRUE == value.has_key("delay"):
+		if True == value.has_key("delay"):
 			window.SetDelay(value["delay"])
 
 		for image in value["images"]:
@@ -3136,40 +3126,40 @@ class PythonScriptLoader(object):
 
 		self.LoadDefaultData(window, value, parentWindow)
 
-		return TRUE
+		return True
 
 	## Expanded Image
 	def LoadElementExpandedImage(self, window, value, parentWindow):
 
-		if FALSE == self.CheckKeyList(value["name"], value, self.EXPANDED_IMAGE_KEY_LIST):
-			return FALSE
+		if False == self.CheckKeyList(value["name"], value, self.EXPANDED_IMAGE_KEY_LIST):
+			return False
 
 		window.LoadImage(value["image"])
 
-		if TRUE == value.has_key("x_origin") and TRUE == value.has_key("y_origin"):
+		if True == value.has_key("x_origin") and True == value.has_key("y_origin"):
 			window.SetOrigin(float(value["x_origin"]), float(value["y_origin"]))
 
-		if TRUE == value.has_key("x_scale") and TRUE == value.has_key("y_scale"):
+		if True == value.has_key("x_scale") and True == value.has_key("y_scale"):
 			window.SetScale(float(value["x_scale"]), float(value["y_scale"]))
 
-		if TRUE == value.has_key("rect"):
+		if True == value.has_key("rect"):
 			RenderingRect = value["rect"]
 			window.SetRenderingRect(RenderingRect[0], RenderingRect[1], RenderingRect[2], RenderingRect[3])
 
-		if TRUE == value.has_key("mode"):
+		if True == value.has_key("mode"):
 			mode = value["mode"]
 			if "MODULATE" == mode:
 				window.SetRenderingMode(wndMgr.RENDERING_MODE_MODULATE)
 
 		self.LoadDefaultData(window, value, parentWindow)
 
-		return TRUE
+		return True
 
 	## Slot
 	def LoadElementSlot(self, window, value, parentWindow):
 
-		if FALSE == self.CheckKeyList(value["name"], value, self.SLOT_KEY_LIST):
-			return FALSE
+		if False == self.CheckKeyList(value["name"], value, self.SLOT_KEY_LIST):
+			return False
 
 		global_x = int(value["x"])
 		global_y = int(value["y"])
@@ -3185,10 +3175,10 @@ class PythonScriptLoader(object):
 		b = 1.0
 		a = 1.0
 
-		if TRUE == value.has_key("image_r") and \
-			TRUE == value.has_key("image_g") and \
-			TRUE == value.has_key("image_b") and \
-			TRUE == value.has_key("image_a"):
+		if True == value.has_key("image_r") and \
+			True == value.has_key("image_g") and \
+			True == value.has_key("image_b") and \
+			True == value.has_key("image_a"):
 			r = float(value["image_r"])
 			g = float(value["image_g"])
 			b = float(value["image_b"])
@@ -3197,7 +3187,7 @@ class PythonScriptLoader(object):
 		SLOT_ONE_KEY_LIST = ("index", "x", "y", "width", "height")
 
 		for slot in value["slot"]:
-			if TRUE == self.CheckKeyList(value["name"] + " - one", slot, SLOT_ONE_KEY_LIST):
+			if True == self.CheckKeyList(value["name"] + " - one", slot, SLOT_ONE_KEY_LIST):
 				wndMgr.AppendSlot(window.hWnd,
 									int(slot["index"]),
 									int(slot["x"]),
@@ -3205,35 +3195,35 @@ class PythonScriptLoader(object):
 									int(slot["width"]),
 									int(slot["height"]))
 
-		if TRUE == value.has_key("image"):
+		if True == value.has_key("image"):
 			wndMgr.SetSlotBaseImage(window.hWnd,
 									value["image"],
 									r, g, b, a)
 
-		return TRUE
+		return True
 
 	def LoadElementCandidateList(self, window, value, parentWindow):
-		if FALSE == self.CheckKeyList(value["name"], value, self.CANDIDATE_LIST_KEY_LIST):
-			return FALSE
+		if False == self.CheckKeyList(value["name"], value, self.CANDIDATE_LIST_KEY_LIST):
+			return False
 
 		window.SetPosition(int(value["x"]), int(value["y"]))
 		window.SetItemSize(int(value["item_xsize"]), int(value["item_ysize"]))
 		window.SetItemStep(int(value["item_step"]))		
 		window.Show()
 
-		return TRUE
+		return True
 				
 	## Table
 	def LoadElementGridTable(self, window, value, parentWindow):
 
-		if FALSE == self.CheckKeyList(value["name"], value, self.GRID_TABLE_KEY_LIST):
-			return FALSE
+		if False == self.CheckKeyList(value["name"], value, self.GRID_TABLE_KEY_LIST):
+			return False
 
 		xBlank = 0
 		yBlank = 0
-		if TRUE == value.has_key("x_blank"):
+		if True == value.has_key("x_blank"):
 			xBlank = int(value["x_blank"])
-		if TRUE == value.has_key("y_blank"):
+		if True == value.has_key("y_blank"):
 			yBlank = int(value["y_blank"])
 
 		if localeInfo.IsARABIC():
@@ -3248,22 +3238,22 @@ class PythonScriptLoader(object):
 							int(value["y_step"]),
 							xBlank,
 							yBlank)
-		if TRUE == value.has_key("image"):
+		if True == value.has_key("image"):
 			r = 1.0
 			g = 1.0
 			b = 1.0
 			a = 1.0
-			if TRUE == value.has_key("image_r") and \
-				TRUE == value.has_key("image_g") and \
-				TRUE == value.has_key("image_b") and \
-				TRUE == value.has_key("image_a"):
+			if True == value.has_key("image_r") and \
+				True == value.has_key("image_g") and \
+				True == value.has_key("image_b") and \
+				True == value.has_key("image_a"):
 				r = float(value["image_r"])
 				g = float(value["image_g"])
 				b = float(value["image_b"])
 				a = float(value["image_a"])
 			wndMgr.SetSlotBaseImage(window.hWnd, value["image"], r, g, b, a)
 
-		if TRUE == value.has_key("style"):
+		if True == value.has_key("style"):
 			if "select" == value["style"]:
 				wndMgr.SetSlotStyle(window.hWnd, wndMgr.SLOT_STYLE_SELECT)
 		if localeInfo.IsARABIC():
@@ -3271,7 +3261,7 @@ class PythonScriptLoader(object):
 		else:
 			window.Show()
 
-		return TRUE
+		return True
 
 	## Text
 	def LoadElementText(self, window, value, parentWindow):
@@ -3318,25 +3308,25 @@ class PythonScriptLoader(object):
 		if value.has_key("outline"):
 			if value["outline"]:
 				window.SetOutline()
-		if TRUE == value.has_key("text"):
+		if True == value.has_key("text"):
 			window.SetText(value["text"])
 
 		self.LoadDefaultData(window, value, parentWindow)
 
-		return TRUE
+		return True
 
 	## EditLine
 	def LoadElementEditLine(self, window, value, parentWindow):
 
-		if FALSE == self.CheckKeyList(value["name"], value, self.EDIT_LINE_KEY_LIST):
-			return FALSE
+		if False == self.CheckKeyList(value["name"], value, self.EDIT_LINE_KEY_LIST):
+			return False
 
 
 		if value.has_key("secret_flag"):
 			window.SetSecret(value["secret_flag"])
 		if value.has_key("with_codepage"):
 			if value["with_codepage"]:
-				window.bCodePage = TRUE
+				window.bCodePage = True
 		if value.has_key("only_number"):
 			if value["only_number"]:
 				window.SetNumberMode()
@@ -3354,151 +3344,151 @@ class PythonScriptLoader(object):
 		window.SetSize(int(value["width"]), int(value["height"]))
 		self.LoadElementText(window, value, parentWindow)
 
-		return TRUE
+		return True
 
 	## TitleBar
 	def LoadElementTitleBar(self, window, value, parentWindow):
 
-		if FALSE == self.CheckKeyList(value["name"], value, self.TITLE_BAR_KEY_LIST):
-			return FALSE
+		if False == self.CheckKeyList(value["name"], value, self.TITLE_BAR_KEY_LIST):
+			return False
 
 		window.MakeTitleBar(int(value["width"]), value.get("color", "red"))
 		self.LoadDefaultData(window, value, parentWindow)
 
-		return TRUE
+		return True
 
 	## HorizontalBar
 	def LoadElementHorizontalBar(self, window, value, parentWindow):
 
-		if FALSE == self.CheckKeyList(value["name"], value, self.HORIZONTAL_BAR_KEY_LIST):
-			return FALSE
+		if False == self.CheckKeyList(value["name"], value, self.HORIZONTAL_BAR_KEY_LIST):
+			return False
 
 		window.Create(int(value["width"]))
 		self.LoadDefaultData(window, value, parentWindow)
 
-		return TRUE
+		return True
 
 	## Board
 	def LoadElementBoard(self, window, value, parentWindow):
 
-		if FALSE == self.CheckKeyList(value["name"], value, self.BOARD_KEY_LIST):
-			return FALSE
+		if False == self.CheckKeyList(value["name"], value, self.BOARD_KEY_LIST):
+			return False
 
 		window.SetSize(int(value["width"]), int(value["height"]))
 		self.LoadDefaultData(window, value, parentWindow)
 
-		return TRUE
+		return True
 
 	## Board With TitleBar
 	def LoadElementBoardWithTitleBar(self, window, value, parentWindow):
 
-		if FALSE == self.CheckKeyList(value["name"], value, self.BOARD_WITH_TITLEBAR_KEY_LIST):
-			return FALSE
+		if False == self.CheckKeyList(value["name"], value, self.BOARD_WITH_TITLEBAR_KEY_LIST):
+			return False
 
 		window.SetSize(int(value["width"]), int(value["height"]))
 		window.SetTitleName(value["title"])
 		self.LoadDefaultData(window, value, parentWindow)
 
-		return TRUE
+		return True
 
 	## ThinBoard
 	def LoadElementThinBoard(self, window, value, parentWindow):
 
-		if FALSE == self.CheckKeyList(value["name"], value, self.BOARD_KEY_LIST):
-			return FALSE
+		if False == self.CheckKeyList(value["name"], value, self.BOARD_KEY_LIST):
+			return False
 
 		window.SetSize(int(value["width"]), int(value["height"]))
 		self.LoadDefaultData(window, value, parentWindow)
 
-		return TRUE
+		return True
 
 	## Box
 	def LoadElementBox(self, window, value, parentWindow):
 
-		if FALSE == self.CheckKeyList(value["name"], value, self.BOX_KEY_LIST):
-			return FALSE
+		if False == self.CheckKeyList(value["name"], value, self.BOX_KEY_LIST):
+			return False
 
-		if TRUE == value.has_key("color"):
+		if True == value.has_key("color"):
 			window.SetColor(value["color"])
 
 		window.SetSize(int(value["width"]), int(value["height"]))
 		self.LoadDefaultData(window, value, parentWindow)
 
-		return TRUE
+		return True
 
 	## Bar
 	def LoadElementBar(self, window, value, parentWindow):
 
-		if FALSE == self.CheckKeyList(value["name"], value, self.BAR_KEY_LIST):
-			return FALSE
+		if False == self.CheckKeyList(value["name"], value, self.BAR_KEY_LIST):
+			return False
 
-		if TRUE == value.has_key("color"):
+		if True == value.has_key("color"):
 			window.SetColor(value["color"])
 
 		window.SetSize(int(value["width"]), int(value["height"]))
 		self.LoadDefaultData(window, value, parentWindow)
 
-		return TRUE
+		return True
 
 	## Line
 	def LoadElementLine(self, window, value, parentWindow):
 
-		if FALSE == self.CheckKeyList(value["name"], value, self.LINE_KEY_LIST):
-			return FALSE
+		if False == self.CheckKeyList(value["name"], value, self.LINE_KEY_LIST):
+			return False
 
-		if TRUE == value.has_key("color"):
+		if True == value.has_key("color"):
 			window.SetColor(value["color"])
 
 		window.SetSize(int(value["width"]), int(value["height"]))
 		self.LoadDefaultData(window, value, parentWindow)
 
-		return TRUE
+		return True
 
 	## Slot
 	def LoadElementSlotBar(self, window, value, parentWindow):
 
-		if FALSE == self.CheckKeyList(value["name"], value, self.SLOTBAR_KEY_LIST):
-			return FALSE
+		if False == self.CheckKeyList(value["name"], value, self.SLOTBAR_KEY_LIST):
+			return False
 
 		window.SetSize(int(value["width"]), int(value["height"]))
 		self.LoadDefaultData(window, value, parentWindow)
 
-		return TRUE
+		return True
 
 	## Gauge
 	def LoadElementGauge(self, window, value, parentWindow):
 
-		if FALSE == self.CheckKeyList(value["name"], value, self.GAUGE_KEY_LIST):
-			return FALSE
+		if False == self.CheckKeyList(value["name"], value, self.GAUGE_KEY_LIST):
+			return False
 
 		window.MakeGauge(value["width"], value["color"])
 		self.LoadDefaultData(window, value, parentWindow)
 
-		return TRUE
+		return True
 
 	## ScrollBar
 	def LoadElementScrollBar(self, window, value, parentWindow):
 
-		if FALSE == self.CheckKeyList(value["name"], value, self.SCROLLBAR_KEY_LIST):
-			return FALSE
+		if False == self.CheckKeyList(value["name"], value, self.SCROLLBAR_KEY_LIST):
+			return False
 
 		window.SetScrollBarSize(value["size"])
 		self.LoadDefaultData(window, value, parentWindow)
 
-		return TRUE
+		return True
 
 	## SliderBar
 	def LoadElementSliderBar(self, window, value, parentWindow):
 
 		self.LoadDefaultData(window, value, parentWindow)
 
-		return TRUE
+		return True
 
 	## ListBox
 	def LoadElementListBox(self, window, value, parentWindow):
 
-		if FALSE == self.CheckKeyList(value["name"], value, self.LIST_BOX_KEY_LIST):
-			return FALSE
+		if False == self.CheckKeyList(value["name"], value, self.LIST_BOX_KEY_LIST):
+			return False
 
 		if value.has_key("item_align"):
 			window.SetTextCenterAlign(value["item_align"])
@@ -3506,13 +3496,13 @@ class PythonScriptLoader(object):
 		window.SetSize(value["width"], value["height"])
 		self.LoadDefaultData(window, value, parentWindow)
 
-		return TRUE
+		return True
 
 	## ListBox2
 	def LoadElementListBox2(self, window, value, parentWindow):
 
-		if FALSE == self.CheckKeyList(value["name"], value, self.LIST_BOX_KEY_LIST):
-			return FALSE
+		if False == self.CheckKeyList(value["name"], value, self.LIST_BOX_KEY_LIST):
+			return False
 
 		window.SetRowCount(value.get("row_count", 10)) 
 		window.SetSize(value["width"], value["height"])
@@ -3521,11 +3511,11 @@ class PythonScriptLoader(object):
 		if value.has_key("item_align"):
 			window.SetTextCenterAlign(value["item_align"])
 
-		return TRUE
+		return True
 	def LoadElementListBoxEx(self, window, value, parentWindow):
 
-		if FALSE == self.CheckKeyList(value["name"], value, self.LIST_BOX_KEY_LIST):
-			return FALSE
+		if False == self.CheckKeyList(value["name"], value, self.LIST_BOX_KEY_LIST):
+			return False
 
 		window.SetSize(value["width"], value["height"])
 		self.LoadDefaultData(window, value, parentWindow)
@@ -3539,7 +3529,7 @@ class PythonScriptLoader(object):
 		if value.has_key("viewcount"):
 			window.SetViewItemCount(int(value["viewcount"]))
 
-		return TRUE
+		return True
 
 class ReadingWnd(Bar):
 

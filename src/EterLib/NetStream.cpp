@@ -1,7 +1,7 @@
 #include "StdAfx.h"
 #include "NetStream.h"
 
-#define _PACKETDUMP
+//#define _PACKETDUMP
 
 #define SEQUENCE_TABLE_SIZE 32768
 

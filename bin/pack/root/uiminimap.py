@@ -130,13 +130,13 @@ class AtlasWindow(ui.ScriptWindow):
 		self.infoGuildMark.Hide()
 		self.tooltipInfo.Hide()
 
-		if FALSE == self.board.IsIn():
+		if False == self.board.IsIn():
 			return
 
 		(mouseX, mouseY) = wndMgr.GetMousePosition()
 		(bFind, sName, iPosX, iPosY, dwTextColor, dwGuildID) = miniMap.GetAtlasInfo(mouseX, mouseY)
 
-		if FALSE == bFind:
+		if False == bFind:
 			return
 
 		if "empty_guild_area" == sName:
@@ -185,7 +185,7 @@ class AtlasWindow(ui.ScriptWindow):
 
 	def OnPressEscapeKey(self):
 		self.Hide()
-		return TRUE
+		return True
 
 def __RegisterMiniMapColor(type, rgb):
 	miniMap.RegisterColor(type, rgb[0], rgb[1], rgb[2])
@@ -193,10 +193,10 @@ def __RegisterMiniMapColor(type, rgb):
 class MiniMap(ui.ScriptWindow):
 
 	CANNOT_SEE_INFO_MAP_DICT = {
-		"metin2_map_monkeydungeon" : FALSE,
-		"metin2_map_monkeydungeon_02" : FALSE,
-		"metin2_map_monkeydungeon_03" : FALSE,
-		"metin2_map_devilsCatacomb" : FALSE,
+		"metin2_map_monkeydungeon" : False,
+		"metin2_map_monkeydungeon_02" : False,
+		"metin2_map_monkeydungeon_03" : False,
+		"metin2_map_devilsCatacomb" : False,
 	}
 
 	def __init__(self):
@@ -240,7 +240,7 @@ class MiniMap(ui.ScriptWindow):
 		self.mapName = ""
 
 		self.isLoaded = 0
-		self.canSeeInfo = TRUE
+		self.canSeeInfo = True
 		
 		# AUTOBAN
 		self.imprisonmentDuration = 0
@@ -277,11 +277,11 @@ class MiniMap(ui.ScriptWindow):
 		self.AtlasWindow.SetMapName(mapName)
 
 		if self.CANNOT_SEE_INFO_MAP_DICT.has_key(mapName):
-			self.canSeeInfo = FALSE
+			self.canSeeInfo = False
 			self.HideMiniMap()
 			self.tooltipMiniMapOpen.SetText(localeInfo.MINIMAP_CANNOT_SEE)
 		else:
-			self.canSeeInfo = TRUE
+			self.canSeeInfo = True
 			self.ShowMiniMap()
 			self.tooltipMiniMapOpen.SetText(localeInfo.MINIMAP)
 			
@@ -392,7 +392,7 @@ class MiniMap(ui.ScriptWindow):
 		self.positionInfo.SetText("(%.0f, %.0f)" % (x/100, y/100))
 
 		if self.tooltipInfo:
-			if TRUE == self.MiniMapWindow.IsIn():
+			if True == self.MiniMapWindow.IsIn():
 				(mouseX, mouseY) = wndMgr.GetMousePosition()
 				(bFind, sName, iPosX, iPosY, dwTextColor) = miniMap.GetInfo(mouseX, mouseY)
 				if bFind == 0:
@@ -418,27 +418,27 @@ class MiniMap(ui.ScriptWindow):
 				self.__UpdateImprisonmentDurationText()				
 			# END_OF_AUTOBAN
 
-		if TRUE == self.MiniMapShowButton.IsIn():
+		if True == self.MiniMapShowButton.IsIn():
 			self.tooltipMiniMapOpen.Show()
 		else:
 			self.tooltipMiniMapOpen.Hide()
 
-		if TRUE == self.MiniMapHideButton.IsIn():
+		if True == self.MiniMapHideButton.IsIn():
 			self.tooltipMiniMapClose.Show()
 		else:
 			self.tooltipMiniMapClose.Hide()
 
-		if TRUE == self.ScaleUpButton.IsIn():
+		if True == self.ScaleUpButton.IsIn():
 			self.tooltipScaleUp.Show()
 		else:
 			self.tooltipScaleUp.Hide()
 
-		if TRUE == self.ScaleDownButton.IsIn():
+		if True == self.ScaleDownButton.IsIn():
 			self.tooltipScaleDown.Show()
 		else:
 			self.tooltipScaleDown.Hide()
 
-		if TRUE == self.AtlasShowButton.IsIn():
+		if True == self.AtlasShowButton.IsIn():
 			self.tooltipAtlasOpen.Show()
 		else:
 			self.tooltipAtlasOpen.Hide()

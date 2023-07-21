@@ -274,9 +274,9 @@ def RunMainScript(name):
 	except RuntimeError, msg:
 		msg = str(msg)
 
-		import localeInfo
-		if localeInfo.error:
-			msg = localeInfo.error.get(msg, msg)
+		import locale
+		if locale.error:
+			msg = locale.error.get(msg, msg)
 
 		dbg.LogBox(msg)
 		app.Abort()

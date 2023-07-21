@@ -117,7 +117,7 @@ class ExchangeDialog(ui.ScriptWindow):
 
 	def SelectOwnerEmptySlot(self, SlotIndex):
 
-		if FALSE == mouseModule.mouseController.isAttached():
+		if False == mouseModule.mouseController.isAttached():
 			return
 
 		if mouseModule.mouseController.IsAttachedMoney():
@@ -173,17 +173,20 @@ class ExchangeDialog(ui.ScriptWindow):
 		self.RefreshOwnerSlot()
 		self.RefreshTargetSlot()
 
-		self.OwnerMoney.SetText(str(exchange.GetElkFromSelf()))
-		self.TargetMoney.SetText(str(exchange.GetElkFromTarget()))
+		# self.OwnerMoney.SetText(str(exchange.GetElkFromSelf()))
+		# self.TargetMoney.SetText(str(exchange.GetElkFromTarget()))
+		
+		self.OwnerMoney.SetText(str(('.'.join([ i-3<0 and str(exchange.GetElkFromSelf())[:i] or str(exchange.GetElkFromSelf())[i-3:i] for i in range(len(str(exchange.GetElkFromSelf()))%3, len(str(exchange.GetElkFromSelf()))+1, 3) if i ]))))
+		self.TargetMoney.SetText(str(('.'.join([ i-3<0 and str(exchange.GetElkFromTarget())[:i] or str(exchange.GetElkFromTarget())[i-3:i] for i in range(len(str(exchange.GetElkFromTarget()))%3, len(str(exchange.GetElkFromTarget()))+1, 3) if i ]))))
 
-		if TRUE == exchange.GetAcceptFromSelf():
+		if True == exchange.GetAcceptFromSelf():
 			self.OwnerAcceptLight.Down()
 		else:
 			self.AcceptButton.Enable()
 			self.AcceptButton.SetUp()
 			self.OwnerAcceptLight.SetUp()
 
-		if TRUE == exchange.GetAcceptFromTarget():
+		if True == exchange.GetAcceptFromTarget():
 			self.TargetAcceptLight.Down()
 		else:
 			self.TargetAcceptLight.SetUp()

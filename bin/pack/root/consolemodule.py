@@ -55,7 +55,7 @@ class Console(object):
 
 	def ReloadLocale(self):
 		"Reload Locale"
-		reload(locale)
+		reload(localeInfo)
 		reload(uiScriptLocale)
 		self.Print("RELOAD LOCALE")
 
