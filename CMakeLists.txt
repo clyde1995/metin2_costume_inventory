@@ -45,20 +45,20 @@ endif()
 message(STATUS "Current revision is ${METIN2_REVISION}")
 
 # Generate the version header
-configure_file (
-        "${PROJECT_SOURCE_DIR}/common/version.h.in"
-        "${PROJECT_BINARY_DIR}/common/version.h"
+configure_file(
+    "src/common/version.h.in"
+    "${PROJECT_BINARY_DIR}/common/version.h"
 )
 include_directories(${PROJECT_BINARY_DIR}/common/)
 
 # Set the global include directories
-include_directories(${CMAKE_CURRENT_SOURCE_DIR})
+include_directories(${CMAKE_CURRENT_SOURCE_DIR}/src/)
 
-add_subdirectory(libgame)
-add_subdirectory(liblua)
-add_subdirectory(libpoly)
-add_subdirectory(libsql)
-add_subdirectory(libthecore)
-add_subdirectory(game)
-add_subdirectory(db)
-add_subdirectory(quest)
+add_subdirectory(src/libgame)
+add_subdirectory(src/liblua)
+add_subdirectory(src/libpoly)
+add_subdirectory(src/libsql)
+add_subdirectory(src/libthecore)
+add_subdirectory(src/game)
+add_subdirectory(src/db)
+add_subdirectory(src/quest)

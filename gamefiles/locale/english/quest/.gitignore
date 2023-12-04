@@ -1,0 +1,7 @@
+# Ignore compiled quest folder
+object/
+
+# Quest interpreter binaries
+quest
+quest.core
+quest.exe
