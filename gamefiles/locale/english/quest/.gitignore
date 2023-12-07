@@ -1,7 +1,10 @@
 # Ignore compiled quest folder
 object/
 
-# Quest interpreter binaries
-quest
-quest.core
-quest.exe
+# Quest compiler binaries
+qc
+qc.core
+qc.exe
+
+# Compilde Python files
+*.pyc

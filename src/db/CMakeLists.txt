@@ -12,9 +12,8 @@ include_directories(src)
 add_executable(${PROJECT_NAME} ${sources})
 
 # Find dependencies
-find_package(Boost REQUIRED)
-include_directories(${Boost_INCLUDE_DIRS})
-target_link_libraries (${PROJECT_NAME} PRIVATE ${Boost_LIBRARIES} ${Boost_SYSTEM_LIBRARY})
+find_package(Boost COMPONENTS system REQUIRED)
+target_link_libraries (${PROJECT_NAME} PRIVATE Boost::boost Boost::system)
 
 # Pthreads
 set(THREADS_PREFER_PTHREAD_FLAG ON)
