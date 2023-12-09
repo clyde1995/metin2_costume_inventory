@@ -9,9 +9,12 @@ enum
 
 void config_init(const std::string& st_localeServiceName); // default "" is CONFIG
 
-extern char sql_addr[256];
-
+extern char g_szPublicBindIP[16];
+extern char g_szPublicIP[16];
 extern WORD mother_port;
+
+extern char g_szInternalBindIP[16];
+extern char g_szInternalIP[16];
 extern WORD p2p_port;
 
 extern char db_addr[ADDRESS_MAX_LEN + 1];
@@ -48,9 +51,6 @@ const char *	get_table_postfix();
 extern std::string	g_stHostname;
 extern std::string	g_stLocale;
 extern std::string	g_stLocaleFilename;
-
-extern char		g_szPublicIP[16];
-extern char		g_szInternalIP[16];
 
 extern int (*is_twobyte) (const char * str);
 extern int (*check_name) (const char * str);

@@ -615,6 +615,17 @@ int start(int argc, char **argv)
 	signal_timer_disable();
 
     // Initialize the network stack
+
+    // Check if the public and internal IP addresses were configured
+    if (g_szInternalIP[0] == '0') {
+        fprintf(stderr, "Public IP address could not be automatically detected. Manually set the IP and try again.");
+        return 0;
+    }
+    if (g_szPublicIP[0] == '0') {
+        fprintf(stderr, "Public IP address could not be automatically detected. Manually set the IP and try again.");
+        return 0;
+    }
+
     // Create a new libevent base and listen for new connections
     ev_base = event_base_new();
     if (!ev_base) {
@@ -632,8 +643,8 @@ int start(int argc, char **argv)
 
     // Main TCP listener
     sin.sin_family = AF_INET;
-    sin.sin_addr.s_addr = inet_addr(g_szPublicIP);
-    sin.sin_port =  htons(mother_port);
+    sin.sin_addr.s_addr = inet_addr(g_szPublicBindIP);
+    sin.sin_port = htons(mother_port);
 
     tcp_listener = evconnlistener_new_bind(
         ev_base,
@@ -645,11 +656,12 @@ int start(int argc, char **argv)
         sys_err("TCP listener initialization FAILED!");
         return 0;
     }
+    fprintf(stdout, "TCP listening on %s:%u\n", g_szPublicBindIP, mother_port);
     evconnlistener_set_error_cb(tcp_listener, AcceptError);
 
     // Game P2P listener
     sin.sin_family = AF_INET;
-    sin.sin_addr.s_addr = inet_addr(g_szPublicIP);
+    sin.sin_addr.s_addr = inet_addr(g_szInternalBindIP);
     sin.sin_port = htons(p2p_port);
 
     p2p_listener = evconnlistener_new_bind(
@@ -662,6 +674,7 @@ int start(int argc, char **argv)
         sys_err("P2P listener initialization FAILED!");
         return 0;
     }
+    fprintf(stdout, "P2P listening on %s:%u\n", g_szInternalBindIP, p2p_port);
     evconnlistener_set_error_cb(p2p_listener, AcceptError);
 
     // Create client connections
