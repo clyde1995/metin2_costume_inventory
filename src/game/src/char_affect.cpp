@@ -696,6 +696,11 @@ bool CHARACTER::RemoveAffect(CAffect * pkAff)
 	{
 		ComputePoints();
 	}
+    else
+    {
+        // Fix invisibility bug on login/revive/teleport
+        UpdatePacket();
+    }
 	CheckMaximumPoints();
 
 	if (test_server)
