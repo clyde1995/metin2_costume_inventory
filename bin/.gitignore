@@ -14,5 +14,8 @@ syserr.txt
 pack/*.eix
 pack/*.epk
 
+# Guild images
+mark/
+
 # Screenshots
 screenshot/
