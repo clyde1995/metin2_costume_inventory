@@ -19,6 +19,7 @@ enum EMisc
 	SMS_MAX_LEN				= 80,
 	MOBILE_MAX_LEN			= 32,
 	SOCIAL_ID_MAX_LEN		= 18,
+    MAP_ALLOW_MAX_LEN       = 128,
 
 	GUILD_NAME_MAX_LEN		= 12,
 

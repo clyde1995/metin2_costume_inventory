@@ -761,7 +761,7 @@ typedef struct SPacketGDSetup
 	BYTE	bChannel;	// 채널
 	WORD	wListenPort;	// 클라이언트가 접속하는 포트 번호
 	WORD	wP2PPort;	// 서버끼리 연결 시키는 P2P 포트 번호
-	LONG	alMaps[32];
+	LONG	alMaps[MAP_ALLOW_MAX_LEN];
 	DWORD	dwLoginCount;
 	BYTE	bAuthServer;
 } TPacketGDSetup;
@@ -773,7 +773,7 @@ typedef struct SPacketDGMapLocations
 
 typedef struct SMapLocation
 {
-	LONG	alMaps[32];
+	LONG	alMaps[MAP_ALLOW_MAX_LEN];
 	char	szHost[MAX_HOST_LENGTH + 1];
 	WORD	wPort;
 } TMapLocation;

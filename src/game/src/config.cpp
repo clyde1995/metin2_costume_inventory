@@ -172,6 +172,12 @@ void map_allow_add(int index)
 		exit(1);
 	}
 
+    if (s_set_map_allows.size() >= MAP_ALLOW_MAX_LEN)
+    {
+        fprintf(stdout, "Fatal error: maximum allowed maps reached!\n");
+        exit(1);
+    }
+
 	fprintf(stdout, "MAP ALLOW %d\n", index);
 	s_set_map_allows.insert(index);
 }
