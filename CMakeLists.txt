@@ -23,15 +23,14 @@ set(METIN2_COMPILER "${CMAKE_CXX_COMPILER_ID} ${CMAKE_CXX_COMPILER_VERSION}")
 set(METIN2_CPU_TARGET ${CMAKE_SYSTEM_PROCESSOR})
 
 # Git revision
-include(FindGit)
-find_package(Git)
+find_package(GitInfo)
 
 if(GIT_FOUND)
     GIT_WC_INFO(${PROJECT_SOURCE_DIR} Metin2)
-    set(METIN2_REVISION ${Metin2_WC_REVISION_NAME})
+    set(METIN2_REVISION ${Metin2_WC_REVISION_HASH})
     set(METIN2_LAST_CHANGED_DATE ${Metin2_WC_LAST_CHANGED_DATE})
 
-    if (${Metin2_WC_LATEST_TAG} NOT STREQUAL "")
+    if (Metin2_WC_LATEST_TAG)
         set(METIN2_LATEST_TAG ${Metin2_WC_LATEST_TAG})
     else()
         set(METIN2_LATEST_TAG "unknown")
