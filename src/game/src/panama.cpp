@@ -29,14 +29,14 @@ size_t PanamaLoad()
 
 		if (!fpIV)
 		{
-			sys_err("cannot open iv file %s", szIVFileName);
+			SPDLOG_ERROR("cannot open iv file {}", szIVFileName);
 			continue;
 		}
 
 		BYTE abIV[32];
 
 		if (32 != fread(abIV, sizeof(BYTE), 32, fpIV))
-			sys_err("IV file format error! %s", szIVFileName);
+			SPDLOG_ERROR("IV file format error! {}", szIVFileName);
 		else
 		{
 			char szHex[64 + 1];
@@ -44,7 +44,7 @@ size_t PanamaLoad()
 			for (int i = 0; i < 32; ++i)
 				snprintf(szHex + i * 2, sizeof(szHex) - i * 2, "%02x", abIV[i]);
 
-			sys_log(0, "PANAMA: %s %s", szPackName, szHex);
+			SPDLOG_DEBUG("PANAMA: {} {}", szPackName, szHex);
 
 			s_panamaVector.push_back(std::make_pair(szPackName, M2_NEW BYTE[32]));
 			memcpy(s_panamaVector[s_panamaVector.size() - 1].second, abIV, 32);

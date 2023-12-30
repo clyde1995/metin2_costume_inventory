@@ -26,10 +26,10 @@ bool CSpeedServerManager::Initialize()
 {
 	for (int i = 1; i < EMPIRE_MAX_NUM; i++)
 	{
-		sys_log (0,"speed manager init");
+		SPDLOG_DEBUG("speed manager init");
 		if(!Empire[i].Initialize (i))
 		{
-			sys_err ("EMPIRE %d Exp Bonus Manager Init fail",i);
+			SPDLOG_ERROR("EMPIRE {} Exp Bonus Manager Init fail",i);
 			return false;
 		}
 	}
@@ -39,7 +39,7 @@ bool CSpeedServerManager::Initialize()
 bool CSpeedServerEmpireExp::Initialize (BYTE e)
 {
 	empire = e;
-	sys_log (0, "empire exp init %d", empire);
+	SPDLOG_DEBUG("empire exp init {}", empire);
 	snprintf (file_name, sizeof(file_name), "%s/exp_bonus_table_%d.txt", LocaleService_GetBasePath().c_str(), empire);
 
 	for (int i = 1; i < 6; i++)
@@ -66,7 +66,7 @@ bool CSpeedServerEmpireExp::LoadWdayExpTable(int wday, char *str)
 	char *t;
 	char *h, *m, *e;
 	int hour, min, exp;
-	sys_log (0, "str %s", str);
+	SPDLOG_DEBUG("str {}", str);
 	strtok (str, delim);
 	p = strtok (NULL, ";");
 	n = strtok (NULL, ";");
@@ -78,11 +78,11 @@ bool CSpeedServerEmpireExp::LoadWdayExpTable(int wday, char *str)
 		m = strtok (NULL, delim);
 		if (!str_to_number (hour, h) || !str_to_number (min, m) || !str_to_number (exp, e))
 		{
-			sys_log (0, "h m e : %s %s %s",h, m, e);
-			sys_err ("Invalid argument. Please insert hh:mm exp");
+			SPDLOG_DEBUG("h m e : {} {} {}",h, m, e);
+			SPDLOG_ERROR("Invalid argument. Please insert hh:mm exp");
 			return false;
 		}
-			sys_log (0, "h m e : %s %s %s",h, m, e);
+			SPDLOG_DEBUG("h m e : {} {} {}",h, m, e);
 		
 		lst.push_back (HME (hour, min, exp));
 		p = strtok (n, ";");
@@ -100,7 +100,7 @@ bool CSpeedServerEmpireExp::WriteExpTable()
 {
 	FILE *fp;
 
-	sys_log (0, "write");
+	SPDLOG_DEBUG("write");
 	if (0==file_name || 0==file_name[0])
 		return false;
 
@@ -140,7 +140,7 @@ bool CSpeedServerEmpireExp::LoadExpTable()
 	char	temp[256];
 	const char	*delim = " \t\r\n";
 
-	sys_log (0, "load");
+	SPDLOG_DEBUG("load");
 	if (0==file_name || 0==file_name[0])
 		return false;
 
@@ -198,7 +198,7 @@ bool CSpeedServerEmpireExp::LoadExpTable()
 
 			v = strtok (temp, delim);
 			v = strtok (NULL, delim);
-			sys_log (0, "holiday %s", v);
+			SPDLOG_DEBUG("holiday {}", v);
 
 			p = strtok (NULL, ";");
 			n = strtok (NULL, ";");
@@ -210,11 +210,11 @@ bool CSpeedServerEmpireExp::LoadExpTable()
 				m = strtok (NULL, delim);
 				if (!str_to_number (hour, h) || !str_to_number (min, m) || !str_to_number (exp, e))
 				{
-					sys_log (0, "h m e : %s %s %s",h, m, e);
-					sys_err ("Invalid argument. Please insert hh:mm exp");
+					SPDLOG_DEBUG("h m e : {} {} {}",h, m, e);
+					SPDLOG_ERROR("Invalid argument. Please insert hh:mm exp");
 					return false;
 				}
-				sys_log (0, "h m e : %s %s %s",h, m, e);
+				SPDLOG_DEBUG("h m e : {} {} {}",h, m, e);
 
 				lst.push_back (HME (hour, min, exp));
 				p = strtok (n, ";");
@@ -225,11 +225,11 @@ bool CSpeedServerEmpireExp::LoadExpTable()
 					|| !str_to_number ( mon, strtok (NULL, "."))
 					|| !str_to_number ( day, strtok (NULL, ".")))
 			{
-				sys_err ("Invalid Date");
+				SPDLOG_ERROR("Invalid Date");
 				return false;
 			}
 
-			sys_log (0, "y m d %d %d %d",year, mon, day);
+			SPDLOG_DEBUG("y m d {} {} {}",year, mon, day);
 
 			holiday_map.insert (std::pair <Date, std::list <HME> > (Date (year - 1900, mon - 1, day), lst));
 		}
@@ -265,7 +265,7 @@ void CSpeedServerManager::InitWdayExpTableOfEmpire (BYTE empire, int wday)
 {
 	if (empire > EMPIRE_MAX_NUM)
 	{
-		sys_err ("invalid empire");
+		SPDLOG_ERROR("invalid empire");
 		return;
 	}
 
@@ -294,7 +294,7 @@ std::list <HME>& CSpeedServerEmpireExp::GetHolidayExpTable(Date date, bool &is_e
 	else
 	{
 		is_exist = false;
-		sys_err ("Cannot find Holiday %d %d %d",date.year, date.mon, date.day);
+		SPDLOG_ERROR("Cannot find Holiday {} {} {}",date.year, date.mon, date.day);
 	}
 	return it->second;
 }
@@ -318,7 +318,7 @@ void CSpeedServerManager::InitHolidayExpTableOfEmpire (BYTE empire, Date date)
 {
 	if (empire > EMPIRE_MAX_NUM)
 	{
-		sys_err ("invalid empire");
+		SPDLOG_ERROR("invalid empire");
 		return;
 	}
 
@@ -327,7 +327,7 @@ void CSpeedServerManager::InitHolidayExpTableOfEmpire (BYTE empire, Date date)
 
 void CSpeedServerEmpireExp::InitHolidayExpTable(Date date)
 {
-	sys_log (0, "init holiday");
+	SPDLOG_DEBUG("init holiday");
 	std::map <Date, std::list <HME> >::iterator it = holiday_map.find(date);
 	if (it == holiday_map.end())
 	{

@@ -49,8 +49,8 @@ class CPartyManager : public singleton<CPartyManager>
 
 		//void		SendPartyToDB();
 
-		void		EnablePCParty() { m_bEnablePCParty = true; sys_log(0,"PARTY Enable"); }
-		void		DisablePCParty() { m_bEnablePCParty = false; sys_log(0,"PARTY Disable"); }
+		void		EnablePCParty() { m_bEnablePCParty = true; SPDLOG_DEBUG("PARTY Enable"); }
+		void		DisablePCParty() { m_bEnablePCParty = false; SPDLOG_DEBUG("PARTY Disable"); }
 		bool		IsEnablePCParty() { return m_bEnablePCParty; }
 
 		LPPARTY		CreateParty(LPCHARACTER pkLeader);

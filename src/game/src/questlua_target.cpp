@@ -16,7 +16,7 @@ namespace quest
 
 		if (!lua_isstring(L, 1) || !lua_isnumber(L, 2) || !lua_isnumber(L, 3))
 		{
-			sys_err("invalid argument, name: %s, quest_index %d", ch->GetName(), iQuestIndex);
+			SPDLOG_ERROR("invalid argument, name: {}, quest_index {}", ch->GetName(), iQuestIndex);
 			return 0;
 		}
 
@@ -24,7 +24,7 @@ namespace quest
 
 		if (!SECTREE_MANAGER::instance().GetMapBasePositionByMapIndex(ch->GetMapIndex(), pos))
 		{
-			sys_err("cannot find base position in this map %d", ch->GetMapIndex());
+			SPDLOG_ERROR("cannot find base position in this map {}", ch->GetMapIndex());
 			return 0;
 		}
 
@@ -51,7 +51,7 @@ namespace quest
 
 		if (!lua_isstring(L, 1) || !lua_isnumber(L, 2))
 		{
-			sys_err("invalid argument, name: %s, quest_index %d", ch->GetName(), iQuestIndex);
+			SPDLOG_ERROR("invalid argument, name: {}, quest_index {}", ch->GetName(), iQuestIndex);
 			return 0;
 		}
 
@@ -77,7 +77,7 @@ namespace quest
 
 		if (!lua_isstring(L, 1))
 		{
-			sys_err("invalid argument, name: %s, quest_index %d", ch->GetName(), iQuestIndex);
+			SPDLOG_ERROR("invalid argument, name: {}, quest_index {}", ch->GetName(), iQuestIndex);
 			return 0;
 		}
 
@@ -104,7 +104,7 @@ namespace quest
 
 		if (!lua_isstring(L, 1))
 		{
-			sys_err("invalid argument, name: %s, quest_index %u", ch->GetName(), dwQuestIndex);
+			SPDLOG_ERROR("invalid argument, name: {}, quest_index {}", ch->GetName(), dwQuestIndex);
 			lua_pushnumber(L, 0);
 			return 1;
 		}
@@ -117,7 +117,7 @@ namespace quest
 
 			if ( pInfo == NULL )
 			{
-				sys_err( "target_id> <Factor> Null pointer" );
+				SPDLOG_ERROR("target_id> <Factor> Null pointer" );
 				lua_pushnumber(L, 0);
 				return 1;
 			}

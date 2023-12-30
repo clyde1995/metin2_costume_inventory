@@ -152,9 +152,9 @@ void ContinueOnFatalError()
 
 	free(symbols);
 
-	sys_err("FatalError on %s", oss.str().c_str());
+	SPDLOG_ERROR("FatalError on {}", oss.str().c_str());
 #else
-	sys_err("FatalError");
+	SPDLOG_ERROR("FatalError");
 #endif
 }
 
@@ -572,11 +572,11 @@ int start(int argc, char **argv)
 
             case '?':
                 if (strchr("Ipln", optopt))
-                    fprintf(stderr, "Option -%c requires an argument.\n", optopt);
+                    SPDLOG_ERROR("Option -{} requires an argument.", optopt);
                 else if (isprint (optopt))
-                    fprintf(stderr, "Unknown option `-%c'.\n", optopt);
+                    SPDLOG_ERROR("Unknown option `-{}'.", optopt);
                 else
-                    fprintf(stderr, "Unknown option character `\\x%x'.\n", optopt);
+                    SPDLOG_ERROR("Unknown option character `\\x{}'.", optopt);
             default:
                 usage();
                 return 1;

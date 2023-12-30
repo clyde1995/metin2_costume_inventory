@@ -39,7 +39,7 @@ struct FCollectEntity {
 			DWORD vid = character->GetVID();
 			LPCHARACTER found = CHARACTER_MANGAER::instance().Find(vid);
 			if (found == NULL || vid != found->GetVID()) {
-				sys_err("<Factor> Invalid character %p", get_pointer(character));
+				SPDLOG_ERROR("<Factor> Invalid character {}", get_pointer(character));
 				return;
 			}
 		} else if (entity->IsType(ENTITY_ITEM)) {
@@ -47,7 +47,7 @@ struct FCollectEntity {
 			DWORD vid = item->GetVID();
 			LPITEM found = ITEM_MANGAER::instance().FindByVID(vid);
 			if (found == NULL || vid != found->GetVID()) {
-				sys_err("<Factor> Invalid item %p", get_pointer(item));
+				SPDLOG_ERROR("<Factor> Invalid item {}", get_pointer(item));
 				return;
 			}
 		} else if (entity->IsType(ENTITY_OBJECT)) {
@@ -55,11 +55,11 @@ struct FCollectEntity {
 			DWORD vid = object->GetVID();
 			LPOBJECT found = CManager::instance().FindObjectByVID(vid);
 			if (found == NULL || vid != found->GetVID()) {
-				sys_err("<Factor> Invalid object %p", get_pointer(object));
+				SPDLOG_ERROR("<Factor> Invalid object {}", get_pointer(object));
 				return;
 			}
 		} else {
-			sys_err("<Factor> Invalid entity type %p", get_pointer(entity));
+			SPDLOG_ERROR("<Factor> Invalid entity type {}", get_pointer(entity));
 			return;
 		}
 		*/
@@ -191,7 +191,7 @@ class SECTREE
 				LPENTITY entity = *it;
 				// <Factor> Sanity check
 				if (entity->GetSectree() != this) {
-					sys_err("<Factor> SECTREE-ENTITY relationship mismatch");
+					SPDLOG_ERROR("<Factor> SECTREE-ENTITY relationship mismatch");
 					m_set_entity.erase(it);
 					continue;
 				}

@@ -52,10 +52,7 @@ namespace quest
 
 	void PC::SetFlag(const string& name, int value, bool bSkipSave)
 	{
-		if ( test_server )
-			sys_log(0, "QUEST Setting flag %s %d", name.c_str(),value);
-		else
-			sys_log(1, "QUEST Setting flag %s %d", name.c_str(),value);
+        SPDLOG_TRACE("QUEST Setting flag {} {}", name.c_str(),value);
 
 		if (value == 0)
 		{
@@ -96,7 +93,7 @@ namespace quest
 
 		if (it != m_FlagMap.end())
 		{
-			sys_log(1, "QUEST getting flag %s %d", name.c_str(),it->second);
+			SPDLOG_DEBUG("QUEST getting flag {} {}", name.c_str(),it->second);
 			return it->second;
 		}
 		return 0;
@@ -134,13 +131,12 @@ namespace quest
 	void PC::AddQuestStateChange(const string& quest_name, int prev_state, int next_state)
 	{
 		DWORD dwQuestIndex = CQuestManager::instance().GetQuestIndexByName(quest_name);
-		sys_log(0, "QUEST reserve Quest State Change quest %s[%u] from %d to %d", quest_name.c_str(), dwQuestIndex, prev_state, next_state);
+		SPDLOG_DEBUG("QUEST reserve Quest State Change quest {}[{}] from {} to {}", quest_name.c_str(), dwQuestIndex, prev_state, next_state);
 		m_QuestStateChange.push_back(TQuestStateChangeInfo(dwQuestIndex, prev_state, next_state));
 	}
 
 	void PC::SetQuest(const string& quest_name, QuestState& qs)
 	{
-		//sys_log(0, "PC SetQuest %s", quest_name.c_str());
 		unsigned int qi = CQuestManager::instance().GetQuestIndexByName(quest_name);
 		QuestInfo::iterator it = m_QuestInfo.find(qi);
 
@@ -169,7 +165,7 @@ namespace quest
 	{
 		RemoveTimer(name);
 		m_TimerMap.insert(make_pair(name, pEvent));
-		sys_log(0, "QUEST add timer %p %d", get_pointer(pEvent), m_TimerMap.size());
+		SPDLOG_DEBUG("QUEST add timer {} {}", (void*) get_pointer(pEvent), m_TimerMap.size());
 	}
 
 	void PC::RemoveTimerNotCancel(const string & name)
@@ -178,11 +174,11 @@ namespace quest
 
 		if (it != m_TimerMap.end())
 		{
-			sys_log(0, "QUEST remove with no cancel %p", get_pointer(it->second));
+			SPDLOG_DEBUG("QUEST remove with no cancel {}", (void*) get_pointer(it->second));
 			m_TimerMap.erase(it);
 		}
 
-		sys_log(1, "QUEST timer map size %d by RemoveTimerNotCancel", m_TimerMap.size());
+		SPDLOG_DEBUG("QUEST timer map size {} by RemoveTimerNotCancel", m_TimerMap.size());
 	}
 
 	void PC::RemoveTimer(const string & name)
@@ -191,17 +187,17 @@ namespace quest
 
 		if (it != m_TimerMap.end())
 		{
-			sys_log(0, "QUEST remove timer %p", get_pointer(it->second));
+			SPDLOG_DEBUG("QUEST remove timer {}", (void*) get_pointer(it->second));
 			CancelTimerEvent(&it->second);
 			m_TimerMap.erase(it);
 		}
 
-		sys_log(1, "QUEST timer map size %d by RemoveTimer", m_TimerMap.size());
+		SPDLOG_DEBUG("QUEST timer map size {} by RemoveTimer", m_TimerMap.size());
 	}
 
 	void PC::ClearTimer()
 	{
-		sys_log(0, "QUEST clear timer %d", m_TimerMap.size());
+		SPDLOG_DEBUG("QUEST clear timer {}", m_TimerMap.size());
 		TTimerMap::iterator it = m_TimerMap.begin();
 
 		while (it != m_TimerMap.end())
@@ -250,7 +246,7 @@ namespace quest
 			buf.write(&temp,1);		
 			qi.size+=1;
 
-			sys_log(1, "QUEST BeginFlag %d", (int)temp);
+			SPDLOG_DEBUG("QUEST BeginFlag {}", (int)temp);
 		}
 		if (m_iSendToClient & QUEST_SEND_TITLE)
 		{
@@ -258,7 +254,7 @@ namespace quest
 			buf.write(m_RunningQuestState->_title.c_str(), 30+1);
 			qi.size+=30+1;
 
-			sys_log(1, "QUEST Title %s", m_RunningQuestState->_title.c_str());
+			SPDLOG_DEBUG("QUEST Title {}", m_RunningQuestState->_title.c_str());
 		}
 		if (m_iSendToClient & QUEST_SEND_CLOCK_NAME)
 		{
@@ -266,14 +262,14 @@ namespace quest
 			buf.write(m_RunningQuestState->_clock_name.c_str(), 16+1);
 			qi.size+=16+1;
 
-			sys_log(1, "QUEST Clock Name %s", m_RunningQuestState->_clock_name.c_str());
+			SPDLOG_DEBUG("QUEST Clock Name {}", m_RunningQuestState->_clock_name.c_str());
 		}
 		if (m_iSendToClient & QUEST_SEND_CLOCK_VALUE)
 		{
 			buf.write(&m_RunningQuestState->_clock_value, sizeof(int));
 			qi.size+=4;
 
-			sys_log(1, "QUEST Clock Value %d", m_RunningQuestState->_clock_value);
+			SPDLOG_DEBUG("QUEST Clock Value {}", m_RunningQuestState->_clock_value);
 		}
 		if (m_iSendToClient & QUEST_SEND_COUNTER_NAME)
 		{
@@ -281,14 +277,14 @@ namespace quest
 			buf.write(m_RunningQuestState->_counter_name.c_str(), 16+1);
 			qi.size+=16+1;
 
-			sys_log(1, "QUEST Counter Name %s", m_RunningQuestState->_counter_name.c_str());
+			SPDLOG_DEBUG("QUEST Counter Name {}", m_RunningQuestState->_counter_name.c_str());
 		}
 		if (m_iSendToClient & QUEST_SEND_COUNTER_VALUE)
 		{
 			buf.write(&m_RunningQuestState->_counter_value, sizeof(int));
 			qi.size+=4;
 
-			sys_log(1, "QUEST Counter Value %d", m_RunningQuestState->_counter_value);
+			SPDLOG_DEBUG("QUEST Counter Value {}", m_RunningQuestState->_counter_value);
 		}
 		if (m_iSendToClient & QUEST_SEND_ICON_FILE)
 		{
@@ -296,7 +292,7 @@ namespace quest
 			buf.write(m_RunningQuestState->_icon_file.c_str(), 24+1);
 			qi.size+=24+1;
 
-			sys_log(1, "QUEST Icon File %s", m_RunningQuestState->_icon_file.c_str());
+			SPDLOG_DEBUG("QUEST Icon File {}", m_RunningQuestState->_icon_file.c_str());
 		}
 
 		CQuestManager::instance().GetCurrentCharacterPtr()->GetDesc()->Packet(buf.read_peek(),buf.size());
@@ -318,7 +314,7 @@ namespace quest
 				if (ch->GetPlayerID() == npc->GetQuestNPCID())
 				{
 					npc->SetQuestNPCID(0);
-					sys_log(0, "QUEST NPC lock isn't unlocked : pid %u", ch->GetPlayerID());
+					SPDLOG_WARN("QUEST NPC lock isn't unlocked : pid {}", ch->GetPlayerID());
 					CQuestManager::instance().WriteRunningStateToSyserr();
 				}
 			}
@@ -339,12 +335,12 @@ namespace quest
 
 		if (m_iSendToClient)
 		{
-			sys_log(1, "QUEST end running %d", m_iSendToClient);
+			SPDLOG_DEBUG("QUEST end running {}", m_iSendToClient);
 			SendQuestInfoPakcet();
 		}
 
 		if (m_RunningQuestState == NULL) {
-			sys_log(0, "Entered PC::EndRunning() with invalid running quest state");
+			SPDLOG_ERROR("Entered PC::EndRunning() with invalid running quest state");
 			return;
 		}
 		QuestState * pOldState = m_RunningQuestState;
@@ -400,7 +396,7 @@ namespace quest
 				it = quest_find(dwQuestIdx);
 			}
 
-			sys_log(0, "QUEST change reserved Quest State Change quest %u from %d to %d (%d %d)", dwQuestIdx, rInfo.prev_state, rInfo.next_state, it->second.st, rInfo.prev_state );
+			SPDLOG_DEBUG("QUEST change reserved Quest State Change quest {} from {} to {} ({} {})", dwQuestIdx, rInfo.prev_state, rInfo.next_state, it->second.st, rInfo.prev_state );
 
 			assert(it->second.st == rInfo.prev_state);
 
@@ -538,7 +534,7 @@ namespace quest
 
 			if (iPos < 0)
 			{
-				sys_err("quest::PC::Save : cannot find . in FlagMap");
+				SPDLOG_ERROR("quest::PC::Save : cannot find . in FlagMap");
 				continue;
 			}
 
@@ -550,21 +546,21 @@ namespace quest
 
 			if (stName.length() == 0 || stState.length() == 0)
 			{
-				sys_err("quest::PC::Save : invalid quest data: %s", stComp.c_str());
+				SPDLOG_ERROR("quest::PC::Save : invalid quest data: {}", stComp.c_str());
 				continue;
 			}
 
-			sys_log(1, "QUEST Save Flag %s, %s %d (%d)", stName.c_str(), stState.c_str(), lValue, i);
+			SPDLOG_DEBUG("QUEST Save Flag {}, {} {} ({})", stName.c_str(), stState.c_str(), lValue, i);
 
 			if (stName.length() >= QUEST_NAME_MAX_LEN)
 			{
-				sys_err("quest::PC::Save : quest name overflow");
+				SPDLOG_ERROR("quest::PC::Save : quest name overflow");
 				continue;
 			}
 
 			if (stState.length() >= QUEST_STATE_MAX_LEN)
 			{
-				sys_err("quest::PC::Save : quest state overflow");
+				SPDLOG_ERROR("quest::PC::Save : quest state overflow");
 				continue;
 			}
 
@@ -578,7 +574,7 @@ namespace quest
 
 		if (i > 0)
 		{
-			sys_log(1, "QuestPC::Save %d", i);
+			SPDLOG_DEBUG("QuestPC::Save {}", i);
 			db_clientdesc->DBPacketHeader(HEADER_GD_QUEST_SAVE, 0, sizeof(TQuestTable) * i);
 			db_clientdesc->Packet(&s_table[0], sizeof(TQuestTable) * i);
 		}
@@ -600,7 +596,7 @@ namespace quest
 
 	void PC::GiveItem(const string& label, DWORD dwVnum, int count)
 	{
-		sys_log(1, "QUEST GiveItem %s %d %d", label.c_str(),dwVnum,count);
+		SPDLOG_DEBUG("QUEST GiveItem {} {} {}", label.c_str(),dwVnum,count);
 		if (!GetFlag(m_stCurQuest+"."+label))
 		{
 			m_vRewardData.push_back(RewardData(RewardData::REWARD_TYPE_ITEM, dwVnum, count));
@@ -612,7 +608,7 @@ namespace quest
 
 	void PC::GiveExp(const string& label, DWORD exp)
 	{
-		sys_log(1, "QUEST GiveExp %s %d", label.c_str(),exp);
+		SPDLOG_DEBUG("QUEST GiveExp {} {}", label.c_str(),exp);
 
 		if (!GetFlag(m_stCurQuest+"."+label))
 		{
@@ -636,7 +632,7 @@ namespace quest
 			switch (it->type)
 			{
 				case RewardData::REWARD_TYPE_EXP:
-					sys_log(0, "EXP cur %d add %d next %d",ch->GetExp(), it->value1, ch->GetNextExp());
+					SPDLOG_DEBUG("EXP cur {} add {} next {}",ch->GetExp(), it->value1, ch->GetNextExp());
 
 					if (ch->GetExp() + it->value1 > ch->GetNextExp())
 						ch->PointChange(POINT_EXP, ch->GetNextExp() - 1 - ch->GetExp());
@@ -651,7 +647,7 @@ namespace quest
 
 				case RewardData::REWARD_TYPE_NONE:
 				default:
-					sys_err("Invalid RewardData type");
+					SPDLOG_ERROR("Invalid RewardData type");
 					break;
 			}
 		}

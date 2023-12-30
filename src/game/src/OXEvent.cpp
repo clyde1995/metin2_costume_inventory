@@ -90,7 +90,7 @@ bool COXEventManager::Enter(LPCHARACTER pkChar)
 {
 	if (GetStatus() == OXEVENT_FINISH)
 	{
-		sys_log(0, "OXEVENT : map finished. but char enter. %s", pkChar->GetName());
+		SPDLOG_WARN("OXEVENT : map finished. but char enter. {}", pkChar->GetName());
 		return false;
 	}
 
@@ -106,7 +106,7 @@ bool COXEventManager::Enter(LPCHARACTER pkChar)
 	}
 	else
 	{
-		sys_log(0, "OXEVENT : wrong pos enter %d %d", pos.x, pos.y);
+		SPDLOG_ERROR("OXEVENT : wrong pos enter {} {}", pos.x, pos.y);
 		return false;
 	}
 
@@ -190,7 +190,7 @@ EVENTFUNC(oxevent_timer)
 
 	if ( info == NULL )
 	{
-		sys_err( "oxevent_timer> <Factor> Null pointer" );
+		SPDLOG_ERROR("oxevent_timer> <Factor> Null pointer" );
 		return 0;
 	}
 

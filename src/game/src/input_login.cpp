@@ -26,7 +26,6 @@
 #include "OXEvent.h"
 #include "priv_manager.h"
 #include "block_country.h"
-#include "dev_log.h"
 #include "log.h"
 #include "horsename_manager.h"
 #include "MarkManager.h"
@@ -89,7 +88,7 @@ void CInputLogin::Login(LPDESC d, const char * data)
 	char login[LOGIN_MAX_LEN + 1];
 	trim_and_lower(pinfo->login, login, sizeof(login));
 
-	sys_log(0, "InputLogin::Login : %s", login);
+	SPDLOG_DEBUG("InputLogin::Login : {}", login);
 
 	TPacketGCLoginFailure failurePacket;
 
@@ -143,16 +142,16 @@ void CInputLogin::LoginByKey(LPDESC d, const char * data)
 
 	// is blocked ip?
 	{
-		dev_log(LOG_DEB0, "check_blocked_country_start");
+		SPDLOG_TRACE("check_blocked_country_start");
 
 		if (!is_block_exception(login) && is_blocked_country_ip(d->GetHostName()))
 		{
-			sys_log(0, "BLOCK_COUNTRY_IP (%s)", d->GetHostName());
+			SPDLOG_DEBUG("BLOCK_COUNTRY_IP ({})", d->GetHostName());
 			d->SetPhase(PHASE_CLOSE);
 			return;
 		}
 
-		dev_log(LOG_DEB0, "check_blocked_country_end");
+		SPDLOG_TRACE("check_blocked_country_end");
 	}
 
 	if (g_bNoMoreClient)
@@ -185,7 +184,7 @@ void CInputLogin::LoginByKey(LPDESC d, const char * data)
 		}
 	}
 
-	sys_log(0, "LOGIN_BY_KEY: %s key %u", login, pinfo->dwLoginKey);
+	SPDLOG_DEBUG("LOGIN_BY_KEY: {} key {}", login, pinfo->dwLoginKey);
 
 	d->SetLoginKey(pinfo->dwLoginKey);
 
@@ -206,7 +205,7 @@ void CInputLogin::ChangeName(LPDESC d, const char * data)
 
 	if (!c_r.id)
 	{
-		sys_err("no account table");
+		SPDLOG_ERROR("no account table");
 		return;
 	}
 
@@ -234,23 +233,23 @@ void CInputLogin::CharacterSelect(LPDESC d, const char * data)
 	struct command_player_select * pinfo = (struct command_player_select *) data;
 	const TAccountTable & c_r = d->GetAccountTable();
 
-	sys_log(0, "player_select: login: %s index: %d", c_r.login, pinfo->index);
+	SPDLOG_DEBUG("player_select: login: {} index: {}", c_r.login, pinfo->index);
 
 	if (!c_r.id)
 	{
-		sys_err("no account table");
+		SPDLOG_ERROR("no account table");
 		return;
 	}
 
 	if (pinfo->index >= PLAYER_PER_ACCOUNT)
 	{
-		sys_err("index overflow %d, login: %s", pinfo->index, c_r.login);
+		SPDLOG_ERROR("index overflow {}, login: {}", pinfo->index, c_r.login);
 		return;
 	}
 
 	if (c_r.players[pinfo->index].bChangeName)
 	{
-		sys_err("name must be changed idx %d, login %s, name %s", 
+		SPDLOG_ERROR("name must be changed idx {}, login {}, name {}",
 				pinfo->index, c_r.login, c_r.players[pinfo->index].szName);
 		return;
 	}
@@ -379,7 +378,7 @@ bool NewPlayerTable2(TPlayerTable * table, const char * name, BYTE race, BYTE sh
 {
 	if (race >= MAIN_RACE_MAX_NUM)
 	{
-		sys_err("NewPlayerTable2.OUT_OF_RACE_RANGE(%d >= max(%d))\n", race, MAIN_RACE_MAX_NUM);
+		SPDLOG_ERROR("NewPlayerTable2.OUT_OF_RACE_RANGE({} >= max({}))", race, (int) MAIN_RACE_MAX_NUM);
 		return false;
 	}
 
@@ -387,11 +386,11 @@ bool NewPlayerTable2(TPlayerTable * table, const char * name, BYTE race, BYTE sh
 
 	if (!RaceToJob(race, &job))
 	{	
-		sys_err("NewPlayerTable2.RACE_TO_JOB_ERROR(%d)\n", race);
+		SPDLOG_ERROR("NewPlayerTable2.RACE_TO_JOB_ERROR({})", race);
 		return false;
 	}
 
-	sys_log(0, "NewPlayerTable2(name=%s, race=%d, job=%d)", name, race, job); 
+	SPDLOG_DEBUG("NewPlayerTable2(name={}, race={}, job={})", name, race, job);
 
 	memset(table, 0, sizeof(TPlayerTable));
 
@@ -428,7 +427,7 @@ void CInputLogin::CharacterCreate(LPDESC d, const char * data)
 	struct command_player_create * pinfo = (struct command_player_create *) data;
 	TPlayerCreatePacket player_create_packet;
 
-	sys_log(0, "PlayerCreate: name %s pos %d job %d shape %d",
+	SPDLOG_DEBUG("PlayerCreate: name {} pos {} job {} shape {}",
 			pinfo->name, 
 			pinfo->index, 
 			pinfo->job, 
@@ -480,7 +479,7 @@ void CInputLogin::CharacterCreate(LPDESC d, const char * data)
 
 	if (!NewPlayerTable2(&player_create_packet.player_table, pinfo->name, pinfo->job, pinfo->shape, d->GetEmpire()))
 	{
-		sys_err("player_prototype error: job %d face %d ", pinfo->job);
+		SPDLOG_ERROR("player_prototype error: job {} face {} ", pinfo->job);
 		d->Packet(&packFailure, sizeof(packFailure));
 		return;
 	}
@@ -493,7 +492,7 @@ void CInputLogin::CharacterCreate(LPDESC d, const char * data)
 	player_create_packet.account_id	= c_rAccountTable.id;
 	player_create_packet.account_index	= pinfo->index;
 
-	sys_log(0, "PlayerCreate: name %s account_id %d, TPlayerCreatePacketSize(%d), Packet->Gold %d",
+	SPDLOG_DEBUG("PlayerCreate: name {} account_id {}, TPlayerCreatePacketSize({}), Packet->Gold {}",
 			pinfo->name, 
 			pinfo->index, 
 			sizeof(TPlayerCreatePacket),
@@ -509,21 +508,21 @@ void CInputLogin::CharacterDelete(LPDESC d, const char * data)
 
 	if (!c_rAccountTable.id)
 	{
-		sys_err("PlayerDelete: no login data");
+		SPDLOG_ERROR("PlayerDelete: no login data");
 		return;
 	}
 
-	sys_log(0, "PlayerDelete: login: %s index: %d, social_id %s", c_rAccountTable.login, pinfo->index, pinfo->private_code);
+	SPDLOG_DEBUG("PlayerDelete: login: {} index: {}, social_id {}", c_rAccountTable.login, pinfo->index, pinfo->private_code);
 
 	if (pinfo->index >= PLAYER_PER_ACCOUNT)
 	{
-		sys_err("PlayerDelete: index overflow %d, login: %s", pinfo->index, c_rAccountTable.login);
+		SPDLOG_ERROR("PlayerDelete: index overflow {}, login: {}", pinfo->index, c_rAccountTable.login);
 		return;
 	}
 
 	if (!c_rAccountTable.players[pinfo->index].dwID)
 	{
-		sys_err("PlayerDelete: Wrong Social ID index %d, login: %s", pinfo->index, c_rAccountTable.login);
+		SPDLOG_ERROR("PlayerDelete: Wrong Social ID index {}, login: {}", pinfo->index, c_rAccountTable.login);
 		d->Packet(encode_byte(HEADER_GC_CHARACTER_DELETE_WRONG_SOCIAL_ID), 1);
 		return;
 	}
@@ -564,7 +563,7 @@ void CInputLogin::Entergame(LPDESC d, const char * data)
 		PIXEL_POSITION pos2;
 		SECTREE_MANAGER::instance().GetRecallPositionByEmpire(ch->GetMapIndex(), ch->GetEmpire(), pos2);
 
-		sys_err("!GetMovablePosition (name %s %dx%d map %d changed to %dx%d)", 
+		SPDLOG_ERROR("!GetMovablePosition (name {} {}x{} map {} changed to {}x{})",
 				ch->GetName(),
 				pos.x, pos.y,
 				ch->GetMapIndex(),
@@ -585,7 +584,7 @@ void CInputLogin::Entergame(LPDESC d, const char * data)
 	if(ch->GetItemAward_cmd())																		//게임페이즈 들어가면
 		quest::CQuestManager::instance().ItemInformer(ch->GetPlayerID(),ch->GetItemAward_vnum());	//questmanager 호출
 	
-	sys_log(0, "ENTERGAME: %s %dx%dx%d %s map_index %d", 
+	SPDLOG_DEBUG("ENTERGAME: {} {}x{}x{} {} map_index {}",
 			ch->GetName(), ch->GetX(), ch->GetY(), ch->GetZ(), d->GetHostName(), ch->GetMapIndex());
 
 	if (ch->GetHorseLevel() > 0)
@@ -635,7 +634,7 @@ void CInputLogin::Entergame(LPDESC d, const char * data)
 			continue;
 
 		ch->AddAffect(AFFECT_PREMIUM_START + i, POINT_NONE, 0, 0, remain, 0, true);
-		sys_log(0, "PREMIUM: %s type %d %dmin", ch->GetName(), i, remain);
+		SPDLOG_DEBUG("PREMIUM: {} type {} {}min", ch->GetName(), i, remain);
 	}
 
 	if (LC_IsEurope())
@@ -645,7 +644,7 @@ void CInputLogin::Entergame(LPDESC d, const char * data)
 			int version = atoi(g_stClientVersion.c_str());
 			int date = atoi(d->GetClientVersion());
 
-			sys_log(0, "VERSION CHECK %d %d %s %s", version, date, g_stClientVersion.c_str(), d->GetClientVersion());
+			SPDLOG_DEBUG("VERSION CHECK {} {} {} {}", version, date, g_stClientVersion.c_str(), d->GetClientVersion());
 
 			if (!d->GetClientVersion())
 			{
@@ -660,7 +659,7 @@ void CInputLogin::Entergame(LPDESC d, const char * data)
 					d->DelayedDisconnect(10);
 					LogManager::instance().HackLog("VERSION_CONFLICT", ch);
 
-					sys_log(0, "VERSION : WRONG VERSION USER : account:%s name:%s hostName:%s server_version:%s client_version:%s",
+					SPDLOG_WARN("VERSION : WRONG VERSION USER : account:{} name:{} hostName:{} server_version:{} client_version:{}",
 							d->GetAccountTable().login,
 							ch->GetName(),
 							d->GetHostName(),
@@ -671,12 +670,12 @@ void CInputLogin::Entergame(LPDESC d, const char * data)
 		}
 		else
 		{
-			sys_log(0, "VERSION : NO CHECK");
+			SPDLOG_WARN("VERSION : NO CHECK");
 		}
 	}
 	else
 	{
-		sys_log(0, "VERSION : NO LOGIN");
+		SPDLOG_WARN("VERSION : NO LOGIN");
 	}
 
 	if (LC_IsEurope() == true)
@@ -704,7 +703,7 @@ void CInputLogin::Entergame(LPDESC d, const char * data)
 			ch->SetArenaObserverMode(true);
 			if (CArenaManager::instance().RegisterObserverPtr(ch, ch->GetMapIndex(), ch->GetX()/100, ch->GetY()/100))
 			{
-				sys_log(0, "ARENA : Observer add failed");
+				SPDLOG_ERROR("ARENA : Observer add failed");
 			}
 
 			if (ch->IsHorseRiding() == true)
@@ -780,7 +779,7 @@ void CInputLogin::Entergame(LPDESC d, const char * data)
 		p.id = d->GetAccountTable().id;
 
 		g_TeenDesc->Packet(&p, sizeof(p));
-		sys_log(0, "TEEN_SEND: (%u, %s)", d->GetAccountTable().id, ch->GetName());
+		SPDLOG_DEBUG("TEEN_SEND: ({}, {})", d->GetAccountTable().id, ch->GetName());
 	}
 
 	if (ch->GetHorseLevel() > 0)
@@ -821,7 +820,7 @@ void CInputLogin::Empire(LPDESC d, const char * c_pData)
 		{
 			if (0 != r.players[i].dwID)
 			{
-				sys_err("EmpireSelectFailed %d", r.players[i].dwID);
+				SPDLOG_ERROR("EmpireSelectFailed {}", r.players[i].dwID);
 				return;
 			}
 		}
@@ -840,7 +839,7 @@ int CInputLogin::GuildSymbolUpload(LPDESC d, const char* c_pData, size_t uiBytes
 	if (uiBytes < sizeof(TPacketCGGuildSymbolUpload))
 		return -1;
 
-	sys_log(0, "GuildSymbolUpload uiBytes %u", uiBytes);
+	SPDLOG_DEBUG("GuildSymbolUpload uiBytes {}", uiBytes);
 
 	TPacketCGGuildSymbolUpload* p = (TPacketCGGuildSymbolUpload*) c_pData;
 
@@ -865,7 +864,7 @@ int CInputLogin::GuildSymbolUpload(LPDESC d, const char* c_pData, size_t uiBytes
 			return 0;
 		}
 
-	sys_log(0, "GuildSymbolUpload Do Upload %02X%02X%02X%02X %d", c_pData[7], c_pData[8], c_pData[9], c_pData[10], sizeof(*p));
+	SPDLOG_DEBUG("GuildSymbolUpload Do Upload {:02X}{:02X}{:02X}{:02X} {}", c_pData[7], c_pData[8], c_pData[9], c_pData[10], sizeof(*p));
 
 	CGuildMarkManager::instance().UploadSymbol(p->guild_id, iSymbolSize, (const BYTE*)(c_pData + sizeof(*p)));
 	CGuildMarkManager::instance().SaveSymbol(GUILD_SYMBOL_FILENAME);
@@ -876,14 +875,14 @@ void CInputLogin::GuildSymbolCRC(LPDESC d, const char* c_pData)
 {
 	const TPacketCGSymbolCRC & CGPacket = *((TPacketCGSymbolCRC *) c_pData);
 
-	sys_log(0, "GuildSymbolCRC %u %u %u", CGPacket.guild_id, CGPacket.crc, CGPacket.size);
+	SPDLOG_DEBUG("GuildSymbolCRC {} {} {}", CGPacket.guild_id, CGPacket.crc, CGPacket.size);
 
 	const CGuildMarkManager::TGuildSymbol * pkGS = CGuildMarkManager::instance().GetGuildSymbol(CGPacket.guild_id);
 
 	if (!pkGS)
 		return;
 
-	sys_log(0, "  Server %u %u", pkGS->crc, pkGS->raw.size());
+	SPDLOG_DEBUG("  Server {} {}", pkGS->crc, pkGS->raw.size());
 
 	if (pkGS->raw.size() != CGPacket.size || pkGS->crc != CGPacket.crc)
 	{
@@ -896,7 +895,7 @@ void CInputLogin::GuildSymbolCRC(LPDESC d, const char* c_pData)
         d->RawPacket(&GCPacket, sizeof(GCPacket));
 		d->Packet(&pkGS->raw[0], pkGS->raw.size());
 
-		sys_log(0, "SendGuildSymbolHead %02X%02X%02X%02X Size %d", 
+		SPDLOG_DEBUG("SendGuildSymbolHead {:02X}{:02X}{:02X}{:02X} Size {}",
 				pkGS->raw[0], pkGS->raw[1], pkGS->raw[2], pkGS->raw[3], pkGS->raw.size());
 	}
 }
@@ -909,19 +908,19 @@ void CInputLogin::GuildMarkUpload(LPDESC d, const char* c_pData)
 
 	if (!(pkGuild = rkGuildMgr.FindGuild(p->gid)))
 	{
-		sys_err("MARK_SERVER: GuildMarkUpload: no guild. gid %u", p->gid);
+		SPDLOG_ERROR("MARK_SERVER: GuildMarkUpload: no guild. gid {}", p->gid);
 		return;
 	}
 
 	if (pkGuild->GetLevel() < guild_mark_min_level)
 	{
-		sys_log(0, "MARK_SERVER: GuildMarkUpload: level < %u (%u)", guild_mark_min_level, pkGuild->GetLevel());
+		SPDLOG_DEBUG("MARK_SERVER: GuildMarkUpload: level < {} ({})", guild_mark_min_level, pkGuild->GetLevel());
 		return;
 	}
 
 	CGuildMarkManager & rkMarkMgr = CGuildMarkManager::instance();
 
-	sys_log(0, "MARK_SERVER: GuildMarkUpload: gid %u", p->gid);
+	SPDLOG_DEBUG("MARK_SERVER: GuildMarkUpload: gid {}", p->gid);
 
 	bool isEmpty = true;
 
@@ -962,7 +961,7 @@ void CInputLogin::GuildMarkIDXList(LPDESC d, const char* c_pData)
 	else
 		d->Packet(&p, sizeof(p));
 
-	sys_log(0, "MARK_SERVER: GuildMarkIDXList %d bytes sent.", p.bufSize);
+	SPDLOG_DEBUG("MARK_SERVER: GuildMarkIDXList {} bytes sent.", p.bufSize);
 }
 
 void CInputLogin::GuildMarkCRCList(LPDESC d, const char* c_pData)
@@ -994,7 +993,7 @@ void CInputLogin::GuildMarkCRCList(LPDESC d, const char* c_pData)
 	pGC.bufSize = buf.size() + sizeof(TPacketGCMarkBlock);
 	pGC.count = blockCount;
 
-	sys_log(0, "MARK_SERVER: Sending blocks. (imgIdx %u diff %u size %u)", pCG->imgIdx, mapDiffBlocks.size(), pGC.bufSize);
+	SPDLOG_DEBUG("MARK_SERVER: Sending blocks. (imgIdx {} diff {} size {})", pCG->imgIdx, mapDiffBlocks.size(), pGC.bufSize);
 
 	if (buf.size() > 0)
 	{
@@ -1091,7 +1090,7 @@ int CInputLogin::Analyze(LPDESC d, BYTE bHeader, const char * c_pData)
 			break;
 
 		default:
-			sys_err("login phase does not handle this packet! header %d", bHeader);
+			SPDLOG_ERROR("login phase does not handle this packet! header {}", bHeader);
 			//d->SetPhase(PHASE_CLOSE);
 			return (0);
 	}

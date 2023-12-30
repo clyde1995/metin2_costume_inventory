@@ -26,7 +26,6 @@
 #include "exchange.h"
 #include "shop_manager.h"
 #include "castle.h"
-#include "dev_log.h"
 #include "ani.h"
 #include "BattleArena.h"
 #include "packet.h"
@@ -179,8 +178,7 @@ void CHARACTER::DistributeSP(LPCHARACTER pkKiller, int iMethod)
 
 bool CHARACTER::Attack(LPCHARACTER pkVictim, BYTE bType)
 {
-	if (test_server)
-		sys_log(0, "[TEST_SERVER] Attack : %s type %d, MobBattleType %d", GetName(), bType, !GetMobBattleType() ? 0 : GetMobAttackRange());
+    SPDLOG_TRACE("[TEST_SERVER] Attack : {} type {}, MobBattleType {}", GetName(), bType, !GetMobBattleType() ? 0 : GetMobAttackRange());
 	//PROF_UNIT puAttack("Attack");
 	if (!CanMove())
 		return false;
@@ -238,7 +236,7 @@ bool CHARACTER::Attack(LPCHARACTER pkVictim, BYTE bType)
 				break;
 
 			default:
-				sys_err("Unhandled battle type %d", GetMobBattleType());
+				SPDLOG_ERROR("Unhandled battle type {}", GetMobBattleType());
 				iRet = BATTLE_NONE;
 				break;
 		}
@@ -249,18 +247,16 @@ bool CHARACTER::Attack(LPCHARACTER pkVictim, BYTE bType)
 		{
 			if (dwCurrentTime - m_dwLastSkillTime > 1500)
 			{
-				sys_log(1, "HACK: Too long skill using term. Name(%s) PID(%u) delta(%u)",
+				SPDLOG_DEBUG("HACK: Too long skill using term. Name({}) PID({}) delta({})",
 						GetName(), GetPlayerID(), (dwCurrentTime - m_dwLastSkillTime));
 				return false;
 			}
 		}
 
-		sys_log(1, "Attack call ComputeSkill %d %s", bType, pkVictim?pkVictim->GetName():"");
+		SPDLOG_DEBUG("Attack call ComputeSkill {} {}", bType, pkVictim?pkVictim->GetName():"");
 		iRet = ComputeSkill(bType, pkVictim);
 	}
 
-	//if (test_server && IsPC())
-	//	sys_log(0, "%s Attack %s type %u ret %d", GetName(), pkVictim->GetName(), bType, iRet);
 	if (iRet == BATTLE_DAMAGE || iRet == BATTLE_DEAD)
 	{
 		OnMove(true);
@@ -278,7 +274,7 @@ bool CHARACTER::Attack(LPCHARACTER pkVictim, BYTE bType)
 
 void CHARACTER::DeathPenalty(BYTE bTown)
 {
-	sys_log(1, "DEATH_PERNALY_CHECK(%s) town(%d)", GetName(), bTown);
+	SPDLOG_DEBUG("DEATH_PERNALY_CHECK({}) town({})", GetName(), bTown);
 
 	Cube_close(this);
 
@@ -289,14 +285,14 @@ void CHARACTER::DeathPenalty(BYTE bTown)
 	
 	if (GetLevel() < 10)
 	{
-		sys_log(0, "NO_DEATH_PENALTY_LESS_LV10(%s)", GetName());
+		SPDLOG_DEBUG("NO_DEATH_PENALTY_LESS_LV10({})", GetName());
 		ChatPacket(CHAT_TYPE_INFO, LC_TEXT("용신의 가호로 경험치가 떨어지지 않았습니다."));
 		return;
 	}
 
    	if (Random::get(0, 2))
 	{
-		sys_log(0, "NO_DEATH_PENALTY_LUCK(%s)", GetName());
+		SPDLOG_DEBUG("NO_DEATH_PENALTY_LUCK({})", GetName());
 		ChatPacket(CHAT_TYPE_INFO, LC_TEXT("용신의 가호로 경험치가 떨어지지 않았습니다."));
 		return;
 	}
@@ -310,7 +306,7 @@ void CHARACTER::DeathPenalty(BYTE bTown)
 		{
 			if (FindAffect(AFFECT_NO_DEATH_PENALTY))
 			{
-				sys_log(0, "NO_DEATH_PENALTY_AFFECT(%s)", GetName());
+				SPDLOG_DEBUG("NO_DEATH_PENALTY_AFFECT({})", GetName());
 				ChatPacket(CHAT_TYPE_INFO, LC_TEXT("용신의 가호로 경험치가 떨어지지 않았습니다."));
 				RemoveAffect(AFFECT_NO_DEATH_PENALTY);
 				return;
@@ -320,7 +316,7 @@ void CHARACTER::DeathPenalty(BYTE bTown)
 		{
 			if (FindAffect(AFFECT_NO_DEATH_PENALTY))
 			{
-				sys_log(0, "NO_DEATH_PENALTY_AFFECT(%s)", GetName());
+				SPDLOG_DEBUG("NO_DEATH_PENALTY_AFFECT({})", GetName());
 				ChatPacket(CHAT_TYPE_INFO, LC_TEXT("용신의 가호로 경험치가 떨어지지 않았습니다."));
 				RemoveAffect(AFFECT_NO_DEATH_PENALTY);
 				return;
@@ -361,7 +357,7 @@ void CHARACTER::DeathPenalty(BYTE bTown)
 		if (IsEquipUniqueItem(UNIQUE_ITEM_TEARDROP_OF_GODNESS))
 			iLoss /= 2;
 
-		sys_log(0, "DEATH_PENALTY(%s) EXP_LOSS: %d percent %d%%", GetName(), iLoss, aiExpLossPercents[std::min(gPlayerMaxLevel, GetLevel())]);
+		SPDLOG_DEBUG("DEATH_PENALTY({}) EXP_LOSS: {} percent {}%", GetName(), iLoss, aiExpLossPercents[std::min(gPlayerMaxLevel, GetLevel())]);
 
 		PointChange(POINT_EXP, -iLoss, true);
 	}
@@ -381,7 +377,7 @@ EVENTFUNC(StunEvent)
 
 	if ( info == NULL )
 	{
-		sys_err( "StunEvent> <Factor> Null pointer" );
+		SPDLOG_ERROR("StunEvent> <Factor> Null pointer" );
 		return 0;
 	}
 
@@ -408,7 +404,7 @@ void CHARACTER::Stun()
 		m_pkParty->SendMessage(this, PM_ATTACKED_BY, 0, 0);
 	}
 
-	sys_log(1, "%s: Stun %p", GetName(), this);
+	SPDLOG_DEBUG("{}: Stun {}", GetName(), (void*) this);
 
 	PointChange(POINT_HP_RECOVERY, -GetPoint(POINT_HP_RECOVERY));
 	PointChange(POINT_SP_RECOVERY, -GetPoint(POINT_SP_RECOVERY));
@@ -452,7 +448,7 @@ EVENTFUNC(dead_event)
 
 	if ( info == NULL )
 	{
-		sys_err( "dead_event> <Factor> Null pointer" );
+		SPDLOG_ERROR("dead_event> <Factor> Null pointer" );
 		return 0;
 	}
 
@@ -469,7 +465,7 @@ EVENTFUNC(dead_event)
 
 	if (NULL == ch)
 	{
-		sys_err("DEAD_EVENT: cannot find char pointer with %s id(%d)", info->isPC ? "PC" : "MOB", info->dwID );
+		SPDLOG_ERROR("DEAD_EVENT: cannot find char pointer with {} id({})", info->isPC ? "PC" : "MOB", info->dwID );
 		return 0;
 	}
 
@@ -487,7 +483,7 @@ EVENTFUNC(dead_event)
 			ch->WarpSet(pos.x, pos.y);
 		else
 		{
-			sys_err("cannot find spawn position (name %s)", ch->GetName());
+			SPDLOG_ERROR("cannot find spawn position (name {})", ch->GetName());
 			ch->WarpSet(EMPIRE_START_X(ch->GetEmpire()), EMPIRE_START_Y(ch->GetEmpire()));
 		}
 
@@ -619,8 +615,7 @@ void CHARACTER::RewardGold(LPCHARACTER pkAttacker)
 		for (int i = 0; i < iSplitCount; ++i)
 		{
 			int iGold = Random::get(GetMobTable().dwGoldMin, GetMobTable().dwGoldMax) / iSplitCount;
-			if (test_server)
-				sys_log(0, "iGold %d", iGold);
+			SPDLOG_TRACE("iGold {}", iGold);
 			iGold = iGold * CHARACTER_MANAGER::instance().GetMobGoldAmountRate(pkAttacker) / 100;
 			iGold *= iGoldMultipler;
 
@@ -629,11 +624,8 @@ void CHARACTER::RewardGold(LPCHARACTER pkAttacker)
 				continue ;
 			}
 
-			if (test_server)
-			{
-				sys_log(0, "Drop Moeny MobGoldAmountRate %d %d", CHARACTER_MANAGER::instance().GetMobGoldAmountRate(pkAttacker), iGoldMultipler);
-				sys_log(0, "Drop Money gold %d GoldMin %d GoldMax %d", iGold, GetMobTable().dwGoldMax, GetMobTable().dwGoldMax);
-			}
+			SPDLOG_TRACE("Drop Moeny MobGoldAmountRate {} {}", CHARACTER_MANAGER::instance().GetMobGoldAmountRate(pkAttacker), iGoldMultipler);
+            SPDLOG_TRACE("Drop Money gold {} GoldMin {} GoldMax {}", iGold, GetMobTable().dwGoldMax, GetMobTable().dwGoldMax);
 
 			// NOTE: 돈 폭탄은 제 3의 손 처리를 하지 않음
 			if ((item = ITEM_MANAGER::instance().CreateItem(1, iGold)))
@@ -741,7 +733,7 @@ void CHARACTER::Reward(bool bItemDrop)
 		iGold *= GetGoldMultipler();
 		int iSplitCount = Random::get(25, 35);
 
-		sys_log(0, "WAEGU Dead gold %d split %d", iGold, iSplitCount);
+        SPDLOG_TRACE("WAEGU Dead gold {} split {}", iGold, iSplitCount);
 
 		for (int i = 1; i <= iSplitCount; ++i)
 		{
@@ -818,8 +810,7 @@ void CHARACTER::Reward(bool bItemDrop)
 	// 돈 드롭
 	//
 	//PROF_UNIT pu2("r2");
-	if (test_server)
-		sys_log(0, "Drop money : Attacker %s", pkAttacker->GetName());
+    SPDLOG_TRACE("Drop money : Attacker {}", pkAttacker->GetName());
 	RewardGold(pkAttacker);
 	//pu2.Pop();
 
@@ -852,7 +843,7 @@ void CHARACTER::Reward(bool bItemDrop)
 			pos.x += GetX();
 			pos.y += GetY();
 
-			sys_log(0, "DROP_ITEM: %s %d %d from %s", item->GetName(), pos.x, pos.y, GetName());
+			SPDLOG_DEBUG("DROP_ITEM: {} {} {} from {}", item->GetName(), pos.x, pos.y, GetName());
 		}
 		else
 		{
@@ -894,7 +885,7 @@ void CHARACTER::Reward(bool bItemDrop)
 
 					if (!item)
 					{
-						sys_err("item null in vector idx %d", iItemIdx + 1);
+						SPDLOG_ERROR("item null in vector idx {}", iItemIdx + 1);
 						continue;
 					}
 
@@ -908,7 +899,7 @@ void CHARACTER::Reward(bool bItemDrop)
 					pos.x += GetX();
 					pos.y += GetY();
 
-					sys_log(0, "DROP_ITEM: %s %d %d by %s", item->GetName(), pos.x, pos.y, GetName());
+					SPDLOG_DEBUG("DROP_ITEM: {} {} {} by {}", item->GetName(), pos.x, pos.y, GetName());
 				}
 			}
 			else
@@ -922,7 +913,7 @@ void CHARACTER::Reward(bool bItemDrop)
 
 					if (!item)
 					{
-						sys_err("item null in vector idx %d", iItemIdx + 1);
+						SPDLOG_ERROR("item null in vector idx {}", iItemIdx + 1);
 						continue;
 					}
 
@@ -950,7 +941,7 @@ void CHARACTER::Reward(bool bItemDrop)
 					pos.x += GetX();
 					pos.y += GetY();
 
-					sys_log(0, "DROP_ITEM: %s %d %d by %s", item->GetName(), pos.x, pos.y, GetName());
+					SPDLOG_DEBUG("DROP_ITEM: {} {} {} by {}", item->GetName(), pos.x, pos.y, GetName());
 				}
 			}
 		}
@@ -1029,7 +1020,7 @@ void CHARACTER::ItemDropPenalty(LPCHARACTER pkKiller)
 	bool isDropAllEquipments = false;
 
 	TItemDropPenalty & r = table[iAlignIndex];
-	sys_log(0, "%s align %d inven_pct %d equip_pct %d", GetName(), iAlignIndex, r.iInventoryPct, r.iEquipmentPct);
+	SPDLOG_DEBUG("{} align {} inven_pct {} equip_pct {}", GetName(), iAlignIndex, r.iInventoryPct, r.iEquipmentPct);
 
 	bool bDropInventory = r.iInventoryPct >= Random::get(1, 1000);
 	bool bDropEquipment = r.iEquipmentPct >= Random::get(1, 100);
@@ -1144,7 +1135,7 @@ void CHARACTER::ItemDropPenalty(LPCHARACTER pkKiller)
 			item->AddToGround(GetMapIndex(), pos);
 			item->StartDestroyEvent();
 
-			sys_log(0, "DROP_ITEM_PK: %s %d %d from %s", item->GetName(), pos.x, pos.y, GetName());
+			SPDLOG_DEBUG("DROP_ITEM_PK: {} {} {} from {}", item->GetName(), pos.x, pos.y, GetName());
 			LogManager::instance().ItemLog(this, item, "DEAD_DROP", (window == INVENTORY) ? "INVENTORY" : ((window == EQUIPMENT) ? "EQUIPMENT" : ""));
 
 			pos.x = GetX() + Random::get(-7, 7) * 20;
@@ -1294,14 +1285,14 @@ void CHARACTER::Dead(LPCHARACTER pkKiller, bool bImmediateDead)
 		{
 			if (!isForked)
 			{
-				sys_log(1, "DEAD: %s %p WITH PENALTY", GetName(), this);
+				SPDLOG_DEBUG("DEAD: {} {} WITH PENALTY", GetName(), (void*) this);
 				SET_BIT(m_pointsInstant.instant_flag, INSTANT_FLAG_DEATH_PENALTY);
 				LogManager::instance().CharLog(this, pkKiller->GetRaceNum(), "DEAD_BY_NPC", pkKiller->GetName());
 			}
 		}
 		else
 		{
-			sys_log(1, "DEAD_BY_PC: %s %p KILLER %s %p", GetName(), this, pkKiller->GetName(), get_pointer(pkKiller));
+			SPDLOG_DEBUG("DEAD_BY_PC: {} {} KILLER {} {}", GetName(), (void*) this, pkKiller->GetName(), (void*) get_pointer(pkKiller));
 			REMOVE_BIT(m_pointsInstant.instant_flag, INSTANT_FLAG_DEATH_PENALTY);
 
 			if (GetEmpire() != pkKiller->GetEmpire())
@@ -1351,7 +1342,7 @@ void CHARACTER::Dead(LPCHARACTER pkKiller, bool bImmediateDead)
 								pkKiller->UpdateAlignment(-20000);
 							else
 							{
-								sys_log(0, "ALIGNMENT PARTY count %d amount %d", f.m_iCount, f.m_iAmount);
+								SPDLOG_DEBUG("ALIGNMENT PARTY count {} amount {}", f.m_iCount, f.m_iAmount);
 
 								f.m_iStep = 1;
 								pkKiller->GetParty()->ForEachOnlineMember(f);
@@ -1374,13 +1365,12 @@ void CHARACTER::Dead(LPCHARACTER pkKiller, bool bImmediateDead)
 	}
 	else
 	{
-		sys_log(1, "DEAD: %s %p", GetName(), this);
+		SPDLOG_DEBUG("DEAD: {} {}", GetName(), (void*) this);
 		REMOVE_BIT(m_pointsInstant.instant_flag, INSTANT_FLAG_DEATH_PENALTY);
 	}
 
 	ClearSync();
 
-	//sys_log(1, "stun cancel %s[%d]", GetName(), (DWORD)GetVID());
 	event_cancel(&m_pkStunEvent); // 기절 이벤트는 죽인다.
 
 	if (IsPC())
@@ -1469,7 +1459,7 @@ void CHARACTER::Dead(LPCHARACTER pkKiller, bool bImmediateDead)
 	{
 		if (m_pkDeadEvent)
 		{
-			sys_log(1, "DEAD_EVENT_CANCEL: %s %p %p", GetName(), this, get_pointer(m_pkDeadEvent));
+			SPDLOG_DEBUG("DEAD_EVENT_CANCEL: {} {} {}", GetName(), (void*) this, (void*) get_pointer(m_pkDeadEvent));
 			event_cancel(&m_pkDeadEvent);
 		}
 
@@ -1505,7 +1495,7 @@ void CHARACTER::Dead(LPCHARACTER pkKiller, bool bImmediateDead)
 			}
 		}
 
-		sys_log(1, "DEAD_EVENT_CREATE: %s %p %p", GetName(), this, get_pointer(m_pkDeadEvent));
+		SPDLOG_DEBUG("DEAD_EVENT_CREATE: {} {} {}", GetName(), (void*) this, (void*) get_pointer(m_pkDeadEvent));
 	}
 
 	if (m_pkExchange != NULL)
@@ -1530,7 +1520,7 @@ void CHARACTER::Dead(LPCHARACTER pkKiller, bool bImmediateDead)
 		}
 		else
 		{
-			sys_err("DragonLair: Dragon killed by nobody");
+			SPDLOG_ERROR("DragonLair: Dragon killed by nobody");
 		}
 	}
 }
@@ -1641,7 +1631,7 @@ bool CHARACTER::Damage(LPCHARACTER pAttacker, int dam, EDamageType type) // retu
 			DWORD dwGold = 1000;
 			int iSplitCount = Random::get(10, 13);
 
-			sys_log(0, "WAEGU DropGoldOnHit %d times", GetMaxSP());
+            SPDLOG_TRACE("WAEGU DropGoldOnHit {} times", GetMaxSP());
 
 			for (int i = 1; i <= iSplitCount; ++i)
 			{
@@ -2471,14 +2461,12 @@ static void GiveExp(LPCHARACTER from, LPCHARACTER to, int iExp)
 
 	}
 */
-	if (test_server)
-	{
-		sys_log(0, "Bonus Exp : Ramadan Candy: %d MallExp: %d PointExp: %d", 
-				to->GetPoint(POINT_RAMADAN_CANDY_BONUS_EXP),
-				to->GetPoint(POINT_MALL_EXPBONUS),
-				to->GetPoint(POINT_EXP)
-			   );
-	}
+
+    SPDLOG_TRACE("Bonus Exp : Ramadan Candy: {} MallExp: {} PointExp: {}",
+        to->GetPoint(POINT_RAMADAN_CANDY_BONUS_EXP),
+        to->GetPoint(POINT_MALL_EXPBONUS),
+        to->GetPoint(POINT_EXP)
+    );
 
 	// 기획측 조정값 2005.04.21 현재 85%
 	iExp = iExp * CHARACTER_MANAGER::instance().GetMobExpRate(to) / 100;
@@ -2581,7 +2569,7 @@ namespace NPartyExpDistribute
 						break;
 
 					default:
-						sys_err("Unknown party exp distribution mode %d", m_iMode);
+						SPDLOG_ERROR("Unknown party exp distribution mode {}", m_iMode);
 						return;
 				}
 
@@ -2705,8 +2693,6 @@ LPCHARACTER CHARACTER::DistributeExp()
 			di.pAttacker = pAttacker;
 			di.pParty = NULL;
 
-			//sys_log(0, "__ pq_damage %s %d", pAttacker->GetName(), iDam);
-			//pq_damage.push(di);
 			damage_info_table.push_back(di);
 		}
 	}
@@ -2714,7 +2700,6 @@ LPCHARACTER CHARACTER::DistributeExp()
 	for (std::map<LPPARTY, TDamageInfo>::iterator it = map_party_damage.begin(); it != map_party_damage.end(); ++it)
 	{
 		damage_info_table.push_back(it->second);
-		//sys_log(0, "__ pq_damage_party [%u] %d", it->second.pParty->GetLeaderPID(), it->second.iDam);
 	}
 
 	SetExp(0);
@@ -2725,16 +2710,13 @@ LPCHARACTER CHARACTER::DistributeExp()
 
 	if (m_pkChrStone)	// 돌이 있을 경우 경험치의 반을 돌에게 넘긴다.
 	{
-		//sys_log(0, "__ Give half to Stone : %d", iExpToDistribute>>1);
 		int iExp = iExpToDistribute >> 1;
 		m_pkChrStone->SetExp(m_pkChrStone->GetExp() + iExp);
 		iExpToDistribute -= iExp;
 	}
 
-	sys_log(1, "%s total exp: %d, damage_info_table.size() == %d, TotalDam %d",
+	SPDLOG_DEBUG("{} total exp: {}, damage_info_table.size() == {}, TotalDam {}",
 			GetName(), iExpToDistribute, damage_info_table.size(), iTotalDam);
-	//sys_log(1, "%s total exp: %d, pq_damage.size() == %d, TotalDam %d",
-	//GetName(), iExpToDistribute, pq_damage.size(), iTotalDam);
 
 	if (damage_info_table.empty())
 		return NULL;
@@ -2762,13 +2744,11 @@ LPCHARACTER CHARACTER::DistributeExp()
 
 		if (fPercent > 1.0f)
 		{
-			sys_err("DistributeExp percent over 1.0 (fPercent %f name %s)", fPercent, di->pAttacker->GetName());
+			SPDLOG_ERROR("DistributeExp percent over 1.0 (fPercent {} name {})", fPercent, di->pAttacker->GetName());
 			fPercent = 1.0f;
 		}
 
 		iExp += (int) (iExpToDistribute * fPercent);
-
-		//sys_log(0, "%s given exp percent %.1f + 20 dam %d", GetName(), fPercent * 100.0f, di.iDam);
 
 		di->Distribute(this, iExp);
 
@@ -2791,11 +2771,10 @@ LPCHARACTER CHARACTER::DistributeExp()
 
 			if (fPercent > 1.0f)
 			{
-				sys_err("DistributeExp percent over 1.0 (fPercent %f name %s)", fPercent, di.pAttacker->GetName());
+				SPDLOG_ERROR("DistributeExp percent over 1.0 (fPercent {} name {})", fPercent, di.pAttacker->GetName());
 				fPercent = 1.0f;
 			}
 
-			//sys_log(0, "%s given exp percent %.1f dam %d", GetName(), fPercent * 100.0f, di.iDam);
 			di.Distribute(this, (int) (iExpToDistribute * fPercent));
 		}
 	}
@@ -2840,7 +2819,7 @@ void CHARACTER::UseArrow(LPITEM pkArrow, DWORD dwArrowCount)
 	{
 		LPITEM pkNewArrow = FindSpecifyItem(dwVnum);
 
-		sys_log(0, "UseArrow : FindSpecifyItem %u %p", dwVnum, get_pointer(pkNewArrow));
+		SPDLOG_DEBUG("UseArrow : FindSpecifyItem {} {}", dwVnum, (void*) get_pointer(pkNewArrow));
 
 		if (pkNewArrow)
 			EquipItem(pkNewArrow);
@@ -2926,8 +2905,6 @@ class CFuncShoot
 						// 데미지 계산
 						iDam = iDam * (100 - pkVictim->GetPoint(POINT_RESIST_BOW)) / 100;
 
-						//sys_log(0, "%s arrow %s dam %d", m_me->GetName(), pkVictim->GetName(), iDam);
-
 						m_me->OnMove(true);
 						pkVictim->OnMove();
 
@@ -2952,8 +2929,6 @@ class CFuncShoot
 
 						// 데미지 계산
 						iDam = iDam * (100 - pkVictim->GetPoint(POINT_RESIST_MAGIC)) / 100;
-
-						//sys_log(0, "%s arrow %s dam %d", m_me->GetName(), pkVictim->GetName(), iDam);
 
 						m_me->OnMove(true);
 						pkVictim->OnMove();
@@ -3007,7 +2982,7 @@ class CFuncShoot
 							if (pkVictim->CanBeginFight())
 								pkVictim->BeginFight(m_me); 
 
-							sys_log(0, "%s kwankeyok %s", m_me->GetName(), pkVictim->GetName());
+							SPDLOG_DEBUG("{} kwankeyok {}", m_me->GetName(), pkVictim->GetName());
 							m_me->ComputeSkill(m_bType, pkVictim);
 							m_me->UseArrow(pkArrow, iUseArrow);
 						}
@@ -3025,7 +3000,7 @@ class CFuncShoot
 							if (pkVictim->CanBeginFight())
 								pkVictim->BeginFight(m_me);
 
-							sys_log(0, "%s gigung %s", m_me->GetName(), pkVictim->GetName());
+							SPDLOG_DEBUG("{} gigung {}", m_me->GetName(), pkVictim->GetName());
 							m_me->ComputeSkill(m_bType, pkVictim);
 							m_me->UseArrow(pkArrow, iUseArrow);
 						}
@@ -3043,7 +3018,7 @@ class CFuncShoot
 							if (pkVictim->CanBeginFight())
 								pkVictim->BeginFight(m_me);
 
-							sys_log(0, "%s hwajo %s", m_me->GetName(), pkVictim->GetName());
+							SPDLOG_DEBUG("{} hwajo {}", m_me->GetName(), pkVictim->GetName());
 							m_me->ComputeSkill(m_bType, pkVictim);
 							m_me->UseArrow(pkArrow, iUseArrow);
 						}
@@ -3062,7 +3037,7 @@ class CFuncShoot
 							if (pkVictim->CanBeginFight())
 								pkVictim->BeginFight(m_me);
 
-							sys_log(0, "%s horse_wildattack %s", m_me->GetName(), pkVictim->GetName());
+							SPDLOG_DEBUG("{} horse_wildattack {}", m_me->GetName(), pkVictim->GetName());
 							m_me->ComputeSkill(m_bType, pkVictim);
 							m_me->UseArrow(pkArrow, iUseArrow);
 						}
@@ -3087,7 +3062,7 @@ class CFuncShoot
 						if (pkVictim->CanBeginFight())
 							pkVictim->BeginFight(m_me);
 
-						sys_log(0, "%s - Skill %d -> %s", m_me->GetName(), m_bType, pkVictim->GetName());
+						SPDLOG_DEBUG("{} - Skill {} -> {}", m_me->GetName(), m_bType, pkVictim->GetName());
 						m_me->ComputeSkill(m_bType, pkVictim);
 					}
 					break;
@@ -3100,7 +3075,7 @@ class CFuncShoot
 						if (pkVictim->CanBeginFight())
 							pkVictim->BeginFight(m_me); 
 
-						sys_log(0, "%s - Skill %d -> %s", m_me->GetName(), m_bType, pkVictim->GetName());
+						SPDLOG_DEBUG("{} - Skill {} -> {}", m_me->GetName(), m_bType, pkVictim->GetName());
 						m_me->ComputeSkill(m_bType, pkVictim);
 
 						// TODO 여러명에게 슉 슉 슉 하기
@@ -3128,7 +3103,7 @@ class CFuncShoot
 					  break;*/
 
 				default:
-					sys_err("CFuncShoot: I don't know this type [%d] of range attack.", (int) m_bType);
+					SPDLOG_ERROR("CFuncShoot: I don't know this type [{}] of range attack.", (int) m_bType);
 					break;
 			}
 
@@ -3138,7 +3113,7 @@ class CFuncShoot
 
 bool CHARACTER::Shoot(BYTE bType)
 {
-	sys_log(1, "Shoot %s type %u flyTargets.size %zu", GetName(), bType, m_vec_dwFlyTargets.size());
+	SPDLOG_DEBUG("Shoot {} type {} flyTargets.size {}", GetName(), bType, m_vec_dwFlyTargets.size());
 
 	if (!CanMove())
 	{
@@ -3186,7 +3161,7 @@ void CHARACTER::FlyTarget(DWORD dwTargetVID, int x, int y, BYTE bHeader)
 		pack.y = y;
 	}
 
-	sys_log(1, "FlyTarget %s vid %d x %d y %d", GetName(), pack.dwTargetVID, pack.x, pack.y);
+	SPDLOG_DEBUG("FlyTarget {} vid {} x {} y {}", GetName(), pack.dwTargetVID, pack.x, pack.y);
 	PacketAround(&pack, sizeof(pack), this);
 }
 
@@ -3326,7 +3301,7 @@ void CHARACTER::SetKillerMode(bool isOn)
 
 	m_iKillerModePulse = thecore_pulse();
 	UpdatePacket();
-	sys_log(0, "SetKillerMode Update %s[%d]", GetName(), GetPlayerID());
+	SPDLOG_DEBUG("SetKillerMode Update {}[{}]", GetName(), GetPlayerID());
 }
 
 bool CHARACTER::IsKillerMode() const
@@ -3359,7 +3334,7 @@ void CHARACTER::SetPKMode(BYTE bPKMode)
 	m_bPKMode = bPKMode;
 	UpdatePacket();
 
-	sys_log(0, "PK_MODE: %s %d", GetName(), m_bPKMode);
+	SPDLOG_DEBUG("PK_MODE: {} {}", GetName(), m_bPKMode);
 }
 
 BYTE CHARACTER::GetPKMode() const
@@ -3562,7 +3537,6 @@ void CHARACTER::UpdateAggrPointEx(LPCHARACTER pAttacker, EDamageType type, int d
 	if (info.iAggro < 0)
 		info.iAggro = 0;
 
-	//sys_log(0, "UpdateAggrPointEx for %s by %s dam %d total %d", GetName(), pAttacker->GetName(), dam, total);
 	if (GetParty() && dam > 0 && type != DAMAGE_TYPE_SPECIAL)
 	{
 		LPPARTY pParty = GetParty();

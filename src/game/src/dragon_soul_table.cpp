@@ -41,7 +41,7 @@ bool DragonSoulTable::ReadDragonSoulTableFile(const char * c_pszFileName)
 
 	if (false == loader.Load(c_pszFileName))
 	{
-		sys_err ("dragon_soul_table.txt load error");
+		SPDLOG_ERROR("dragon_soul_table.txt load error");
 		return false;
 	}
 
@@ -77,7 +77,7 @@ bool DragonSoulTable::ReadDragonSoulTableFile(const char * c_pszFileName)
 	}
 	else
 	{
-		sys_err ("DragonSoul table Check failed.");
+		SPDLOG_ERROR("DragonSoul table Check failed.");
 		return false;
 	}
 }
@@ -92,7 +92,7 @@ bool DragonSoulTable::GetDragonSoulGroupName(BYTE bType, std::string& stGroupNam
 	}
 	else
 	{
-		sys_err ("Invalid DragonSoul Type(%d)", bType);
+		SPDLOG_ERROR("Invalid DragonSoul Type({})", bType);
 		return false;
 	}
 }
@@ -106,7 +106,7 @@ bool DragonSoulTable::ReadVnumMapper()
 
 	if (NULL == pGroupNode)
 	{
-		sys_err ("dragon_soul_table.txt need VnumMapper.");
+		SPDLOG_ERROR("dragon_soul_table.txt need VnumMapper.");
 		return false;
 	}
 	{
@@ -128,18 +128,18 @@ bool DragonSoulTable::ReadVnumMapper()
 			BYTE bType;
 			if (!pRow->GetValue("dragonsoulname", stDragonSoulName))
 			{
-				sys_err ("In Group VnumMapper, No DragonSoulName column.");
+				SPDLOG_ERROR("In Group VnumMapper, No DragonSoulName column.");
 				return false;
 			}
 			if (!pRow->GetValue("type", bType))
 			{
-				sys_err ("In Group VnumMapper, %s's Vnum is invalid", stDragonSoulName.c_str());
+				SPDLOG_ERROR("In Group VnumMapper, {}'s Vnum is invalid", stDragonSoulName.c_str());
 				return false;
 			}
 
 			if (setTypes.end() != setTypes.find(bType))
 			{
-				sys_err ("In Group VnumMapper, duplicated vnum exist.");
+				SPDLOG_ERROR("In Group VnumMapper, duplicated vnum exist.");
 				return false;
 			}
 			m_map_name_to_type.insert(TMapNameToType::value_type(stDragonSoulName, bType));
@@ -157,7 +157,7 @@ bool DragonSoulTable::ReadBasicApplys()
 
 	if (NULL == pGroupNode)
 	{
-		sys_err ("dragon_soul_table.txt need BasicApplys.");
+		SPDLOG_ERROR("dragon_soul_table.txt need BasicApplys.");
 		return false;
 	}
 
@@ -166,7 +166,7 @@ bool DragonSoulTable::ReadBasicApplys()
 		CGroupNode* pChild;
 		if (NULL == (pChild = pGroupNode->GetChildNode(m_vecDragonSoulNames[i])))
 		{
-			sys_err ("In Group BasicApplys, %s group is not defined.", m_vecDragonSoulNames[i].c_str());
+			SPDLOG_ERROR("In Group BasicApplys, {} group is not defined.", m_vecDragonSoulNames[i].c_str());
 			return false;
 		}
 		TVecApplys vecApplys;
@@ -182,7 +182,7 @@ bool DragonSoulTable::ReadBasicApplys()
 			pChild->GetRow(ss.str(), &pRow);
 			if (NULL == pRow)
 			{
-				sys_err("In Group BasicApplys, No %d row.", j);
+				SPDLOG_ERROR("In Group BasicApplys, No {} row.", j);
 			}
 			EApplyTypes at;
 			int av;
@@ -190,17 +190,17 @@ bool DragonSoulTable::ReadBasicApplys()
 			std::string stTypeName;
 			if (!pRow->GetValue("apply_type", stTypeName))
 			{
-				sys_err ("In Group BasicApplys, %s group's apply_type is empty.", m_vecDragonSoulNames[i].c_str());
+				SPDLOG_ERROR("In Group BasicApplys, {} group's apply_type is empty.", m_vecDragonSoulNames[i].c_str());
 				return false;
 			}
 			if (!(at = (EApplyTypes)FN_get_apply_type(stTypeName.c_str())))
 			{
-				sys_err ("In Group BasicApplys, %s group's apply_type %s is invalid.", m_vecDragonSoulNames[i].c_str(), stTypeName.c_str());
+				SPDLOG_ERROR("In Group BasicApplys, {} group's apply_type {} is invalid.", m_vecDragonSoulNames[i].c_str(), stTypeName.c_str());
 				return false;
 			}
 			if (!pRow->GetValue("apply_value", av))
 			{
-				sys_err ("In Group BasicApplys, %s group's apply_value %s is invalid.", m_vecDragonSoulNames[i].c_str(), av);
+				SPDLOG_ERROR("In Group BasicApplys, {} group's apply_value {} is invalid.", m_vecDragonSoulNames[i].c_str(), av);
 				return false;
 			}
 			vecApplys.push_back(SApply(at, av));
@@ -216,7 +216,7 @@ bool DragonSoulTable::ReadAdditionalApplys()
 	CGroupNode* pGroupNode = m_pLoader->GetGroup("additionalapplys");
 	if (NULL == pGroupNode)
 	{
-		sys_err ("dragon_soul_table.txt need AdditionalApplys.");
+		SPDLOG_ERROR("dragon_soul_table.txt need AdditionalApplys.");
 		return false;
 	}
 
@@ -225,7 +225,7 @@ bool DragonSoulTable::ReadAdditionalApplys()
 		CGroupNode* pChild;
 		if (NULL == (pChild = pGroupNode->GetChildNode(m_vecDragonSoulNames[i])))
 		{
-			sys_err ("In Group AdditionalApplys, %s group is not defined.", m_vecDragonSoulNames[i].c_str());
+			SPDLOG_ERROR("In Group AdditionalApplys, {} group is not defined.", m_vecDragonSoulNames[i].c_str());
 			return false;
 		}
 		TVecApplys vecApplys;
@@ -244,22 +244,22 @@ bool DragonSoulTable::ReadAdditionalApplys()
 			std::string stTypeName;
 			if (!pRow->GetValue("apply_type", stTypeName))
 			{
-				sys_err ("In Group AdditionalApplys, %s group's apply_type is empty.", m_vecDragonSoulNames[i].c_str());
+				SPDLOG_ERROR("In Group AdditionalApplys, {} group's apply_type is empty.", m_vecDragonSoulNames[i].c_str());
 				return false;
 			}
 			if (!(at = (EApplyTypes)FN_get_apply_type(stTypeName.c_str())))
 			{
-				sys_err ("In Group AdditionalApplys, %s group's apply_type %s is invalid.", m_vecDragonSoulNames[i].c_str(), stTypeName.c_str());
+				SPDLOG_ERROR("In Group AdditionalApplys, {} group's apply_type {} is invalid.", m_vecDragonSoulNames[i].c_str(), stTypeName.c_str());
 				return false;
 			}
 			if (!pRow->GetValue("apply_value", av))
 			{
-				sys_err ("In Group AdditionalApplys, %s group's apply_value %s is invalid.", m_vecDragonSoulNames[i].c_str(), av);
+				SPDLOG_ERROR("In Group AdditionalApplys, {} group's apply_value {} is invalid.", m_vecDragonSoulNames[i].c_str(), av);
 				return false;
 			}
 			if (!pRow->GetValue("prob", prob))
 			{
-				sys_err ("In Group AdditionalApplys, %s group's probability %s is invalid.", m_vecDragonSoulNames[i].c_str(), prob);
+				SPDLOG_ERROR("In Group AdditionalApplys, {} group's probability {} is invalid.", m_vecDragonSoulNames[i].c_str(), prob);
 				return false;
 			}
 			vecApplys.push_back(SApply(at, av, prob));
@@ -275,7 +275,7 @@ bool DragonSoulTable::CheckApplyNumSettings ()
 	// Group ApplyNumSettings Reading.
 	if (NULL == m_pApplyNumSettingNode)
 	{
-		sys_err ("dragon_soul_table.txt need ApplyNumSettings.");
+		SPDLOG_ERROR("dragon_soul_table.txt need ApplyNumSettings.");
 		return false;
 	}
 	else
@@ -287,7 +287,7 @@ bool DragonSoulTable::CheckApplyNumSettings ()
 				int basis, add_min, add_max;
 				if (!GetApplyNumSettings(m_vecDragonSoulTypes[i], j, basis, add_min, add_max))
 				{
-					sys_err ("In %s group of ApplyNumSettings, values in Grade(%s) row is invalid.", 
+					SPDLOG_ERROR("In {} group of ApplyNumSettings, values in Grade({}) row is invalid.",
 						m_vecDragonSoulNames[i].c_str(), g_astGradeName[j].c_str());
 					return false;
 				}
@@ -303,7 +303,7 @@ bool DragonSoulTable::CheckWeightTables ()
 	// Group WeightTables Reading.
 	if (NULL == m_pWeightTableNode)
 	{
-		sys_err ("dragon_soul_table.txt need WeightTables.");
+		SPDLOG_ERROR("dragon_soul_table.txt need WeightTables.");
 		return false;
 	}
 	else
@@ -319,7 +319,7 @@ bool DragonSoulTable::CheckWeightTables ()
 						float fWeight;
 						if (!GetWeight(m_vecDragonSoulTypes[i], j, k, l, fWeight))
 						{
-							sys_err ("In %s group of WeightTables, value(Grade(%s), Step(%s), Strength(%d) is invalid.", 
+							SPDLOG_ERROR("In {} group of WeightTables, value(Grade({}), Step({}), Strength({}) is invalid.",
 								m_vecDragonSoulNames[i].c_str(), g_astGradeName[j].c_str(), g_astStepName[k].c_str(), l);
 						}
 					}
@@ -335,7 +335,7 @@ bool DragonSoulTable::CheckRefineGradeTables()
 	// Group UpgradeTables Reading.
 	if (NULL == m_pRefineGradeTableNode)
 	{
-		sys_err ("dragon_soul_table.txt need RefineGradeTables.");
+		SPDLOG_ERROR("dragon_soul_table.txt need RefineGradeTables.");
 		return false;
 	}
 	else
@@ -348,32 +348,33 @@ bool DragonSoulTable::CheckRefineGradeTables()
 				std::vector <float> vec_probs;
 				if (!GetRefineGradeValues(m_vecDragonSoulTypes[i], j, need_count, fee, vec_probs))
 				{
-					sys_err ("In %s group of RefineGradeTables, values in Grade(%s) row is invalid.", 
-						m_vecDragonSoulNames[i].c_str(), g_astGradeName[j].c_str());
+					SPDLOG_ERROR("In {} group of RefineGradeTables, values in Grade({}) row is invalid.",
+						m_vecDragonSoulNames[i], g_astGradeName[j]);
 					return false;
 				}
 				if (need_count < 1)
 				{
-					sys_err ("In %s group of RefineGradeTables, need_count of Grade(%s) is less than 1.", 
-						m_vecDragonSoulNames[i].c_str(), g_astGradeName[j].c_str());
+					SPDLOG_ERROR("In {} group of RefineGradeTables, need_count of Grade({}) is less than 1.",
+						m_vecDragonSoulNames[i], g_astGradeName[j]);
 					return false;
 				}
 				if (fee < 0)
 				{
-					sys_err ("In %s group of RefineGradeTables, fee of Grade(%s) is less than 0.", 
-						m_vecDragonSoulNames[i].c_str(), g_astGradeName[j].c_str());
+					SPDLOG_ERROR("In {} group of RefineGradeTables, fee of Grade({}) is less than 0.",
+						m_vecDragonSoulNames[i], g_astGradeName[j]);
 					return false;
 				}
 				if (DRAGON_SOUL_GRADE_MAX != vec_probs.size())
 				{
-					sys_err ("In %s group of RefineGradeTables, probability list size is not %d.", DRAGON_SOUL_GRADE_MAX);
+					SPDLOG_ERROR("In {} group of RefineGradeTables, probability list size is not {}.",
+                         m_vecDragonSoulNames[i], (int) DRAGON_SOUL_GRADE_MAX);
 					return false;
 				}
 				for (int k = 0; k < vec_probs.size(); k++)
 				{
 					if (vec_probs[k] < 0.f)
 					{
-						sys_err ("In %s group of RefineGradeTables, probability(index : %d) is less than 0.", k);
+						SPDLOG_ERROR("In {} group of RefineGradeTables, probability(index : {}) is less than 0.", k);
 						return false;
 					}
 				}
@@ -389,7 +390,7 @@ bool DragonSoulTable::CheckRefineStepTables ()
 	// Group ImproveTables Reading.
 	if (NULL == m_pRefineStrengthTableNode)
 	{
-		sys_err ("dragon_soul_table.txt need RefineStepTables.");
+		SPDLOG_ERROR("dragon_soul_table.txt need RefineStepTables.");
 		return false;
 	}
 	else
@@ -402,34 +403,34 @@ bool DragonSoulTable::CheckRefineStepTables ()
 				std::vector <float> vec_probs;
 				if (!GetRefineStepValues(m_vecDragonSoulTypes[i], j, need_count, fee, vec_probs))
 				{
-					sys_err ("In %s group of RefineStepTables, values in Step(%s) row is invalid.", 
-						m_vecDragonSoulNames[i].c_str(), g_astStepName[j].c_str());
+					SPDLOG_ERROR("In {} group of RefineStepTables, values in Step({}) row is invalid.",
+						m_vecDragonSoulNames[i], g_astStepName[j]);
 					return false;
 				}
 				if (need_count < 1)
 				{
-					sys_err ("In %s group of RefineStepTables, need_count of Step(%s) is less than 1.", 
-						m_vecDragonSoulNames[i].c_str(), g_astStepName[j].c_str());
+					SPDLOG_ERROR("In {} group of RefineStepTables, need_count of Step({}) is less than 1.",
+						m_vecDragonSoulNames[i], g_astStepName[j]);
 					return false;
 				}
 				if (fee < 0)
 				{
-					sys_err ("In %s group of RefineStepTables, fee of Step(%s) is less than 0.", 
-						m_vecDragonSoulNames[i].c_str(), g_astStepName[j].c_str());
+					SPDLOG_ERROR("In {} group of RefineStepTables, fee of Step({}) is less than 0.",
+						m_vecDragonSoulNames[i], g_astStepName[j]);
 					return false;
 				}
 				if (DRAGON_SOUL_GRADE_MAX != vec_probs.size())
 				{
-					sys_err ("In %s group of RefineStepTables, probability list size is not %d.", 
-						m_vecDragonSoulNames[i].c_str(), DRAGON_SOUL_GRADE_MAX);
+					SPDLOG_ERROR("In {} group of RefineStepTables, probability list size is not {}.",
+						m_vecDragonSoulNames[i], (int) DRAGON_SOUL_GRADE_MAX);
 					return false;
 				}
 				for (int k = 0; k < vec_probs.size(); k++)
 				{
 					if (vec_probs[k] < 0.f)
 					{
-						sys_err ("In %s group of RefineStepTables, probability(index : %d) is less than 0.", 
-							m_vecDragonSoulNames[i].c_str(), k);
+						SPDLOG_ERROR("In {} group of RefineStepTables, probability(index : {}) is less than 0.",
+							m_vecDragonSoulNames[i], k);
 						return false;
 					}
 				}
@@ -447,7 +448,7 @@ bool DragonSoulTable::CheckRefineStrengthTables()
 	// Group RefineTables Reading.
 	if (NULL == pGroupNode)
 	{
-		sys_err ("dragon_soul_table.txt need RefineStrengthTables.");
+		SPDLOG_ERROR("dragon_soul_table.txt need RefineStrengthTables.");
 		return false;
 	}
 	for (int i = 0; i < m_vecDragonSoulTypes.size(); i++)
@@ -460,19 +461,19 @@ bool DragonSoulTable::CheckRefineStrengthTables()
 			{
 				if (!GetRefineStrengthValues(m_vecDragonSoulTypes[i], j, k, fee, prob))
 				{
-					sys_err ("In %s group of RefineStrengthTables, value(Material(%s), Strength(%d)) or fee are invalid.", 
+					SPDLOG_ERROR("In {} group of RefineStrengthTables, value(Material({}), Strength({})) or fee are invalid.",
 						m_vecDragonSoulNames[i].c_str(), g_astMaterialName[j].c_str(), k);
 					return false;
 				}
 				if (fee < 0)
 				{
-					sys_err ("In %s group of RefineStrengthTables, fee of Material(%s) is less than 0.", 
+					SPDLOG_ERROR("In {} group of RefineStrengthTables, fee of Material({}) is less than 0.",
 						m_vecDragonSoulNames[i].c_str(), g_astMaterialName[j].c_str());
 					return false;
 				}
 				if (prob < 0.f)
 				{
-					sys_err ("In %s group of RefineStrengthTables, probability(Material(%s), Strength(%d)) is less than 0.", 
+					SPDLOG_ERROR("In {} group of RefineStrengthTables, probability(Material({}), Strength({})) is less than 0.",
 						m_vecDragonSoulNames[i].c_str(), g_astMaterialName[j].c_str(), k);
 					return false;
 				}
@@ -488,7 +489,7 @@ bool DragonSoulTable::CheckDragonHeartExtTables()
 	// Group DragonHeartExtTables Reading.
 	if (NULL == m_pDragonHeartExtTableNode)
 	{
-		sys_err ("dragon_soul_table.txt need DragonHeartExtTables.");
+		SPDLOG_ERROR("dragon_soul_table.txt need DragonHeartExtTables.");
 		return false;
 	}
 	for (int i = 0; i < m_vecDragonSoulTypes.size(); i++)
@@ -500,13 +501,13 @@ bool DragonSoulTable::CheckDragonHeartExtTables()
 
 			if (!GetDragonHeartExtValues(m_vecDragonSoulTypes[i], j, vec_chargings, vec_probs))
 			{
-				sys_err ("In %s group of DragonHeartExtTables, CHARGING row or Grade(%s) row are invalid.", 
+				SPDLOG_ERROR("In {} group of DragonHeartExtTables, CHARGING row or Grade({}) row are invalid.",
 					m_vecDragonSoulNames[i].c_str(), g_astGradeName[j].c_str());
 				return false;
 			}
 			if (vec_chargings.size() != vec_probs.size())
 			{
-				sys_err ("In %s group of DragonHeartExtTables, CHARGING row size(%d) are not equal Grade(%s) row size(%d).", 
+				SPDLOG_ERROR("In {} group of DragonHeartExtTables, CHARGING row size({}) are not equal Grade({}) row size({}).",
 					m_vecDragonSoulNames[i].c_str(), vec_chargings.size(), vec_probs.size());
 				return false;
 			}
@@ -514,7 +515,7 @@ bool DragonSoulTable::CheckDragonHeartExtTables()
 			{
 				if (vec_chargings[k] < 0.f)
 				{
-					sys_err ("In %s group of DragonHeartExtTables, CHARGING value(index : %d) is less than 0", 
+					SPDLOG_ERROR("In {} group of DragonHeartExtTables, CHARGING value(index : {}) is less than 0",
 						m_vecDragonSoulNames[i].c_str(), k);
 					return false;
 				}
@@ -523,7 +524,7 @@ bool DragonSoulTable::CheckDragonHeartExtTables()
 			{
 				if (vec_probs[k] < 0.f)
 				{
-					sys_err ("In %s group of DragonHeartExtTables, Probability(Grade : %s, index : %d) is less than 0", 
+					SPDLOG_ERROR("In {} group of DragonHeartExtTables, Probability(Grade : {}, index : {}) is less than 0",
 						m_vecDragonSoulNames[i].c_str(), g_astGradeName[j].c_str(), k);
 					return false;
 				}
@@ -539,7 +540,7 @@ bool DragonSoulTable::CheckDragonSoulExtTables()
 	// Group DragonSoulExtTables Reading.
 	if (NULL == m_pDragonSoulExtTableNode)
 	{
-		sys_err ("dragon_soul_table.txt need DragonSoulExtTables.");
+		SPDLOG_ERROR("dragon_soul_table.txt need DragonSoulExtTables.");
 		return false;
 	}
 	for (int i = 0; i < m_vecDragonSoulTypes.size(); i++)
@@ -550,19 +551,19 @@ bool DragonSoulTable::CheckDragonSoulExtTables()
 			DWORD by_product;
 			if (!GetDragonSoulExtValues(m_vecDragonSoulTypes[i], j, prob, by_product))
 			{
-				sys_err ("In %s group of DragonSoulExtTables, Grade(%s) row is invalid.", 
+				SPDLOG_ERROR("In {} group of DragonSoulExtTables, Grade({}) row is invalid.",
 					m_vecDragonSoulNames[i].c_str(), g_astGradeName[j].c_str());
 				return false;
 			}
 			if (prob < 0.f)
 			{
-				sys_err ("In %s group of DragonSoulExtTables, Probability(Grade : %s) is less than 0", 
+				SPDLOG_ERROR("In {} group of DragonSoulExtTables, Probability(Grade : {}) is less than 0",
 					m_vecDragonSoulNames[i].c_str(), g_astGradeName[j].c_str());
 				return false;
 			}
 			if (0 != by_product && NULL == ITEM_MANAGER::instance().GetTable(by_product))
 			{
-				sys_err ("In %s group of DragonSoulExtTables, ByProduct(%d) of Grade %s is not exist.", 
+				SPDLOG_ERROR("In {} group of DragonSoulExtTables, ByProduct({}) of Grade {} is not exist.",
 					m_vecDragonSoulNames[i].c_str(), by_product, g_astGradeName[j].c_str());
 				return false;
 			}
@@ -597,7 +598,7 @@ bool DragonSoulTable::GetApplyNumSettings(BYTE ds_type, BYTE grade_idx, OUT int&
 {
 	if (grade_idx >= DRAGON_SOUL_GRADE_MAX)
 	{
-		sys_err ("Invalid dragon soul grade_idx(%d).", grade_idx);
+		SPDLOG_ERROR("Invalid dragon soul grade_idx({}).", grade_idx);
 		return false;
 	}
 
@@ -605,25 +606,25 @@ bool DragonSoulTable::GetApplyNumSettings(BYTE ds_type, BYTE grade_idx, OUT int&
 	std::string stDragonSoulName;
 	if (!GetDragonSoulGroupName(ds_type, stDragonSoulName))
 	{
-		sys_err ("Invalid dragon soul type(%d).", ds_type);
+		SPDLOG_ERROR("Invalid dragon soul type({}).", ds_type);
 		return false;
 	}
 
 	if (!m_pApplyNumSettingNode->GetGroupValue(stDragonSoulName, "basis", g_astGradeName[grade_idx], basis))
 	{
-		sys_err ("Invalid basis value. DragonSoulGroup(%s) Grade(%s)", stDragonSoulName.c_str(), g_astGradeName[grade_idx].c_str());
+		SPDLOG_ERROR("Invalid basis value. DragonSoulGroup({}) Grade({})", stDragonSoulName.c_str(), g_astGradeName[grade_idx].c_str());
 		return false;
 	}
 
 	if (!m_pApplyNumSettingNode->GetGroupValue(stDragonSoulName, "add_min", g_astGradeName[grade_idx], add_min))
 	{
-		sys_err ("Invalid add_min value. DragonSoulGroup(%s) Grade(%s)", stDragonSoulName.c_str(), g_astGradeName[grade_idx].c_str());
+		SPDLOG_ERROR("Invalid add_min value. DragonSoulGroup({}) Grade({})", stDragonSoulName.c_str(), g_astGradeName[grade_idx].c_str());
 		return false;
 	}
 
 	if (!m_pApplyNumSettingNode->GetGroupValue(stDragonSoulName, "add_max", g_astGradeName[grade_idx], add_max))
 	{
-		sys_err ("Invalid add_max value. DragonSoulGroup(%s) Grade(%s)", stDragonSoulName.c_str(), g_astGradeName[grade_idx].c_str());
+		SPDLOG_ERROR("Invalid add_max value. DragonSoulGroup({}) Grade({})", stDragonSoulName.c_str(), g_astGradeName[grade_idx].c_str());
 		return false;
 	}
 
@@ -634,7 +635,7 @@ bool DragonSoulTable::GetWeight(BYTE ds_type, BYTE grade_idx, BYTE step_index, B
 {
 	if (grade_idx >= DRAGON_SOUL_GRADE_MAX || step_index >= DRAGON_SOUL_STEP_MAX || strength_idx >= DRAGON_SOUL_STRENGTH_MAX)
 	{
-		sys_err ("Invalid dragon soul grade_idx(%d) step_index(%d) strength_idx(%d).", grade_idx, step_index, strength_idx);
+		SPDLOG_ERROR("Invalid dragon soul grade_idx({}) step_index({}) strength_idx({}).", grade_idx, step_index, strength_idx);
 		return false;
 	}
 
@@ -642,7 +643,7 @@ bool DragonSoulTable::GetWeight(BYTE ds_type, BYTE grade_idx, BYTE step_index, B
 	std::string stDragonSoulName;
 	if (!GetDragonSoulGroupName(ds_type, stDragonSoulName))
 	{
-		sys_err ("Invalid dragon soul type(%d).", ds_type);
+		SPDLOG_ERROR("Invalid dragon soul type({}).", ds_type);
 		return false;
 	}
 
@@ -660,13 +661,13 @@ bool DragonSoulTable::GetWeight(BYTE ds_type, BYTE grade_idx, BYTE step_index, B
 	{
 		if (!pDragonSoulGroup->GetGroupValue(g_astGradeName[grade_idx], g_astStepName[step_index], strength_idx, fWeight))
 		{
-			sys_err ("Invalid float. DragonSoulGroup(%s) Grade(%s) Row(%s) Col(%d))", stDragonSoulName.c_str(), g_astGradeName[grade_idx].c_str(), g_astStepName[step_index].c_str(), strength_idx);
+			SPDLOG_ERROR("Invalid float. DragonSoulGroup({}) Grade({}) Row({}) Col({}))", stDragonSoulName.c_str(), g_astGradeName[grade_idx].c_str(), g_astStepName[step_index].c_str(), strength_idx);
 			return false;
 		}
 		else
 			return true;
 	}
-	sys_err ("Invalid value. DragonSoulGroup(%s) Grade(%s) Row(%s) Col(%d))", stDragonSoulName.c_str(), g_astGradeName[grade_idx].c_str(), g_astStepName[step_index].c_str(), strength_idx);
+	SPDLOG_ERROR("Invalid value. DragonSoulGroup({}) Grade({}) Row({}) Col({}))", stDragonSoulName.c_str(), g_astGradeName[grade_idx].c_str(), g_astStepName[step_index].c_str(), strength_idx);
 	return false;
 }
 
@@ -674,7 +675,7 @@ bool DragonSoulTable::GetRefineGradeValues(BYTE ds_type, BYTE grade_idx, OUT int
 {
 	if (grade_idx >= DRAGON_SOUL_GRADE_MAX -1)
 	{
-		sys_err ("Invalid dragon soul grade_idx(%d).", grade_idx);
+		SPDLOG_ERROR("Invalid dragon soul grade_idx({}).", grade_idx);
 		return false;
 	}
 
@@ -682,26 +683,26 @@ bool DragonSoulTable::GetRefineGradeValues(BYTE ds_type, BYTE grade_idx, OUT int
 	std::string stDragonSoulName;
 	if (!GetDragonSoulGroupName(ds_type, stDragonSoulName))
 	{
-		sys_err ("Invalid dragon soul type(%d).", ds_type);
+		SPDLOG_ERROR("Invalid dragon soul type({}).", ds_type);
 		return false;
 	}
 
 	const CGroupNode::CGroupNodeRow * pRow;
 	if (!m_pRefineGradeTableNode->GetGroupRow(stDragonSoulName, g_astGradeName[grade_idx], &pRow))
 	{
-		sys_err ("Invalid row. DragonSoulGroup(%s) Grade(%s)", stDragonSoulName.c_str(), g_astGradeName[grade_idx].c_str());
+		SPDLOG_ERROR("Invalid row. DragonSoulGroup({}) Grade({})", stDragonSoulName.c_str(), g_astGradeName[grade_idx].c_str());
 		return false;
 	}
 	
 	if (!pRow->GetValue("need_count", need_count))
 	{
-		sys_err ("Invalid value. DragonSoulGroup(%s) Grade(%s) Col(need_count)", stDragonSoulName.c_str(), g_astGradeName[grade_idx].c_str());
+		SPDLOG_ERROR("Invalid value. DragonSoulGroup({}) Grade({}) Col(need_count)", stDragonSoulName.c_str(), g_astGradeName[grade_idx].c_str());
 		return false;
 	}
 
 	if (!pRow->GetValue("fee", fee))
 	{
-		sys_err ("Invalid value. DragonSoulGroup(%s) Grade(%s) Col(fee)", stDragonSoulName.c_str(), g_astGradeName[grade_idx].c_str());
+		SPDLOG_ERROR("Invalid value. DragonSoulGroup({}) Grade({}) Col(fee)", stDragonSoulName.c_str(), g_astGradeName[grade_idx].c_str());
 		return false;
 	}
 
@@ -710,7 +711,7 @@ bool DragonSoulTable::GetRefineGradeValues(BYTE ds_type, BYTE grade_idx, OUT int
 	{
 		if (!pRow->GetValue(g_astGradeName[i], vec_probs[i]))
 		{
-			sys_err ("Invalid value. DragonSoulGroup(%s) Grade(%s) Col(%s)", stDragonSoulName.c_str(), g_astGradeName[grade_idx].c_str(), g_astGradeName[i].c_str());
+			SPDLOG_ERROR("Invalid value. DragonSoulGroup({}) Grade({}) Col({})", stDragonSoulName.c_str(), g_astGradeName[grade_idx].c_str(), g_astGradeName[i].c_str());
 			return false;
 		}
 	}
@@ -722,7 +723,7 @@ bool DragonSoulTable::GetRefineStepValues(BYTE ds_type, BYTE step_idx, OUT int& 
 {
 	if (step_idx >= DRAGON_SOUL_STEP_MAX - 1)
 	{
-		sys_err ("Invalid dragon soul step_idx(%d).", step_idx);
+		SPDLOG_ERROR("Invalid dragon soul step_idx({}).", step_idx);
 		return false;
 	}
 
@@ -730,26 +731,26 @@ bool DragonSoulTable::GetRefineStepValues(BYTE ds_type, BYTE step_idx, OUT int& 
 	std::string stDragonSoulName;
 	if (!GetDragonSoulGroupName(ds_type, stDragonSoulName))
 	{
-		sys_err ("Invalid dragon soul type(%d).", ds_type);
+		SPDLOG_ERROR("Invalid dragon soul type({}).", ds_type);
 		return false;
 	}
 
 	const CGroupNode::CGroupNodeRow * pRow;
 	if (!m_pRefineStepTableNode->GetGroupRow(stDragonSoulName, g_astStepName[step_idx], &pRow))
 	{
-		sys_err ("Invalid row. DragonSoulGroup(%s) Step(%s)", stDragonSoulName.c_str(), g_astStepName[step_idx].c_str());
+		SPDLOG_ERROR("Invalid row. DragonSoulGroup({}) Step({})", stDragonSoulName.c_str(), g_astStepName[step_idx].c_str());
 		return false;
 	}
 
 	if (!pRow->GetValue("need_count", need_count))
 	{
-		sys_err ("Invalid value. DragonSoulGroup(%s) Step(%s) Col(need_count)", stDragonSoulName.c_str(), g_astStepName[step_idx].c_str());
+		SPDLOG_ERROR("Invalid value. DragonSoulGroup({}) Step({}) Col(need_count)", stDragonSoulName.c_str(), g_astStepName[step_idx].c_str());
 		return false;
 	}
 
 	if (!pRow->GetValue("fee", fee))
 	{
-		sys_err ("Invalid value. DragonSoulGroup(%s) Step(%s) Col(fee)", stDragonSoulName.c_str(), g_astStepName[step_idx].c_str());
+		SPDLOG_ERROR("Invalid value. DragonSoulGroup({}) Step({}) Col(fee)", stDragonSoulName.c_str(), g_astStepName[step_idx].c_str());
 		return false;
 	}
 
@@ -758,7 +759,7 @@ bool DragonSoulTable::GetRefineStepValues(BYTE ds_type, BYTE step_idx, OUT int& 
 	{
 		if (!pRow->GetValue(g_astStepName[i], vec_probs[i]))
 		{
-			sys_err ("Invalid value. DragonSoulGroup(%s) Step(%s) Col(%s)", stDragonSoulName.c_str(), g_astStepName[step_idx].c_str(), g_astStepName[i].c_str());
+			SPDLOG_ERROR("Invalid value. DragonSoulGroup({}) Step({}) Col({})", stDragonSoulName.c_str(), g_astStepName[step_idx].c_str(), g_astStepName[i].c_str());
 			return false;
 		}
 	}
@@ -770,7 +771,7 @@ bool DragonSoulTable::GetRefineStrengthValues(BYTE ds_type, BYTE material_type, 
 {
 	if (material_type < MATERIAL_DS_REFINE_NORMAL || material_type > MATERIAL_DS_REFINE_HOLLY)
 	{
-		sys_err ("Invalid dragon soul material_type(%d).", material_type);
+		SPDLOG_ERROR("Invalid dragon soul material_type({}).", material_type);
 		return false;
 	}
 
@@ -778,13 +779,13 @@ bool DragonSoulTable::GetRefineStrengthValues(BYTE ds_type, BYTE material_type, 
 	std::string stDragonSoulName;
 	if (!GetDragonSoulGroupName(ds_type, stDragonSoulName))
 	{
-		sys_err ("Invalid dragon soul type(%d).", ds_type);
+		SPDLOG_ERROR("Invalid dragon soul type({}).", ds_type);
 		return false;
 	}
 
 	if (!m_pRefineStrengthTableNode->GetGroupValue(stDragonSoulName, g_astMaterialName[material_type], "fee", fee))
 	{
-		sys_err ("Invalid fee. DragonSoulGroup(%s) Material(%s)", 
+		SPDLOG_ERROR("Invalid fee. DragonSoulGroup({}) Material({})",
 			stDragonSoulName.c_str(), g_astMaterialName[material_type].c_str());
 		return false;
 	}
@@ -792,7 +793,7 @@ bool DragonSoulTable::GetRefineStrengthValues(BYTE ds_type, BYTE material_type, 
 
 	if (!m_pRefineStrengthTableNode->GetGroupValue(stDragonSoulName, g_astMaterialName[material_type], stStrengthIdx, prob))
 	{
-		sys_err ("Invalid prob. DragonSoulGroup(%s) Material(%s) Strength(%d)", 
+		SPDLOG_ERROR("Invalid prob. DragonSoulGroup({}) Material({}) Strength({})",
 			stDragonSoulName.c_str(), g_astMaterialName[material_type].c_str(), strength_idx);
 		return false;
 	}
@@ -804,21 +805,21 @@ bool DragonSoulTable::GetDragonHeartExtValues(BYTE ds_type, BYTE grade_idx, OUT 
 {
 	if (grade_idx >= DRAGON_SOUL_GRADE_MAX)
 	{
-		sys_err ("Invalid dragon soul grade_idx(%d).", grade_idx);
+		SPDLOG_ERROR("Invalid dragon soul grade_idx({}).", grade_idx);
 		return false;
 	}
 
 	std::string stDragonSoulName;
 	if (!GetDragonSoulGroupName(ds_type, stDragonSoulName))
 	{
-		sys_err ("Invalid dragon soul type(%d).", ds_type);
+		SPDLOG_ERROR("Invalid dragon soul type({}).", ds_type);
 		return false;
 	}
 
 	const CGroupNode::CGroupNodeRow * pRow;
 	if (!m_pDragonHeartExtTableNode->GetGroupRow(stDragonSoulName, "charging", &pRow))
 	{
-		sys_err ("Invalid CHARGING row. DragonSoulGroup(%s)", stDragonSoulName.c_str());
+		SPDLOG_ERROR("Invalid CHARGING row. DragonSoulGroup({})", stDragonSoulName.c_str());
 		return false;
 	}
 	int n = pRow->GetSize();
@@ -827,21 +828,21 @@ bool DragonSoulTable::GetDragonHeartExtValues(BYTE ds_type, BYTE grade_idx, OUT 
 	{
 		if (!pRow->GetValue(i, vec_chargings[i]))
 		{
-			sys_err ("Invalid CHARGING value. DragonSoulGroup(%s), Col(%d)", stDragonSoulName.c_str(), i);
+			SPDLOG_ERROR("Invalid CHARGING value. DragonSoulGroup({}), Col({})", stDragonSoulName.c_str(), i);
 			return false;
 		}
 	}
 
 	if (!m_pDragonHeartExtTableNode->GetGroupRow(stDragonSoulName, g_astGradeName[grade_idx], &pRow))
 	{
-		sys_err ("Invalid row. DragonSoulGroup(%s) Grade(%s)", stDragonSoulName.c_str(), g_astGradeName[grade_idx].c_str());
+		SPDLOG_ERROR("Invalid row. DragonSoulGroup({}) Grade({})", stDragonSoulName.c_str(), g_astGradeName[grade_idx].c_str());
 		return false;
 	}
 
 	int m = pRow->GetSize();
 	if (n != m)
 	{
-		sys_err ("Invalid row size(%d). It must be same CHARGING row size(%d). DragonSoulGroup(%s) Grade(%s)", m, n, 
+		SPDLOG_ERROR("Invalid row size({}). It must be same CHARGING row size({}). DragonSoulGroup({}) Grade({})", m, n,
 				stDragonSoulName.c_str(), g_astGradeName[grade_idx].c_str());
 		return false;
 	}
@@ -850,7 +851,7 @@ bool DragonSoulTable::GetDragonHeartExtValues(BYTE ds_type, BYTE grade_idx, OUT 
 	{
 		if (!pRow->GetValue(i, vec_probs[i]))
 		{
-			sys_err ("Invalid value. DragonSoulGroup(%s), Grade(%s) Col(%d)", stDragonSoulName.c_str(), g_astGradeName[grade_idx].c_str(), i);
+			SPDLOG_ERROR("Invalid value. DragonSoulGroup({}), Grade({}) Col({})", stDragonSoulName.c_str(), g_astGradeName[grade_idx].c_str(), i);
 			return false;
 		}
 	}
@@ -862,7 +863,7 @@ bool DragonSoulTable::GetDragonSoulExtValues(BYTE ds_type, BYTE grade_idx, OUT f
 {
 	if (grade_idx >= DRAGON_SOUL_GRADE_MAX)
 	{
-		sys_err ("Invalid dragon soul grade_idx(%d).", grade_idx);
+		SPDLOG_ERROR("Invalid dragon soul grade_idx({}).", grade_idx);
 		return false;
 	}
 
@@ -870,20 +871,20 @@ bool DragonSoulTable::GetDragonSoulExtValues(BYTE ds_type, BYTE grade_idx, OUT f
 	std::string stDragonSoulName;
 	if (!GetDragonSoulGroupName(ds_type, stDragonSoulName))
 	{
-		sys_err ("Invalid dragon soul type(%d).", ds_type);
+		SPDLOG_ERROR("Invalid dragon soul type({}).", ds_type);
 		return false;
 	}
 
 	if (!m_pDragonSoulExtTableNode->GetGroupValue(stDragonSoulName, g_astGradeName[grade_idx], "prob", prob))
 	{
-		sys_err ("Invalid Prob. DragonSoulGroup(%s) Grade(%s)", 
+		SPDLOG_ERROR("Invalid Prob. DragonSoulGroup({}) Grade({})",
 			stDragonSoulName.c_str(), g_astGradeName[grade_idx].c_str(), g_astGradeName[grade_idx].c_str());
 		return false;
 	}
 
 	if (!m_pDragonSoulExtTableNode->GetGroupValue(stDragonSoulName, g_astGradeName[grade_idx], "byproduct", by_product))
 	{
-		sys_err ("Invalid fee. DragonSoulGroup(%s) Grade(%d)", 
+		SPDLOG_ERROR("Invalid fee. DragonSoulGroup({}) Grade({})",
 			stDragonSoulName.c_str(), g_astGradeName[grade_idx].c_str(), grade_idx);
 		return false;
 	}

@@ -166,13 +166,13 @@ bool CExchange::AddItem(TItemPos item_pos, BYTE display_pos)
 	// 이미 교환창에 추가된 아이템인가?
 	if (item->IsExchanging())
 	{
-		sys_log(0, "EXCHANGE under exchanging");
+		SPDLOG_DEBUG("EXCHANGE under exchanging");
 		return false;
 	}
 
 	if (!m_pGrid->IsEmpty(display_pos, 1, item->GetSize()))
 	{
-		sys_log(0, "EXCHANGE not empty item_pos %d %d %d", display_pos, 1, item->GetSize());
+		SPDLOG_DEBUG("EXCHANGE not empty item_pos {} {} {}", display_pos, 1, item->GetSize());
 		return false;
 	}
 
@@ -207,7 +207,7 @@ bool CExchange::AddItem(TItemPos item_pos, BYTE display_pos)
 				item->GetCount(),
 				item);
 
-		sys_log(0, "EXCHANGE AddItem success %s pos(%d, %d) %d", item->GetName(), item_pos.window_type, item_pos.cell, display_pos);
+		SPDLOG_DEBUG("EXCHANGE AddItem success {} pos({}, {}) {}", item->GetName(), item_pos.window_type, item_pos.cell, display_pos);
 
 		return true;
 	}
@@ -431,7 +431,7 @@ bool CExchange::Done()
 
 		if (empty_pos < 0)
 		{
-			sys_err("Exchange::Done : Cannot find blank position in inventory %s <-> %s item %s", 
+			SPDLOG_ERROR("Exchange::Done : Cannot find blank position in inventory {} <-> {} item {}",
 					m_pOwner->GetName(), victim->GetName(), item->GetName());
 			continue;
 		}
@@ -548,7 +548,7 @@ bool CExchange::Accept(bool bAccept)
 
 		if (!db_clientdesc->IsPhase(PHASE_DBCLIENT))
 		{
-			sys_err("Cannot use exchange feature while DB cache connection is dead.");
+			SPDLOG_ERROR("Cannot use exchange feature while DB cache connection is dead.");
 			victim->ChatPacket(CHAT_TYPE_INFO, "Unknown error");
 			GetOwner()->ChatPacket(CHAT_TYPE_INFO, "Unknown error");
 			goto EXCHANGE_END;

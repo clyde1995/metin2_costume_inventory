@@ -31,7 +31,7 @@ time_t UseBlueDragonSkill(LPCHARACTER pChar, unsigned int idx)
 	{
 		case 0:
 			{
-				sys_log(0, "BlueDragon: Using Skill Breath");
+				SPDLOG_DEBUG("BlueDragon: Using Skill Breath");
 
 				FSkillBreath f(pChar);
 
@@ -43,7 +43,7 @@ time_t UseBlueDragonSkill(LPCHARACTER pChar, unsigned int idx)
 
 		case 1:
 			{
-				sys_log(0, "BlueDragon: Using Skill Weak Breath");
+				SPDLOG_DEBUG("BlueDragon: Using Skill Weak Breath");
 
 				FSkillWeakBreath f(pChar);
 
@@ -55,7 +55,7 @@ time_t UseBlueDragonSkill(LPCHARACTER pChar, unsigned int idx)
 
 		case 2:
 			{
-				sys_log(0, "BlueDragon: Using Skill EarthQuake");
+				SPDLOG_DEBUG("BlueDragon: Using Skill EarthQuake");
 
 				FSkillEarthQuake f(pChar);
 
@@ -71,7 +71,7 @@ time_t UseBlueDragonSkill(LPCHARACTER pChar, unsigned int idx)
 			break;
 
 		default:
-			sys_err("BlueDragon: Wrong Skill Index: %d", idx);
+			SPDLOG_ERROR("BlueDragon: Wrong Skill Index: {}", idx);
 			return 0;
 	}
 

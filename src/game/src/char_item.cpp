@@ -34,7 +34,6 @@
 #include "castle.h"
 #include "BattleArena.h"
 #include "arena.h"
-#include "dev_log.h"
 #include "pcbang.h"
 #include "threeway_war.h"
 
@@ -246,14 +245,14 @@ LPITEM CHARACTER::GetItem(TItemPos Cell) const
 	case EQUIPMENT:
 		if (wCell >= INVENTORY_AND_EQUIP_SLOT_MAX)
 		{
-			sys_err("CHARACTER::GetInventoryItem: invalid item cell %d", wCell);
+			SPDLOG_ERROR("CHARACTER::GetInventoryItem: invalid item cell {}", wCell);
 			return NULL;
 		}
 		return m_pointsInstant.pItems[wCell];
 	case DRAGON_SOUL_INVENTORY:
 		if (wCell >= DRAGON_SOUL_INVENTORY_MAX_NUM)
 		{
-			sys_err("CHARACTER::GetInventoryItem: invalid DS item cell %d", wCell);
+			SPDLOG_ERROR("CHARACTER::GetInventoryItem: invalid DS item cell {}", wCell);
 			return NULL;
 		}
 		return m_pointsInstant.pDSItems[wCell];
@@ -270,7 +269,7 @@ void CHARACTER::SetItem(TItemPos Cell, LPITEM pItem)
 	BYTE window_type = Cell.window_type;
 	if ((unsigned long)((CItem*)pItem) == 0xff || (unsigned long)((CItem*)pItem) == 0xffffffff)
 	{
-		sys_err("!!! FATAL ERROR !!! item == 0xff (char: %s cell: %u)", GetName(), wCell);
+		SPDLOG_ERROR("!!! FATAL ERROR !!! item == 0xff (char: {} cell: {})", GetName(), wCell);
 		core_dump();
 		return;
 	}
@@ -288,7 +287,7 @@ void CHARACTER::SetItem(TItemPos Cell, LPITEM pItem)
 		{
 			if (wCell >= INVENTORY_AND_EQUIP_SLOT_MAX)
 			{
-				sys_err("CHARACTER::SetItem: invalid item cell %d", wCell);
+				SPDLOG_ERROR("CHARACTER::SetItem: invalid item cell {}", wCell);
 				return;
 			}
 
@@ -368,7 +367,7 @@ void CHARACTER::SetItem(TItemPos Cell, LPITEM pItem)
 			{
 				if (wCell >= DRAGON_SOUL_INVENTORY_MAX_NUM)
 				{
-					sys_err("CHARACTER::SetItem: invalid DS item cell %d", wCell);
+					SPDLOG_ERROR("CHARACTER::SetItem: invalid DS item cell {}", wCell);
 					return;
 				}
 
@@ -394,7 +393,7 @@ void CHARACTER::SetItem(TItemPos Cell, LPITEM pItem)
 		}
 		break;
 	default:
-		sys_err ("Invalid Inventory type %d", window_type);
+		SPDLOG_ERROR("Invalid Inventory type {}", window_type);
 		return;
 	}
 
@@ -457,7 +456,7 @@ LPITEM CHARACTER::GetWear(BYTE bCell) const
 	// > WEAR_MAX_NUM : 용혼석 슬롯들.
 	if (bCell >= WEAR_MAX_NUM + DRAGON_SOUL_DECK_MAX_NUM * DS_SLOT_MAX)
 	{
-		sys_err("CHARACTER::GetWear: invalid wear cell %d", bCell);
+		SPDLOG_ERROR("CHARACTER::GetWear: invalid wear cell {}", bCell);
 		return NULL;
 	}
 
@@ -469,7 +468,7 @@ void CHARACTER::SetWear(BYTE bCell, LPITEM item)
 	// > WEAR_MAX_NUM : 용혼석 슬롯들.
 	if (bCell >= WEAR_MAX_NUM + DRAGON_SOUL_DECK_MAX_NUM * DS_SLOT_MAX)
 	{
-		sys_err("CHARACTER::SetItem: invalid item cell %d", bCell);
+		SPDLOG_ERROR("CHARACTER::SetItem: invalid item cell {}", bCell);
 		return;
 	}
 
@@ -815,7 +814,7 @@ bool CHARACTER::DoRefine(LPITEM item, bool bMoneyOnly)
 	{
 		if (get_global_time() < quest::CQuestManager::instance().GetEventFlag("update_refine_time") + (60 * 5))
 		{
-			sys_log(0, "can't refine %d %s", GetPlayerID(), GetName());
+			SPDLOG_DEBUG("can't refine {} {}", GetPlayerID(), GetName());
 			return false;
 		}
 	}
@@ -858,7 +857,7 @@ bool CHARACTER::DoRefine(LPITEM item, bool bMoneyOnly)
 
 	if (!pProto)
 	{
-		sys_err("DoRefine NOT GET ITEM PROTO %d", item->GetRefinedVnum());
+		SPDLOG_ERROR("DoRefine NOT GET ITEM PROTO {}", item->GetRefinedVnum());
 		ChatPacket(CHAT_TYPE_INFO, LC_TEXT("이 아이템은 개량할 수 없습니다."));
 		return false;
 	}
@@ -937,18 +936,18 @@ bool CHARACTER::DoRefine(LPITEM item, bool bMoneyOnly)
 			pkNewItem->AddToCharacter(this, TItemPos(INVENTORY, bCell)); 
 			ITEM_MANAGER::instance().FlushDelayedSave(pkNewItem);
 
-			sys_log(0, "Refine Success %d", cost);
+			SPDLOG_DEBUG("Refine Success {}", cost);
 			pkNewItem->AttrLog();
 			//PointChange(POINT_GOLD, -cost);
-			sys_log(0, "PayPee %d", cost);
+			SPDLOG_DEBUG("PayPee {}", cost);
 			PayRefineFee(cost);
-			sys_log(0, "PayPee End %d", cost);
+			SPDLOG_DEBUG("PayPee End {}", cost);
 		}
 		else
 		{
 			// DETAIL_REFINE_LOG
 			// 아이템 생성에 실패 -> 개량 실패로 간주
-			sys_err("cannot create item %u", result_vnum);
+			SPDLOG_ERROR("cannot create item {}", result_vnum);
 			NotifyRefineFail(this, item, IsRefineThroughGuild() ? "GUILD" : "POWER");
 			// END_OF_DETAIL_REFINE_LOG
 		}
@@ -995,7 +994,7 @@ bool CHARACTER::DoRefineWithScroll(LPITEM item)
 	{
 		if (get_global_time() < quest::CQuestManager::instance().GetEventFlag("update_refine_time") + (60 * 5))
 		{
-			sys_log(0, "can't refine %d %s", GetPlayerID(), GetName());
+			SPDLOG_DEBUG("can't refine {} {}", GetPlayerID(), GetName());
 			return false;
 		}
 	}
@@ -1063,7 +1062,7 @@ bool CHARACTER::DoRefineWithScroll(LPITEM item)
 
 	if (!pProto)
 	{
-		sys_err("DoRefineWithScroll NOT GET ITEM PROTO %d", item->GetRefinedVnum());
+		SPDLOG_ERROR("DoRefineWithScroll NOT GET ITEM PROTO {}", item->GetRefinedVnum());
 		ChatPacket(CHAT_TYPE_INFO, LC_TEXT("이 아이템은 개량할 수 없습니다."));
 		return false;
 	}
@@ -1142,7 +1141,7 @@ bool CHARACTER::DoRefineWithScroll(LPITEM item)
 		}
 		else
 		{
-			sys_err("REFINE : Unknown refine scroll item. Value0: %d", pkItemScroll->GetValue(0));
+			SPDLOG_ERROR("REFINE : Unknown refine scroll item. Value0: {}", pkItemScroll->GetValue(0));
 		}
 
 		if (test_server) 
@@ -1214,7 +1213,7 @@ bool CHARACTER::DoRefineWithScroll(LPITEM item)
 		else
 		{
 			// 아이템 생성에 실패 -> 개량 실패로 간주
-			sys_err("cannot create item %u", result_vnum);
+			SPDLOG_ERROR("cannot create item {}", result_vnum);
 			NotifyRefineFail(this, item, szRefineType);
 		}
 	}
@@ -1245,7 +1244,7 @@ bool CHARACTER::DoRefineWithScroll(LPITEM item)
 		else
 		{
 			// 아이템 생성에 실패 -> 개량 실패로 간주
-			sys_err("cannot create item %u", result_fail_vnum);
+			SPDLOG_ERROR("cannot create item {}", result_fail_vnum);
 			NotifyRefineFail(this, item, szRefineType);
 		}
 	}
@@ -1287,7 +1286,7 @@ bool CHARACTER::RefineInformation(BYTE bCell, BYTE bType, int iAdditionalCell)
 
 	if (p.result_vnum == 0)
 	{
-		sys_err("RefineInformation p.result_vnum == 0");
+		SPDLOG_ERROR("RefineInformation p.result_vnum == 0");
 		ChatPacket(CHAT_TYPE_INFO, LC_TEXT("이 아이템은 개량할 수 없습니다."));
 		return false;
 	}
@@ -1317,7 +1316,7 @@ bool CHARACTER::RefineInformation(BYTE bCell, BYTE bType, int iAdditionalCell)
 
 	if (!prt)
 	{
-		sys_err("RefineInformation NOT GET REFINE SET %d", item->GetRefineSet());
+		SPDLOG_ERROR("RefineInformation NOT GET REFINE SET {}", item->GetRefineSet());
 		ChatPacket(CHAT_TYPE_INFO, LC_TEXT("이 아이템은 개량할 수 없습니다."));
 		return false;
 	}
@@ -1433,7 +1432,7 @@ EVENTFUNC(kill_campfire_event)
 
 	if ( info == NULL )
 	{
-		sys_err( "kill_campfire_event> <Factor> Null pointer" );
+		SPDLOG_ERROR("kill_campfire_event> <Factor> Null pointer" );
 		return 0;
 	}
 
@@ -1550,7 +1549,7 @@ void CHARACTER::ProcessRecallItem(LPITEM item)
 	}
 	else
 	{
-		sys_log(1, "Recall: %s %d %d -> %d %d", GetName(), GetX(), GetY(), item->GetSocket(0), item->GetSocket(1));
+		SPDLOG_DEBUG("Recall: {} {} {} -> {} {}", GetName(), GetX(), GetY(), item->GetSocket(0), item->GetSocket(1));
 		WarpSet(item->GetSocket(0), item->GetSocket(1));
 		item->SetCount(item->GetCount() - 1);
 	}
@@ -1578,7 +1577,7 @@ void CHARACTER::SendMyShopPriceListCmd(DWORD dwItemVnum, DWORD dwItemPrice)
 	char szLine[256];
 	snprintf(szLine, sizeof(szLine), "MyShopPriceList %u %u", dwItemVnum, dwItemPrice);
 	ChatPacket(CHAT_TYPE_COMMAND, szLine);
-	sys_log(0, szLine);
+	SPDLOG_DEBUG(szLine);
 }
 
 //
@@ -1696,10 +1695,7 @@ bool CHARACTER::UseItemEx(LPITEM item, TItemPos DestCell)
 		}
 	}
 
-	if (test_server)
-	{
-		sys_log(0, "USE_ITEM %s, Inven %d, Cell %d, ItemType %d, SubType %d", item->GetName(), bDestInven, wDestCell, item->GetType(), item->GetSubType());
-	}
+    SPDLOG_TRACE("USE_ITEM {}, Inven {}, Cell {}, ItemType {}, SubType {}", item->GetName(), bDestInven, wDestCell, item->GetType(), item->GetSubType());
 
 	if ( CArenaManager::instance().IsLimitedItem( GetMapIndex(), item->GetVnum() ) == true )
 	{
@@ -1854,7 +1850,7 @@ bool CHARACTER::UseItemEx(LPITEM item, TItemPos DestCell)
 						{
 							if (item->GetSubType() == USE_SPECIAL)
 							{
-								sys_log(0, "ITEM_UNIQUE: USE_SPECIAL %u", item->GetVnum());
+								SPDLOG_DEBUG("ITEM_UNIQUE: USE_SPECIAL {}", item->GetVnum());
 
 								switch (item->GetVnum())
 								{
@@ -2166,8 +2162,7 @@ bool CHARACTER::UseItemEx(LPITEM item, TItemPos DestCell)
 			{
 				if (item->GetVnum() > 50800 && item->GetVnum() <= 50820)
 				{
-					if (test_server)
-						sys_log (0, "ADD addtional effect : vnum(%d) subtype(%d)", item->GetOriginalVnum(), item->GetSubType());
+                    SPDLOG_TRACE("ADD addtional effect : vnum({}) subtype({})", item->GetOriginalVnum(), item->GetSubType());
 
 					int affect_type = AFFECT_EXP_BONUS_EURO_FREE;
 					int apply_type = aApplyInfo[item->GetValue(0)].bPointType;
@@ -2355,10 +2350,7 @@ bool CHARACTER::UseItemEx(LPITEM item, TItemPos DestCell)
 					}
 				}
 
-				if (test_server)
-				{
-					 sys_log (0, "USE_ITEM %s Type %d SubType %d vnum %d", item->GetName(), item->GetType(), item->GetSubType(), item->GetOriginalVnum());
-				}
+                SPDLOG_TRACE("USE_ITEM {} Type {} SubType {} vnum {}", item->GetName(), item->GetType(), item->GetSubType(), item->GetOriginalVnum());
 
 				switch (item->GetSubType())
 				{
@@ -3408,7 +3400,7 @@ bool CHARACTER::UseItemEx(LPITEM item, TItemPos DestCell)
 
 									int delta = std::min(-GetAlignment(), item->GetValue(0));
 
-									sys_log(0, "%s ALIGNMENT ITEM %d", GetName(), delta);
+									SPDLOG_DEBUG("{} ALIGNMENT ITEM {}", GetName(), delta);
 
 									UpdateAlignment(delta);
 									item->SetCount(item->GetCount() - 1);
@@ -4387,7 +4379,7 @@ bool CHARACTER::UseItemEx(LPITEM item, TItemPos DestCell)
 									}
 									else
 									{
-										sys_err("CHARACTER::UseItem : cannot find spawn position (name %s, %d x %d)", GetName(), GetX(), GetY());
+										SPDLOG_ERROR("CHARACTER::UseItem : cannot find spawn position (name {}, {} x {})", GetName(), GetX(), GetY());
 									}
 								}
 								else
@@ -4758,7 +4750,7 @@ bool CHARACTER::UseItemEx(LPITEM item, TItemPos DestCell)
 									else
 									{
 										// wtf ?!
-										sys_err("ADD_ATTRIBUTE2 : Item has wrong AttributeCount(%d)", item2->GetAttributeCount());
+										SPDLOG_ERROR("ADD_ATTRIBUTE2 : Item has wrong AttributeCount({})", item2->GetAttributeCount());
 									}
 									break;
 
@@ -5081,13 +5073,13 @@ bool CHARACTER::UseItemEx(LPITEM item, TItemPos DestCell)
 
 		case ITEM_BLEND:
 			// 새로운 약초들
-			sys_log(0,"ITEM_BLEND!!");
+			SPDLOG_DEBUG("ITEM_BLEND!!");
 			if (Blend_Item_find(item->GetVnum()))
 			{
 				int		affect_type		= AFFECT_BLEND;
 				if (item->GetSocket(0) >= _countof(aApplyInfo))
 				{
-					sys_err ("INVALID BLEND ITEM(id : %d, vnum : %d). APPLY TYPE IS %d.", item->GetID(), item->GetVnum(), item->GetSocket(0));
+					SPDLOG_ERROR("INVALID BLEND ITEM(id : {}, vnum : {}). APPLY TYPE IS {}.", item->GetID(), item->GetVnum(), item->GetSocket(0));
 					return false;
 				}
 				int		apply_type		= aApplyInfo[item->GetSocket(0)].bPointType;
@@ -5140,11 +5132,11 @@ bool CHARACTER::UseItemEx(LPITEM item, TItemPos DestCell)
 			break;
 
 		case ITEM_NONE:
-			sys_err("Item type NONE %s", item->GetName());
+			SPDLOG_ERROR("Item type NONE {}", item->GetName());
 			break;
 
 		default:
-			sys_log(0, "UseItemEx: Unknown type %s %d", item->GetName(), item->GetType());
+			SPDLOG_WARN("UseItemEx: Unknown type {} {}", item->GetName(), item->GetType());
 			return false;
 	}
 
@@ -5167,7 +5159,7 @@ bool CHARACTER::UseItem(TItemPos Cell, TItemPos DestCell)
 	if (!IsValidItemPosition(Cell) || !(item = GetItem(Cell)))
 			return false;
 
-	sys_log(0, "%s: USE_ITEM %s (inven %d, cell: %d)", GetName(), item->GetName(), window_type, wCell);
+	SPDLOG_DEBUG("{}: USE_ITEM {} (inven {}, cell: {})", GetName(), item->GetName(), window_type, wCell);
 
 	if (item->IsExchanging())
 		return false;
@@ -5391,8 +5383,7 @@ bool CHARACTER::DropItem(TItemPos Cell, BYTE bCount)
 	{
 		if (bCount == 0)
 		{
-			if (test_server)
-				sys_log(0, "[DROP_ITEM] drop item count == 0");
+            SPDLOG_TRACE("[DROP_ITEM] drop item count == 0");
 			return false;
 		}
 	
@@ -5594,7 +5585,7 @@ bool CHARACTER::MoveItem(TItemPos Cell, TItemPos DestCell, BYTE count)
 			if (count == 0)
 				count = item->GetCount();
 
-			sys_log(0, "%s: ITEM_STACK %s (window: %d, cell : %d) -> (window:%d, cell %d) count %d", GetName(), item->GetName(), Cell.window_type, Cell.cell, 
+			SPDLOG_DEBUG("{}: ITEM_STACK {} (window: {}, cell : {}) -> (window:{}, cell {}) count {}", GetName(), item->GetName(), Cell.window_type, Cell.cell,
 				DestCell.window_type, DestCell.cell, count);
 
 			count = std::min<BYTE>(200 - item2->GetCount(), count);
@@ -5609,7 +5600,7 @@ bool CHARACTER::MoveItem(TItemPos Cell, TItemPos DestCell, BYTE count)
 
 		if (count == 0 || count >= item->GetCount() || !item->IsStackable() || IS_SET(item->GetAntiFlag(), ITEM_ANTIFLAG_STACK))
 		{
-			sys_log(0, "%s: ITEM_MOVE %s (window: %d, cell : %d) -> (window:%d, cell %d) count %d", GetName(), item->GetName(), Cell.window_type, Cell.cell, 
+			SPDLOG_DEBUG("{}: ITEM_MOVE {} (window: {}, cell : {}) -> (window:{}, cell {}) count {}", GetName(), item->GetName(), Cell.window_type, Cell.cell,
 				DestCell.window_type, DestCell.cell, count);
 			
 			item->RemoveFromCharacter();
@@ -5629,7 +5620,7 @@ bool CHARACTER::MoveItem(TItemPos Cell, TItemPos DestCell, BYTE count)
 			//	}
 			//}
 
-			sys_log(0, "%s: ITEM_SPLIT %s (window: %d, cell : %d) -> (window:%d, cell %d) count %d", GetName(), item->GetName(), Cell.window_type, Cell.cell, 
+			SPDLOG_DEBUG("{}: ITEM_SPLIT {} (window: {}, cell : {}) -> (window:{}, cell {}) count {}", GetName(), item->GetName(), Cell.window_type, Cell.cell,
 				DestCell.window_type, DestCell.cell, count);
 
 			item->SetCount(item->GetCount() - count);
@@ -5716,7 +5707,7 @@ void CHARACTER::GiveGold(int iAmount)
 	if (iAmount <= 0)
 		return;
 
-	sys_log(0, "GIVE_GOLD: %s %d", GetName(), iAmount);
+	SPDLOG_DEBUG("GIVE_GOLD: {} {}", GetName(), iAmount);
 
 	if (GetParty())
 	{
@@ -5839,7 +5830,7 @@ bool CHARACTER::PickupItem(DWORD dwVID)
 				{
 					if ((iEmptyCell = GetEmptyDragonSoulInventory(item)) == -1)
 					{
-						sys_log(0, "No empty ds inventory pid %u size %ud itemid %u", GetPlayerID(), item->GetSize(), item->GetID());
+						SPDLOG_DEBUG("No empty ds inventory pid {} size {}d itemid {}", GetPlayerID(), item->GetSize(), item->GetID());
 						ChatPacket(CHAT_TYPE_INFO, LC_TEXT("소지하고 있는 아이템이 너무 많습니다."));
 						return false;
 					}
@@ -5848,7 +5839,7 @@ bool CHARACTER::PickupItem(DWORD dwVID)
 				{
 					if ((iEmptyCell = GetEmptyInventory(item->GetSize())) == -1)
 					{
-						sys_log(0, "No empty inventory pid %u size %ud itemid %u", GetPlayerID(), item->GetSize(), item->GetID());
+						SPDLOG_DEBUG("No empty inventory pid {} size {}d itemid {}", GetPlayerID(), item->GetSize(), item->GetID());
 						ChatPacket(CHAT_TYPE_INFO, LC_TEXT("소지하고 있는 아이템이 너무 많습니다."));
 						return false;
 					}
@@ -5980,7 +5971,7 @@ bool CHARACTER::SwapItem(BYTE bCell, BYTE bDestCell)
 	
 	if (item1 == item2)
 	{
-	    sys_log(0, "[WARNING][WARNING][HACK USER!] : %s %d %d", m_stName.c_str(), bCell, bDestCell);
+	    SPDLOG_WARN("[WARNING][WARNING][HACK USER!] : {} {} {}", m_stName.c_str(), bCell, bDestCell);
 	    return false;
 	}
 
@@ -6006,7 +5997,7 @@ bool CHARACTER::SwapItem(BYTE bCell, BYTE bDestCell)
 		if (item1->EquipTo(this, bEquipCell))
 			item2->AddToCharacter(this, TItemPos(INVENTORY, bInvenCell));
 		else
-			sys_err("SwapItem cannot equip %s! item1 %s", item2->GetName(), item1->GetName());
+			SPDLOG_ERROR("SwapItem cannot equip {}! item1 {}", item2->GetName(), item1->GetName());
 	}
 	else
 	{
@@ -6401,7 +6392,7 @@ void CHARACTER::RemoveSpecifyItem(DWORD vnum, DWORD count)
 
 	// 예외처리가 약하다.
 	if (count)
-		sys_log(0, "CHARACTER::RemoveSpecifyItem cannot remove enough item vnum %u, still remain %d", vnum, count);
+		SPDLOG_WARN("CHARACTER::RemoveSpecifyItem cannot remove enough item vnum {}, still remain {}", vnum, count);
 }
 
 int CHARACTER::CountSpecifyTypeItem(BYTE type) const
@@ -6461,12 +6452,12 @@ void CHARACTER::AutoGiveItem(LPITEM item, bool longOwnerShip)
 {
 	if (NULL == item)
 	{
-		sys_err ("NULL point.");
+		SPDLOG_ERROR("NULL point.");
 		return;
 	}
 	if (item->GetOwner())
 	{
-		sys_err ("item %d 's owner exists!",item->GetID());
+		SPDLOG_ERROR("item {} 's owner exists!",item->GetID());
 		return;
 	}
 	
@@ -6561,7 +6552,7 @@ LPITEM CHARACTER::AutoGiveItem(DWORD dwItemVnum, BYTE bCount, int iRarePct, bool
 
 	if (!item)
 	{
-		sys_err("cannot create item by vnum %u (name: %s)", dwItemVnum, GetName());
+		SPDLOG_ERROR("cannot create item by vnum {} (name: {})", dwItemVnum, GetName());
 		return NULL;
 	}
 
@@ -6636,8 +6627,6 @@ LPITEM CHARACTER::AutoGiveItem(DWORD dwItemVnum, BYTE bCount, int iRarePct, bool
 		LogManager::instance().ItemLog(this, item, "SYSTEM_DROP", item->GetName());
 	}
 
-	sys_log(0, 
-		"7: %d %d", dwItemVnum, bCount);
 	return item;
 }
 
@@ -6910,7 +6899,7 @@ void CHARACTER::ReceiveItem(LPCHARACTER from, LPITEM item)
 			break;
 
 		default:
-			sys_log(0, "TakeItem %s %d %s", from->GetName(), GetRaceNum(), item->GetName());
+			SPDLOG_DEBUG("TakeItem {} {} {}", from->GetName(), GetRaceNum(), item->GetName());
 			from->SetQuestNPCID(GetVID());
 			quest::CQuestManager::instance().TakeItem(from->GetPlayerID(), GetRaceNum(), item);
 			break;
@@ -6980,7 +6969,7 @@ bool CHARACTER::GiveItemFromSpecialItemGroup(DWORD dwGroupNum, std::vector<DWORD
 
 	if (!pGroup)
 	{
-		sys_err("cannot find special item group %d", dwGroupNum);
+		SPDLOG_ERROR("cannot find special item group {}", dwGroupNum);
 		return false;
 	}
 
@@ -7016,7 +7005,7 @@ bool CHARACTER::GiveItemFromSpecialItemGroup(DWORD dwGroupNum, std::vector<DWORD
 
 			case CSpecialItemGroup::MOB:
 				{
-					sys_log(0, "CSpecialItemGroup::MOB %d", dwCount);
+					SPDLOG_DEBUG("CSpecialItemGroup::MOB {}", dwCount);
 					int x = GetX() + Random::get(-500, 500);
 					int y = GetY() + Random::get(-500, 500);
 
@@ -7028,7 +7017,7 @@ bool CHARACTER::GiveItemFromSpecialItemGroup(DWORD dwGroupNum, std::vector<DWORD
 				break;
 			case CSpecialItemGroup::SLOW:
 				{
-					sys_log(0, "CSpecialItemGroup::SLOW %d", -(int)dwCount);
+					SPDLOG_DEBUG("CSpecialItemGroup::SLOW {}", -(int)dwCount);
 					AddAffect(AFFECT_SLOW, POINT_MOV_SPEED, -(int)dwCount, AFF_SLOW, 300, 0, true);
 					bSuccess = true;
 				}
@@ -7036,9 +7025,9 @@ bool CHARACTER::GiveItemFromSpecialItemGroup(DWORD dwGroupNum, std::vector<DWORD
 			case CSpecialItemGroup::DRAIN_HP:
 				{
 					int iDropHP = GetMaxHP()*dwCount/100;
-					sys_log(0, "CSpecialItemGroup::DRAIN_HP %d", -iDropHP);
+					SPDLOG_DEBUG("CSpecialItemGroup::DRAIN_HP {}", -iDropHP);
 					iDropHP = std::min(iDropHP, GetHP()-1);
-					sys_log(0, "CSpecialItemGroup::DRAIN_HP %d", -iDropHP);
+					SPDLOG_DEBUG("CSpecialItemGroup::DRAIN_HP {}", -iDropHP);
 					PointChange(POINT_HP, -iDropHP);
 					bSuccess = true;
 				}
@@ -7180,7 +7169,7 @@ bool CHARACTER::ItemProcess_Polymorph(LPITEM item)
 		case 71093 :
 			{
 				// 둔갑구 처리
-				sys_log(0, "USE_POLYMORPH_BALL PID(%d) vnum(%d)", GetPlayerID(), dwVnum);
+				SPDLOG_DEBUG("USE_POLYMORPH_BALL PID({}) vnum({})", GetPlayerID(), dwVnum);
 
 				// 레벨 제한 체크
 				int iPolymorphLevelLimit = std::max(0, 20 - GetLevel() * 3 / 10);
@@ -7218,7 +7207,7 @@ bool CHARACTER::ItemProcess_Polymorph(LPITEM item)
 				// 둔갑서 처리
 				// 소켓0                소켓1           소켓2   
 				// 둔갑할 몬스터 번호   수련정도        둔갑서 레벨
-				sys_log(0, "USE_POLYMORPH_BOOK: %s(%u) vnum(%u)", GetName(), GetPlayerID(), dwVnum);
+				SPDLOG_DEBUG("USE_POLYMORPH_BOOK: {}({}) vnum({})", GetName(), GetPlayerID(), dwVnum);
 
 				if (CPolymorphUtils::instance().PolymorphCharacter(this, item, pMob) == true)
 				{
@@ -7231,7 +7220,7 @@ bool CHARACTER::ItemProcess_Polymorph(LPITEM item)
 			break;
 
 		default :
-			sys_err("POLYMORPH invalid item passed PID(%d) vnum(%d)", GetPlayerID(), item->GetOriginalVnum());
+			SPDLOG_ERROR("POLYMORPH invalid item passed PID({}) vnum({})", GetPlayerID(), item->GetOriginalVnum());
 			return false;
 	}
 

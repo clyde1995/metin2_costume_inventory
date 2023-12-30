@@ -241,7 +241,7 @@ EVENTFUNC(castle_siege_event)
 
 	if ( info == NULL )
 	{
-		sys_err( "castle_siege_event> <Factor> Null pointer" );
+		SPDLOG_ERROR("castle_siege_event> <Factor> Null pointer" );
 		return 0;
 	}
 
@@ -320,7 +320,7 @@ EVENTFUNC(castle_stone_event)
 
 	if (info == NULL)
 	{
-		sys_err( "castle_stone_event> <Factor> Null pointer" );
+		SPDLOG_ERROR("castle_stone_event> <Factor> Null pointer" );
 		return 0;
 	}
 
@@ -470,7 +470,7 @@ bool castle_boot()
 			else
 			{
 				fclose(fp);
-				sys_err("wrong empire number is null");
+				SPDLOG_ERROR("wrong empire number is null");
 				return false;
 			}
 		}
@@ -526,7 +526,7 @@ void castle_save()
 
 	if (NULL == fp)
 	{
-		sys_err("<FAIL> fopen(%s)", castle_file);
+		SPDLOG_ERROR("<FAIL> fopen({})", castle_file);
 		return;
 	}
 

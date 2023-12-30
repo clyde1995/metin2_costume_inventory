@@ -92,7 +92,7 @@ const char * CLoginData::GetIP()
 void CLoginData::SetRemainSecs(int l)
 {
 	m_lRemainSecs = l;
-	sys_log(0, "SetRemainSecs %s %d type %u", m_stLogin.c_str(), m_lRemainSecs, m_bBillType);
+	SPDLOG_DEBUG("SetRemainSecs {} {} type {}", m_stLogin, m_lRemainSecs, m_bBillType);
 }
 
 int CLoginData::GetRemainSecs()
@@ -104,11 +104,11 @@ void CLoginData::SetBilling(bool bOn)
 {
 	if (bOn)
 	{
-		sys_log(0, "BILLING: ON %s key %u ptr %p", m_stLogin.c_str(), m_dwKey, this);
+		SPDLOG_DEBUG("BILLING: ON {} key {} ptr {}", m_stLogin, m_dwKey, (void*) this);
 		SetLogonTime();
 	}
 	else
-		sys_log(0, "BILLING: OFF %s key %u ptr %p", m_stLogin.c_str(), m_dwKey, this);
+		SPDLOG_DEBUG("BILLING: OFF {} key {} ptr {}", m_stLogin, m_dwKey, (void*) this);
 
 	m_bBilling = bOn;
 }

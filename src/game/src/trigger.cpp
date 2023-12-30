@@ -28,7 +28,7 @@ void CHARACTER::AssignTriggers(const TMobTable * table)
 {
 	if (table->bOnClickType >= ON_CLICK_MAX_NUM)
 	{
-		sys_err("%s has invalid OnClick value %d", GetName(), table->bOnClickType);
+		SPDLOG_ERROR("{} has invalid OnClick value {}", GetName(), table->bOnClickType);
 		abort();
 	}
 

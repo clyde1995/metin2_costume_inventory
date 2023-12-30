@@ -89,7 +89,7 @@ bool ChkCoordinate(const unsigned int rows, const unsigned int cols, const char*
 
 	if (max_lens != MAX_LENS || answer_lens != ASLENGTH)
 	{
-		sys_err("MATRIX_CARD: length error matrix %d answer %d", max_lens, answer_lens);
+		SPDLOG_ERROR("MATRIX_CARD: length error matrix {} answer {}", max_lens, answer_lens);
 		return false;
 	}
 
@@ -117,7 +117,7 @@ bool MatrixCardCheck(const char * src, const char * answer, unsigned int rows, u
 	char decode_result[MAX_LENS+1];
 	DecodeMatrix(src, szpasswd, decode_result, sizeof(decode_result));
 
-	sys_log(0, "MatrixCardCheck %c%d %c%d %c%d %c%d answer %s", 
+	SPDLOG_DEBUG("MatrixCardCheck {}{} {}{} {}{} {}{} answer {}",
 			MATRIX_CARD_ROW(rows, 0) + 'A',
 			MATRIX_CARD_COL(cols, 0) + 1,
 			MATRIX_CARD_ROW(rows, 1) + 'A',

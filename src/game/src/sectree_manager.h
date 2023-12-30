@@ -93,7 +93,7 @@ class SECTREE_MAP
 			SECTREE_MAP::MapType::iterator i;
 			for (i = map_.begin(); i != map_.end(); ++i)
 			{
-				sys_err("SECTREE %x(%u, %u)", i->first, i->first & 0xffff, i->first >> 16);
+				SPDLOG_ERROR("SECTREE {}({}, {})", i->first, i->first & 0xffff, i->first >> 16);
 			}
 		}
 

@@ -126,7 +126,7 @@ void CEntity::UpdateSectree()
 		if (IsType(ENTITY_CHARACTER))
 		{
 			LPCHARACTER tch = (LPCHARACTER) this;
-			sys_err("null sectree name: %s %d %d",  tch->GetName(), GetX(), GetY());
+			SPDLOG_ERROR("null sectree name: {} {} {}",  tch->GetName(), GetX(), GetY());
 		}
 
 		return;

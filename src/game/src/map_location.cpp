@@ -18,7 +18,7 @@ bool CMapLocation::Get(int iIndex, LONG & lAddr, WORD & wPort)
 {
 	if (iIndex == 0)
 	{
-		sys_log(0, "CMapLocation::Get - Error MapIndex[%d]", iIndex);
+		SPDLOG_ERROR("CMapLocation::Get - Error MapIndex[{}]", iIndex);
 		return false;
 	}
 
@@ -26,11 +26,11 @@ bool CMapLocation::Get(int iIndex, LONG & lAddr, WORD & wPort)
 
 	if (m_map_address.end() == it)
 	{
-		sys_log(0, "CMapLocation::Get - Error MapIndex[%d]", iIndex);
+		SPDLOG_ERROR("CMapLocation::Get - Error MapIndex[{}]", iIndex);
 		std::map<int, TLocation>::iterator i;
 		for ( i	= m_map_address.begin(); i != m_map_address.end(); ++i)
 		{
-			sys_log(0, "Map(%d): Server(%x:%d)", i->first, i->second.addr, i->second.port);
+			SPDLOG_ERROR("Map({}): Server({}:{})", i->first, i->second.addr, i->second.port);
 		}
 		return false;
 	}
@@ -48,6 +48,6 @@ void CMapLocation::Insert(int lIndex, const char * c_pszHost, WORD wPort)
 	loc.port = wPort;
 
 	m_map_address.insert(std::make_pair(lIndex, loc));
-	sys_log(0, "MapLocation::Insert : %d %s %d", lIndex, c_pszHost, wPort);
+	SPDLOG_DEBUG("MapLocation::Insert : {} {} {}", lIndex, c_pszHost, wPort);
 }
 

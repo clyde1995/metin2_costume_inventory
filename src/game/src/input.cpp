@@ -16,7 +16,6 @@
 #include "TrafficProfiler.h"
 #include "priv_manager.h"
 #include "castle.h"
-#include "dev_log.h"
 
 extern time_t get_global_time();
 
@@ -64,7 +63,7 @@ bool CInputProcessor::Process(LPDESC lpDesc, const void * c_pvOrig, int iBytes, 
 
 	if (!m_pPacketInfo)
 	{
-		sys_err("No packet info has been binded to");
+		SPDLOG_ERROR("No packet info has been binded to");
 		return true;
 	}
 
@@ -77,7 +76,7 @@ bool CInputProcessor::Process(LPDESC lpDesc, const void * c_pvOrig, int iBytes, 
 			iPacketLen = 1;
 		else if (!m_pPacketInfo->Get(bHeader, &iPacketLen, &c_pszName))
 		{
-			sys_err("UNKNOWN HEADER: %d, LAST HEADER: %d(%d), REMAIN BYTES: %d",
+			SPDLOG_ERROR("UNKNOWN HEADER: {}, LAST HEADER: {}({}), REMAIN BYTES: {}",
 					bHeader, bLastHeader, iLastPacketLen, m_iBufferLeft);
 			//printdata((BYTE *) c_pvOrig, m_iBufferLeft);
 			lpDesc->SetPhase(PHASE_CLOSE);
@@ -89,9 +88,6 @@ bool CInputProcessor::Process(LPDESC lpDesc, const void * c_pvOrig, int iBytes, 
 
 		if (bHeader)
 		{
-			if (test_server && bHeader != HEADER_CG_MOVE)
-				sys_log(0, "Packet Analyze [Header %d][bufferLeft %d] ", bHeader, m_iBufferLeft);
-
 			m_pPacketInfo->Start();
 
 			int iExtraPacketSize = Analyze(lpDesc, bHeader, c_pData);
@@ -100,7 +96,6 @@ bool CInputProcessor::Process(LPDESC lpDesc, const void * c_pvOrig, int iBytes, 
 				return true;
 
 			iPacketLen += iExtraPacketSize;
-			lpDesc->Log("%s %d", c_pszName, iPacketLen);
 			m_pPacketInfo->End();
 		}
 
@@ -110,7 +105,7 @@ bool CInputProcessor::Process(LPDESC lpDesc, const void * c_pvOrig, int iBytes, 
 		// END_OF_TRAFFIC_PROFILER
 
 		if (bHeader == HEADER_CG_PONG)
-			sys_log(0, "PONG! %u %u", m_pPacketInfo->IsSequence(bHeader), *(BYTE *) (c_pData + iPacketLen - sizeof(BYTE)));
+			SPDLOG_TRACE("PONG! {} {}", m_pPacketInfo->IsSequence(bHeader), *(BYTE *) (c_pData + iPacketLen - sizeof(BYTE)));
 
 		if (m_pPacketInfo->IsSequence(bHeader))
 		{
@@ -119,7 +114,7 @@ bool CInputProcessor::Process(LPDESC lpDesc, const void * c_pvOrig, int iBytes, 
 
 			if (bSeq != bSeqReceived)
 			{
-				sys_err("SEQUENCE %x mismatch 0x%x != 0x%x header %u", get_pointer(lpDesc), bSeq, bSeqReceived, bHeader);
+				SPDLOG_ERROR("SEQUENCE {} mismatch {:#x} != {:#x} header {}", (void*) get_pointer(lpDesc), bSeq, bSeqReceived, bHeader);
 
 				LPCHARACTER	ch = lpDesc->GetCharacter();
 
@@ -144,7 +139,7 @@ bool CInputProcessor::Process(LPDESC lpDesc, const void * c_pvOrig, int iBytes, 
 				}
 
 				snprintf(buf + offset, sizeof(buf) - offset, "\t[%03d : 0x%x]\n", bHeader, bSeq);
-				sys_err("%s", buf);
+				SPDLOG_ERROR("{}", buf);
 
 				lpDesc->SetPhase(PHASE_CLOSE);
 				return true;
@@ -153,7 +148,7 @@ bool CInputProcessor::Process(LPDESC lpDesc, const void * c_pvOrig, int iBytes, 
 			{
 				lpDesc->push_seq(bHeader, bSeq);
 				lpDesc->SetNextSequence();
-				sys_err("SEQUENCE %x match %u next %u header %u", lpDesc, bSeq, lpDesc->GetSequence(), bHeader);
+				SPDLOG_TRACE("SEQUENCE {} match {} next {} header {}", (void*) lpDesc, bSeq, lpDesc->GetSequence(), bHeader);
 			}
 		}
 
@@ -182,7 +177,7 @@ void CInputProcessor::Handshake(LPDESC d, const char * c_pData)
 
 	if (d->GetHandshake() != p->dwHandshake)
 	{
-		sys_err("Invalid Handshake");
+		SPDLOG_ERROR("Invalid Handshake");
 		d->SetPhase(PHASE_CLOSE);
 	}
 	else
@@ -208,7 +203,7 @@ void CInputProcessor::Version(LPCHARACTER ch, const char* c_pData)
 		return;
 
             TPacketCGClientVersion * p = (TPacketCGClientVersion *) c_pData;
-	sys_log(0, "VERSION: %s %s %s", ch->GetName(), p->timestamp, p->filename);
+	SPDLOG_DEBUG("VERSION: {} {} {}", ch->GetName(), p->timestamp, p->filename);
 	ch->GetDesc()->SetClientVersion(p->timestamp);
 }
 
@@ -272,7 +267,7 @@ int CInputHandshake::Analyze(LPDESC d, BYTE bHeader, const char * c_pData)
 		std::string stBuf;
 		stBuf.assign(c_pData, 0, c_pSep - c_pData);
 
-		sys_log(0, "SOCKET_CMD: FROM(%s) CMD(%s)", d->GetHostName(), stBuf.c_str());
+		SPDLOG_DEBUG("SOCKET_CMD: FROM({}) CMD({})", d->GetHostName(), stBuf.c_str());
 
 		if (!stBuf.compare("IS_SERVER_UP"))
 		{
@@ -366,7 +361,6 @@ int CInputHandshake::Analyze(LPDESC d, BYTE bHeader, const char * c_pData)
 				TPacketDeleteAwardID p;
 				p.dwID = (DWORD)(atoi(msg.c_str()));
 				snprintf(szTmp,sizeof(szTmp),"Sent to DB cache to delete ItemAward, id: %d",p.dwID);
-				//sys_log(0,"%d",p.dwID);
 				// strlcpy(p.login, msg.c_str(), sizeof(p.login));
 				db_clientdesc->DBPacket(HEADER_GD_DELETE_AWARDID, 0, &p, sizeof(p));
 				stResult += szTmp;
@@ -390,20 +384,20 @@ int CInputHandshake::Analyze(LPDESC d, BYTE bHeader, const char * c_pData)
 					TPacketGGShutdown p;
 					p.bHeader = HEADER_GG_SHUTDOWN;
 					P2P_MANAGER::instance().Send(&p, sizeof(TPacketGGShutdown));
-					sys_err("Accept shutdown command from %s.", d->GetHostName());
+					SPDLOG_ERROR("Accept shutdown command from {}.", d->GetHostName());
 					Shutdown(10);
 				}
 				else if (!stBuf.compare("SHUTDOWN_ONLY"))
 				{
 					LogManager::instance().CharLog(0, 0, 0, 2, "SHUTDOWN", "", d->GetHostName());
-					sys_err("Accept shutdown only command from %s.", d->GetHostName());
+					SPDLOG_ERROR("Accept shutdown only command from {}.", d->GetHostName());
 					Shutdown(10);
 				}
 				else if (!stBuf.compare(0, 3, "DC "))
 				{
 					std::string msg = stBuf.substr(3, LOGIN_MAX_LEN);
 
-dev_log(LOG_DEB0, "DC : '%s'", msg.c_str());
+                    SPDLOG_TRACE("DC : '{}'", msg.c_str());
 
 					TPacketGGDisconnect pgg;
 
@@ -471,7 +465,7 @@ dev_log(LOG_DEB0, "DC : '%s'", msg.c_str());
 
 							case 'a':
 								db_clientdesc->DBPacket(HEADER_GD_RELOAD_ADMIN, 0, NULL, 0);
-								sys_log(0, "Reloading admin infomation.");
+								SPDLOG_INFO("Reloading admin infomation.");
 								break;
 						}
 					}
@@ -485,7 +479,7 @@ dev_log(LOG_DEB0, "DC : '%s'", msg.c_str());
 
 					if (!is.fail())
 					{
-						sys_log(0, "EXTERNAL EVENT FLAG name %s value %d", strFlagName.c_str(), lValue);
+						SPDLOG_DEBUG("EXTERNAL EVENT FLAG name {} value {}", strFlagName.c_str(), lValue);
 						quest::CQuestManager::instance().RequestSetEventFlag(strFlagName, lValue);
 						stResult = "EVENT FLAG CHANGE ";
 						stResult += strFlagName;
@@ -505,7 +499,7 @@ dev_log(LOG_DEB0, "DC : '%s'", msg.c_str());
 
 					if (!is.fail())
 					{
-						sys_log(0, "EXTERNAL BLOCK_CHAT name %s duration %d", strCharName.c_str(), lDuration);
+						SPDLOG_DEBUG("EXTERNAL BLOCK_CHAT name {} duration {}", strCharName.c_str(), lDuration);
 
 						do_block_chat(NULL, const_cast<char*>(stBuf.c_str() + 11), 0, 0);
 
@@ -543,7 +537,7 @@ dev_log(LOG_DEB0, "DC : '%s'", msg.c_str());
 							// 시간 단위로 변경
 							duration = duration * (60 * 60);
 
-							sys_log(0, "_give_empire_privileage(empire=%d, type=%d, value=%d, duration=%d) by web", 
+							SPDLOG_DEBUG("_give_empire_privileage(empire={}, type={}, value={}, duration={}) by web",
 									empire, type, value, duration);
 							CPrivManager::instance().RequestGiveEmpirePriv(empire, type, value, duration);
 						}
@@ -559,14 +553,14 @@ dev_log(LOG_DEB0, "DC : '%s'", msg.c_str());
 
 					is >> dummy_string >> cmd >> login_string;
 
-					sys_log(0, "block_exception %s:%d", login_string.c_str(), cmd);
+					SPDLOG_DEBUG("block_exception {}:{}", login_string.c_str(), cmd);
 					DBManager::instance().RequestBlockException(login_string.c_str(), cmd);
 					stResult = "BLOCK_EXCEPTION_YES";
 				}
 			}
 		}
 
-		sys_log(1, "TEXT %s RESULT %s", stBuf.c_str(), stResult.c_str());
+		SPDLOG_DEBUG("TEXT {} RESULT {}", stBuf.c_str(), stResult.c_str());
 		stResult += "\n";
 		d->Packet(stResult.c_str(), stResult.length());
 		return (c_pSep - c_pData) + 1;
@@ -576,13 +570,13 @@ dev_log(LOG_DEB0, "DC : '%s'", msg.c_str());
 		if (!guild_mark_server)
 		{
 			// 끊어버려! - 마크 서버가 아닌데 마크를 요청하려고?
-			sys_err("Guild Mark login requested but i'm not a mark server!");
+			SPDLOG_ERROR("Guild Mark login requested but i'm not a mark server!");
 			d->SetPhase(PHASE_CLOSE);
 			return 0;
 		}
 
 		// 무조건 인증 --;
-		sys_log(0, "MARK_SERVER: Login");
+		SPDLOG_DEBUG("MARK_SERVER: Login");
 		d->SetPhase(PHASE_LOGIN);
 		return 0;
 	}
@@ -599,7 +593,7 @@ dev_log(LOG_DEB0, "DC : '%s'", msg.c_str());
 	else if (bHeader == HEADER_CG_HANDSHAKE)
 		Handshake(d, c_pData);
 	else
-		sys_err("Handshake phase does not handle packet %d", bHeader);
+		SPDLOG_ERROR("Handshake phase does not handle packet {}", bHeader);
 
 	return 0;
 }

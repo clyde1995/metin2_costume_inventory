@@ -50,7 +50,7 @@ EVENTFUNC(poison_event)
 	
 	if ( info == NULL )
 	{
-		sys_err( "poison_event> <Factor> Null pointer" );
+		SPDLOG_ERROR("poison_event> <Factor> Null pointer" );
 		return 0;
 	}
 
@@ -103,7 +103,7 @@ EVENTFUNC(fire_event)
 
 	if ( info == NULL )
 	{
-		sys_err( "fire_event> <Factor> Null pointer" );
+		SPDLOG_ERROR("fire_event> <Factor> Null pointer" );
 		return 0;
 	}
 

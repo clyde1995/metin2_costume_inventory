@@ -96,7 +96,7 @@ void CObject::EncodeInsertPacket(LPENTITY entity)
 	if (!(d = entity->GetDesc()))
 		return;
 
-	sys_log(0, "ObjectInsertPacket vid %u vnum %u rot %f %f %f", 
+	SPDLOG_DEBUG("ObjectInsertPacket vid {} vnum {} rot {} {} {}",
 			m_dwVID, m_data.dwVnum, m_data.xRot, m_data.yRot, m_data.zRot);
 
 	TPacketGCCharacterAdd pack;
@@ -132,7 +132,7 @@ void CObject::EncodeRemovePacket(LPENTITY entity)
 	if (!(d = entity->GetDesc()))
 		return;
 
-	sys_log(0, "ObjectRemovePacket vid %u", m_dwVID);
+	SPDLOG_DEBUG("ObjectRemovePacket vid {}", m_dwVID);
 
 	TPacketGCCharacterDelete pack;
 
@@ -153,7 +153,7 @@ bool CObject::Show(int lMapIndex, int x, int y)
 
 	if (!tree)
 	{
-		sys_err("cannot find sectree by %dx%d mapindex %d", x, y, lMapIndex);
+		SPDLOG_ERROR("cannot find sectree by {}x{} mapindex {}", x, y, lMapIndex);
 		return false;
 	}
 
@@ -292,7 +292,7 @@ void CObject::RegenNPC()
 
 	if (!m_chNPC)
 	{
-		sys_err("Cannot create guild npc");
+		SPDLOG_ERROR("Cannot create guild npc");
 		return;
 	}
 
@@ -461,7 +461,7 @@ void CLand::DeleteObject(DWORD dwID)
 	if (!(pkObj = FindObject(dwID)))
 		return;
 
-	sys_log(0, "Land::DeleteObject %u", dwID);
+	SPDLOG_DEBUG("Land::DeleteObject {}", dwID);
 	CManager::instance().UnregisterObject(pkObj);
 	M2_DESTROY_CHARACTER (pkObj->GetNPC());
 
@@ -506,14 +506,14 @@ bool CLand::RequestCreateObject(DWORD dwVnum, int lMapIndex, int x, int y, float
 
 	if (!pkProto)
 	{
-		sys_err("Invalid Object vnum %u", dwVnum);
+		SPDLOG_ERROR("Invalid Object vnum {}", dwVnum);
 		return false;
 	}
 	const TMapRegion * r = rkSecTreeMgr.GetMapRegion(lMapIndex);
 	if (!r)
 		return false;
 
-	sys_log(0, "RequestCreateObject(vnum=%u, map=%d, pos=(%d,%d), rot=(%.1f,%.1f,%.1f) region(%d,%d ~ %d,%d)", 
+	SPDLOG_DEBUG("RequestCreateObject(vnum={}, map={}, pos=({},{}), rot=({:.1f},{:.1f},{:.1f}) region({},{} ~ {},{})",
 			dwVnum, lMapIndex, x, y, xRot, yRot, zRot, r->sx, r->sy, r->ex, r->ey);
 
 	x += r->sx;
@@ -539,7 +539,7 @@ bool CLand::RequestCreateObject(DWORD dwVnum, int lMapIndex, int x, int y, float
 
 	if (tsx < sx || tex > ex || tsy < sy || tey > ey)
 	{
-		sys_err("invalid position: object is outside of land region\nLAND: %d %d ~ %d %d\nOBJ: %d %d ~ %d %d", sx, sy, ex, ey, osx, osy, oex, oey);
+		SPDLOG_ERROR("invalid position: object is outside of land region\nLAND: {} {} ~ {} {}\nOBJ: {} {} ~ {} {}", sx, sy, ex, ey, osx, osy, oex, oey);
 		return false;
 	}
 
@@ -548,7 +548,7 @@ bool CLand::RequestCreateObject(DWORD dwVnum, int lMapIndex, int x, int y, float
 	{
 		if (rkSecTreeMgr.ForAttrRegion(lMapIndex, osx, osy, oex, oey, (int)zRot, ATTR_OBJECT, ATTR_REGION_MODE_CHECK))
 		{
-			sys_err("another object already exist");
+			SPDLOG_ERROR("another object already exist");
 			return false;
 		}
 		FIsIn f (osx, osy, oex, oey);
@@ -556,7 +556,7 @@ bool CLand::RequestCreateObject(DWORD dwVnum, int lMapIndex, int x, int y, float
 		
 		if (f.bIn)
 		{
-			sys_err("another object already exist");
+			SPDLOG_ERROR("another object already exist");
 			return false;
 		}
 	}
@@ -581,12 +581,12 @@ void CLand::RequestDeleteObject(DWORD dwID)
 {
 	if (!FindObject(dwID))
 	{
-		sys_err("no object by id %u", dwID);
+		SPDLOG_ERROR("no object by id {}", dwID);
 		return;
 	}
 
 	db_clientdesc->DBPacket(HEADER_GD_DELETE_OBJECT, 0, &dwID, sizeof(DWORD));
-	sys_log(0, "RequestDeleteObject id %u", dwID);
+	SPDLOG_DEBUG("RequestDeleteObject id {}", dwID);
 }
 
 void CLand::RequestDeleteObjectByVID(DWORD dwVID)
@@ -595,13 +595,13 @@ void CLand::RequestDeleteObjectByVID(DWORD dwVID)
 
 	if (!(pkObj = FindObjectByVID(dwVID)))
 	{
-		sys_err("no object by vid %u", dwVID);
+		SPDLOG_ERROR("no object by vid {}", dwVID);
 		return;
 	}
 
 	DWORD dwID = pkObj->GetID();
 	db_clientdesc->DBPacket(HEADER_GD_DELETE_OBJECT, 0, &dwID, sizeof(DWORD));
-	sys_log(0, "RequestDeleteObject vid %u id %u", dwVID, dwID);
+	SPDLOG_DEBUG("RequestDeleteObject vid {} id {}", dwVID, dwID);
 }
 
 void CLand::SetOwner(DWORD dwGuild)
@@ -621,7 +621,7 @@ void CLand::RequestUpdate(DWORD dwGuild)
 	a[1] = dwGuild;
 
 	db_clientdesc->DBPacket(HEADER_GD_UPDATE_LAND, 0, &a[0], sizeof(DWORD) * 2);
-	sys_log(0, "RequestUpdate id %u guild %u", a[0], a[1]);
+	SPDLOG_DEBUG("RequestUpdate id {} guild {}", a[0], a[1]);
 }
 
 ////////////////////////////////////////////////////////////////////////////////////
@@ -654,7 +654,7 @@ bool CManager::LoadObjectProto(const TObjectProto * pProto, int size) // from DB
 		TObjectProto & r = m_vec_kObjectProto[i];
 
 		// BUILDING_NPC
-		sys_log(0, "ObjectProto %u price %u upgrade %u upg_limit %u life %d NPC %u",
+		SPDLOG_DEBUG("ObjectProto {} price {} upgrade {} upg_limit {} life {} NPC {}",
 				r.dwVnum, r.dwPrice, r.dwUpgradeVnum, r.dwUpgradeLimitTime, r.lLife, r.dwNPCVnum);
 		// END_OF_BUILDING_NPC
 
@@ -665,11 +665,11 @@ bool CManager::LoadObjectProto(const TObjectProto * pProto, int size) // from DB
 
 			if (NULL == ITEM_MANAGER::instance().GetTable(r.kMaterials[j].dwItemVnum))
 			{
-				sys_err("          mat: ERROR!! no item by vnum %u", r.kMaterials[j].dwItemVnum);
+				SPDLOG_ERROR("          mat: ERROR!! no item by vnum {}", r.kMaterials[j].dwItemVnum);
 				return false;
 			}
 
-			sys_log(0, "          mat: %u %u", r.kMaterials[j].dwItemVnum, r.kMaterials[j].dwCount);
+            SPDLOG_TRACE("          mat: {} {}", r.kMaterials[j].dwItemVnum, r.kMaterials[j].dwCount);
 		}
 
 		m_map_pkObjectProto.insert(std::make_pair(r.dwVnum, &m_vec_kObjectProto[i]));
@@ -700,7 +700,7 @@ bool CManager::LoadLand(TLand * pTable) // from DB
 	CLand * pkLand = M2_NEW CLand(pTable);
 	m_map_pkLand.insert(std::make_pair(pkLand->GetID(), pkLand));
 
-	sys_log(0, "LAND: %u map %d %dx%d w %u h %u", 
+	SPDLOG_INFO("LAND: {} map {} {}x{} w {} h {}",
 			pTable->dwID, pTable->lMapIndex, pTable->x, pTable->y, pTable->width, pTable->height);
 
 	return true;
@@ -712,7 +712,7 @@ void CManager::UpdateLand(TLand * pTable)
 
 	if (!pkLand)
 	{
-		sys_err("cannot find land by id %u", pTable->dwID);
+		SPDLOG_ERROR("cannot find land by id {}", pTable->dwID);
 		return;
 	}
 
@@ -736,7 +736,7 @@ void CManager::UpdateLand(TLand * pTable)
 	e.height = pTable->height;
 	e.dwGuildID = pTable->dwGuildID;
 
-	sys_log(0, "BUILDING: UpdateLand %u pos %dx%d guild %u", e.dwID, e.x, e.y, e.dwGuildID);
+	SPDLOG_INFO("BUILDING: UpdateLand {} pos {}x{} guild {}", e.dwID, e.x, e.y, e.dwGuildID);
 
 	CGuild *guild = CGuildManager::instance().FindGuild(pTable->dwGuildID);
 	while (it != cont.end())
@@ -766,7 +766,7 @@ CLand * CManager::FindLand(DWORD dwID)
 
 CLand * CManager::FindLand(int lMapIndex, int x, int y)
 {
-	sys_log(0, "BUILDING: FindLand %d %d %d", lMapIndex, x, y);
+	SPDLOG_DEBUG("BUILDING: FindLand {} {} {}", lMapIndex, x, y);
 
 	const TMapRegion * r = SECTREE_MANAGER::instance().GetMapRegion(lMapIndex);
 
@@ -819,7 +819,7 @@ bool CManager::LoadObject(TObject * pTable, bool isBoot) // from DB
 
 	if (!pkLand)
 	{
-		sys_log(0, "Cannot find land by id %u", pTable->dwLandID);
+		SPDLOG_ERROR("Cannot find land by id {}", pTable->dwLandID);
 		return false;
 	}
 
@@ -827,11 +827,11 @@ bool CManager::LoadObject(TObject * pTable, bool isBoot) // from DB
 
 	if (!pkProto)
 	{
-		sys_err("Cannot find object %u in prototype (id %u)", pTable->dwVnum, pTable->dwID);
+		SPDLOG_ERROR("Cannot find object {} in prototype (id {})", pTable->dwVnum, pTable->dwID);
 		return false;
 	}
 
-	sys_log(0, "OBJ: id %u vnum %u map %d pos %dx%d", pTable->dwID, pTable->dwVnum, pTable->lMapIndex, pTable->x, pTable->y);
+	SPDLOG_DEBUG("OBJ: id {} vnum {} map {} pos {}x{}", pTable->dwID, pTable->dwVnum, pTable->lMapIndex, pTable->x, pTable->y);
 
 	LPOBJECT pkObj = M2_NEW CObject(pTable, pkProto);
 
@@ -880,7 +880,7 @@ void CManager::FinalizeBoot()
 	}
 
 	// BUILDING_NPC
-	sys_log(0, "FinalizeBoot");
+	SPDLOG_DEBUG("FinalizeBoot");
 	// END_OF_BUILDING_NPC
 
 	itertype(m_map_pkLand) it2 = m_map_pkLand.begin();
@@ -892,7 +892,7 @@ void CManager::FinalizeBoot()
 		const TLand & r = pkLand->GetData();
 
 		// LAND_MASTER_LOG	
-		sys_log(0, "LandMaster map_index=%d pos=(%d, %d)", r.lMapIndex, r.x, r.y);
+		SPDLOG_DEBUG("LandMaster map_index={} pos=({}, {})", r.lMapIndex, r.x, r.y);
 		// END_OF_LAND_MASTER_LOG
 
 		if (r.dwGuildID != 0)
@@ -911,7 +911,7 @@ void CManager::FinalizeBoot()
 
 void CManager::DeleteObject(DWORD dwID) // from DB
 {
-	sys_log(0, "OBJ_DEL: %u", dwID);
+	SPDLOG_DEBUG("OBJ_DEL: {}", dwID);
 
 	itertype(m_map_pkObjByID) it = m_map_pkObjByID.find(dwID);
 
@@ -975,7 +975,7 @@ void CManager::SendLandList(LPDESC d, int lMapIndex)
 		++wCount;
 	}
 
-	sys_log(0, "SendLandList map %d count %u elem_size: %d", lMapIndex, wCount, buf.size());
+	SPDLOG_DEBUG("SendLandList map {} count {} elem_size: {}", lMapIndex, wCount, buf.size());
 
 	if (wCount != 0)
 	{
@@ -996,13 +996,13 @@ void CManager::ClearLand(DWORD dwLandID)
 
 	if ( pLand == NULL )
 	{
-		sys_log(0, "LAND_CLEAR: there is no LAND id like %d", dwLandID);
+		SPDLOG_WARN("LAND_CLEAR: there is no LAND id like {}", dwLandID);
 		return;
 	}
 
 	pLand->ClearLand();
 
-	sys_log(0, "LAND_CLEAR: request Land Clear. LandID: %d", pLand->GetID());
+	SPDLOG_DEBUG("LAND_CLEAR: request Land Clear. LandID: {}", pLand->GetID());
 }
 
 void CManager::ClearLandByGuildID(DWORD dwGuildID)
@@ -1011,13 +1011,13 @@ void CManager::ClearLandByGuildID(DWORD dwGuildID)
 
 	if ( pLand == NULL )
 	{
-		sys_log(0, "LAND_CLEAR: there is no GUILD id like %d", dwGuildID);
+		SPDLOG_WARN("LAND_CLEAR: there is no GUILD id like {}", dwGuildID);
 		return;
 	}
 
 	pLand->ClearLand();
 
-	sys_log(0, "LAND_CLEAR: request Land Clear. LandID: %d", pLand->GetID());
+	SPDLOG_DEBUG("LAND_CLEAR: request Land Clear. LandID: {}", pLand->GetID());
 }
 
 void CLand::ClearLand()

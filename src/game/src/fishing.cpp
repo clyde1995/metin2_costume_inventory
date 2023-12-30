@@ -301,7 +301,7 @@ void Initialize()
 
 	for (int i = 0; i < MAX_FISH; ++i)
 	{
-		sys_log(0, "FISH: %-24s vnum %5lu prob %4d %4d %4d %4d len %d %d %d", 
+        SPDLOG_TRACE("FISH: {:24} vnum {:5} prob {:4} {:4} {:4} {:4} len {} {} {}",
 				fish_info[i].name,
 				fish_info[i].vnum,
 				fish_info[i].prob[0],
@@ -322,7 +322,7 @@ void Initialize()
 			g_prob_accumulate[j][i] = fish_info[i].prob[j] + g_prob_accumulate[j][i - 1];
 
 		g_prob_sum[j] = g_prob_accumulate[j][MAX_FISH - 1];
-		sys_log(0, "FISH: prob table %d %d", j, g_prob_sum[j]);
+		SPDLOG_DEBUG("FISH: prob table {} {}", j, g_prob_sum[j]);
 	}
 }
 
@@ -472,7 +472,7 @@ EVENTFUNC(fishing_event)
 
 	if ( info == NULL )
 	{
-		sys_err( "fishing_event> <Factor> Null pointer" );
+		SPDLOG_ERROR("fishing_event> <Factor> Null pointer" );
 		return 0;
 	}
 
@@ -558,7 +558,7 @@ int Compute(DWORD fish_id, DWORD ms, DWORD* item, int level)
 
 	if (fish_id >= MAX_FISH)
 	{
-		sys_err("Wrong FISH ID : %d", fish_id);
+		SPDLOG_ERROR("Wrong FISH ID : {}", fish_id);
 		return -2; 
 	}
 
@@ -857,7 +857,7 @@ int RealRefineRod(LPCHARACTER ch, LPITEM item)
 	// REFINE_ROD_HACK_BUG_FIX
 	if (!RefinableRod(item))
 	{
-		sys_err("REFINE_ROD_HACK pid(%u) item(%s:%d)", ch->GetPlayerID(), item->GetName(), item->GetID());
+		SPDLOG_ERROR("REFINE_ROD_HACK pid({}) item({}:{})", ch->GetPlayerID(), item->GetName(), item->GetID());
 
 		LogManager::instance().RefineLog(ch->GetPlayerID(), item->GetName(), item->GetID(), -1, 1, "ROD_HACK");
 

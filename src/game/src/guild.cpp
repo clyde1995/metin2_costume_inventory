@@ -139,7 +139,7 @@ void CGuild::RequestAddMember(LPCHARACTER ch, int grade)
 
 	if (m_member.find(ch->GetPlayerID()) != m_member.end())
 	{
-		sys_err("Already a member in guild %s[%d]", ch->GetName(), ch->GetPlayerID());
+		SPDLOG_ERROR("Already a member in guild {}[{}]", ch->GetName(), ch->GetPlayerID());
 		return;
 	}
 
@@ -172,8 +172,8 @@ void CGuild::AddMember(TPacketDGGuildMember * p)
 
 	LPCHARACTER ch = CHARACTER_MANAGER::instance().FindByPID(p->dwPID);
 
-	sys_log(0, "GUILD: AddMember PID %u, grade %u, job %u, level %u, offer %u, name %s ptr %p",
-			p->dwPID, p->bGrade, p->bJob, p->bLevel, p->dwOffer, p->szName, get_pointer(ch));
+	SPDLOG_DEBUG("GUILD: AddMember PID {}, grade {}, job {}, level {}, offer {}, name {} ptr {}",
+			p->dwPID, p->bGrade, p->bJob, p->bLevel, p->dwOffer, p->szName, (void*) get_pointer(ch));
 
 	if (ch)
 		LoginMember(ch);
@@ -202,7 +202,7 @@ bool CGuild::RequestRemoveMember(DWORD pid)
 
 bool CGuild::RemoveMember(DWORD pid)
 {
-	sys_log(0, "Receive Guild P2P RemoveMember");
+	SPDLOG_DEBUG("Receive Guild P2P RemoveMember");
 	TGuildMemberContainer::iterator it;
 
 	if ((it = m_member.find(pid)) == m_member.end())
@@ -240,7 +240,7 @@ void CGuild::P2PLoginMember(DWORD pid)
 {
 	if (m_member.find(pid) == m_member.end())
 	{
-		sys_err("GUILD [%d] is not a memeber of guild.", pid);
+		SPDLOG_ERROR("GUILD [{}] is not a memeber of guild.", pid);
 		return;
 	}
 
@@ -257,7 +257,7 @@ void CGuild::LoginMember(LPCHARACTER ch)
 {
 	if (m_member.find(ch->GetPlayerID()) == m_member.end())
 	{
-		sys_err("GUILD %s[%d] is not a memeber of guild.", ch->GetName(), ch->GetPlayerID());
+		SPDLOG_ERROR("GUILD {}[{}] is not a memeber of guild.", ch->GetName(), ch->GetPlayerID());
 		return;
 	}
 
@@ -284,7 +284,7 @@ void CGuild::P2PLogoutMember(DWORD pid)
 {
 	if (m_member.find(pid)==m_member.end())
 	{
-		sys_err("GUILD [%d] is not a memeber of guild.", pid);
+		SPDLOG_ERROR("GUILD [{}] is not a memeber of guild.", pid);
 		return;
 	}
 
@@ -302,7 +302,7 @@ void CGuild::LogoutMember(LPCHARACTER ch)
 {
 	if (m_member.find(ch->GetPlayerID())==m_member.end())
 	{
-		sys_err("GUILD %s[%d] is not a memeber of guild.", ch->GetName(), ch->GetPlayerID());
+		SPDLOG_ERROR("GUILD {}[{}] is not a memeber of guild.", ch->GetName(), ch->GetPlayerID());
 		return;
 	}
 
@@ -450,8 +450,7 @@ void CGuild::SendListPacket(LPCHARACTER ch)
 
 		buf.write(c, CHARACTER_NAME_MAX_LEN+1 );
 
-		if ( test_server )
-			sys_log(0 ,"name %s job %d  ", it->second.name.c_str(), it->second.job );
+        SPDLOG_TRACE("name {} job {}  ", it->second.name.c_str(), it->second.job );
 	}
 
 	d->Packet(buf.read_peek(), buf.size());
@@ -564,7 +563,7 @@ void CGuild::LoadGuildGradeData(SQLMsg* pmsg)
     // 15개 아닐 가능성 존재
 	if (pmsg->Get()->iNumRows != 15)
 	{
-		sys_err("Query failed: getting guild grade data. GuildID(%d)", GetID());
+		SPDLOG_ERROR("Query failed: getting guild grade data. GuildID({})", GetID());
 		return;
 	}
 	*/
@@ -578,7 +577,6 @@ void CGuild::LoadGuildGradeData(SQLMsg* pmsg)
 
 		if (grade >= 1 && grade <= 15)
 		{
-			//sys_log(0, "GuildGradeLoad %s", name);
 			strlcpy(m_data.grade_array[grade-1].grade_name, name, sizeof(m_data.grade_array[grade-1].grade_name));
 			m_data.grade_array[grade-1].auth_flag = auth;
 		}
@@ -588,7 +586,7 @@ void CGuild::LoadGuildData(SQLMsg* pmsg)
 {
 	if (pmsg->Get()->uiNumRows == 0)
 	{
-		sys_err("Query failed: getting guild data %s", pmsg->stQuery.c_str());
+		SPDLOG_ERROR("Query failed: getting guild data {}", pmsg->stQuery.c_str());
 		return;
 	}
 
@@ -628,7 +626,7 @@ void CGuild::Load(DWORD guild_id)
 	DBManager::instance().FuncQuery(std::bind1st(std::mem_fun(&CGuild::LoadGuildData), this), 
 			"SELECT master, level, exp, name, skill_point, skill, sp, ladder_point, win, draw, loss, gold FROM guild%s WHERE id = %u", get_table_postfix(), m_data.guild_id);
 
-	sys_log(0, "GUILD: loading guild id %12s %u", m_data.name, guild_id);
+	SPDLOG_DEBUG("GUILD: loading guild id {:>12} {}", m_data.name, guild_id);
 
 	DBManager::instance().FuncQuery(std::bind1st(std::mem_fun(&CGuild::LoadGuildGradeData), this), 
 			"SELECT grade, name, auth+0 FROM guild_grade%s WHERE guild_id = %u", get_table_postfix(), m_data.guild_id);
@@ -794,7 +792,7 @@ void CGuild::ChangeGradeName(BYTE grade, const char* grade_name)
 
 	if (grade < 1 || grade > 15)
 	{
-		sys_err("Wrong guild grade value %d", grade);
+		SPDLOG_ERROR("Wrong guild grade value {}", grade);
 		return;
 	}
 
@@ -842,7 +840,7 @@ void CGuild::ChangeGradeAuth(BYTE grade, BYTE auth)
 
 	if (grade < 1 || grade > 15)
 	{
-		sys_err("Wrong guild grade value %d", grade);
+		SPDLOG_ERROR("Wrong guild grade value {}", grade);
 		return;
 	}
 
@@ -900,8 +898,8 @@ void CGuild::SendGuildInfoPacket(LPCHARACTER ch)
 	pack_sub.gold	= m_data.gold;
 	pack_sub.has_land	= HasLand();
 
-	sys_log(0, "GMC guild_name %s", m_data.name);
-	sys_log(0, "GMC master %d", m_data.master_pid);
+	SPDLOG_DEBUG("GMC guild_name {}", m_data.name);
+	SPDLOG_DEBUG("GMC master {}", m_data.master_pid);
 
     d->RawPacket(&pack, sizeof(TPacketGCGuild));
 	d->Packet(&pack_sub, sizeof(TPacketGCGuildInfo));
@@ -928,7 +926,7 @@ bool CGuild::OfferExp(LPCHARACTER ch, int amount)
 
 	if (ch->GetExp() - (DWORD) amount > ch->GetExp())
 	{
-		sys_err("Wrong guild offer amount %d by %s[%u]", amount, ch->GetName(), ch->GetPlayerID());
+		SPDLOG_ERROR("Wrong guild offer amount {} by {}[{}]", amount, ch->GetName(), ch->GetPlayerID());
 		return false;
 	}
 
@@ -974,7 +972,7 @@ bool CGuild::OfferExp(LPCHARACTER ch, int amount)
 
 void CGuild::Disband()
 {
-	sys_log(0, "GUILD: Disband %s:%u", GetName(), GetID());
+	SPDLOG_DEBUG("GUILD: Disband {}:{}", GetName(), GetID());
 
 	//building::CLand* pLand = building::CManager::instance().FindLandByGuild(GetID());
 	//if (pLand)
@@ -1193,7 +1191,7 @@ void CGuild::SkillLevelUp(DWORD dwVnum)
 
 	if (!pkSk)
 	{
-		sys_err("There is no such guild skill by number %u", dwVnum);
+		SPDLOG_ERROR("There is no such guild skill by number {}", dwVnum);
 		return;
 	}
 
@@ -1232,7 +1230,7 @@ void CGuild::SkillLevelUp(DWORD dwVnum)
 
 	for_each(m_memberOnline.begin(), m_memberOnline.end(), std::bind1st(std::mem_fun_ref(&CGuild::SendSkillInfoPacket),*this));
 
-	sys_log(0, "Guild SkillUp: %s %d level %d type %u", GetName(), pkSk->dwVnum, m_data.abySkill[dwRealVnum], pkSk->dwType);
+	SPDLOG_DEBUG("Guild SkillUp: {} {} level {} type {}", GetName(), pkSk->dwVnum, m_data.abySkill[dwRealVnum], pkSk->dwType);
 }
 
 void CGuild::UseSkill(DWORD dwVnum, LPCHARACTER ch, DWORD pid)
@@ -1242,7 +1240,7 @@ void CGuild::UseSkill(DWORD dwVnum, LPCHARACTER ch, DWORD pid)
 	if (!GetMember(ch->GetPlayerID()) || !HasGradeAuth(GetMember(ch->GetPlayerID())->grade, GUILD_AUTH_USE_SKILL))
 		return;
 
-	sys_log(0,"GUILD_USE_SKILL : cname(%s), skill(%d)", ch ? ch->GetName() : "", dwVnum);
+	SPDLOG_DEBUG("GUILD_USE_SKILL : cname({}), skill({})", ch ? ch->GetName() : "", dwVnum);
 
 	DWORD dwRealVnum = dwVnum - GUILD_SKILL_START;
 
@@ -1256,7 +1254,7 @@ void CGuild::UseSkill(DWORD dwVnum, LPCHARACTER ch, DWORD pid)
 
 	if (!pkSk)
 	{
-		sys_err("There is no such guild skill by number %u", dwVnum);
+		SPDLOG_ERROR("There is no such guild skill by number {}", dwVnum);
 		return;
 	}
 
@@ -1748,7 +1746,7 @@ void CGuild::SkillUsableChange(DWORD dwSkillVnum, bool bUsable)
 	abSkillUsable[dwRealVnum] = bUsable;
 
 	// GUILD_SKILL_COOLTIME_BUG_FIX
-	sys_log(0, "CGuild::SkillUsableChange(guild=%s, skill=%d, usable=%d)", GetName(), dwSkillVnum, bUsable);
+	SPDLOG_DEBUG("CGuild::SkillUsableChange(guild={}, skill={}, usable={})", GetName(), dwSkillVnum, bUsable);
 	// END_OF_GUILD_SKILL_COOLTIME_BUG_FIX
 }
 
@@ -1756,7 +1754,7 @@ void CGuild::SkillUsableChange(DWORD dwSkillVnum, bool bUsable)
 void CGuild::SetMemberCountBonus(int iBonus)
 {
 	m_iMemberCountBonus = iBonus;
-	sys_log(0, "GUILD_IS_FULL_BUG : Bonus set to %d(val:%d)", iBonus, m_iMemberCountBonus);
+	SPDLOG_DEBUG("GUILD_IS_FULL_BUG : Bonus set to {}(val:{})", iBonus, m_iMemberCountBonus);
 }
 
 void CGuild::BroadcastMemberCountBonus()
@@ -1827,7 +1825,7 @@ void CGuild::RequestDepositMoney(LPCHARACTER ch, int iGold)
 	LogManager::instance().CharLog(ch, iGold, "GUILD_DEPOSIT", buf);
 
 	ch->UpdateDepositPulse();
-	sys_log(0, "GUILD: DEPOSIT %s:%u player %s[%u] gold %d", GetName(), GetID(), ch->GetName(), ch->GetPlayerID(), iGold);
+	SPDLOG_DEBUG("GUILD: DEPOSIT {}:{} player {}[{}] gold {}", GetName(), GetID(), ch->GetName(), ch->GetPlayerID(), iGold);
 }
 
 void CGuild::RequestWithdrawMoney(LPCHARACTER ch, int iGold)
@@ -1883,7 +1881,7 @@ void CGuild::RecvWithdrawMoneyGive(int iChangeGold)
 	if (ch)
 	{
 		ch->PointChange(POINT_GOLD, iChangeGold);
-		sys_log(0, "GUILD: WITHDRAW %s:%u player %s[%u] gold %d", GetName(), GetID(), ch->GetName(), ch->GetPlayerID(), iChangeGold);
+		SPDLOG_DEBUG("GUILD: WITHDRAW {}:{} player {}[{}] gold {}", GetName(), GetID(), ch->GetName(), ch->GetPlayerID(), iChangeGold);
 	}
 
 	TPacketGDGuildMoneyWithdrawGiveReply p;
@@ -1922,7 +1920,7 @@ EVENTFUNC( GuildInviteEvent )
 
 	if ( pInfo == NULL )
 	{
-		sys_err( "GuildInviteEvent> <Factor> Null pointer" );
+		SPDLOG_ERROR("GuildInviteEvent> <Factor> Null pointer" );
 		return 0;
 	}
 
@@ -1930,7 +1928,7 @@ EVENTFUNC( GuildInviteEvent )
 
 	if ( pGuild ) 
 	{
-		sys_log( 0, "GuildInviteEvent %s", pGuild->GetName() );
+		SPDLOG_DEBUG("GuildInviteEvent {}", pGuild->GetName() );
 		pGuild->InviteDeny( pInfo->dwInviteePID );
 	}
 
@@ -1984,7 +1982,7 @@ void CGuild::Invite( LPCHARACTER pchInviter, LPCHARACTER pchInvitee )
 		case GERR_GUILD_IS_IN_WAR : pchInviter->ChatPacket( CHAT_TYPE_INFO, LC_TEXT("<길드> 현재 길드가 전쟁 중 입니다.") ); return;
 		case GERR_INVITE_LIMIT : pchInviter->ChatPacket( CHAT_TYPE_INFO, LC_TEXT("<길드> 현재 신규 가입 제한 상태 입니다.") ); return;
 
-		default: sys_err( "ignore guild join error(%d)", errcode ); return;
+		default: SPDLOG_ERROR("ignore guild join error({})", (int) errcode ); return;
 	}
 
 	if ( m_GuildInviteEventMap.end() != m_GuildInviteEventMap.find( pchInvitee->GetPlayerID() ) )
@@ -2023,7 +2021,7 @@ void CGuild::InviteAccept( LPCHARACTER pchInvitee )
 	EventMap::iterator itFind = m_GuildInviteEventMap.find( pchInvitee->GetPlayerID() );
 	if ( itFind == m_GuildInviteEventMap.end() ) 
 	{
-		sys_log( 0, "GuildInviteAccept from not invited character(invite guild: %s, invitee: %s)", GetName(), pchInvitee->GetName() );
+		SPDLOG_DEBUG("GuildInviteAccept from not invited character(invite guild: {}, invitee: {})", GetName(), pchInvitee->GetName() );
 		return;
 	}
 
@@ -2049,7 +2047,7 @@ void CGuild::InviteAccept( LPCHARACTER pchInvitee )
 		case GERR_GUILD_IS_IN_WAR : pchInvitee->ChatPacket( CHAT_TYPE_INFO, LC_TEXT("<길드> 현재 길드가 전쟁 중 입니다.") ); return;
 		case GERR_INVITE_LIMIT : pchInvitee->ChatPacket( CHAT_TYPE_INFO, LC_TEXT("<길드> 현재 신규 가입 제한 상태 입니다.") ); return;
 
-		default: sys_err( "ignore guild join error(%d)", errcode ); return;
+		default: SPDLOG_ERROR("ignore guild join error({})", (int) errcode); return;
 	}
 
 	RequestAddMember( pchInvitee, 15 );
@@ -2060,7 +2058,7 @@ void CGuild::InviteDeny( DWORD dwPID )
 	EventMap::iterator itFind = m_GuildInviteEventMap.find( dwPID );
 	if ( itFind == m_GuildInviteEventMap.end() ) 
 	{
-		sys_log( 0, "GuildInviteDeny from not invited character(invite guild: %s, invitee PID: %d)", GetName(), dwPID );
+		SPDLOG_DEBUG("GuildInviteDeny from not invited character(invite guild: {}, invitee PID: {})", GetName(), dwPID );
 		return;
 	}
 
@@ -2080,7 +2078,7 @@ CGuild::GuildJoinErrCode CGuild::VerifyGuildJoinableCondition( const LPCHARACTER
 		return GERR_ALREADYJOIN;
 	else if ( GetMemberCount() >= GetMaxMemberCount() )
 	{
-		sys_log(1, "GuildName = %s, GetMemberCount() = %d, GetMaxMemberCount() = %d (32 + MAX(level(%d)-10, 0) * 2 + bonus(%d)", 
+		SPDLOG_DEBUG("GuildName = {}, GetMemberCount() = {}, GetMaxMemberCount() = {} (32 + MAX(level({})-10, 0) * 2 + bonus({})",
 				GetName(), GetMemberCount(), GetMaxMemberCount(), m_data.level, m_iMemberCountBonus);
 		return GERR_GUILDISFULL;
 	}

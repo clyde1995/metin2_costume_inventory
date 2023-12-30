@@ -6,13 +6,6 @@
 #include "utils.h"
 #include "config.h"
 
-#undef sys_err
-#ifndef __WIN32__
-#define sys_err(fmt, args...) quest::CQuestManager::instance().QuestError(__FUNCTION__, __LINE__, fmt, ##args)
-#else
-#define sys_err(fmt, ...) quest::CQuestManager::instance().QuestError(__FUNCTION__, __LINE__, fmt, __VA_ARGS__)
-#endif
-
 extern int g_nPortalLimitTime;
 
 namespace quest
@@ -35,7 +28,7 @@ namespace quest
 		marriage::TMarriage* pMarriage = marriage::CManager::instance().Get(ch->GetPlayerID());
 		if (!pMarriage)
 		{
-			sys_err("pid[%d:%s] is not exist couple", ch->GetPlayerID(), ch->GetName());
+			quest_err("pid[%d:%s] is not exist couple", ch->GetPlayerID(), ch->GetName());
 			return 0;
 		}
 		marriage::CManager::instance().RequestRemove(ch->GetPlayerID(), pMarriage->GetOther(ch->GetPlayerID()));
@@ -48,7 +41,7 @@ namespace quest
 		marriage::TMarriage* pMarriage = marriage::CManager::instance().Get(ch->GetPlayerID());
 		if (!pMarriage)
 		{
-			sys_err("pid[%d:%s] is not exist couple", ch->GetPlayerID(), ch->GetName());
+			quest_err("pid[%d:%s] is not exist couple", ch->GetPlayerID(), ch->GetName());
 			return 0;
 		}
 		pMarriage->SetMarried();
@@ -109,7 +102,7 @@ namespace quest
 	{
 		if (!lua_isnumber(L, 1) || !lua_isnumber(L, 2))
 		{
-			sys_err("invalid player id for wedding map");
+			quest_err("invalid player id for wedding map");
 			return 0;
 		}
 
@@ -121,12 +114,12 @@ namespace quest
 		marriage::TMarriage* pMarriage = marriage::CManager::instance().Get(pid1);
 		if (!pMarriage)
 		{
-			sys_err("pid[%d:%s] is not exist couple", ch->GetPlayerID(), ch->GetName());
+			quest_err("pid[%d:%s] is not exist couple", ch->GetPlayerID(), ch->GetName());
 			return 0;
 		}
 		if (pMarriage->GetOther(pid1) != pid2)
 		{
-			sys_err("not married %u %u", pid1, pid2);
+			quest_err("not married %u %u", pid1, pid2);
 			return 0;
 		}
 		//PREVENT_HACK
@@ -144,7 +137,7 @@ namespace quest
 		marriage::TMarriage* pMarriage = marriage::CManager::instance().Get(ch->GetPlayerID());
 		if (!pMarriage)
 		{
-			sys_err("pid[%d:%s] is not exist couple", ch->GetPlayerID(), ch->GetName());
+			quest_err("pid[%d:%s] is not exist couple", ch->GetPlayerID(), ch->GetName());
 			return 0;
 		}
 
@@ -164,7 +157,7 @@ namespace quest
 		marriage::TMarriage* pMarriage = marriage::CManager::instance().Get(ch->GetPlayerID());
 		if (!pMarriage)
 		{
-			sys_err("pid[%d:%s] is not exist couple", ch->GetPlayerID(), ch->GetName());
+			quest_err("pid[%d:%s] is not exist couple", ch->GetPlayerID(), ch->GetName());
 			return 0;
 		}
 		if (pMarriage->pWeddingInfo)
@@ -179,7 +172,7 @@ namespace quest
 	{
 		if (!lua_isboolean(L, 1))
 		{
-			sys_err("invalid argument 1 : must be boolean");
+			quest_err("invalid argument 1 : must be boolean");
 			return 0;
 		}
 		LPCHARACTER ch = CQuestManager::instance().GetCurrentCharacterPtr();
@@ -187,7 +180,7 @@ namespace quest
 
 		if (!pMarriage)
 		{
-			sys_err("pid[%d:%s] is not exist couple", ch->GetPlayerID(), ch->GetName());
+			quest_err("pid[%d:%s] is not exist couple", ch->GetPlayerID(), ch->GetName());
 			return 0;
 		}
 		if (pMarriage->pWeddingInfo)
@@ -203,7 +196,7 @@ namespace quest
 	{
 		if (!lua_isstring(L, 1))
 		{
-			sys_err("invalid argument 1 : must be string");
+			quest_err("invalid argument 1 : must be string");
 			return 0;
 		}
 
@@ -211,7 +204,7 @@ namespace quest
 		marriage::TMarriage* pMarriage = marriage::CManager::instance().Get(ch->GetPlayerID());
 		if (!pMarriage)
 		{
-			sys_err("pid[%d:%s] is not exist couple", ch->GetPlayerID(), ch->GetName());
+			quest_err("pid[%d:%s] is not exist couple", ch->GetPlayerID(), ch->GetName());
 			return 0;
 		}
 		if (pMarriage->pWeddingInfo)
@@ -229,7 +222,7 @@ namespace quest
 		marriage::TMarriage* pMarriage = marriage::CManager::instance().Get(ch->GetPlayerID());
 		if (!pMarriage)
 		{
-			sys_err("pid[%d:%s] is not exist couple", ch->GetPlayerID(), ch->GetName());
+			quest_err("pid[%d:%s] is not exist couple", ch->GetPlayerID(), ch->GetName());
 			return 0;
 		}
 		if (pMarriage->pWeddingInfo)
@@ -248,12 +241,12 @@ namespace quest
 	{
 		if (!lua_isboolean(L, 1))
 		{
-			sys_err("invalid argument 1 : must be boolean");
+			quest_err("invalid argument 1 : must be boolean");
 			return 0;
 		}
 		if (!lua_isstring(L, 2))
 		{
-			sys_err("invalid argument 2 : must be string");
+			quest_err("invalid argument 2 : must be string");
 			return 0;
 		}
 
@@ -261,7 +254,7 @@ namespace quest
 		marriage::TMarriage* pMarriage = marriage::CManager::instance().Get(ch->GetPlayerID());
 		if (!pMarriage)
 		{
-			sys_err("pid[%d:%s] is not exist couple", ch->GetPlayerID(), ch->GetName());
+			quest_err("pid[%d:%s] is not exist couple", ch->GetPlayerID(), ch->GetName());
 			return 0;
 		}
 		if (pMarriage->pWeddingInfo)
@@ -278,14 +271,14 @@ namespace quest
 	{
 		if (!lua_isboolean(L, 1))
 		{
-			sys_err("invalid argument 1 : must be boolean");
+			quest_err("invalid argument 1 : must be boolean");
 			return 0;
 		}
 		LPCHARACTER ch = CQuestManager::instance().GetCurrentCharacterPtr();
 		marriage::TMarriage* pMarriage = marriage::CManager::instance().Get(ch->GetPlayerID());
 		if (!pMarriage)
 		{
-			sys_err("pid[%d:%s] is not exist couple", ch->GetPlayerID(), ch->GetName());
+			quest_err("pid[%d:%s] is not exist couple", ch->GetPlayerID(), ch->GetName());
 			return 0;
 		}
 		if (pMarriage->pWeddingInfo)
@@ -318,7 +311,7 @@ namespace quest
 
 		if (!pMarriage)
 		{
-			sys_err("trying to get time for not married character");
+			quest_err("trying to get time for not married character");
 			lua_pushnumber(L, 0);
 			return 1;
 		}

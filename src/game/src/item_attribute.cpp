@@ -81,7 +81,7 @@ void CItem::AddAttribute(BYTE bApply, short sValue)
 	int i = GetAttributeCount();
 
 	if (i >= MAX_NORM_ATTR_NUM)
-		sys_err("item attribute overflow!");
+		SPDLOG_ERROR("item attribute overflow!");
 	else
 	{
 		if (sValue)
@@ -100,7 +100,7 @@ void CItem::AddAttr(BYTE bApply, BYTE bLevel)
 	int i = GetAttributeCount();
 
 	if (i == MAX_NORM_ATTR_NUM)
-		sys_err("item attribute overflow!");
+		SPDLOG_ERROR("item attribute overflow!");
 	else
 	{
 		const TItemAttrTable & r = g_map_itemAttr[bApply];
@@ -156,7 +156,7 @@ void CItem::PutAttributeWithLevel(BYTE bLevel)
 
 	if (!attr_idx)
 	{
-		sys_err("Cannot put item attribute %d %d", iAttributeSet, bLevel);
+		SPDLOG_ERROR("Cannot put item attribute {} {}", iAttributeSet, bLevel);
 		return;
 	}
 

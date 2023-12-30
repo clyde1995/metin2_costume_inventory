@@ -12,7 +12,6 @@
 #include "profiler.h"
 #include "marriage.h"
 #include "item_addon.h"
-#include "dev_log.h"
 #include "locale_service.h"
 #include "item.h"
 #include "item_manager.h"
@@ -86,14 +85,14 @@ EVENTFUNC(item_destroy_event)
 
 	if ( info == NULL )
 	{
-		sys_err( "item_destroy_event> <Factor> Null pointer" );
+		SPDLOG_ERROR("item_destroy_event> <Factor> Null pointer" );
 		return 0;
 	}
 
 	LPITEM pkItem = info->item;
 
 	if (pkItem->GetOwner())
-		sys_err("item_destroy_event: Owner exist. (item %s owner %s)", pkItem->GetName(), pkItem->GetOwner()->GetName());
+		SPDLOG_ERROR("item_destroy_event: Owner exist. (item {} owner {})", pkItem->GetName(), pkItem->GetOwner()->GetName());
 
 	pkItem->SetDestroyEvent(NULL);
 	M2_DESTROY_ITEM(pkItem);
@@ -143,7 +142,7 @@ void CItem::EncodeInsertPacket(LPENTITY ent)
 
 		if ( info == NULL )
 		{
-			sys_err( "CItem::EncodeInsertPacket> <Factor> Null pointer" );
+			SPDLOG_ERROR("CItem::EncodeInsertPacket> <Factor> Null pointer" );
 			return;
 		}
 
@@ -170,7 +169,7 @@ void CItem::EncodeRemovePacket(LPENTITY ent)
 	pack.dwVID		= m_dwVID;
 
 	d->Packet(&pack, sizeof(pack));
-	sys_log(2, "Item::EncodeRemovePacket %s to %s", GetName(), ((LPCHARACTER) ent)->GetName());
+	SPDLOG_TRACE("Item::EncodeRemovePacket {} to {}", GetName(), ((LPCHARACTER) ent)->GetName());
 }
 
 void CItem::SetProto(const TItemTable * table)
@@ -218,7 +217,7 @@ void CItem::UpdatePacket()
 
 	memcpy(pack.aAttr, GetAttributes(), sizeof(pack.aAttr));
 
-	sys_log(2, "UpdatePacket %s -> %s", GetName(), m_pOwner->GetName());
+	SPDLOG_TRACE("UpdatePacket {} -> {}", GetName(), m_pOwner->GetName());
 	m_pOwner->GetDesc()->Packet(&pack, sizeof(pack));
 }
 
@@ -289,7 +288,7 @@ LPITEM CItem::RemoveFromCharacter()
 {
 	if (!m_pOwner)
 	{
-		sys_err("Item::RemoveFromCharacter owner null");
+		SPDLOG_ERROR("Item::RemoveFromCharacter owner null");
 		return (this);
 	}
 
@@ -311,7 +310,7 @@ LPITEM CItem::RemoveFromCharacter()
 			if (IsDragonSoul())
 			{
 				if (m_wCell >= DRAGON_SOUL_INVENTORY_MAX_NUM)
-					sys_err("CItem::RemoveFromCharacter: pos >= DRAGON_SOUL_INVENTORY_MAX_NUM");
+					SPDLOG_ERROR("CItem::RemoveFromCharacter: pos >= DRAGON_SOUL_INVENTORY_MAX_NUM");
 				else
 					pOwner->SetItem(TItemPos(m_bWindow, m_wCell), NULL);
 			}
@@ -320,7 +319,7 @@ LPITEM CItem::RemoveFromCharacter()
 				TItemPos cell(INVENTORY, m_wCell);
 
 				if (false == cell.IsDefaultInventoryPosition() && false == cell.IsBeltInventoryPosition()) // 아니면 소지품에?
-					sys_err("CItem::RemoveFromCharacter: Invalid Item Position");
+					SPDLOG_ERROR("CItem::RemoveFromCharacter: Invalid Item Position");
 				else
 				{
 					pOwner->SetItem(cell, NULL);
@@ -348,7 +347,7 @@ bool CItem::AddToCharacter(LPCHARACTER ch, TItemPos Cell)
 	{
 		if (m_wCell >= INVENTORY_MAX_NUM && BELT_INVENTORY_SLOT_START > m_wCell)
 		{
-			sys_err("CItem::AddToCharacter: cell overflow: %s to %s cell %d", m_pProto->szName, ch->GetName(), m_wCell);
+			SPDLOG_ERROR("CItem::AddToCharacter: cell overflow: {} to {} cell {}", m_pProto->szName, ch->GetName(), m_wCell);
 			return false;
 		}
 	}
@@ -356,7 +355,7 @@ bool CItem::AddToCharacter(LPCHARACTER ch, TItemPos Cell)
 	{
 		if (m_wCell >= DRAGON_SOUL_INVENTORY_MAX_NUM)
 		{
-			sys_err("CItem::AddToCharacter: cell overflow: %s to %s cell %d", m_pProto->szName, ch->GetName(), m_wCell);
+			SPDLOG_ERROR("CItem::AddToCharacter: cell overflow: {} to {} cell {}", m_pProto->szName, ch->GetName(), m_wCell);
 			return false;
 		}
 	}
@@ -393,19 +392,19 @@ bool CItem::AddToGround(int lMapIndex, const PIXEL_POSITION & pos, bool skipOwne
 {
 	if (0 == lMapIndex)
 	{
-		sys_err("wrong map index argument: %d", lMapIndex);
+		SPDLOG_ERROR("wrong map index argument: {}", lMapIndex);
 		return false;
 	}
 
 	if (GetSectree())
 	{
-		sys_err("sectree already assigned");
+		SPDLOG_ERROR("sectree already assigned");
 		return false;
 	}
 
 	if (!skipOwnerCheck && m_pOwner)
 	{
-		sys_err("owner pointer not null");
+		SPDLOG_ERROR("owner pointer not null");
 		return false;
 	}
 
@@ -413,7 +412,7 @@ bool CItem::AddToGround(int lMapIndex, const PIXEL_POSITION & pos, bool skipOwne
 
 	if (!tree)
 	{
-		sys_err("cannot find sectree by %dx%d", pos.x, pos.y);
+		SPDLOG_ERROR("cannot find sectree by {}x{}", pos.x, pos.y);
 		return false;
 	}
 
@@ -605,7 +604,7 @@ void CItem::ModifyPoints(bool bAdd)
 
 				if (!p)
 				{
-					sys_err("cannot find table by vnum %u", dwVnum);
+					SPDLOG_ERROR("cannot find table by vnum {}", dwVnum);
 					continue;
 				}
 
@@ -817,7 +816,7 @@ bool CItem::EquipTo(LPCHARACTER ch, BYTE bWearCell)
 {
 	if (!ch)
 	{
-		sys_err("EquipTo: nil character");
+		SPDLOG_ERROR("EquipTo: nil character");
 		return false;
 	}
 
@@ -826,7 +825,7 @@ bool CItem::EquipTo(LPCHARACTER ch, BYTE bWearCell)
 	{
 		if (bWearCell < WEAR_MAX_NUM || bWearCell >= WEAR_MAX_NUM + DRAGON_SOUL_DECK_MAX_NUM * DS_SLOT_MAX)
 		{
-			sys_err("EquipTo: invalid dragon soul cell (this: #%d %s wearflag: %d cell: %d)", GetOriginalVnum(), GetName(), GetSubType(), bWearCell - WEAR_MAX_NUM);
+			SPDLOG_ERROR("EquipTo: invalid dragon soul cell (this: #{} {} wearflag: {} cell: {})", GetOriginalVnum(), GetName(), GetSubType(), bWearCell - WEAR_MAX_NUM);
 			return false;
 		}
 	}
@@ -834,14 +833,14 @@ bool CItem::EquipTo(LPCHARACTER ch, BYTE bWearCell)
 	{
 		if (bWearCell >= WEAR_MAX_NUM)
 		{
-			sys_err("EquipTo: invalid wear cell (this: #%d %s wearflag: %d cell: %d)", GetOriginalVnum(), GetName(), GetWearFlag(), bWearCell);
+			SPDLOG_ERROR("EquipTo: invalid wear cell (this: #{} {} wearflag: {} cell: {})", GetOriginalVnum(), GetName(), GetWearFlag(), bWearCell);
 			return false;
 		}
 	}
 
 	if (ch->GetWear(bWearCell))
 	{
-		sys_err("EquipTo: item already exist (this: #%d %s cell: %d %s)", GetOriginalVnum(), GetName(), bWearCell, ch->GetWear(bWearCell)->GetName());
+		SPDLOG_ERROR("EquipTo: item already exist (this: #{} {} cell: {} {})", GetOriginalVnum(), GetName(), bWearCell, ch->GetWear(bWearCell)->GetName());
 		return false;
 	}
 
@@ -894,15 +893,15 @@ bool CItem::Unequip()
 	if (!m_pOwner || GetCell() < INVENTORY_MAX_NUM)
 	{
 		// ITEM_OWNER_INVALID_PTR_BUG
-		sys_err("%s %u m_pOwner %p, GetCell %d", 
-				GetName(), GetID(), get_pointer(m_pOwner), GetCell());
+		SPDLOG_ERROR("{} {} m_pOwner {}, GetCell {}",
+				GetName(), GetID(), (void*) get_pointer(m_pOwner), GetCell());
 		// END_OF_ITEM_OWNER_INVALID_PTR_BUG
 		return false;
 	}
 
 	if (this != m_pOwner->GetWear(GetCell() - INVENTORY_MAX_NUM))
 	{
-		sys_err("m_pOwner->GetWear() != this");
+		SPDLOG_ERROR("m_pOwner->GetWear() != this");
 		return false;
 	}
 
@@ -977,7 +976,7 @@ bool CItem::CreateSocket(BYTE bSlot, BYTE bGold)
 
 	if (m_alSockets[bSlot] != 0)
 	{
-		sys_err("Item::CreateSocket : socket already exist %s %d", GetName(), bSlot);
+		SPDLOG_ERROR("Item::CreateSocket : socket already exist {} {}", GetName(), bSlot);
 		return false;
 	}
 
@@ -1040,7 +1039,7 @@ EVENTFUNC(ownership_event)
 
 	if ( info == NULL )
 	{
-		sys_err( "ownership_event> <Factor> Null pointer" );
+		SPDLOG_ERROR("ownership_event> <Factor> Null pointer" );
 		return 0;
 	}
 
@@ -1132,7 +1131,7 @@ void CItem::AlterToSocketItem(int iSocketCount)
 {
 	if (iSocketCount >= ITEM_SOCKET_MAX_NUM)
 	{
-		sys_log(0, "Invalid Socket Count %d, set to maximum", ITEM_SOCKET_MAX_NUM);
+		SPDLOG_ERROR("Invalid Socket Count {}, set to maximum", (int) ITEM_SOCKET_MAX_NUM);
 		iSocketCount = ITEM_SOCKET_MAX_NUM;
 	}
 
@@ -1245,7 +1244,7 @@ int CItem::GetRefineLevel()
 		str_to_number(locale_rtn, p+1);
 		if (locale_rtn != rtn)
 		{
-			sys_err("refine_level_based_on_NAME(%d) is not equal to refine_level_based_on_LOCALE_NAME(%d).", rtn, locale_rtn);
+			SPDLOG_ERROR("refine_level_based_on_NAME({}) is not equal to refine_level_based_on_LOCALE_NAME({}).", rtn, locale_rtn);
 		}
 	}
 
@@ -1263,7 +1262,7 @@ EVENTFUNC(unique_expire_event)
 
 	if ( info == NULL )
 	{
-		sys_err( "unique_expire_event> <Factor> Null pointer" );
+		SPDLOG_ERROR("unique_expire_event> <Factor> Null pointer" );
 		return 0;
 	}
 
@@ -1273,7 +1272,7 @@ EVENTFUNC(unique_expire_event)
 	{
 		if (pkItem->GetSocket(ITEM_SOCKET_UNIQUE_REMAIN_TIME) <= 1)
 		{
-			sys_log(0, "UNIQUE_ITEM: expire %s %u", pkItem->GetName(), pkItem->GetID());
+			SPDLOG_DEBUG("UNIQUE_ITEM: expire {} {}", pkItem->GetName(), pkItem->GetID());
 			pkItem->SetUniqueExpireEvent(NULL);
 			ITEM_MANAGER::instance().RemoveItem(pkItem, "UNIQUE_EXPIRE");
 			return 0;
@@ -1316,7 +1315,7 @@ EVENTFUNC(timer_based_on_wear_expire_event)
 
 	if ( info == NULL )
 	{
-		sys_err( "expire_event <Factor> Null pointer" );
+		SPDLOG_ERROR("expire_event <Factor> Null pointer" );
 		return 0;
 	}
 
@@ -1324,7 +1323,7 @@ EVENTFUNC(timer_based_on_wear_expire_event)
 	int remain_time = pkItem->GetSocket(ITEM_SOCKET_REMAIN_SEC) - processing_time/passes_per_sec;
 	if (remain_time <= 0)
 	{
-		sys_log(0, "ITEM EXPIRED : expired %s %u", pkItem->GetName(), pkItem->GetID());
+		SPDLOG_DEBUG("ITEM EXPIRED : expired {} {}", pkItem->GetName(), pkItem->GetID());
 		pkItem->SetTimerBasedOnWearExpireEvent(NULL);
 		pkItem->SetSocket(ITEM_SOCKET_REMAIN_SEC, 0);
 	
@@ -1393,7 +1392,7 @@ void CItem::StartRealTimeExpireEvent()
 
 			m_pkRealTimeExpireEvent = event_create( real_time_expire_event, info, PASSES_PER_SEC(1));
 
-			sys_log(0, "REAL_TIME_EXPIRE: StartRealTimeExpireEvent");
+			SPDLOG_DEBUG("REAL_TIME_EXPIRE: StartRealTimeExpireEvent");
 
 			return;
 		}
@@ -1554,7 +1553,7 @@ EVENTFUNC(accessory_socket_expire_event)
 
 	if ( info == NULL )
 	{
-		sys_err( "accessory_socket_expire_event> <Factor> Null pointer" );
+		SPDLOG_ERROR("accessory_socket_expire_event> <Factor> Null pointer" );
 		return 0;
 	}
 
@@ -1957,13 +1956,13 @@ bool CItem::MoveToAuction()
 	LPCHARACTER owner = GetOwner();
 	if (owner == NULL)
 	{
-		sys_err ("Item those owner is not exist cannot regist in auction");
+		SPDLOG_ERROR("Item those owner is not exist cannot regist in auction");
 		return false;
 	}
 	
 	if (GetWindow() == AUCTION)
 	{
-		sys_err ("Item is already in auction.");
+		SPDLOG_ERROR("Item is already in auction.");
 	}
 
 	SetWindow(AUCTION);

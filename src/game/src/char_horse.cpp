@@ -62,8 +62,7 @@ bool CHARACTER::StartRiding()
 
 	MountVnum(dwMountVnum);
 
-	if(test_server)
-		sys_log(0, "Ride Horse : %s ", GetName());
+    SPDLOG_TRACE("Ride Horse : {} ", GetName());
 
 	return true;
 }
@@ -106,7 +105,7 @@ EVENTFUNC(horse_dead_event)
 
 	if ( info == NULL )
 	{
-		sys_err( "horse_dead_event> <Factor> Null pointer" );
+		SPDLOG_ERROR("horse_dead_event> <Factor> Null pointer" );
 		return 0;
 	}
 
@@ -151,7 +150,7 @@ void CHARACTER::HorseSummon(bool bSummon, bool bFromFar, DWORD dwVnum, const cha
 		if (IsRiding())
 			return;
 
-		sys_log(0, "HorseSummon : %s lv:%d bSummon:%d fromFar:%d", GetName(), GetLevel(), bSummon, bFromFar);
+		SPDLOG_DEBUG("HorseSummon : {} lv:{} bSummon:{} fromFar:{}", GetName(), GetLevel(), bSummon, bFromFar);
 
 		int x = GetX();
 		int y = GetY();
@@ -210,7 +209,7 @@ void CHARACTER::HorseSummon(bool bSummon, bool bFromFar, DWORD dwVnum, const cha
 		if (!m_chHorse->Show(GetMapIndex(), x, y, GetZ()))
 		{
 			M2_DESTROY_CHARACTER(m_chHorse);
-			sys_err("cannot show monster");
+			SPDLOG_ERROR("cannot show monster");
 			m_chHorse = NULL;
 			return;
 		}

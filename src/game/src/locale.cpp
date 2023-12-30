@@ -32,7 +32,7 @@ const char * locale_find(const char *string)
 		static char s_line[1024] = "@0949";
 		strlcpy(s_line + 5, string, sizeof(s_line) - 5);
 
-		sys_err("LOCALE_ERROR: \"%s\";", string);
+		SPDLOG_ERROR("LOCALE_ERROR: \"{}\";", string);
 		return s_line;
 	}
 
@@ -157,8 +157,8 @@ void locale_init(const char *filename)
 
 	if (!buf)
 	{
-		sys_err("locale_read: no file %s", filename);
-		exit(1);
+		SPDLOG_ERROR("locale_read: no file {}", filename);
+		exit(EXIT_FAILURE);
 	}
 
 	tmp = buf;
@@ -185,7 +185,7 @@ void locale_init(const char *filename)
 
 				if (*tmp != '"')
 				{
-					sys_err("locale_init: invalid format filename %s", filename);
+					SPDLOG_ERROR("locale_init: invalid format filename {}", filename);
 					break;
 				}
 			}

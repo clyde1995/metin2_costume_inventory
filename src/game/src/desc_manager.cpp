@@ -10,7 +10,6 @@
 #include "protocol.h"
 #include "messenger_manager.h"
 #include "p2p.h"
-#include "dev_log.h"
 #include "ClientPackageCryptInfo.h"
 
 struct valid_ip
@@ -151,7 +150,7 @@ LPDESC DESC_MANAGER::AcceptDesc(evconnlistener* listener, evutil_socket_t fd, so
 	{
 		if (m_iSocketsConnected >= MAX_ALLOW_USER)
 		{
-			sys_err("max connection reached. MAX_ALLOW_USER = %d", MAX_ALLOW_USER);
+			SPDLOG_ERROR("max connection reached. MAX_ALLOW_USER = {}", MAX_ALLOW_USER);
             return nullptr;
 		}
 	}
@@ -183,7 +182,7 @@ LPDESC DESC_MANAGER::AcceptP2PDesc(evconnlistener* listener, evutil_socket_t fd,
 
 	if (!pkDesc->Setup(base, fd, address))
 	{     
-		sys_err("DESC_MANAGER::AcceptP2PDesc : Setup failed");
+		SPDLOG_ERROR("DESC_MANAGER::AcceptP2PDesc : Setup failed");
 		delete pkDesc;
 		return nullptr;
 	}
@@ -191,20 +190,20 @@ LPDESC DESC_MANAGER::AcceptP2PDesc(evconnlistener* listener, evutil_socket_t fd,
 	m_set_pkDesc.insert(pkDesc);
 	++m_iSocketsConnected;
 
-	sys_log(0, "DESC_MANAGER::AcceptP2PDesc  %s:%u", GetSocketHost(address).c_str(), GetSocketPort(address));
+	SPDLOG_DEBUG("DESC_MANAGER::AcceptP2PDesc  {}:{}", GetSocketHost(address).c_str(), GetSocketPort(address));
 	P2P_MANAGER::instance().RegisterAcceptor(pkDesc);
 	return (pkDesc);
 }
 
 void DESC_MANAGER::ConnectAccount(const std::string& login, LPDESC d)
 {
-dev_log(LOG_DEB0, "BBBB ConnectAccount(%s)", login.c_str());
+    SPDLOG_TRACE("BBBB ConnectAccount({})", login.c_str());
 	m_map_loginName.insert(DESC_LOGINNAME_MAP::value_type(login,d));
 }
 
 void DESC_MANAGER::DisconnectAccount(const std::string& login)
 {
-dev_log(LOG_DEB0, "BBBB DisConnectAccount(%s)", login.c_str());
+    SPDLOG_TRACE("BBBB DisConnectAccount({})", login.c_str());
 	m_map_loginName.erase(login);
 }
 
@@ -402,7 +401,7 @@ void DESC_MANAGER::GetUserCount(int & iTotal, int ** paiEmpireUserCount, int & i
 	int iCount = P2P_MANAGER::instance().GetCount();
 	if (iCount < 0)
 	{
-		sys_err("P2P_MANAGER::instance().GetCount() == -1");
+		SPDLOG_ERROR("P2P_MANAGER::instance().GetCount() == -1");
 	}
 	iTotal = m_iLocalUserCount + iCount;
 	iLocalCount = m_iLocalUserCount;

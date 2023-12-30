@@ -36,7 +36,7 @@ class CDungeon
 	void	KillAll();
 	// END_OF_DUNGEON_KILL_ALL_BUG_FIX
 
-	void	IncMonster() { m_iMonsterCount++; sys_log(0, "MonsterCount %d", m_iMonsterCount); }
+	void	IncMonster() { m_iMonsterCount++; SPDLOG_DEBUG("MonsterCount {}", m_iMonsterCount); }
 	void	DecMonster() { m_iMonsterCount--; CheckEliminated(); }
 	int	CountMonster() { return m_iMonsterCount; }	// 데이터로 리젠한 몬스터의 수
 	int	CountRealMonster();				// 실제로 맵상에 있는 몬스터

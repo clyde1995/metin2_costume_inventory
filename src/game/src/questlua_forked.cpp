@@ -93,10 +93,9 @@ namespace quest
 
 	int forked_sungzi_mapindex (lua_State *L )
 	{
-		lua_pushnumber( L, GetSungziMapIndex() ); 
+		lua_pushnumber( L, GetSungziMapIndex() );
 
-		if ( test_server )
-			sys_log ( 0, "forked_sungzi_map_index_by_empire %d", GetSungziMapIndex() );
+        SPDLOG_TRACE("forked_sungzi_map_index_by_empire {}", GetSungziMapIndex() );
 		return 1;
 	}
 
@@ -113,7 +112,7 @@ namespace quest
 
 		lua_pushstring( L, GetPassMapPath( ch->GetEmpire() ) );
 
-		sys_log (0, "[PASS_PATH] Empire %d Path  %s", ch->GetEmpire(), GetPassMapPath( ch->GetEmpire() ) );
+		SPDLOG_DEBUG("[PASS_PATH] Empire {} Path  {}", ch->GetEmpire(), GetPassMapPath( ch->GetEmpire() ) );
 		return 1;
 	}
 
@@ -122,7 +121,7 @@ namespace quest
 		int iEmpire 	= (int)lua_tonumber(L, 1);
 
 		lua_pushstring( L, GetPassMapPath(iEmpire) );
-		sys_log (0, "[PASS_PATH] Empire %d Path  %s", iEmpire, GetPassMapPath( iEmpire ) );
+		SPDLOG_DEBUG("[PASS_PATH] Empire {} Path  {}", iEmpire, GetPassMapPath( iEmpire ) );
 		return 1;
 	}
 
@@ -181,7 +180,7 @@ namespace quest
 
 		if ( info == NULL )
 		{
-			sys_err( "warp_all_to_map_event> <Factor> Null pointer" );
+			SPDLOG_ERROR("warp_all_to_map_event> <Factor> Null pointer" );
 			return 0;
 		}
 

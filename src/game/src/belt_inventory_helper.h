@@ -27,7 +27,7 @@ public:
 
 		if (level >= _countof(beltGradeByLevelTable))
 		{
-			sys_err("CBeltInventoryHelper::GetBeltGradeByRefineLevel - Overflow level (%d", level);
+			SPDLOG_ERROR("CBeltInventoryHelper::GetBeltGradeByRefineLevel - Overflow level ({})", level);
 			return 0;
 		}
 

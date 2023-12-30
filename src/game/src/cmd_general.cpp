@@ -21,7 +21,6 @@
 #include "item_manager.h"
 #include "monarch.h"
 #include "mob_manager.h"
-#include "dev_log.h"
 #include "item.h"
 #include "arena.h"
 #include "buffer_manager.h"
@@ -178,7 +177,7 @@ EVENTFUNC(shutdown_event)
 
 	if ( info == NULL )
 	{
-		sys_err( "shutdown_event> <Factor> Null pointer" );
+		SPDLOG_ERROR("shutdown_event> <Factor> Null pointer" );
 		return 0;
 	}
 
@@ -186,7 +185,7 @@ EVENTFUNC(shutdown_event)
 
 	if (*pSec < 0)
 	{
-		sys_log(0, "shutdown_event sec %d", *pSec);
+		SPDLOG_INFO("shutdown_event sec {}", *pSec);
 
 		if (--*pSec == -10)
 		{
@@ -243,7 +242,7 @@ ACMD(do_shutdown)
 {
 	if (NULL == ch)
 	{
-		sys_err("Accept shutdown command from %s.", ch->GetName());
+		SPDLOG_ERROR("Accept shutdown command from {}.", ch->GetName());
 	}
 	TPacketGGShutdown p;
 	p.bHeader = HEADER_GG_SHUTDOWN;
@@ -258,7 +257,7 @@ EVENTFUNC(timed_event)
 	
 	if ( info == NULL )
 	{
-		sys_err( "timed_event> <Factor> Null pointer" );
+		SPDLOG_ERROR("timed_event> <Factor> Null pointer" );
 		return 0;
 	}
 
@@ -589,7 +588,7 @@ ACMD(do_restart)
 			switch (subcmd)
 			{
 				case SCMD_RESTART_TOWN:
-					sys_log(0, "do_restart: restart town");
+					SPDLOG_DEBUG("do_restart: restart town");
 					PIXEL_POSITION pos;
 
 					if (CWarMapManager::instance().GetStartPosition(ch->GetMapIndex(), ch->GetGuild()->GetID() < dwGuildOpponent ? 0 : 1, pos))
@@ -603,7 +602,7 @@ ACMD(do_restart)
 					break;
 
 				case SCMD_RESTART_HERE:
-					sys_log(0, "do_restart: restart here");
+					SPDLOG_DEBUG("do_restart: restart here");
 					ch->RestartAtSamePos();
 					//ch->Show(ch->GetMapIndex(), ch->GetX(), ch->GetY());
 					ch->PointChange(POINT_HP, ch->GetMaxHP() - ch->GetHP());
@@ -619,7 +618,7 @@ ACMD(do_restart)
 	switch (subcmd)
 	{
 		case SCMD_RESTART_TOWN:
-			sys_log(0, "do_restart: restart town");
+			SPDLOG_DEBUG("do_restart: restart town");
 			PIXEL_POSITION pos;
 
 			if (SECTREE_MANAGER::instance().GetRecallPositionByEmpire(ch->GetMapIndex(), ch->GetEmpire(), pos))
@@ -632,7 +631,7 @@ ACMD(do_restart)
 			break;
 
 		case SCMD_RESTART_HERE:
-			sys_log(0, "do_restart: restart here");
+			SPDLOG_DEBUG("do_restart: restart here");
 			ch->RestartAtSamePos();
 			//ch->Show(ch->GetMapIndex(), ch->GetX(), ch->GetY());
 			ch->PointChange(POINT_HP, 50 - ch->GetHP());
@@ -1144,16 +1143,16 @@ ACMD(do_war)
 		if (g->GetLadderPoint() == 0)
 		{
 			ch->ChatPacket(CHAT_TYPE_INFO, LC_TEXT("<길드> 레더 점수가 모자라서 길드전을 할 수 없습니다."));
-			sys_log(0, "GuildWar.StartError.NEED_LADDER_POINT");
+			SPDLOG_DEBUG("GuildWar.StartError.NEED_LADDER_POINT");
 		}
 		else if (g->GetMemberCount() < GUILD_WAR_MIN_MEMBER_COUNT)
 		{
 			ch->ChatPacket(CHAT_TYPE_INFO, LC_TEXT("<길드> 길드전을 하기 위해선 최소한 %d명이 있어야 합니다."), GUILD_WAR_MIN_MEMBER_COUNT);
-			sys_log(0, "GuildWar.StartError.NEED_MINIMUM_MEMBER[%d]", GUILD_WAR_MIN_MEMBER_COUNT);
+			SPDLOG_DEBUG("GuildWar.StartError.NEED_MINIMUM_MEMBER[{}]", (int) GUILD_WAR_MIN_MEMBER_COUNT);
 		}
 		else
 		{
-			sys_log(0, "GuildWar.StartError.UNKNOWN_ERROR");
+			SPDLOG_DEBUG("GuildWar.StartError.UNKNOWN_ERROR");
 		}
 		return;
 	}
@@ -2161,7 +2160,7 @@ ACMD(do_cube)
 	if (!ch->CanDoCube())
 		return;
 
-	dev_log(LOG_DEB0, "CUBE COMMAND <%s>: %s", ch->GetName(), argument);
+	SPDLOG_TRACE("CUBE COMMAND <{}>: {}", ch->GetName(), argument);
 	int cube_index = 0, inven_index = 0;
 	const char *line;
 
@@ -2254,7 +2253,7 @@ ACMD(do_cube)
 			if (0 != arg2[0])
 			{
 				while (true == Cube_make(ch))
-					dev_log (LOG_DEB0, "cube make success");
+					SPDLOG_TRACE("cube make success");
 			}
 			else
 				Cube_make(ch);
@@ -2392,7 +2391,7 @@ ACMD(do_click_mall)
 
 ACMD(do_ride)
 {
-    dev_log(LOG_DEB0, "[DO_RIDE] start");
+    SPDLOG_TRACE("[DO_RIDE] start");
     if (ch->IsDead() || ch->IsStun())
 	return;
 
@@ -2400,14 +2399,14 @@ ACMD(do_ride)
     {
 	if (ch->IsHorseRiding())
 	{
-	    dev_log(LOG_DEB0, "[DO_RIDE] stop riding");
+	    SPDLOG_TRACE("[DO_RIDE] stop riding");
 	    ch->StopRiding(); 
 	    return;
 	}
 
 	if (ch->GetMountVnum())
 	{
-	    dev_log(LOG_DEB0, "[DO_RIDE] unmount");
+	    SPDLOG_TRACE("[DO_RIDE] unmount");
 	    do_unmount(ch, NULL, 0, 0);
 	    return;
 	}
@@ -2417,7 +2416,7 @@ ACMD(do_ride)
     {
 	if (ch->GetHorse() != NULL)
 	{
-	    dev_log(LOG_DEB0, "[DO_RIDE] start riding");
+	    SPDLOG_TRACE("[DO_RIDE] start riding");
 	    ch->StartRiding();
 	    return;
 	}
@@ -2433,7 +2432,7 @@ ACMD(do_ride)
 		{
 			if (NULL==ch->GetWear(WEAR_UNIQUE1) || NULL==ch->GetWear(WEAR_UNIQUE2))
 			{
-				dev_log(LOG_DEB0, "[DO_RIDE] USE UNIQUE ITEM");
+				SPDLOG_TRACE("[DO_RIDE] USE UNIQUE ITEM");
 				//ch->EquipItem(item);
 				ch->UseItem(TItemPos (INVENTORY, i));
 				return;
@@ -2448,14 +2447,14 @@ ACMD(do_ride)
 		case 71116:	// 산견신이용권
 		case 71118:	// 투지범이용권
 		case 71120:	// 사자왕이용권
-		    dev_log(LOG_DEB0, "[DO_RIDE] USE QUEST ITEM");
+		    SPDLOG_TRACE("[DO_RIDE] USE QUEST ITEM");
 		    ch->UseItem(TItemPos (INVENTORY, i));
 		    return;
 	    }
 
 		// GF mantis #113524, 52001~52090 번 탈것
 		if( (item->GetVnum() > 52000) && (item->GetVnum() < 52091) )	{
-			dev_log(LOG_DEB0, "[DO_RIDE] USE QUEST ITEM");
+			SPDLOG_TRACE("[DO_RIDE] USE QUEST ITEM");
 			ch->UseItem(TItemPos (INVENTORY, i));
 		    return;
 		}

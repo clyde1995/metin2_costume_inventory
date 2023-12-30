@@ -16,7 +16,6 @@
 #include "buffer_manager.h"
 #include "packet.h"
 #include "start_position.h"
-#include "dev_log.h"
 
 WORD SECTREE_MANAGER::current_sectree_version = MAKEWORD(0, 3);
 
@@ -117,7 +116,7 @@ void SECTREE_MAP::Build()
 
 		tree->m_neighbor_list.push_back(tree); // 자신을 넣는다.
 
-		sys_log(3, "%dx%d", tree->m_id.coord.x, tree->m_id.coord.y);
+		SPDLOG_TRACE("{}x{}", (int) tree->m_id.coord.x, (int) tree->m_id.coord.y);
 
 		int x = tree->m_id.coord.x * SECTREE_SIZE;
 		int y = tree->m_id.coord.y * SECTREE_SIZE;
@@ -128,7 +127,7 @@ void SECTREE_MAP::Build()
 
 			if (tree2)
 			{
-				sys_log(3, "   %d %dx%d", i, tree2->m_id.coord.x, tree2->m_id.coord.y);
+				SPDLOG_TRACE("   {} {}x{}", i, (int) tree2->m_id.coord.x, (int) tree2->m_id.coord.y);
 				tree->m_neighbor_list.push_back(tree2);
 			}
 		}
@@ -164,7 +163,7 @@ void SECTREE_MAP::Build()
 
 		tree->m_neighbor_list.push_back(tree); // 자신을 넣는다.
 
-		sys_log(3, "%dx%d", tree->m_id.coord.x, tree->m_id.coord.y);
+		SPDLOG_TRACE("{}x{}", (int) tree->m_id.coord.x, (int) tree->m_id.coord.y);
 
 		int x = tree->m_id.coord.x * SECTREE_SIZE;
 		int y = tree->m_id.coord.y * SECTREE_SIZE;
@@ -175,7 +174,7 @@ void SECTREE_MAP::Build()
 
 			if (tree2)
 			{
-				sys_log(3, "   %d %dx%d", i, tree2->m_id.coord.x, tree2->m_id.coord.y);
+				SPDLOG_TRACE("   {} {}x{}", i, (int) tree2->m_id.coord.x, (int) tree2->m_id.coord.y);
 				tree->m_neighbor_list.push_back(tree2);
 			}
 		}
@@ -241,7 +240,7 @@ int SECTREE_MANAGER::LoadSettingFile(int lMapIndex, const char * c_pszSettingFil
 
 	if (!fp)
 	{
-		sys_err("cannot open file: %s", c_pszSettingFileName);
+		SPDLOG_ERROR("cannot open file: {}", c_pszSettingFileName);
 		return 0;
 	}
 
@@ -270,7 +269,7 @@ int SECTREE_MANAGER::LoadSettingFile(int lMapIndex, const char * c_pszSettingFil
 
 	if ((iWidth == 0 && iHeight == 0) || r_setting.iCellScale == 0)
 	{
-		sys_err("Invalid Settings file: %s", c_pszSettingFileName);
+		SPDLOG_ERROR("Invalid Settings file: {}", c_pszSettingFileName);
 		return 0;
 	}
 
@@ -297,7 +296,7 @@ LPSECTREE_MAP SECTREE_MANAGER::BuildSectreeFromSetting(TMapSetting & r_setting)
 			tree->m_id.coord.x = x / SECTREE_SIZE;
 			tree->m_id.coord.y = y / SECTREE_SIZE;
 			pkMapSectree->Add(tree->m_id.package, tree);
-			sys_log(3, "new sectree %d x %d", tree->m_id.coord.x, tree->m_id.coord.y);
+			SPDLOG_TRACE("new sectree {} x {}", (int) tree->m_id.coord.x, (int) tree->m_id.coord.y);
 		}
 	}
 
@@ -362,7 +361,7 @@ void SECTREE_MANAGER::LoadDungeon(int iIndex, const char * c_pszFileName)
 
 	fclose(fp);
 
-	sys_log(0, "Dungeon Position Load [%3d]%s count %d", iIndex, c_pszFileName, count);
+	SPDLOG_DEBUG("Dungeon Position Load [{:3}]{} count {}", iIndex, c_pszFileName, count);
 }
 
 // Fix me
@@ -375,8 +374,7 @@ bool SECTREE_MANAGER::LoadMapRegion(const char * c_pszFileName, TMapSetting & r_
 {
 	FILE * fp = fopen(c_pszFileName, "r");
 
-	if ( test_server )
-		sys_log( 0, "[LoadMapRegion] file(%s)", c_pszFileName );
+    SPDLOG_TRACE("[LoadMapRegion] file({})", c_pszFileName );
 
 	if (!fp)
 		return false;
@@ -396,11 +394,11 @@ bool SECTREE_MANAGER::LoadMapRegion(const char * c_pszFileName, TMapSetting & r_
 	if( iEmpirePositionCount == 6 )
 	{
 		for ( int n = 0; n < 3; ++n )
-			sys_log( 0 ,"LoadMapRegion %d %d ", pos[n].x, pos[n].y );
+			SPDLOG_DEBUG("LoadMapRegion {} {} ", pos[n].x, pos[n].y );
 	}
 	else
 	{
-		sys_log( 0, "LoadMapRegion no empire specific start point" );
+		SPDLOG_DEBUG("LoadMapRegion no empire specific start point" );
 	}
 
 	TMapRegion region;
@@ -418,7 +416,7 @@ bool SECTREE_MANAGER::LoadMapRegion(const char * c_pszFileName, TMapSetting & r_
 
 	r_setting.posSpawn = region.posSpawn;
 
-	sys_log(0, "LoadMapRegion %d x %d ~ %d y %d ~ %d, town %d %d", 
+	SPDLOG_DEBUG("LoadMapRegion {} x {} ~ {} y {} ~ {}, town {} {}",
 			region.index,
 			region.sx,
 			region.ex,
@@ -444,7 +442,7 @@ bool SECTREE_MANAGER::LoadMapRegion(const char * c_pszFileName, TMapSetting & r_
 
 	m_vec_mapRegion.push_back(region);
 
-	sys_log(0,"LoadMapRegion %d End", region.index);
+	SPDLOG_DEBUG("LoadMapRegion {} End", region.index);
 	return true;
 }
 
@@ -454,7 +452,7 @@ bool SECTREE_MANAGER::LoadAttribute(LPSECTREE_MAP pkMapSectree, const char * c_p
 
 	if (!fp)
 	{
-		sys_err("SECTREE_MANAGER::LoadAttribute : cannot open %s", c_pszFileName);
+		SPDLOG_ERROR("SECTREE_MANAGER::LoadAttribute : cannot open {}", c_pszFileName);
 		return false;
 	}
 
@@ -484,10 +482,10 @@ bool SECTREE_MANAGER::LoadAttribute(LPSECTREE_MAP pkMapSectree, const char * c_p
 			// SERVER_ATTR_LOAD_ERROR
 			if (tree == nullptr)
 			{
-				sys_err("FATAL ERROR! LoadAttribute(%s) - cannot find sectree(package=%x, coord=(%u, %u), map_index=%u, map_base=(%u, %u))", 
-						c_pszFileName, id.package, id.coord.x, id.coord.y, r_setting.iIndex, r_setting.iBaseX, r_setting.iBaseY);
-				sys_err("ERROR_ATTR_POS(%d, %d) attr_size(%d, %d)", x, y, iWidth, iHeight);
-				sys_err("CHECK! 'Setting.txt' and 'server_attr' MAP_SIZE!!");
+				SPDLOG_ERROR("FATAL ERROR! LoadAttribute({}) - cannot find sectree(package={}, coord=({}, {}), map_index={}, map_base=({}, {}))",
+						c_pszFileName, id.package, (int) id.coord.x, (int) id.coord.y, r_setting.iIndex, r_setting.iBaseX, r_setting.iBaseY);
+				SPDLOG_ERROR("ERROR_ATTR_POS({}, {}) attr_size({}, {})", x, y, iWidth, iHeight);
+				SPDLOG_ERROR("CHECK! 'Setting.txt' and 'server_attr' MAP_SIZE!!");
 
 				pkMapSectree->DumpAllToSysErr();
 				abort();
@@ -501,7 +499,7 @@ bool SECTREE_MANAGER::LoadAttribute(LPSECTREE_MAP pkMapSectree, const char * c_p
 
 			if (tree->m_id.package != id.package)
 			{
-				sys_err("returned tree id mismatch! return %u, request %u", 
+				SPDLOG_ERROR("returned tree id mismatch! return {}, request {}",
 						tree->m_id.package, id.package);
 				fclose(fp);
 
@@ -520,8 +518,8 @@ bool SECTREE_MANAGER::LoadAttribute(LPSECTREE_MAP pkMapSectree, const char * c_p
 
 			if (uiDestSize != sizeof(DWORD) * (SECTREE_SIZE / CELL_SIZE) * (SECTREE_SIZE / CELL_SIZE))
 			{
-				sys_err("SECTREE_MANAGER::LoadAttribute : %s : %d %d size mismatch! %d",
-						c_pszFileName, tree->m_id.coord.x, tree->m_id.coord.y, uiDestSize);
+				SPDLOG_ERROR("SECTREE_MANAGER::LoadAttribute : {} : {} {} size mismatch! {}",
+						c_pszFileName, (int) tree->m_id.coord.x, (int) tree->m_id.coord.y, uiDestSize);
 				fclose(fp);
 
 				M2_DELETE_ARRAY(attr);
@@ -712,13 +710,13 @@ int SECTREE_MANAGER::GetMapIndex(int x, int y)
 			return rRegion.index;
 	}
 
-	sys_log(0, "SECTREE_MANAGER::GetMapIndex(%d, %d)", x, y);
+	SPDLOG_DEBUG("SECTREE_MANAGER::GetMapIndex({}, {})", x, y);
 
 	std::vector<TMapRegion>::iterator i;
 	for (i = m_vec_mapRegion.begin(); i !=m_vec_mapRegion.end(); ++i)
 	{
 		TMapRegion & rRegion = *i;
-		sys_log(0, "%d: (%d, %d) ~ (%d, %d)", rRegion.index, rRegion.sx, rRegion.sy, rRegion.ex, rRegion.ey);
+		SPDLOG_DEBUG("{}: ({}, {}) ~ ({}, {})", rRegion.index, rRegion.sx, rRegion.sy, rRegion.ex, rRegion.ey);
 	}
 
 	return 0;
@@ -726,10 +724,7 @@ int SECTREE_MANAGER::GetMapIndex(int x, int y)
 
 int SECTREE_MANAGER::Build(const char * c_pszListFileName, const char* c_pszMapBasePath)
 {
-	if (true == test_server)
-	{
-		sys_log ( 0, "[BUILD] Build %s %s ", c_pszListFileName, c_pszMapBasePath );
-	}
+    SPDLOG_TRACE("[BUILD] Build {} {} ", c_pszListFileName, c_pszMapBasePath );
 
 	FILE* fp = fopen(c_pszListFileName, "r");
 
@@ -757,7 +752,7 @@ int SECTREE_MANAGER::Build(const char * c_pszListFileName, const char* c_pszMapB
 
 		if (!LoadSettingFile(iIndex, szFilename, setting))
 		{
-			sys_err("can't load file %s in LoadSettingFile", szFilename);
+			SPDLOG_ERROR("can't load file {} in LoadSettingFile", szFilename);
 			fclose(fp);
 			return 0;
 		}
@@ -766,13 +761,12 @@ int SECTREE_MANAGER::Build(const char * c_pszListFileName, const char* c_pszMapB
 
 		if (!LoadMapRegion(szFilename, setting, szMapName))
 		{
-			sys_err("can't load file %s in LoadMapRegion", szFilename);
+			SPDLOG_ERROR("can't load file {} in LoadMapRegion", szFilename);
 			fclose(fp);
 			return 0;
 		}
 
-		if (true == test_server)
-			sys_log ( 0,"[BUILD] Build %s %s %d ",c_pszMapBasePath, szMapName, iIndex );
+        SPDLOG_TRACE("[BUILD] Build {} {} {} ",c_pszMapBasePath, szMapName, iIndex );
 
 		// 먼저 이 서버에서 이 맵의 몬스터를 스폰해야 하는가 확인 한다.
 		if (map_allow_find(iIndex))
@@ -867,7 +861,7 @@ bool SECTREE_MANAGER::GetValidLocation(int lMapIndex, int x, int y, int & r_lVal
 		}
 		else
 		{
-			sys_err("cannot find sectree_map by map index %d", lMapIndex);
+			SPDLOG_ERROR("cannot find sectree_map by map index {}", lMapIndex);
 			return false;
 		}
 	}
@@ -889,7 +883,7 @@ bool SECTREE_MANAGER::GetValidLocation(int lMapIndex, int x, int y, int & r_lVal
 
 			if (!tree)
 			{
-				sys_err("cannot find tree by %d %d (map index %d)", x, y, lMapIndex);
+				SPDLOG_ERROR("cannot find tree by {} {} (map index {})", x, y, lMapIndex);
 				return false;
 			}
 
@@ -900,7 +894,7 @@ bool SECTREE_MANAGER::GetValidLocation(int lMapIndex, int x, int y, int & r_lVal
 		}
 	}
 
-	sys_err("invalid location (map index %d %d x %d)", lRealMapIndex, x, y);
+	SPDLOG_ERROR("invalid location (map index {} {} x {})", lRealMapIndex, x, y);
 	return false;
 }
 
@@ -980,7 +974,7 @@ int SECTREE_MANAGER::CreatePrivateMap(int lMapIndex)
 
 	if (!pkMapSectree)
 	{
-		sys_err("Cannot find map index %d", lMapIndex);
+		SPDLOG_ERROR("Cannot find map index {}", lMapIndex);
 		return 0;
 	}
 
@@ -1021,9 +1015,8 @@ int SECTREE_MANAGER::CreatePrivateMap(int lMapIndex)
 		if (!GetMap((lMapIndex * 10000) + i))
 			break;
 	}
-	
-	if ( test_server )
-		sys_log( 0, "Create Dungeon : OrginalMapindex %d NewMapindex %d", lMapIndex, i );
+
+	SPDLOG_TRACE("Create Dungeon : OrginalMapindex {} NewMapindex {}", lMapIndex, i );
 	
 	if ( lMapIndex == 107 || lMapIndex == 108 || lMapIndex == 109 )
 	{
@@ -1042,7 +1035,7 @@ int SECTREE_MANAGER::CreatePrivateMap(int lMapIndex)
 
 	if (i == 10000)
 	{
-		sys_err("not enough private map index (map_index %d)", lMapIndex);
+		SPDLOG_ERROR("not enough private map index (map_index {})", lMapIndex);
 		return 0;
 	}
 
@@ -1052,7 +1045,7 @@ int SECTREE_MANAGER::CreatePrivateMap(int lMapIndex)
 	pkMapSectree = M2_NEW SECTREE_MAP(*pkMapSectree);
 	m_map_pkSectree.insert(std::map<DWORD, LPSECTREE_MAP>::value_type(lNewMapIndex, pkMapSectree));
 
-	sys_log(0, "PRIVATE_MAP: %d created (original %d)", lNewMapIndex, lMapIndex);
+	SPDLOG_DEBUG("PRIVATE_MAP: {} created (original {})", lNewMapIndex, lMapIndex);
 	return lNewMapIndex;
 }
 
@@ -1063,7 +1056,7 @@ struct FDestroyPrivateMapEntity
 		if (ent->IsType(ENTITY_CHARACTER))
 		{
 			LPCHARACTER ch = (LPCHARACTER) ent;
-			sys_log(0, "PRIVAE_MAP: removing character %s", ch->GetName());
+			SPDLOG_DEBUG("PRIVAE_MAP: removing character {}", ch->GetName());
 
 			if (ch->GetDesc())
 				DESC_MANAGER::instance().DestroyDesc(ch->GetDesc());
@@ -1073,12 +1066,12 @@ struct FDestroyPrivateMapEntity
 		else if (ent->IsType(ENTITY_ITEM))
 		{
 			LPITEM item = (LPITEM) ent;
-			sys_log(0, "PRIVATE_MAP: removing item %s", item->GetName());
+			SPDLOG_DEBUG("PRIVATE_MAP: removing item {}", item->GetName());
 
 			M2_DESTROY_ITEM(item);
 		}
 		else
-			sys_err("PRIVAE_MAP: trying to remove unknown entity %d", ent->GetType());
+			SPDLOG_ERROR("PRIVAE_MAP: trying to remove unknown entity {}", ent->GetType());
 	}
 };
 
@@ -1103,7 +1096,7 @@ void SECTREE_MANAGER::DestroyPrivateMap(int lMapIndex)
 	m_map_pkSectree.erase(lMapIndex);
 	M2_DELETE(pkMapSectree);
 
-	sys_log(0, "PRIVATE_MAP: %d destroyed", lMapIndex);
+	SPDLOG_DEBUG("PRIVATE_MAP: {} destroyed", lMapIndex);
 }
 
 TAreaMap& SECTREE_MANAGER::GetDungeonArea(int lMapIndex)
@@ -1264,7 +1257,7 @@ bool SECTREE_MANAGER::ForAttrRegionCell( int lMapIndex, int lCX, int lCY, DWORD 
 			break;
 
 		default:
-			sys_err("Unknown region mode %u", mode);
+			SPDLOG_ERROR("Unknown region mode {}", (int) mode);
 			break;
 	}
 
@@ -1316,7 +1309,7 @@ bool SECTREE_MANAGER::ForAttrRegionFreeAngle( int lMapIndex, int lCX, int lCY, i
 
 	if (0 == fdx1 || 0 == fdx2)
 	{
-		sys_err( "SECTREE_MANAGER::ForAttrRegion - Unhandled exception. MapIndex: %d", lMapIndex );
+		SPDLOG_ERROR("SECTREE_MANAGER::ForAttrRegion - Unhandled exception. MapIndex: {}", lMapIndex );
 		return false;
 	}
 
@@ -1363,7 +1356,7 @@ bool SECTREE_MANAGER::ForAttrRegion(int lMapIndex, int lStartX, int lStartY, int
 
 	if (!pkMapSectree)
 	{
-		sys_err("Cannot find SECTREE_MAP by map index %d", lMapIndex);
+		SPDLOG_ERROR("Cannot find SECTREE_MAP by map index {}", lMapIndex);
 		return mode == ATTR_REGION_MODE_CHECK ? true : false;
 	}
 
@@ -1385,7 +1378,7 @@ bool SECTREE_MANAGER::ForAttrRegion(int lMapIndex, int lStartX, int lStartY, int
 	int lCW = (lEndX - lStartX) / CELL_SIZE;
 	int lCH = (lEndY - lStartY) / CELL_SIZE;
 
-	sys_log(1, "ForAttrRegion %d %d ~ %d %d", lStartX, lStartY, lEndX, lEndY);
+	SPDLOG_DEBUG("ForAttrRegion {} {} ~ {} {}", lStartX, lStartY, lEndX, lEndY);
 
 	lRotate = lRotate % 360;
 
@@ -1405,7 +1398,7 @@ bool SECTREE_MANAGER::SaveAttributeToImage(int lMapIndex, const char * c_pszFile
 			pMap = pMapSrc;
 		else
 		{
-			sys_err("cannot find sectree_map %d", lMapIndex);
+			SPDLOG_ERROR("cannot find sectree_map {}", lMapIndex);
 			return false;
 		}
 	}
@@ -1415,25 +1408,21 @@ bool SECTREE_MANAGER::SaveAttributeToImage(int lMapIndex, const char * c_pszFile
 
 	if (iMapHeight < 0 || iMapWidth < 0)
 	{
-		sys_err("map size error w %d h %d", iMapWidth, iMapHeight);
+		SPDLOG_ERROR("map size error w {} h {}", iMapWidth, iMapHeight);
 		return false;
 	}
 
-	sys_log(0, "SaveAttributeToImage w %d h %d file %s", iMapWidth, iMapHeight, c_pszFileName);
+	SPDLOG_DEBUG("SaveAttributeToImage w {} h {} file {}", iMapWidth, iMapHeight, c_pszFileName);
 
 	CTargaImage image;
 
 	image.Create(512 * iMapWidth, 512 * iMapHeight);
-
-	sys_log(0, "1");
 
 	DWORD * pdwDest = (DWORD *) image.GetBasePointer();
 
 	int pixels = 0;
 	int x, x2;
 	int y, y2;
-
-	sys_log(0, "2 %p", pdwDest);
 
 	DWORD * pdwLine = M2_NEW DWORD[SECTREE_SIZE / CELL_SIZE];
 
@@ -1452,7 +1441,7 @@ bool SECTREE_MANAGER::SaveAttributeToImage(int lMapIndex, const char * c_pszFile
 
 				if (!pSec)
 				{
-					sys_err("cannot get sectree for %d %d %d %d", id.coord.x, id.coord.y, pMap->m_setting.iBaseX, pMap->m_setting.iBaseY);
+					SPDLOG_ERROR("cannot get sectree for {} {} {} {}", (int) id.coord.x, (int) id.coord.y, pMap->m_setting.iBaseX, pMap->m_setting.iBaseY);
 					continue;
 				}
 
@@ -1460,7 +1449,7 @@ bool SECTREE_MANAGER::SaveAttributeToImage(int lMapIndex, const char * c_pszFile
 
 				if (!pdwLine)
 				{
-					sys_err("cannot get attribute line pointer");
+					SPDLOG_ERROR("cannot get attribute line pointer");
 					M2_DELETE_ARRAY(pdwLine);
 					continue;
 				}
@@ -1486,16 +1475,15 @@ bool SECTREE_MANAGER::SaveAttributeToImage(int lMapIndex, const char * c_pszFile
 	}
 
 	M2_DELETE_ARRAY(pdwLine);
-	sys_log(0, "3");
 
 	if (image.Save(c_pszFileName))
 	{
-		sys_log(0, "SECTREE: map %d attribute saved to %s (%d bytes)", lMapIndex, c_pszFileName, pixels);
+		SPDLOG_DEBUG("SECTREE: map {} attribute saved to {} ({} bytes)", lMapIndex, c_pszFileName, pixels);
 		return true;
 	}
 	else
 	{
-		sys_err("cannot save file, map_index %d filename %s", lMapIndex, c_pszFileName);
+		SPDLOG_ERROR("cannot save file, map_index {} filename {}", lMapIndex, c_pszFileName);
 		return false;
 	}
 }

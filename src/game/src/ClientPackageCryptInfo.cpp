@@ -37,7 +37,7 @@ bool CClientPackageCryptInfo::LoadPackageCryptFile( const char* pCryptFile )
 
 		if (0 == iCryptKeySize)
 		{
-			sys_log(0, "[PackageCryptInfo] failed to load crypt key. (file: %s, key size: %d)", pCryptFile, iCryptKeySize);
+			SPDLOG_WARN("[PackageCryptInfo] failed to load crypt key. (file: {}, key size: {})", pCryptFile, iCryptKeySize);
 			m_nCryptKeyPackageCnt -= iPackageCnt;
 		}
 		else
@@ -47,7 +47,7 @@ bool CClientPackageCryptInfo::LoadPackageCryptFile( const char* pCryptFile )
 
 			memcpy( &m_vecPackageCryptKeys[nCurKeySize], &iCryptKeySize, sizeof(int));
 			fread( &m_vecPackageCryptKeys[nCurKeySize + sizeof(int)], sizeof(BYTE), iCryptKeySize, fp );
-			sys_log(0, "[PackageCryptInfo] %s loaded. (key size: %d, count: %d, total: %d)", pCryptFile, iCryptKeySize, iPackageCnt, m_nCryptKeyPackageCnt);
+			SPDLOG_WARN("[PackageCryptInfo] {} loaded. (key size: {}, count: {}, total: {})", pCryptFile, iCryptKeySize, iPackageCnt, m_nCryptKeyPackageCnt);
 		}
 	}
 
@@ -81,7 +81,7 @@ bool CClientPackageCryptInfo::LoadPackageCryptFile( const char* pCryptFile )
 
 		fread(&dwSDBFileCnt, sizeof(DWORD), 1, fp);
 
-		sys_log(0, "[PackageCryptInfo] SDB Loaded. (Name Hash : %d, Stream Size: %d, File Count: %d)", dwPackageNameHash,dwPackageStreamSize, dwSDBFileCnt);
+		SPDLOG_INFO("[PackageCryptInfo] SDB Loaded. (Name Hash : {}, Stream Size: {}, File Count: {})", dwPackageNameHash,dwPackageStreamSize, dwSDBFileCnt);
 
 		for( int j = 0; j < (int)dwSDBFileCnt; ++j )
 		{
@@ -91,7 +91,7 @@ bool CClientPackageCryptInfo::LoadPackageCryptFile( const char* pCryptFile )
 			strRelatedMapName.resize( dwMapNameSize );
 			fread(&strRelatedMapName[0], sizeof(BYTE), dwMapNameSize, fp);
 
-			sys_log(0, "[PackageCryptInfo] \t SDB each file info loaded.(MapName: %s, NameHash: %X)", strRelatedMapName.c_str(), dwFileNameHash);
+			SPDLOG_INFO("[PackageCryptInfo] \t SDB each file info loaded.(MapName: {}, NameHash: {})", strRelatedMapName.c_str(), dwFileNameHash);
 
 			BYTE bSDBStreamSize;
 			std::vector<BYTE> vecSDBStream;
@@ -152,16 +152,16 @@ bool CClientPackageCryptInfo::LoadPackageCryptInfo( const char* pCryptInfoDir )
 		//if (strncmp( &(pDirEnt->d_name[0]), szPrefixCryptInfoFile, strlen(szPrefixCryptInfoFile)) )
 		if (std::string::npos == std::string(pDirEnt->d_name).find(szPrefixCryptInfoFile))
 		{
-			sys_log(0, "[PackageCryptInfo] %s is not crypt file. pass!", pDirEnt->d_name);
+			SPDLOG_DEBUG("[PackageCryptInfo] {} is not crypt file. pass!", pDirEnt->d_name);
 			continue;
 		}
 
 		std::string strFullPathName = std::string(pCryptInfoDir) + std::string(pDirEnt->d_name);
 
-		sys_log(0, "[PackageCryptInfo] Try to load crypt file: %s", strFullPathName.c_str());
+		SPDLOG_DEBUG("[PackageCryptInfo] Try to load crypt file: {}", strFullPathName.c_str());
 
 		if (false == LoadPackageCryptFile( strFullPathName.c_str() ))
-			sys_err("[PackageCryptInfo] Failed to load %s", strFullPathName.c_str());
+			SPDLOG_DEBUG("[PackageCryptInfo] Failed to load {}", strFullPathName.c_str());
 	}
 
 	closedir(pDir);
@@ -207,14 +207,12 @@ bool CClientPackageCryptInfo::GetRelatedMapSDBStreams(const char* pMapName, BYTE
 	TPackageSDBMap::iterator it = m_mapPackageSDB.find( strLowerMapName.c_str() );
 	if( it == m_mapPackageSDB.end() || it->second.vecSDBInfos.size() == 0 )
 	{
-		//sys_err("GetRelatedMapSDBStreams Failed(%s)", strLowerMapName.c_str());
+		SPDLOG_ERROR("GetRelatedMapSDBStreams Failed({})", strLowerMapName.c_str());
 		return false;
 	}
 
 	*ppData = it->second.GetSerializedStream();
 	iDataSize = it->second.GetSize();
-
-	//sys_log(0, "GetRelatedMapSDBStreams Size(%d)", iDataSize);
 
 	return true;
 }

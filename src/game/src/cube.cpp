@@ -12,7 +12,6 @@
 #include "utils.h"
 #include "log.h"
 #include "char.h"
-#include "dev_log.h"
 #include "locale_service.h"
 #include "item.h"
 #include "item_manager.h"
@@ -297,17 +296,13 @@ void Cube_open (LPCHARACTER ch)
 	npc = ch->GetQuestNPC();
 	if (NULL==npc)
 	{
-		if (test_server)
-			dev_log(LOG_DEB0, "cube_npc is NULL");
+        SPDLOG_TRACE("cube_npc is NULL");
 		return;
 	}
 
 	if ( FN_check_valid_npc(npc->GetRaceNum()) == false )
 	{
-		if ( test_server == true )
-		{
-			dev_log(LOG_DEB0, "cube not valid NPC");
-		}
+        SPDLOG_TRACE("cube not valid NPC");
 		return;
 	}
 
@@ -326,7 +321,7 @@ void Cube_open (LPCHARACTER ch)
 
 	if (distance >= CUBE_MAX_DISTANCE)
 	{
-		sys_log(1, "CUBE: TOO_FAR: %s distance %d", ch->GetName(), distance);
+		SPDLOG_DEBUG("CUBE: TOO_FAR: {} distance {}", ch->GetName(), distance);
 		return;
 	}
 
@@ -343,7 +338,7 @@ void Cube_close (LPCHARACTER ch)
 	Cube_clean_item(ch);
 	ch->SetCubeNpc(NULL);
 	ch->ChatPacket(CHAT_TYPE_COMMAND, "cube close");
-	dev_log(LOG_DEB0, "<CUBE> close (%s)", ch->GetName());
+	SPDLOG_TRACE("<CUBE> close ({})", ch->GetName());
 }
 
 void Cube_init()
@@ -354,7 +349,7 @@ void Cube_init()
 	char file_name[256+1];
 	snprintf(file_name, sizeof(file_name), "%s/cube.txt", LocaleService_GetBasePath().c_str());
 
-	sys_log(0, "Cube_Init %s", file_name);
+	SPDLOG_INFO("Cube_Init {}", file_name);
 
 	for (iter = s_cube_proto.begin(); iter!=s_cube_proto.end(); iter++)
 	{
@@ -365,7 +360,7 @@ void Cube_init()
 	s_cube_proto.clear();
 
 	if (false == Cube_load(file_name))
-		sys_err("Cube_Init failed");
+		SPDLOG_ERROR("Cube_Init failed");
 }
 
 bool Cube_load (const char *file)
@@ -439,7 +434,7 @@ bool Cube_load (const char *file)
 			// TODO : check cube data
 			if (false == FN_check_cube_data(cube_data))
 			{
-				dev_log(LOG_DEB0, "something wrong");
+				SPDLOG_TRACE("something wrong");
 				M2_DELETE(cube_data);
 				continue;
 			}
@@ -454,23 +449,23 @@ bool Cube_load (const char *file)
 static void FN_cube_print (CUBE_DATA *data, DWORD index)
 {
 	DWORD	i;
-	dev_log(LOG_DEB0, "--------------------------------");
-	dev_log(LOG_DEB0, "CUBE_DATA[%d]", index);
+	SPDLOG_TRACE("--------------------------------");
+	SPDLOG_TRACE("CUBE_DATA[{}]", index);
 
 	for (i=0; i<data->npc_vnum.size(); ++i)
 	{
-		dev_log(LOG_DEB0, "\tNPC_VNUM[%d] = %d", i, data->npc_vnum[i]);
+		SPDLOG_TRACE("\tNPC_VNUM[{}] = {}", i, data->npc_vnum[i]);
 	}
 	for (i=0; i<data->item.size(); ++i)
 	{
-		dev_log(LOG_DEB0, "\tITEM[%d]   = (%d, %d)", i, data->item[i].vnum, data->item[i].count);
+		SPDLOG_TRACE("\tITEM[{}]   = ({}, {})", i, data->item[i].vnum, data->item[i].count);
 	}
 	for (i=0; i<data->reward.size(); ++i)
 	{
-		dev_log(LOG_DEB0, "\tREWARD[%d] = (%d, %d)", i, data->reward[i].vnum, data->reward[i].count);
+		SPDLOG_TRACE("\tREWARD[{}] = ({}, {})", i, data->reward[i].vnum, data->reward[i].count);
 	}
-	dev_log(LOG_DEB0, "\tPERCENT = %d", data->percent);
-	dev_log(LOG_DEB0, "--------------------------------");
+	SPDLOG_TRACE("\tPERCENT = {}", data->percent);
+	SPDLOG_TRACE("--------------------------------");
 }
 
 void Cube_print ()
@@ -772,9 +767,7 @@ void Cube_MakeCubeInformationText()
 				sprintf(temp, "%d", materialInfo.gold);
 				infoText += std::string("/") + temp;
 			}
-
-			//sys_err("\t\tNPC: %d, Reward: %d(%s)\n\t\t\tInfo: %s", npcVNUM, materialInfo.reward.vnum, ITEM_MANAGER::Instance().GetTable(materialInfo.reward.vnum)->szName, materialInfo.infoText.c_str());
-		} // for resultList
+        } // for resultList
 	} // for npc
 }
 
@@ -789,12 +782,12 @@ bool Cube_InformationInitialize()
 		// 하드코딩 ㅈㅅ
 		if (1 != rewards.size())
 		{
-			sys_err("[CubeInfo] WARNING! Does not support multiple rewards (count: %d)", rewards.size());			
+			SPDLOG_ERROR("[CubeInfo] WARNING! Does not support multiple rewards (count: {})", rewards.size());
 			continue;
 		}
 		//if (1 != cubeData->npc_vnum.size())
 		//{
-		//	sys_err("[CubeInfo] WARNING! Does not support multiple NPC (count: %d)", cubeData->npc_vnum.size());			
+		//	SPDLOG_ERROR("[CubeInfo] WARNING! Does not support multiple NPC (count: {})", cubeData->npc_vnum.size());
 		//	continue;
 		//}
 
@@ -828,7 +821,7 @@ bool Cube_InformationInitialize()
 					TItemTable* existMaterialProto = ITEM_MANAGER::Instance().GetTable(existMaterialIter->vnum);
 					if (NULL == existMaterialProto)
 					{
-						sys_err("There is no item(%u)", existMaterialIter->vnum);
+						SPDLOG_ERROR("There is no item({})", existMaterialIter->vnum);
 						return false;
 					}
 					SItemNameAndLevel existItemInfo = SplitItemNameAndLevelFromName(existMaterialProto->szName);
@@ -908,7 +901,7 @@ void Cube_request_result_list(LPCHARACTER ch)
 		// 채팅 패킷의 한계를 넘어가면 에러 남김... 기획자 분들 께 조정해달라고 요청하거나, 나중에 다른 방식으로 바꾸거나...
 		if (resultText.size() - 20 >= CHAT_MAX_LEN)
 		{
-			sys_err("[CubeInfo] Too long cube result list text. (NPC: %d, length: %d)", npcVNUM, resultText.size());
+			SPDLOG_ERROR("[CubeInfo] Too long cube result list text. (NPC: {}, length: {})", npcVNUM, resultText.size());
 			resultText.clear();
 			resultCount = 0;
 		}
@@ -958,7 +951,7 @@ void Cube_request_material_info(LPCHARACTER ch, int requestStartIndex, int reque
 
 	if (false == bCatchInfo)
 	{
-		sys_err("[CubeInfo] Can't find matched material info (NPC: %d, index: %d, request count: %d)", npcVNUM, requestStartIndex, requestCount);
+		SPDLOG_ERROR("[CubeInfo] Can't find matched material info (NPC: {}, index: {}, request count: {})", npcVNUM, requestStartIndex, requestCount);
 		return;
 	}
 
@@ -968,7 +961,7 @@ void Cube_request_material_info(LPCHARACTER ch, int requestStartIndex, int reque
 	// (Server -> Client) /cube m_info start_index count 125,1|126,2|127,2|123,5&555,5&555,4/120000
 	if (materialInfoText.size() - 20 >= CHAT_MAX_LEN)
 	{
-		sys_err("[CubeInfo] Too long material info. (NPC: %d, requestStart: %d, requestCount: %d, length: %d)", npcVNUM, requestStartIndex, requestCount, materialInfoText.size());
+		SPDLOG_ERROR("[CubeInfo] Too long material info. (NPC: {}, requestStart: {}, requestCount: {}, length: {})", npcVNUM, requestStartIndex, requestCount, materialInfoText.size());
 	}
 
 	ch->ChatPacket(CHAT_TYPE_COMMAND, "cube m_info %d %d %s", requestStartIndex, requestCount, materialInfoText.c_str());

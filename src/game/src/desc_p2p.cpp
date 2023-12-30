@@ -14,7 +14,7 @@ void DESC_P2P::Destroy()
 
 	P2P_MANAGER::instance().UnregisterAcceptor(this);
 
-	sys_log(0, "SYSTEM: closing p2p socket.");
+	SPDLOG_DEBUG("SYSTEM: closing p2p socket.");
 
 	bufferevent_free(m_bufevent);
     m_bufevent = nullptr;
@@ -27,7 +27,7 @@ bool DESC_P2P::Setup(event_base * evbase, evutil_socket_t fd, const sockaddr * c
 {
     m_bufevent = bufferevent_socket_new(evbase, fd, BEV_OPT_CLOSE_ON_FREE);
     if (m_bufevent == nullptr) {
-        sys_err("DESC::Setup : Could not set up bufferevent!");
+        SPDLOG_ERROR("DESC::Setup : Could not set up bufferevent!");
         return false;
     }
 
@@ -42,7 +42,7 @@ bool DESC_P2P::Setup(event_base * evbase, evutil_socket_t fd, const sockaddr * c
 
 	SetPhase(PHASE_P2P);
 
-	sys_log(0, "SYSTEM: new p2p connection from [%s]", m_stHost.c_str());
+	SPDLOG_DEBUG("SYSTEM: new p2p connection from [{}]", m_stHost.c_str());
 
 	return true;
 }
@@ -54,7 +54,7 @@ void DESC_P2P::SetPhase(int iPhase)
 	switch (iPhase)
 	{
 		case PHASE_P2P:
-			sys_log(1, "PHASE_P2P");
+			SPDLOG_DEBUG("PHASE_P2P");
 			m_pInputProcessor = &s_inputP2P;
 			break;
 
@@ -63,7 +63,7 @@ void DESC_P2P::SetPhase(int iPhase)
 			break;
 
 		default:
-			sys_err("DESC_P2P::SetPhase : Unknown phase");
+			SPDLOG_ERROR("DESC_P2P::SetPhase : Unknown phase");
 			break;
 	}
 

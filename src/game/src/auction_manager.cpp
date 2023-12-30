@@ -576,7 +576,7 @@ void AuctionManager::Boot (const char* &data, WORD size)
 {
 	if (decode_2bytes(data) != sizeof(TPlayerItem))
 	{
-		sys_err("TPlayerItem table size error");
+		SPDLOG_ERROR("TPlayerItem table size error");
 		thecore_shutdown();
 		return;
 	}
@@ -597,7 +597,7 @@ void AuctionManager::Boot (const char* &data, WORD size)
 	}
 	if (decode_2bytes(data) != sizeof(TAuctionItemInfo))
 	{
-		sys_err("TAuctionItemInfo table size error");
+		SPDLOG_ERROR("TAuctionItemInfo table size error");
 		thecore_shutdown();
 		return;
 	}
@@ -617,7 +617,7 @@ void AuctionManager::Boot (const char* &data, WORD size)
 	}
 	if (decode_2bytes(data) != sizeof(TSaleItemInfo))
 	{
-		sys_err("TSaleItemInfo table size error");
+		SPDLOG_ERROR("TSaleItemInfo table size error");
 		thecore_shutdown();
 		return;
 	}
@@ -638,7 +638,7 @@ void AuctionManager::Boot (const char* &data, WORD size)
 
 	if (decode_2bytes(data) != sizeof(TWishItemInfo))
 	{
-		sys_err("TWishItemInfo table size error");
+		SPDLOG_ERROR("TWishItemInfo table size error");
 		thecore_shutdown();
 		return;
 	}
@@ -659,7 +659,7 @@ void AuctionManager::Boot (const char* &data, WORD size)
 
 	if (decode_2bytes(data) != (sizeof(DWORD) + sizeof(DWORD) + sizeof(int)))
 	{
-		sys_err("my_bid table size error");
+		SPDLOG_ERROR("my_bid table size error");
 		thecore_shutdown();
 		return;
 	}
@@ -702,7 +702,7 @@ bool AuctionManager::InsertItem (TPlayerItem* player_item)
 
 	if (!item)
 	{
-		sys_err("cannot create item vnum %d id %u",player_item->vnum, player_item->id);
+		SPDLOG_ERROR("cannot create item vnum {} id {}",player_item->vnum, player_item->id);
 		return false;
 	}
 
@@ -756,7 +756,7 @@ bool AuctionManager::DeleteItem (DWORD item_id)
 //		return false;
 //	if (it->second + changing_amount < 0)
 //	{
-//		sys_err ("Cannot have money under 0.");
+//		SPDLOG_ERROR("Cannot have money under 0.");
 //		return false;
 //	}
 //	
@@ -876,7 +876,7 @@ void AuctionManager::enroll_auction (LPCHARACTER ch, LPITEM item, BYTE empire, i
 {
 	if (ch != item->GetOwner())
 	{
-		sys_err ("Item %d's owner is %s, not %s",ch->GetName(), item->GetOwner()->GetName());
+		SPDLOG_ERROR("Item {}'s owner is {}, not {}", ch->GetName(), item->GetOwner()->GetName());
 		return;
 	}
 	if (item->IsEquipped())
@@ -887,14 +887,14 @@ void AuctionManager::enroll_auction (LPCHARACTER ch, LPITEM item, BYTE empire, i
 
 	if (GetAuctionItemInfo (item->GetID()))
 	{
-		sys_err ("Item %d is already in auction.", item->GetID());
+		SPDLOG_ERROR("Item {} is already in auction.", item->GetID());
 		ch->ChatPacket(CHAT_TYPE_INFO, "ÀÌ¹Ì µî·ÏÇÑ °Å¾ß. µµ´ëÃ¼ ¹¹Áö?");
 		return;
 	}
 
 	if (item->GetWindow() == AUCTION)
 	{
-		sys_err ("Item %d is already in auction.", item->GetID());
+		SPDLOG_ERROR("Item {} is already in auction.", item->GetID());
 		ch->ChatPacket(CHAT_TYPE_INFO, "¾ë ¶Ç ¹¹³Ä..");
 		return;
 	}
@@ -913,7 +913,7 @@ void AuctionManager::enroll_sale (LPCHARACTER ch, LPITEM item, DWORD wisher_id, 
 {
 	if (ch != item->GetOwner())
 	{
-		sys_err ("Item %d's owner is %s, not %s",ch->GetName(), item->GetOwner()->GetName());
+		SPDLOG_ERROR("Item {}'s owner is {}, not {}", ch->GetName(), item->GetOwner()->GetName());
 		return;
 	}
 	if (item->IsEquipped())
@@ -924,14 +924,14 @@ void AuctionManager::enroll_sale (LPCHARACTER ch, LPITEM item, DWORD wisher_id, 
 
 	if (GetSaleItemInfo (item->GetID()))
 	{
-		sys_err ("Item %d is already in auction.", item->GetID());
+		SPDLOG_ERROR("Item {} is already in auction.", item->GetID());
 		ch->ChatPacket(CHAT_TYPE_INFO, "ÀÌ¹Ì µî·ÏÇÑ °Å¾ß. µµ´ëÃ¼ ¹¹Áö?");
 		return;
 	}
 
 	if (item->GetWindow() == AUCTION)
 	{
-		sys_err ("Item %d is already in auction.", item->GetID());
+		SPDLOG_ERROR("Item {} is already in auction.", item->GetID());
 		ch->ChatPacket(CHAT_TYPE_INFO, "¾ë ¶Ç ¹¹³Ä..");
 		return;
 	}
@@ -982,7 +982,7 @@ void AuctionManager::immediate_purchase (LPCHARACTER ch, DWORD item_id)
 
 	if (item_info == NULL)
 	{
-		sys_err ("Invild item id : %d", item_id);
+		SPDLOG_ERROR("Invild item id : {}", item_id);
 		return;
 	}
 
@@ -1063,7 +1063,7 @@ void AuctionManager::rebid (LPCHARACTER ch, DWORD item_id, int bid_price)
 	bool lock = mb.second;
 	if (money == -1)
 	{
-		sys_err ("Do bid first. How can you rebid? pid %d, item_id %d",ch->GetPlayerID(), item_id);
+		SPDLOG_ERROR("Do bid first. How can you rebid? pid {}, item_id {}", ch->GetPlayerID(), item_id);
 		return;
 	}
 	
@@ -1095,7 +1095,7 @@ void AuctionManager::bid_cancel (LPCHARACTER ch, DWORD item_id)
 	bool lock = mb.second;
 	if (money == -1)
 	{
-		sys_err ("Do bid first. How can you bid cancel? pid %d, item_id %d",ch->GetPlayerID(), item_id);
+		SPDLOG_ERROR("Do bid first. How can you bid cancel? pid {}, item_id {}",ch->GetPlayerID(), item_id);
 		return;
 	}
 	
@@ -1303,7 +1303,7 @@ void AuctionManager::recv_result_auction (DWORD commander_id, TPacketDGResultAuc
 
 			if (!GetInventoryItem(player_item->id))
 			{
-				sys_err ("AUCTION_CMD %d : invalid item_id %d", cmd, item_id);
+				SPDLOG_ERROR("AUCTION_CMD {} : invalid item_id {}", cmd, item_id);
 				break;
 			}
 
@@ -1333,7 +1333,7 @@ void AuctionManager::recv_result_auction (DWORD commander_id, TPacketDGResultAuc
 		{
 			if (!Wish.DeleteItemInfo (commander_id, cmd_result->target))
 			{
-				sys_err ("Cannot cancel wish, invalid player_id : %d, item_num : %d", commander_id, cmd_result->target);
+				SPDLOG_ERROR("Cannot cancel wish, invalid player_id : {}, item_num : {}", commander_id, cmd_result->target);
 			}
 			else if (ch != NULL)
 			{

@@ -16,7 +16,7 @@ void CItemAddonManager::ApplyAddonTo(int iAddonType, LPITEM pItem)
 {
 	if (!pItem)
 	{
-		sys_err("ITEM pointer null");
+		SPDLOG_ERROR("ITEM pointer null");
 		return;
 	}
 

@@ -125,7 +125,7 @@ bool CHARACTER::DragonSoul_RefineWindow_Open(LPENTITY pEntity)
 
 	if (NULL == d)
 	{
-		sys_err ("User(%s)'s DESC is NULL POINT.", GetName());
+		SPDLOG_ERROR("User({})'s DESC is NULL POINT.", GetName());
 		return false;
 	}
 

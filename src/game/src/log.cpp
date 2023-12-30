@@ -35,8 +35,7 @@ void LogManager::Query(const char * c_pszFormat, ...)
 	vsnprintf(szQuery, sizeof(szQuery), c_pszFormat, args);
 	va_end(args);
 
-	if (test_server)
-		sys_log(0, "LOG: %s", szQuery);
+	SPDLOG_TRACE("LOG: {}", szQuery);
 
 	m_sql.AsyncQuery(szQuery);
 }
@@ -58,7 +57,7 @@ void LogManager::ItemLog(LPCHARACTER ch, LPITEM item, const char * c_pszText, co
 {
 	if (NULL == ch || NULL == item)
 	{
-		sys_err("character or item nil (ch %p item %p text %s)", get_pointer(ch), get_pointer(item), c_pszText);
+		SPDLOG_ERROR("character or item nil (ch {} item {} text {})", (void*) get_pointer(ch), (void*) get_pointer(item), c_pszText);
 		return;
 	}
 
@@ -99,7 +98,7 @@ void LogManager::MoneyLog(BYTE type, DWORD vnum, int gold)
 {
 	if (type == MONEY_LOG_RESERVED || type >= MONEY_LOG_TYPE_MAX_NUM)
 	{
-		sys_err("TYPE ERROR: type %d vnum %u gold %d", type, vnum, gold);
+		SPDLOG_ERROR("TYPE ERROR: type {} vnum {} gold {}", type, vnum, gold);
 		return;
 	}
 

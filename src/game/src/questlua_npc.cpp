@@ -190,7 +190,7 @@ namespace quest
 	{
 		if (!lua_isnumber(L, 1))
 		{
-			sys_err("invalid vid");
+			SPDLOG_ERROR("invalid vid");
 			lua_pushboolean(L, 0);
 			return 1;
 		}

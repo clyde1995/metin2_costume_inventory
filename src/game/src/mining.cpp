@@ -124,7 +124,7 @@ namespace mining
 
 		if (iFractionCount == 0)
 		{
-			sys_err("Wrong ore fraction count");
+			SPDLOG_ERROR("Wrong ore fraction count");
 			return;
 		}
 
@@ -132,7 +132,7 @@ namespace mining
 
 		if (!item)
 		{
-			sys_err("cannot create item vnum %d", dwRawOreVnum);
+			SPDLOG_ERROR("cannot create item vnum {}", dwRawOreVnum);
 			return;
 		}
 
@@ -231,7 +231,7 @@ namespace mining
 
 		if (!Pick_Check(*item))
 		{
-			sys_err("REFINE_PICK_HACK pid(%u) item(%s:%d) type(%d)", ch->GetPlayerID(), item->GetName(), item->GetID(), item->GetType());
+			SPDLOG_ERROR("REFINE_PICK_HACK pid({}) item({}:{}) type({})", ch->GetPlayerID(), item->GetName(), item->GetID(), item->GetType());
 			rkLogMgr.RefineLog(ch->GetPlayerID(), item->GetName(), item->GetID(), -1, 1, "PICK_HACK");
 			return 2;
 		}
@@ -338,7 +338,7 @@ namespace mining
 
 		if ( info == NULL )
 		{
-			sys_err( "mining_event_info> <Factor> Null pointer" );
+			SPDLOG_ERROR("mining_event_info> <Factor> Null pointer" );
 			return 0;
 		}
 
@@ -399,13 +399,13 @@ namespace mining
 
 		if (item->GetOwner() != ch)
 		{
-			sys_err("wrong owner");
+			SPDLOG_ERROR("wrong owner");
 			return false;
 		}
 
 		if (item->GetCount() < ORE_COUNT_FOR_REFINE)
 		{
-			sys_err("not enough count");
+			SPDLOG_ERROR("not enough count");
 			return false;
 		}
 

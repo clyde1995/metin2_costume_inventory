@@ -32,7 +32,7 @@ EVENTFUNC(war_begin_event)
 
 	if ( info == NULL )
 	{
-		sys_err( "war_begin_event> <Factor> Null pointer" );
+		SPDLOG_ERROR("war_begin_event> <Factor> Null pointer" );
 		return 0;
 	}
 
@@ -47,7 +47,7 @@ EVENTFUNC(war_end_event)
 
 	if ( info == NULL )
 	{
-		sys_err( "war_end_event> <Factor> Null pointer" );
+		SPDLOG_ERROR("war_end_event> <Factor> Null pointer" );
 		return 0;
 	}
 
@@ -73,7 +73,7 @@ EVENTFUNC(war_timeout_event)
 
 	if ( info == NULL )
 	{
-		sys_err( "war_timeout_event> <Factor> Null pointer" );
+		SPDLOG_ERROR("war_timeout_event> <Factor> Null pointer" );
 		return 0;
 	}
 
@@ -138,7 +138,7 @@ CWarMap::~CWarMap()
 	event_cancel(&m_pkTimeoutEvent);
 	event_cancel(&m_pkResetFlagEvent);
 
-	sys_log(0, "WarMap::~WarMap : map index %d", GetMapIndex());
+	SPDLOG_DEBUG("WarMap::~WarMap : map index {}", GetMapIndex());
 
 	itertype(m_set_pkChr) it = m_set_pkChr.begin();
 
@@ -148,7 +148,7 @@ CWarMap::~CWarMap()
 
 		if (ch->GetDesc())
 		{
-			sys_log(0, "WarMap::~WarMap : disconnecting %s", ch->GetName());
+			SPDLOG_DEBUG("WarMap::~WarMap : disconnecting {}", ch->GetName());
 			DESC_MANAGER::instance().DestroyDesc(ch->GetDesc());
 		}
 	}
@@ -344,7 +344,7 @@ void CWarMap::IncMember(LPCHARACTER ch)
 	if (!ch->IsPC())
 		return;
 
-	sys_log(0, "WarMap::IncMember");
+	SPDLOG_DEBUG("WarMap::IncMember");
 	DWORD gid = 0;
 
 	if (ch->GetGuild())
@@ -373,14 +373,14 @@ void CWarMap::IncMember(LPCHARACTER ch)
 
 		event_cancel(&m_pkTimeoutEvent);
 
-		sys_log(0, "WarMap +m %u(cur:%d, acc:%d) vs %u(cur:%d, acc:%d)",
+		SPDLOG_DEBUG("WarMap +m {}(cur:{}, acc:{}) vs {}(cur:{}, acc:{})",
 				m_TeamData[0].dwID, m_TeamData[0].GetCurJointerCount(), m_TeamData[0].GetAccumulatedJoinerCount(),
 				m_TeamData[1].dwID, m_TeamData[1].GetCurJointerCount(), m_TeamData[1].GetAccumulatedJoinerCount());
 	}
 	else
 	{
 		++m_iObserverCount; 
-		sys_log(0, "WarMap +o %d", m_iObserverCount);
+		SPDLOG_DEBUG("WarMap +o {}", m_iObserverCount);
 		ch->SetObserverMode(true);
 		ch->ChatPacket(CHAT_TYPE_INFO, LC_TEXT("관전 모드로 길드전에 참가하셨습니다."));
 		ch->ChatPacket(CHAT_TYPE_INFO, LC_TEXT("자신을 선택하시면 밖으로 나갈 수 있는 <관람 종료> 버튼이 나옵니다."));
@@ -402,7 +402,7 @@ void CWarMap::DecMember(LPCHARACTER ch)
 	if (!ch->IsPC())
 		return;
 
-	sys_log(0, "WarMap::DecMember");
+	SPDLOG_DEBUG("WarMap::DecMember");
 	DWORD gid = 0;
 
 	if (ch->GetGuild())
@@ -430,7 +430,7 @@ void CWarMap::DecMember(LPCHARACTER ch)
 			}
 		}
 
-		sys_log(0, "WarMap -m %u(cur:%d, acc:%d) vs %u(cur:%d, acc:%d)",
+		SPDLOG_DEBUG("WarMap -m {}(cur:{}, acc:{}) vs {}(cur:{}, acc:{})",
 				m_TeamData[0].dwID, m_TeamData[0].GetCurJointerCount(), m_TeamData[0].GetAccumulatedJoinerCount(),
 				m_TeamData[1].dwID, m_TeamData[1].GetCurJointerCount(), m_TeamData[1].GetAccumulatedJoinerCount());
 
@@ -441,7 +441,7 @@ void CWarMap::DecMember(LPCHARACTER ch)
 	{
 		--m_iObserverCount;
 
-		sys_log(0, "WarMap -o %d", m_iObserverCount);
+		SPDLOG_DEBUG("WarMap -o {}", m_iObserverCount);
 		ch->SetObserverMode(false);
 	}
 
@@ -483,7 +483,7 @@ void CWarMap::CheckWarEnd()
 		Notice(LC_TEXT("길드전에 참가한 상대방 길드원이 아무도 없습니다."));
 		Notice(LC_TEXT("1분 이내에 아무도 접속하지 않으면 길드전이 자동 종료됩니다."));
 
-		sys_log(0, "CheckWarEnd: Timeout begin %u vs %u", m_TeamData[0].dwID, m_TeamData[1].dwID);
+		SPDLOG_DEBUG("CheckWarEnd: Timeout begin {} vs {}", m_TeamData[0].dwID, m_TeamData[1].dwID);
 
 		war_map_info* info = AllocEventInfo<war_map_info>();
 		info->pWarMap = this;
@@ -551,7 +551,7 @@ void CWarMap::Timeout()
 				dwLoser = m_TeamData[0].dwID;
 			}
 
-			sys_err("WarMap: member count is not zero, guild1 %u %d guild2 %u %d, winner %u",
+			SPDLOG_ERROR("WarMap: member count is not zero, guild1 {} {} guild2 {} {}, winner {}",
 					m_TeamData[0].dwID, m_TeamData[0].iMemberCount,
 					m_TeamData[1].dwID, m_TeamData[1].iMemberCount,
 					dwWinner);
@@ -565,7 +565,7 @@ void CWarMap::Timeout()
 		}
 	}
 
-	sys_log(0, "WarMap: Timeout %u %u winner %u loser %u reward %d map %d",
+	SPDLOG_DEBUG("WarMap: Timeout {} {} winner {} loser {} reward {} map {}",
 			m_TeamData[0].dwID, m_TeamData[1].dwID, dwWinner, dwLoser, iRewardGold, m_kMapInfo.lMapIndex);
 
 	if (dwWinner)
@@ -723,7 +723,7 @@ bool CWarMap::CheckScore()
 	else if (dwWinner == m_TeamData[1].dwID)
 		iRewardGold = GetRewardGold(1);
 
-	sys_log(0, "WarMap::CheckScore end score %d guild1 %u score guild2 %d %u score %d winner %u reward %d", 
+	SPDLOG_DEBUG("WarMap::CheckScore end score {} guild1 {} score guild2 {} {} score {} winner {} reward {}",
 			iEndScore,
 			m_TeamData[0].dwID,
 			m_TeamData[0].iScore,
@@ -738,7 +738,7 @@ bool CWarMap::CheckScore()
 
 bool CWarMap::SetEnded()
 {
-	sys_log(0, "WarMap::SetEnded %d", m_kMapInfo.lMapIndex);
+	SPDLOG_DEBUG("WarMap::SetEnded {}", m_kMapInfo.lMapIndex);
 
 	if (m_pkEndEvent)
 		return false;
@@ -794,7 +794,7 @@ void CWarMap::OnKill(LPCHARACTER killer, LPCHARACTER ch)
 
 	BYTE idx;
 
-	sys_log(0, "WarMap::OnKill %u %u", dwKillerGuild, dwDeadGuild);
+	SPDLOG_DEBUG("WarMap::OnKill {} {}", dwKillerGuild, dwDeadGuild);
 
 	if (!GetTeamIndex(dwKillerGuild, idx))
 		return;
@@ -823,7 +823,7 @@ void CWarMap::OnKill(LPCHARACTER killer, LPCHARACTER ch)
 			break;
 
 		default:
-			sys_err("unknown war map type %u index %d", m_kMapInfo.bType, m_kMapInfo.lMapIndex);
+			SPDLOG_ERROR("unknown war map type {} index {}", m_kMapInfo.bType, m_kMapInfo.lMapIndex);
 			break;
 	}
 }
@@ -847,7 +847,7 @@ void CWarMap::AddFlagBase(BYTE bIdx, DWORD x, DWORD y)
 	}
 
 	r.pkChrFlagBase = CHARACTER_MANAGER::instance().SpawnMob(warmap::WAR_FLAG_BASE_VNUM, m_kMapInfo.lMapIndex, x, y, 0);
-	sys_log(0, "WarMap::AddFlagBase %u %p id %u", bIdx, get_pointer(r.pkChrFlagBase), r.dwID);
+	SPDLOG_DEBUG("WarMap::AddFlagBase {} {} id {}", bIdx, (void*) get_pointer(r.pkChrFlagBase), r.dwID);
 
 	r.pkChrFlagBase->SetPoint(POINT_STAT, r.dwID);
 	r.pkChrFlagBase->SetWarMap(this);
@@ -872,7 +872,7 @@ void CWarMap::AddFlag(BYTE bIdx, DWORD x, DWORD y)
 	}
 
 	r.pkChrFlag = CHARACTER_MANAGER::instance().SpawnMob(bIdx == 0 ? warmap::WAR_FLAG_VNUM0 : warmap::WAR_FLAG_VNUM1, m_kMapInfo.lMapIndex, x, y, 0);
-	sys_log(0, "WarMap::AddFlag %u %p id %u", bIdx, get_pointer(r.pkChrFlag), r.dwID);
+	SPDLOG_DEBUG("WarMap::AddFlag {} {} id {}", bIdx, (void*) get_pointer(r.pkChrFlag), r.dwID);
 
 	r.pkChrFlag->SetPoint(POINT_STAT, r.dwID);
 	r.pkChrFlag->SetWarMap(this);
@@ -887,7 +887,7 @@ void CWarMap::RemoveFlag(BYTE bIdx)
 	if (!r.pkChrFlag)
 		return;
 
-	sys_log(0, "WarMap::RemoveFlag %u %p", bIdx, get_pointer(r.pkChrFlag));
+	SPDLOG_DEBUG("WarMap::RemoveFlag {} {}", bIdx, (void*) get_pointer(r.pkChrFlag));
 
 	r.pkChrFlag->Dead(NULL, true);
 	r.pkChrFlag = NULL;
@@ -916,7 +916,7 @@ EVENTFUNC(war_reset_flag_event)
 
 	if ( info == NULL )
 	{
-		sys_err( "war_reset_flag_event> <Factor> Null pointer" );
+		SPDLOG_ERROR("war_reset_flag_event> <Factor> Null pointer" );
 		return 0;
 	}
 
@@ -1024,13 +1024,13 @@ bool CWarMapManager::GetStartPosition(int lMapIndex, BYTE bIdx, PIXEL_POSITION &
 
 	if (!pi)
 	{
-		sys_log(0, "GetStartPosition FAILED [%d] WarMapInfoSize(%d)", lMapIndex, m_map_kWarMapInfo.size());
+		SPDLOG_ERROR("GetStartPosition FAILED [{}] WarMapInfoSize({})", lMapIndex, m_map_kWarMapInfo.size());
 
 		itertype(m_map_kWarMapInfo) it;
 		for (it	= m_map_kWarMapInfo.begin(); it != m_map_kWarMapInfo.end(); ++it)
 		{
 			PIXEL_POSITION& cur=it->second->posStart[bIdx];
-			sys_log(0, "WarMap[%d]=Pos(%d, %d)", it->first, cur.x, cur.y);
+			SPDLOG_ERROR("WarMap[{}]=Pos({}, {})", it->first, cur.x, cur.y);
 		}
 		return false;
 	}
@@ -1044,7 +1044,7 @@ int CWarMapManager::CreateWarMap(const TGuildWarInfo& guildWarInfo, DWORD dwGuil
 	TWarMapInfo * pkInfo = GetWarMapInfo(guildWarInfo.lMapIndex);
 	if (!pkInfo)
 	{
-		sys_err("GuildWar.CreateWarMap.NOT_FOUND_MAPINFO[%d]", guildWarInfo.lMapIndex);
+		SPDLOG_ERROR("GuildWar.CreateWarMap.NOT_FOUND_MAPINFO[{}]", guildWarInfo.lMapIndex);
 		return 0;
 	}
 
@@ -1075,7 +1075,7 @@ void CWarMapManager::DestroyWarMap(CWarMap* pMap)
 {
 	int mapIdx = pMap->GetMapIndex();
 
-	sys_log(0, "WarMap::DestroyWarMap : %d", mapIdx);
+	SPDLOG_DEBUG("WarMap::DestroyWarMap : {}", mapIdx);
 
 	m_mapWarMap.erase(pMap->GetMapIndex());
 	M2_DELETE(pMap);

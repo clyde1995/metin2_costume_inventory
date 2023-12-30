@@ -80,7 +80,7 @@ void CPartyManager::P2PJoinParty(DWORD leader, DWORD pid, BYTE role)
 	}
 	else
 	{
-		sys_err("No such party with leader [%d]", leader);
+		SPDLOG_ERROR("No such party with leader [{}]", leader);
 	}
 }
 
@@ -94,7 +94,7 @@ void CPartyManager::P2PQuitParty(DWORD pid)
 	}
 	else
 	{
-		sys_err("No such party with member [%d]", pid);
+		SPDLOG_ERROR("No such party with member [{}]", pid);
 	}
 }
 
@@ -125,7 +125,7 @@ void CPartyManager::P2PDeleteParty(DWORD pid)
 		M2_DELETE(it->second);
 	}
 	else
-		sys_err("PARTY P2PDeleteParty Cannot find party [%u]", pid);
+		SPDLOG_ERROR("PARTY P2PDeleteParty Cannot find party [{}]", pid);
 }
 
 LPPARTY CPartyManager::CreateParty(LPCHARACTER pLeader)
@@ -147,7 +147,7 @@ LPPARTY CPartyManager::CreateParty(LPCHARACTER pLeader)
 
 		db_clientdesc->DBPacket(HEADER_GD_PARTY_CREATE, 0, &p, sizeof(TPacketPartyCreate));
 
-		sys_log(0, "PARTY: Create %s pid %u", pLeader->GetName(), pLeader->GetPlayerID());
+		SPDLOG_DEBUG("PARTY: Create {} pid {}", pLeader->GetName(), pLeader->GetPlayerID());
 		pParty->SetPCParty(true);
 		pParty->Join(pLeader->GetPlayerID());
 
@@ -224,7 +224,7 @@ EVENTFUNC(party_update_event)
 
 	if ( info == NULL )
 	{
-		sys_err( "party_update_event> <Factor> Null pointer" );
+		SPDLOG_ERROR("party_update_event> <Factor> Null pointer" );
 		return 0;
 	}
 
@@ -254,7 +254,7 @@ CParty::~CParty()
 
 void CParty::Initialize()
 {
-	sys_log(2, "Party::Initialize");
+	SPDLOG_TRACE("Party::Initialize");
 
 	m_iExpDistributionMode = PARTY_EXP_DISTRIBUTION_NON_PARITY;
 	m_pkChrExpCentralize = NULL;
@@ -293,7 +293,7 @@ void CParty::Initialize()
 
 void CParty::Destroy()
 {
-	sys_log(2, "Party::Destroy");
+	SPDLOG_TRACE("Party::Destroy");
 
 	// PC가 만든 파티면 파티매니저에 맵에서 PID를 삭제해야 한다.
 	if (m_bPCParty)
@@ -406,7 +406,7 @@ void CParty::P2PJoin(DWORD dwPID)
 
 			if (ch)
 			{
-				sys_log(0, "PARTY: Join %s pid %u leader %u", ch->GetName(), dwPID, m_dwLeaderPID);
+				SPDLOG_DEBUG("PARTY: Join {} pid {} leader {}", ch->GetName(), dwPID, m_dwLeaderPID);
 				Member.strName = ch->GetName();
 
 				if (Member.bRole == PARTY_ROLE_LEADER)
@@ -420,11 +420,11 @@ void CParty::P2PJoin(DWORD dwPID)
 				else if (pcci->bChannel == g_bChannel)
 					Member.strName = pcci->szName;
 				else
-					sys_err("member is not in same channel PID: %u channel %d, this channel %d", dwPID, pcci->bChannel, g_bChannel);
+					SPDLOG_ERROR("member is not in same channel PID: {} channel {}, this channel {}", dwPID, pcci->bChannel, g_bChannel);
 			}
 		}
 
-		sys_log(2, "PARTY[%d] MemberCountChange %d -> %d", GetLeaderPID(), GetMemberCount(), GetMemberCount()+1);
+		SPDLOG_TRACE("PARTY[{}] MemberCountChange {} -> {}", GetLeaderPID(), GetMemberCount(), GetMemberCount()+1);
 
 		m_memberMap.insert(TMemberMap::value_type(dwPID, Member));
 
@@ -484,7 +484,7 @@ void CParty::P2PQuit(DWORD dwPID)
 
 	m_memberMap.erase(it);
 
-	sys_log(2, "PARTY[%d] MemberCountChange %d -> %d", GetLeaderPID(), GetMemberCount(), GetMemberCount() - 1);
+	SPDLOG_TRACE("PARTY[{}] MemberCountChange {} -> {}", GetLeaderPID(), GetMemberCount(), GetMemberCount() - 1);
 
 	if (bRole < PARTY_ROLE_MAX_NUM)
 	{
@@ -492,7 +492,7 @@ void CParty::P2PQuit(DWORD dwPID)
 	}
 	else
 	{
-		sys_err("ROLE_COUNT_QUIT_ERROR: INDEX(%d) > MAX(%d)", bRole, PARTY_ROLE_MAX_NUM);
+		SPDLOG_ERROR("ROLE_COUNT_QUIT_ERROR: INDEX({}) > MAX({})", bRole, (int) PARTY_ROLE_MAX_NUM);
 	}
 
 	if (ch)
@@ -542,7 +542,7 @@ void CParty::Link(LPCHARACTER pkChr)
 
 	if (it == m_memberMap.end())
 	{
-		sys_err("%s is not member of this party", pkChr->GetName());
+		SPDLOG_ERROR("{} is not member of this party", pkChr->GetName());
 		return;
 	}
 
@@ -557,7 +557,7 @@ void CParty::Link(LPCHARACTER pkChr)
 	if (it->second.bRole == PARTY_ROLE_LEADER)
 		m_pkChrLeader = pkChr;
 
-	sys_log(2, "PARTY[%d] %s linked to party", GetLeaderPID(), pkChr->GetName());
+	SPDLOG_TRACE("PARTY[{}] {} linked to party", GetLeaderPID(), pkChr->GetName());
 
 	it->second.pCharacter = pkChr;
 	pkChr->SetParty(this);
@@ -579,7 +579,6 @@ void CParty::Link(LPCHARACTER pkChr)
 
 		SendParameter(pkChr);
 
-		//sys_log(0, "PARTY-DUNGEON connect %p %p", this, GetDungeon());
 		if (GetDungeon() && GetDungeon()->GetMapIndex() == pkChr->GetMapIndex())
 		{
 			pkChr->SetDungeon(GetDungeon());
@@ -606,7 +605,7 @@ void CParty::P2PSetMemberLevel(DWORD pid, BYTE level)
 
 	TMemberMap::iterator it;
 
-	sys_log(0, "PARTY P2PSetMemberLevel leader %d pid %d level %d", GetLeaderPID(), pid, level);
+	SPDLOG_DEBUG("PARTY P2PSetMemberLevel leader {} pid {} level {}", GetLeaderPID(), pid, level);
 
 	it = m_memberMap.find(pid);
 	if (it != m_memberMap.end())
@@ -637,7 +636,7 @@ void CParty::Unlink(LPCHARACTER pkChr)
 
 	if (it == m_memberMap.end())
 	{
-		sys_err("%s is not member of this party", pkChr->GetName());
+		SPDLOG_ERROR("{} is not member of this party", pkChr->GetName());
 		return;
 	}
 
@@ -804,7 +803,6 @@ void CParty::SendPartyInfoOneToAll(DWORD pid)
 	{
 		if ((it->second.pCharacter) && (it->second.pCharacter->GetDesc()))
 		{
-			//sys_log(2, "PARTY send info %s[%d] to %s[%d]", ch->GetName(), (DWORD)ch->GetVID(), it->second.pCharacter->GetName(), (DWORD)it->second.pCharacter->GetVID());
 			it->second.pCharacter->GetDesc()->Packet(&p, sizeof(p));
 		}
 	}
@@ -825,7 +823,7 @@ void CParty::SendPartyInfoOneToAll(LPCHARACTER ch)
 	{
 		if ((it->second.pCharacter) && (it->second.pCharacter->GetDesc()))
 		{
-			sys_log(2, "PARTY send info %s[%d] to %s[%d]", ch->GetName(), (DWORD)ch->GetVID(), it->second.pCharacter->GetName(), (DWORD)it->second.pCharacter->GetVID());
+			SPDLOG_TRACE("PARTY send info {}[{}] to {}[{}]", ch->GetName(), (DWORD)ch->GetVID(), it->second.pCharacter->GetName(), (DWORD)it->second.pCharacter->GetVID());
 			it->second.pCharacter->GetDesc()->Packet(&p, sizeof(p));
 		}
 	}
@@ -852,7 +850,7 @@ void CParty::SendPartyInfoAllToOne(LPCHARACTER ch)
 		}
 
 		it->second.pCharacter->BuildUpdatePartyPacket(p);
-		sys_log(2, "PARTY send info %s[%d] to %s[%d]", it->second.pCharacter->GetName(), (DWORD)it->second.pCharacter->GetVID(), ch->GetName(), (DWORD)ch->GetVID());
+		SPDLOG_TRACE("PARTY send info {}[{}] to {}[{}]", it->second.pCharacter->GetName(), (DWORD)it->second.pCharacter->GetVID(), ch->GetName(), (DWORD)ch->GetVID());
 		ch->GetDesc()->Packet(&p, sizeof(p));
 	}
 }
@@ -861,7 +859,7 @@ void CParty::SendMessage(LPCHARACTER ch, BYTE bMsg, DWORD dwArg1, DWORD dwArg2)
 {
 	if (ch->GetParty() != this)
 	{
-		sys_err("%s is not member of this party %p", ch->GetName(), this);
+		SPDLOG_ERROR("{} is not member of this party {}", ch->GetName(), (void*) this);
 		return;
 	}
 
@@ -892,7 +890,7 @@ void CParty::SendMessage(LPCHARACTER ch, BYTE bMsg, DWORD dwArg1, DWORD dwArg2)
 						if (pkChr->Goto(x, y))
 						{
 							LPCHARACTER victim = pkChr->GetVictim();
-							sys_log(0, "%s %p RETURN victim %p", pkChr->GetName(), get_pointer(pkChr), get_pointer(victim));
+							SPDLOG_DEBUG("{} {} RETURN victim {}", pkChr->GetName(), (void*) get_pointer(pkChr), (void*) get_pointer(victim));
 							pkChr->SendMovePacket(FUNC_WAIT, 0, 0, 0, 0);
 						}
 					}
@@ -987,7 +985,7 @@ bool CParty::SetRole(DWORD dwPID, BYTE bRole, bool bSet)
 		}
 		else
 		{
-			sys_err("ROLE_COUNT_INC_ERROR: INDEX(%d) > MAX(%d)", bRole, PARTY_ROLE_MAX_NUM);
+			SPDLOG_ERROR("ROLE_COUNT_INC_ERROR: INDEX({}) > MAX({})", bRole, (int) PARTY_ROLE_MAX_NUM);
 		}
 	}
 	else
@@ -1009,7 +1007,7 @@ bool CParty::SetRole(DWORD dwPID, BYTE bRole, bool bSet)
 		}
 		else
 		{
-			sys_err("ROLE_COUNT_DEC_ERROR: INDEX(%d) > MAX(%d)", bRole, PARTY_ROLE_MAX_NUM);
+			SPDLOG_ERROR("ROLE_COUNT_DEC_ERROR: INDEX({}) > MAX({})", bRole, (int) PARTY_ROLE_MAX_NUM);
 		}
 	}
 
@@ -1222,8 +1220,6 @@ void CParty::ComputeRolePoint(LPCHARACTER ch, BYTE bRole, bool bAdd)
 	//SKILL_POWER_BY_LEVEL
 	float k = (float) ch->GetSkillPowerByLevel(std::min<int>(SKILL_MAX_LEVEL, m_iLeadership)) / 100.0f;
 	//float k = (float) aiSkillPowerByLevel[std::min<int>(SKILL_MAX_LEVEL, m_iLeadership)] / 100.0f;
-	//
-	//sys_log(0,"ComputeRolePoint %fi %d, %d ", k, SKILL_MAX_LEVEL, m_iLeadership ); 
 	//END_SKILL_POWER_BY_LEVEL
 
 	switch (bRole)
@@ -1300,7 +1296,7 @@ void CParty::ComputeRolePoint(LPCHARACTER ch, BYTE bRole, bool bAdd)
 
 void CParty::Update()
 {
-	sys_log(1, "PARTY::Update");
+	SPDLOG_DEBUG("PARTY::Update");
 
 	LPCHARACTER l = GetLeaderCharacter();
 
@@ -1329,7 +1325,6 @@ void CParty::Update()
 		if (it->second.bNear)
 		{
 			++iNearMember;
-			//sys_log(0,"NEAR %s", ch->GetName());
 		}
 	}
 
@@ -1471,11 +1466,9 @@ int CParty::GetFlag(const std::string& name)
 
 	if (it != m_map_iFlag.end())
 	{
-		//sys_log(0,"PARTY GetFlag %s %d", name.c_str(), it->second);
 		return it->second;
 	}
 
-	//sys_log(0,"PARTY GetFlag %s 0", name.c_str());
 	return 0;
 }
 
@@ -1483,7 +1476,6 @@ void CParty::SetFlag(const std::string& name, int value)
 {
 	TFlagMap::iterator it = m_map_iFlag.find(name);
 
-	//sys_log(0,"PARTY SetFlag %s %d", name.c_str(), value);
 	if (it == m_map_iFlag.end())
 	{
 		m_map_iFlag.insert(make_pair(name, value));
@@ -1602,7 +1594,7 @@ void CParty::SetParameter(int iMode)
 {
 	if (iMode >= PARTY_EXP_DISTRIBUTION_MAX_NUM)
 	{
-		sys_err("Invalid exp distribution mode %d", iMode);
+		SPDLOG_ERROR("Invalid exp distribution mode {}", iMode);
 		return;
 	}
 

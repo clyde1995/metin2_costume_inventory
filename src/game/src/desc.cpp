@@ -29,9 +29,6 @@ void DescReadHandler(bufferevent *bev, void *ctx) {
     {
         int size = d->ProcessInput();
 
-        if (size)
-            sys_log(1, "DB_BYTES_READ: %d", size);
-
         if (size < 0)
         {
             d->SetPhase(PHASE_CLOSE);
@@ -50,15 +47,11 @@ void DescWriteHandler(bufferevent *bev, void *ctx) {
     {
         evbuffer *output = bufferevent_get_output(bev);
         size_t buf_size = evbuffer_get_length(output);
-        if (buf_size)
-            sys_log(1, "DB_BYTES_WRITE: size %d", buf_size);
     }
     else if (g_TeenDesc==d)
     {
         evbuffer *output = bufferevent_get_output(bev);
         size_t buf_size = evbuffer_get_length(output);
-        if (buf_size)
-            sys_log(0, "TEEN::Send(size %d)", buf_size);
     }
 }
 
@@ -66,10 +59,10 @@ void DescEventHandler(bufferevent *bev, short events, void *ctx) {
     auto* d = (LPDESC) ctx;
 
     if (events & BEV_EVENT_ERROR)
-        sys_err("DESC libevent error, handle: %d", d->GetHandle());
+        SPDLOG_ERROR("DESC libevent error, handle: {}", d->GetHandle());
 
     if (events & BEV_EVENT_EOF)
-        sys_log(0, "DESC disconnected: handle %d", d->GetHandle());
+        SPDLOG_DEBUG("DESC disconnected: handle {}", d->GetHandle());
 
     // Either the socket was closed or an error occured, therefore we can disconnect this peer.
     if (events & (BEV_EVENT_EOF | BEV_EVENT_ERROR))
@@ -107,8 +100,6 @@ void DESC::Initialize()
 	m_pkPingEvent = NULL;
 	m_lpCharacter = NULL;
 	memset( &m_accountTable, 0, sizeof(m_accountTable) );
-
-	m_pLogFile = NULL;
 
 	m_wP2PPort = 0;
 	m_bP2PChannel = 0;
@@ -154,12 +145,6 @@ void DESC::Destroy()
 	if (GetAccountTable().id)
 		DESC_MANAGER::instance().DisconnectAccount(GetAccountTable().login);
 
-	if (m_pLogFile)
-	{
-		fclose(m_pLogFile);
-		m_pLogFile = NULL;
-	}
-
 	if (m_lpCharacter)
 	{
 		m_lpCharacter->Disconnect("DESC::~DESC");
@@ -184,8 +169,7 @@ void DESC::Destroy()
 
 	if (m_bufevent != nullptr)
 	{
-		sys_log(0, "SYSTEM: closing socket.");
-		Log("SYSTEM: closing socket.");
+		SPDLOG_DEBUG("SYSTEM: closing socket.");
 
         bufferevent_free(m_bufevent);
         m_bufevent = nullptr;
@@ -200,7 +184,7 @@ EVENTFUNC(ping_event)
 
 	if ( info == NULL )
 	{
-		sys_err( "ping_event> <Factor> Null pointer" );
+		SPDLOG_ERROR("ping_event> <Factor> Null pointer" );
 		return 0;
 	}
 
@@ -211,7 +195,7 @@ EVENTFUNC(ping_event)
 
 	if (!desc->IsPong())
 	{
-		sys_log(0, "PING_EVENT: no pong %s", desc->GetHostName());
+		SPDLOG_WARN("PING_EVENT: no pong {}", desc->GetHostName());
 
 		desc->SetPhase(PHASE_CLOSE);
 
@@ -244,7 +228,7 @@ bool DESC::Setup(event_base * evbase, evutil_socket_t fd, const sockaddr * c_rSo
 {
     m_bufevent = bufferevent_socket_new(evbase, fd, BEV_OPT_CLOSE_ON_FREE);
     if (m_bufevent == nullptr) {
-        sys_err("DESC::Setup : Could not set up bufferevent!");
+        SPDLOG_ERROR("DESC::Setup : Could not set up bufferevent!");
         return false;
     }
 
@@ -270,10 +254,8 @@ bool DESC::Setup(event_base * evbase, evutil_socket_t fd, const sockaddr * c_rSo
 	SetPhase(PHASE_HANDSHAKE);
 	StartHandshake(_handshake);
 
-	sys_log(0, "SYSTEM: new connection from [%s] handshake %u, ptr %p",
-			m_stHost.c_str(), m_dwHandshake, this);
+	SPDLOG_DEBUG("SYSTEM: new connection from [{}] handshake {}, ptr {}", m_stHost, m_dwHandshake, (void*) this);
 
-	Log("SYSTEM: new connection from [%s] handshake %u ptr %p", m_stHost.c_str(), m_dwHandshake, this);
 	return true;
 }
 
@@ -281,12 +263,12 @@ bool DESC::ProcessInput()
 {
     evbuffer *input = bufferevent_get_input(m_bufevent);
     if (input == nullptr) {
-        sys_err("DESC::ProcessInput : nil input buffer");
+        SPDLOG_ERROR("DESC::ProcessInput : nil input buffer");
         return false;
     }
 
 	if (!m_pInputProcessor) {
-        sys_err("no input processor");
+        SPDLOG_ERROR("no input processor");
         return false;
     }
 
@@ -320,12 +302,12 @@ bool DESC::RawPacket(const void * c_pvData, int iSize)
 		return false;
 
     if (!m_bufevent) {
-        sys_err("Bufferevent not ready!");
+        SPDLOG_ERROR("Bufferevent not ready!");
         return false;
     }
 
     if (bufferevent_write(m_bufevent, c_pvData, iSize) != 0) {
-        sys_err("Buffer write error!");
+        SPDLOG_ERROR("Buffer write error!");
         return false;
     }
 
@@ -373,8 +355,6 @@ void DESC::Packet(const void * c_pvData, int iSize)
 			m_iPhase = PHASE_CLOSE;
 		}
     }
-
-	//sys_log(0, "%d bytes written (first byte %d)", iSize, *(BYTE *) c_pvData);
 }
 
 void DESC::SetPhase(int _phase)
@@ -413,7 +393,7 @@ void DESC::SetPhase(int _phase)
 
 		case PHASE_AUTH:
 			m_pInputProcessor = &m_inputAuth;
-			sys_log(0, "AUTH_PHASE %p", this);
+			SPDLOG_DEBUG("AUTH_PHASE {}", (void*) this);
 			break;
 	}
 }
@@ -423,33 +403,6 @@ void DESC::BindAccountTable(TAccountTable * pAccountTable)
 	assert(pAccountTable != NULL);
 	memcpy(&m_accountTable, pAccountTable, sizeof(TAccountTable));
 	DESC_MANAGER::instance().ConnectAccount(m_accountTable.login, this);
-}
-
-void DESC::Log(const char * format, ...)
-{
-	if (!m_pLogFile)
-		return;
-
-	va_list args;
-
-	time_t ct = get_global_time();
-	struct tm tm = *localtime(&ct);
-
-	fprintf(m_pLogFile,
-			"%02d %02d %02d:%02d:%02d | ",
-			tm.tm_mon + 1,
-			tm.tm_mday,
-			tm.tm_hour,
-			tm.tm_min,
-			tm.tm_sec);
-
-	va_start(args, format);
-	vfprintf(m_pLogFile, format, args);
-	va_end(args);
-
-	fputs("\n", m_pLogFile);
-
-	fflush(m_pLogFile);
 }
 
 void DESC::StartHandshake(DWORD _handshake)
@@ -483,7 +436,7 @@ bool DESC::HandshakeProcess(DWORD dwTime, LONG lDelta, bool bInfiniteRetry)
 
 	if (lDelta < 0)
 	{
-		sys_err("Desc::HandshakeProcess : value error (lDelta %d, ip %s)", lDelta, m_stHost.c_str());
+		SPDLOG_ERROR("Desc::HandshakeProcess : value error (lDelta {}, ip {})", lDelta, m_stHost.c_str());
 		return false;
 	}
 
@@ -498,9 +451,9 @@ bool DESC::HandshakeProcess(DWORD dwTime, LONG lDelta, bool bInfiniteRetry)
 		}
 
 		if (GetCharacter())
-			sys_log(0, "Handshake: client_time %u server_time %u name: %s", m_dwClientTime, dwCurTime, GetCharacter()->GetName());
+			SPDLOG_DEBUG("Handshake: client_time {} server_time {} name: {}", m_dwClientTime, dwCurTime, GetCharacter()->GetName());
 		else
-			sys_log(0, "Handshake: client_time %u server_time %u", m_dwClientTime, dwCurTime, lDelta);
+			SPDLOG_DEBUG("Handshake: client_time {} server_time {}", m_dwClientTime, dwCurTime, lDelta);
 
 		m_dwClientTime = dwCurTime;
 		m_bHandshaking = false;
@@ -511,16 +464,16 @@ bool DESC::HandshakeProcess(DWORD dwTime, LONG lDelta, bool bInfiniteRetry)
 
 	if (lNewDelta < 0)
 	{
-		sys_log(0, "Handshake: lower than zero %d", lNewDelta);
+		SPDLOG_DEBUG("Handshake: lower than zero {}", lNewDelta);
 		lNewDelta = (dwCurTime - m_dwHandshakeSentTime) / 2;
 	}
 
-	sys_log(1, "Handshake: ServerTime %u dwTime %u lDelta %d SentTime %u lNewDelta %d", dwCurTime, dwTime, lDelta, m_dwHandshakeSentTime, lNewDelta);
+	SPDLOG_DEBUG("Handshake: ServerTime {} dwTime {} lDelta {} SentTime {} lNewDelta {}", dwCurTime, dwTime, lDelta, m_dwHandshakeSentTime, lNewDelta);
 
 	if (!bInfiniteRetry)
 		if (++m_iHandshakeRetry > HANDSHAKE_RETRY_LIMIT)
 		{
-			sys_err("handshake retry limit reached! (limit %d character %s)", 
+			SPDLOG_ERROR("handshake retry limit reached! (limit {} character {})",
 					HANDSHAKE_RETRY_LIMIT, GetCharacter() ? GetCharacter()->GetName() : "!NO CHARACTER!");
 			SetPhase(PHASE_CLOSE);
 			return false;
@@ -556,10 +509,9 @@ void DESC::FlushOutput()
 		return;
 
     if (bufferevent_flush(m_bufevent, EV_WRITE, BEV_FLUSH) < 0)
-        sys_log(0, "FLUSH FAIL");
-    else
-        sys_log(0, "FLUSH SUCCESS");
+        SPDLOG_ERROR("FLUSH FAIL");
 
+    // TODO: investigate if necessary
 	usleep(250000);
 }
 
@@ -569,7 +521,7 @@ EVENTFUNC(disconnect_event)
 
 	if ( info == NULL )
 	{
-		sys_err( "disconnect_event> <Factor> Null pointer" );
+		SPDLOG_ERROR("disconnect_event> <Factor> Null pointer" );
 		return 0;
 	}
 
@@ -714,7 +666,7 @@ void DESC::SetLoginKey(DWORD dwKey)
 void DESC::SetLoginKey(CLoginKey * pkKey)
 {
 	m_pkLoginKey = pkKey;
-	sys_log(0, "SetLoginKey %u", m_pkLoginKey->m_dwKey);
+	SPDLOG_DEBUG("SetLoginKey {}", m_pkLoginKey->m_dwKey);
 }
 
 DWORD DESC::GetLoginKey()

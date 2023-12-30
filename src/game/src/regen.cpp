@@ -122,8 +122,8 @@ static bool read_line(FILE *fp, LPREGEN regen)
 					regen->type = REGEN_TYPE_ANYWHERE;
 				else
 				{
-					sys_err("read_line: unknown regen type %c", szTmp[0]);
-					exit(1);
+					SPDLOG_ERROR("read_line: unknown regen type {}", szTmp[0]);
+					exit(EXIT_FAILURE);
 				}
 
 				++mode;
@@ -388,7 +388,7 @@ EVENTFUNC(dungeon_regen_event)
 
 	if ( info == NULL )
 	{
-		sys_err( "dungeon_regen_event> <Factor> Null pointer" );
+		SPDLOG_ERROR("dungeon_regen_event> <Factor> Null pointer" );
 		return 0;
 	}
 
@@ -420,7 +420,7 @@ bool regen_do(const char* filename, int lMapIndex, int base_x, int base_y, LPDUN
 
 	if (NULL == fp)
 	{
-		sys_err("SYSTEM: regen_do: %s: file not found", filename);
+		SPDLOG_ERROR("SYSTEM: regen_do: {}: file not found", filename);
 		return false;
 	}
 
@@ -478,7 +478,7 @@ bool regen_do(const char* filename, int lMapIndex, int base_x, int base_y, LPDUN
 
 				if (!p)
 				{
-					sys_err("No mob data by vnum %u", regen->vnum);
+					SPDLOG_ERROR("No mob data by vnum {}", regen->vnum);
 					if (!bOnce) {
 						M2_DELETE(regen);
 					}
@@ -520,7 +520,7 @@ bool regen_load_in_file(const char* filename, int lMapIndex, int base_x, int bas
 
 	if (NULL == fp)
 	{
-		sys_err("SYSTEM: regen_do: %s: file not found", filename);
+		SPDLOG_ERROR("SYSTEM: regen_do: {}: file not found", filename);
 		return false;
 	}
 
@@ -571,7 +571,7 @@ bool regen_load_in_file(const char* filename, int lMapIndex, int base_x, int bas
 
 				if (!p)
 				{
-					sys_err("No mob data by vnum %u", regen->vnum);
+					SPDLOG_ERROR("No mob data by vnum {}", regen->vnum);
 					continue;
 				}
 			}
@@ -591,7 +591,7 @@ EVENTFUNC(regen_event)
 
 	if ( info == NULL )
 	{
-		sys_err( "regen_event> <Factor> Null pointer" );
+		SPDLOG_ERROR("regen_event> <Factor> Null pointer" );
 		return 0;
 	}
 
@@ -614,7 +614,7 @@ bool regen_load(const char* filename, int lMapIndex, int base_x, int base_y)
 
 	if (NULL == fp)
 	{
-		sys_log(0, "SYSTEM: regen_load: %s: file not found", filename);
+		SPDLOG_ERROR("SYSTEM: regen_load: {}: file not found", filename);
 		return false;
 	}
 
@@ -670,7 +670,7 @@ bool regen_load(const char* filename, int lMapIndex, int base_x, int base_y)
 
 				if (!p)
 				{
-					sys_err("No mob data by vnum %u", regen->vnum);
+					SPDLOG_ERROR("No mob data by vnum {}", regen->vnum);
 				}
 				else if (p->m_table.bType == CHAR_TYPE_NPC || p->m_table.bType == CHAR_TYPE_WARP || p->m_table.bType == CHAR_TYPE_GOTO)
 				{

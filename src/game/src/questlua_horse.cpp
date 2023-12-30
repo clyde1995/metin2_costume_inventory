@@ -8,13 +8,6 @@
 #include "config.h"
 #include "utils.h"
 
-#undef sys_err
-#ifndef __WIN32__
-#define sys_err(fmt, args...) quest::CQuestManager::instance().QuestError(__FUNCTION__, __LINE__, fmt, ##args)
-#else
-#define sys_err(fmt, ...) quest::CQuestManager::instance().QuestError(__FUNCTION__, __LINE__, fmt, __VA_ARGS__)
-#endif
-
 extern int (*check_name) (const char * str);
 
 namespace quest
@@ -146,7 +139,7 @@ namespace quest
 		LPCHARACTER ch = CQuestManager::instance().GetCurrentCharacterPtr();
 
 		int pct = std::clamp(ch->GetHorseHealth() * 100 / ch->GetHorseMaxHealth(), 0, 100);
-		sys_log(1, "horse.get_health_pct %d", pct);
+		SPDLOG_DEBUG("horse.get_health_pct {}", pct);
 
 		if (ch->GetHorseLevel())
 			lua_pushnumber(L, pct);
@@ -172,7 +165,7 @@ namespace quest
 	{
 		LPCHARACTER ch = CQuestManager::instance().GetCurrentCharacterPtr();
 		int pct = std::clamp(ch->GetHorseStamina() * 100 / ch->GetHorseMaxStamina(), 0, 100);
-		sys_log(1, "horse.get_stamina_pct %d", pct);
+		SPDLOG_DEBUG("horse.get_stamina_pct {}", pct);
 
 		if (ch->GetHorseLevel())
 			lua_pushnumber(L, pct);

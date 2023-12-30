@@ -19,13 +19,6 @@
 #include "guild_manager.h"
 #include "sectree_manager.h"
 
-#undef sys_err
-#ifndef __WIN32__
-#define sys_err(fmt, args...) quest::CQuestManager::instance().QuestError(__FUNCTION__, __LINE__, fmt, ##args)
-#else
-#define sys_err(fmt, ...) quest::CQuestManager::instance().QuestError(__FUNCTION__, __LINE__, fmt, __VA_ARGS__)
-#endif
-
 namespace quest
 {
 	using namespace std;
@@ -44,7 +37,7 @@ namespace quest
 		}
 		else
 		{
-			sys_err("LUA ScriptRunError (code:%d src:[%s])", errcode, str.c_str());
+			quest_err("LUA ScriptRunError (code:%d src:[%s])", errcode, str.c_str());
 		}
 		lua_settop(L,x);
 		return retstr;
@@ -181,7 +174,7 @@ namespace quest
 		{
 			char buf[100];
 			snprintf(buf, sizeof(buf), "LUA ScriptRunError (code:%%d src:[%%%ds])", size);
-			sys_err(buf, errcode, code);
+			quest_err(buf, errcode, code);
 		}
 		lua_settop(L,x);
 		return bStart != 0;
@@ -265,7 +258,7 @@ namespace quest
 	{
 		if (!lua_isnumber(L, 1) || !lua_isnumber(L, 2) || !lua_isnumber(L, 3) || !lua_isnumber(L, 4))
 		{
-			sys_err("invalid argument");
+			quest_err("invalid argument");
 			return 0;
 		}
 
@@ -280,7 +273,7 @@ namespace quest
 			count = 1;
 		else if (count > 10)
 		{
-			sys_err("count bigger than 10");
+			quest_err("count bigger than 10");
 			count = 10;
 		}
 
@@ -335,7 +328,7 @@ namespace quest
 	{
 		if (!lua_isnumber(L, 1) || !lua_isnumber(L, 2) || !lua_isnumber(L, 3) || !lua_isnumber(L, 4) || !lua_isnumber(L, 6))
 		{
-			sys_err("invalid argument");
+			quest_err("invalid argument");
 			lua_pushnumber(L, 0);
 			return 1;
 		}
@@ -351,7 +344,7 @@ namespace quest
 			count = 1;
 		else if (count > 10)
 		{
-			sys_err("count bigger than 10");
+			quest_err("count bigger than 10");
 			count = 10;
 		}
 
@@ -428,7 +421,7 @@ namespace quest
 
 		if (lua_isnil(L,-1))
 		{
-			sys_err("QUEST wrong quest state file for quest %s",questName);
+			quest_err("QUEST wrong quest state file for quest %s",questName);
 			lua_settop(L,x);
 			return;
 		}
@@ -536,10 +529,10 @@ namespace quest
 			snprintf(settingsFileName, sizeof(settingsFileName), "%s/settings.lua", LocaleService_GetBasePath().c_str());
 
 			int settingsLoadingResult = lua_dofile(L, settingsFileName);
-			sys_log(0, "LoadSettings(%s), returns %d", settingsFileName, settingsLoadingResult);
+			SPDLOG_DEBUG("LoadSettings({}), returns {}", settingsFileName, settingsLoadingResult);
 			if (settingsLoadingResult != 0)
 			{
-				sys_err("LOAD_SETTINS_FAILURE(%s)", settingsFileName);
+				quest_err("LOAD_SETTINS_FAILURE(%s)", settingsFileName);
 				return false;
 			}
 		}
@@ -549,10 +542,10 @@ namespace quest
 			snprintf(questlibFileName, sizeof(questlibFileName), "%s/questlib.lua", LocaleService_GetQuestPath().c_str());
 
 			int questlibLoadingResult = lua_dofile(L, questlibFileName);
-			sys_log(0, "LoadQuestlib(%s), returns %d", questlibFileName, questlibLoadingResult);
+			SPDLOG_DEBUG("LoadQuestlib({}), returns {}", questlibFileName, questlibLoadingResult);
 			if (questlibLoadingResult != 0)
 			{
-				sys_err("LOAD_QUESTLIB_FAILURE(%s)", questlibFileName);
+				quest_err("LOAD_QUESTLIB_FAILURE(%s)", questlibFileName);
 				return false;
 			}
 		}
@@ -563,10 +556,10 @@ namespace quest
 			snprintf(translateFileName, sizeof(translateFileName), "%s/translate.lua", LocaleService_GetBasePath().c_str());
 
 			int translateLoadingResult = lua_dofile(L, translateFileName);
-			sys_log(0, "LoadTranslate(%s), returns %d", translateFileName, translateLoadingResult);
+			SPDLOG_DEBUG("LoadTranslate({}), returns {}", translateFileName, translateLoadingResult);
 			if (translateLoadingResult != 0)
 			{
-				sys_err("LOAD_TRANSLATE_ERROR(%s)", translateFileName);
+				quest_err("LOAD_TRANSLATE_ERROR(%s)", translateFileName);
 				return false;
 			}
 		}
@@ -583,10 +576,10 @@ namespace quest
 			}
 
 			int questLocaleLoadingResult = lua_dofile(L, questLocaleFileName);
-			sys_log(0, "LoadQuestLocale(%s), returns %d", questLocaleFileName, questLocaleLoadingResult);
+			SPDLOG_DEBUG("LoadQuestLocale({}), returns {}", questLocaleFileName, questLocaleLoadingResult);
 			if (questLocaleLoadingResult != 0)
 			{
-				sys_err("LoadQuestLocale(%s) FAILURE", questLocaleFileName);
+				quest_err("LoadQuestLocale(%s) FAILURE", questLocaleFileName);
 				return false;
 			}
 		}
@@ -613,7 +606,7 @@ namespace quest
 
 					RegisterQuest(pde->d_name, ++iQuestIdx);
 					int ret = lua_dofile(L, (stQuestObjectDir + "/state/" + pde->d_name).c_str());
-					sys_log(0, "QUEST: loading %s, returns %d", (stQuestObjectDir + "/state/" + pde->d_name).c_str(), ret);
+                    SPDLOG_TRACE("QUEST: loading {}, returns {}", (stQuestObjectDir + "/state/" + pde->d_name).c_str(), ret);
 
 					BuildStateIndexToName(pde->d_name);
 				}
@@ -654,8 +647,8 @@ namespace quest
 			}
 			else
 			{
-				sys_err("SELECT wrong data %s", lua_typename(qs.co, -1));
-				sys_err("here");
+				quest_err("SELECT wrong data %s", lua_typename(qs.co, -1));
+				quest_err("here");
 			}
 			lua_pop(qs.co,1);
 		}
@@ -664,8 +657,7 @@ namespace quest
 
 		AddScript(os.str());
 		qs.suspend_state = SUSPEND_STATE_SELECT;
-		if ( test_server )
-			sys_log( 0, "%s", m_strScript.c_str() );
+        SPDLOG_TRACE("{}", m_strScript);
 		SendScript();
 	}
 
@@ -687,7 +679,7 @@ namespace quest
 
 		if ( info == NULL )
 		{
-			sys_err( "confirm_timeout_event> <Factor> Null pointer" );
+			quest_err( "confirm_timeout_event> <Factor> Null pointer" );
 			return 0;
 		}
 
@@ -714,7 +706,7 @@ namespace quest
 		const char* szMsg = lua_tostring(qs.co, -2);
 		int iTimeout = (int) lua_tonumber(qs.co, -1);
 
-		sys_log(0, "GotoConfirmState vid %u msg '%s', timeout %d", dwVID, szMsg, iTimeout);
+		SPDLOG_DEBUG("GotoConfirmState vid {} msg '{}', timeout {}", dwVID, szMsg, iTimeout);
 
 		// 1. 상대방에게 확인창 띄움
 		// 2. 나에게 확인 기다린다고 표시하는 창 띄움
@@ -843,7 +835,7 @@ namespace quest
 		}
 		else
 		{
-			sys_err("LUA_ERROR: %s", lua_tostring(qs.co, 1));
+			quest_err("LUA_ERROR: %s", lua_tostring(qs.co, 1));
 		}
 
 		WriteRunningStateToSyserr();

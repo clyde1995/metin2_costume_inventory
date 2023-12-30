@@ -67,10 +67,7 @@ int is_twobyte_big5(const char * str)
 
 	if ((b12 < 0xa440 || b12 > 0xc67e) && (b12 < 0xc940 || b12 > 0xf9d5))  
 	{
-		if (test_server)
-		{
-			sys_log(0, "twobyte_big5 %x %x", b1, b2);
-		}
+        SPDLOG_TRACE("twobyte_big5 {} {}", b1, b2);
 		return 0;
 	}
 
@@ -204,9 +201,7 @@ int check_name_big5(const char * str )
 
 			if ((b12 < 0xa440 || b12 > 0xc67e) && (b12 < 0xc940 || b12 > 0xf9d5)) 
 			{
-				if (test_server)
-					sys_log(0, "check_name_big5[%d][%s] %x %x %x", i - 2, str, b1, b2, b12);
-
+                SPDLOG_TRACE("check_name_big5[{}][{}] {} {} {}", i - 2, str, b1, b2, b12);
 				return 0;
 			}
 		}
@@ -377,7 +372,7 @@ void LocaleService_LoadLocaleStringFile()
 	if (g_bAuthServer)
 		return;
 
-	fprintf(stderr, "LocaleService %s\n", g_stLocaleFilename.c_str());
+	SPDLOG_INFO("LocaleService {}", g_stLocaleFilename);
 
 	locale_init(g_stLocaleFilename.c_str());
 }
@@ -389,7 +384,7 @@ void LocaleService_LoadEmpireTextConvertTables()
 	for (int iEmpire = 1; iEmpire <= 3; ++iEmpire)
 	{
 		snprintf(szFileName, sizeof(szFileName), "%s/lang%d.cvt", LocaleService_GetBasePath().c_str(), iEmpire);
-		sys_log(0, "Load %s", szFileName);
+		SPDLOG_INFO("Load {}", szFileName);
 
 		LoadEmpireTextConvertTable(iEmpire, szFileName);
 	}
@@ -987,8 +982,8 @@ static void __CheckPlayerSlot(const std::string& service_name)
 {
 	if (PLAYER_PER_ACCOUNT != 4)
 	{
-		printf("<ERROR> PLAYER_PER_ACCOUNT = %d\n", PLAYER_PER_ACCOUNT);
-		exit(0);
+		SPDLOG_CRITICAL("<ERROR> PLAYER_PER_ACCOUNT = {}", (int) PLAYER_PER_ACCOUNT);
+		exit(EXIT_FAILURE);
 	}
 }
 
@@ -996,7 +991,7 @@ bool LocaleService_Init(const std::string& c_rstServiceName)
 {
 	if (!g_stServiceName.empty())
 	{
-		sys_err("ALREADY exist service");
+		SPDLOG_ERROR("ALREADY exist service");
 		return false;
 	}
 
@@ -1139,7 +1134,7 @@ bool LocaleService_Init(const std::string& c_rstServiceName)
 		__LocaleService_Init_DEFAULT();
 	}
 
-	fprintf(stdout, "Setting Locale \"%s\" (Path: %s)\n", g_stServiceName.c_str(), g_stServiceBasePath.c_str());
+	SPDLOG_INFO("Setting Locale \"{}\" (Path: {})", g_stServiceName.c_str(), g_stServiceBasePath.c_str());
 
 	__CheckPlayerSlot(g_stServiceName);
 
@@ -1161,7 +1156,7 @@ void LocaleService_TransferDefaultSetting()
 		exp_table = exp_table_common;
 
 	if (!CTableBySkill::instance().Check())
-		exit(1);
+		exit(EXIT_FAILURE);
 
 	if (!aiPercentByDeltaLevForBoss)
 		aiPercentByDeltaLevForBoss = aiPercentByDeltaLevForBoss_euckr;

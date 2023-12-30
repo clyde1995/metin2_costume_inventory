@@ -106,8 +106,7 @@ namespace quest
 	template <typename TQuestMapType, typename FuncMatch, typename FuncMiss>
 		void NPC::MatchingQuest(PC& pc, TQuestMapType& QuestMap, FuncMatch& fMatch, FuncMiss& fMiss)
 		{
-			if (test_server)
-				sys_log(0, "Click Quest : MatchingQuest");
+            SPDLOG_TRACE("Click Quest : MatchingQuest");
 
 			PC::QuestInfoIterator itPCQuest = pc.quest_begin();
 			typename TQuestMapType::iterator itQuestMap = QuestMap.begin();

@@ -71,7 +71,7 @@ EVENTFUNC(affect_event)
 
 	if ( info == NULL )
 	{
-		sys_err( "affect_event> <Factor> Null pointer" );
+		SPDLOG_ERROR("affect_event> <Factor> Null pointer" );
 		return 0;
 	}
 
@@ -174,7 +174,7 @@ void CHARACTER::StartAffectEvent()
 	char_event_info* info = AllocEventInfo<char_event_info>();
 	info->ch = this;
 	m_pkAffectEvent = event_create(affect_event, info, passes_per_sec);
-	sys_log(1, "StartAffectEvent %s %p %p", GetName(), this, get_pointer(m_pkAffectEvent));
+	SPDLOG_DEBUG("StartAffectEvent {} {} {}", GetName(), (void*) this, (void*) get_pointer(m_pkAffectEvent));
 }
 
 void CHARACTER::ClearAffect(bool bSave)
@@ -357,7 +357,7 @@ void CHARACTER::SaveAffect()
 		if (IS_NO_SAVE_AFFECT(pkAff->dwType))
 			continue;
 
-		sys_log(1, "AFFECT_SAVE: %u %u %d %d", pkAff->dwType, pkAff->bApplyOn, pkAff->lApplyValue, pkAff->lDuration);
+		SPDLOG_DEBUG("AFFECT_SAVE: {} {} {} {}", pkAff->dwType, pkAff->bApplyOn, pkAff->lApplyValue, pkAff->lDuration);
 
 		p.dwPID			= GetPlayerID();
 		p.elem.dwType		= pkAff->dwType;
@@ -390,7 +390,7 @@ EVENTFUNC(load_affect_login_event)
 
 	if ( info == NULL )
 	{
-		sys_err( "load_affect_login_event_info> <Factor> Null pointer" );
+		SPDLOG_ERROR("load_affect_login_event_info> <Factor> Null pointer" );
 		return 0;
 	}
 
@@ -426,14 +426,14 @@ EVENTFUNC(load_affect_login_event)
 	}
 	else if (d->IsPhase(PHASE_GAME))
 	{
-		sys_log(1, "Affect Load by Event");
+		SPDLOG_DEBUG("Affect Load by Event");
 		ch->LoadAffect(info->count, (TPacketAffectElement*)info->data);
 		M2_DELETE_ARRAY(info->data);
 		return 0;
 	}
 	else
 	{
-		sys_err("input_db.cpp:quest_login_event INVALID PHASE pid %d", ch->GetPlayerID());
+		SPDLOG_ERROR("input_db.cpp:quest_login_event INVALID PHASE pid {}", ch->GetPlayerID());
 		M2_DELETE_ARRAY(info->data);
 		return 0;
 	}
@@ -445,8 +445,7 @@ void CHARACTER::LoadAffect(DWORD dwCount, TPacketAffectElement * pElements)
 
 	if (!GetDesc()->IsPhase(PHASE_GAME))
 	{
-		if (test_server)
-			sys_log(0, "LOAD_AFFECT: Creating Event", GetName(), dwCount);
+		SPDLOG_TRACE("LOAD_AFFECT: Creating Event", GetName(), dwCount);
 
 		load_affect_login_event_info* info = AllocEventInfo<load_affect_login_event_info>();
 
@@ -462,8 +461,7 @@ void CHARACTER::LoadAffect(DWORD dwCount, TPacketAffectElement * pElements)
 
 	ClearAffect(true);
 
-	if (test_server)
-		sys_log(0, "LOAD_AFFECT: %s count %d", GetName(), dwCount);
+	SPDLOG_TRACE("LOAD_AFFECT: {} count {}", GetName(), dwCount);
 
 	TAffectFlag afOld = m_afAffectFlag;
 
@@ -488,15 +486,12 @@ void CHARACTER::LoadAffect(DWORD dwCount, TPacketAffectElement * pElements)
 
 		if (pElements->bApplyOn >= POINT_MAX_NUM)
 		{
-			sys_err("invalid affect data %s ApplyOn %u ApplyValue %d",
+			SPDLOG_ERROR("invalid affect data {} ApplyOn {} ApplyValue {}",
 					GetName(), pElements->bApplyOn, pElements->lApplyValue);
 			continue;
 		}
 
-		if (test_server)
-		{
-			sys_log(0, "Load Affect : Affect %s %d %d", GetName(), pElements->dwType, pElements->bApplyOn );
-		}
+        SPDLOG_TRACE("Load Affect : Affect {} {} {}", GetName(), pElements->dwType, pElements->bApplyOn );
 
 		CAffect* pkAff = CAffect::Acquire();
 		m_list_pkAffect.push_back(pkAff);
@@ -544,7 +539,7 @@ bool CHARACTER::AddAffect(DWORD dwType, BYTE bApplyOn, int lApplyValue, DWORD dw
 
 	if (lDuration == 0)
 	{
-		sys_err("Character::AddAffect lDuration == 0 type %d", lDuration, dwType);
+		SPDLOG_ERROR("Character::AddAffect lDuration == 0 type {}", lDuration, dwType);
 		lDuration = 1;
 	}
 
@@ -587,8 +582,7 @@ bool CHARACTER::AddAffect(DWORD dwType, BYTE bApplyOn, int lApplyValue, DWORD dw
 
 	}
 
-	sys_log(1, "AddAffect %s type %d apply %d %d flag %u duration %d", GetName(), dwType, bApplyOn, lApplyValue, dwFlag, lDuration);
-	sys_log(0, "AddAffect %s type %d apply %d %d flag %u duration %d", GetName(), dwType, bApplyOn, lApplyValue, dwFlag, lDuration);
+	SPDLOG_DEBUG("AddAffect {} type {} apply {} {} flag {} duration {}", GetName(), dwType, bApplyOn, lApplyValue, dwFlag, lDuration);
 
 	pkAff->dwType	= dwType;
 	pkAff->bApplyOn	= bApplyOn;
@@ -703,8 +697,7 @@ bool CHARACTER::RemoveAffect(CAffect * pkAff)
     }
 	CheckMaximumPoints();
 
-	if (test_server)
-		sys_log(0, "AFFECT_REMOVE: %s (flag %u apply: %u)", GetName(), pkAff->dwFlag, pkAff->bApplyOn);
+	SPDLOG_TRACE("AFFECT_REMOVE: {} (flag {} apply: {})", GetName(), pkAff->dwFlag, pkAff->bApplyOn);
 
 	if (IsPC())
 	{
@@ -801,7 +794,7 @@ bool CHARACTER::IsGoodAffect(BYTE bAffectType) const
 
 void CHARACTER::RemoveBadAffect()
 {
-	sys_log(0, "RemoveBadAffect %s", GetName());
+	SPDLOG_DEBUG("RemoveBadAffect {}", GetName());
 	// µ¶
 	RemovePoison();
 	RemoveFire();
