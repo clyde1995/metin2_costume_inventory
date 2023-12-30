@@ -102,7 +102,6 @@ This is a very serious security risk and one of the reasons this project is stil
 - Migrate `conf.txt` and `CONFIG` to a modern dotenv-like format, which would enable pretty nice Docker images.
 - Add a health check to the Docker image.
 - Use the [fmt](https://fmt.dev/latest/index.html) library for safe and modern string formatting.
-- Use a modern logging library to clean up the current mess.
 - Handle kernel signals (SIGTERM, SIGHUP etc.) for gracefully shutting down the game server.
 - Improve memory safety.
 - Use fixed width integer types instead of Microsoft-style typedefs.

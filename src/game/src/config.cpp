@@ -271,13 +271,13 @@ bool GetIPInfo()
 		{
             char * ip = inet_ntoa(sai->sin_addr);
             strlcpy(g_szInternalIP, ip, sizeof(g_szInternalIP));
-			fprintf(stderr, "Internal IP automatically configured: %s interface %s\n", ip, ifap->ifa_name);
+			SPDLOG_WARN("Internal IP automatically configured: {} interface {}", ip, ifap->ifa_name);
 		}
 		else if (g_szPublicIP[0] == '0')
 		{
             char * ip = inet_ntoa(sai->sin_addr);
             strlcpy(g_szPublicIP, ip, sizeof(g_szPublicIP));
-			fprintf(stderr, "Public IP automatically configured: %s interface %s\n", ip, ifap->ifa_name);
+            SPDLOG_WARN("Public IP automatically configured: {} interface {}", ip, ifap->ifa_name);
 		}
 	}
 
@@ -396,7 +396,7 @@ void config_init(const string& st_localeServiceName)
 		TOKEN("hostname")
 		{
 			g_stHostname = value_string;
-			fprintf(stdout, "HOSTNAME: %s\n", g_stHostname.c_str());
+			SPDLOG_INFO("HOSTNAME: {}", g_stHostname);
 			continue;
 		}
 
@@ -509,11 +509,11 @@ void config_init(const string& st_localeServiceName)
 
 	if (false == AccountDB::instance().IsConnected())
 	{
-		fprintf(stderr, "cannot start server while no common sql connected\n");
-		exit(1);
+		SPDLOG_CRITICAL("cannot start server while no common sql connected");
+		exit(EXIT_FAILURE);
 	}
 
-	fprintf(stdout, "CommonSQL connected\n");
+	SPDLOG_INFO("CommonSQL connected");
 
 	// 로케일 정보를 가져오자 
 	// <경고> 쿼리문에 절대 조건문(WHERE) 달지 마세요. (다른 지역에서 문제가 생길수 있습니다)

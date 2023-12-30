@@ -12,16 +12,14 @@ include_directories(src)
 add_executable(${PROJECT_NAME} ${sources})
 
 # Find dependencies
+
+#
+# vcpkg dependencies
+#
+
+# Boost
 find_package(Boost COMPONENTS system REQUIRED)
 target_link_libraries (${PROJECT_NAME} PRIVATE Boost::boost Boost::system)
-
-# Pthreads
-set(THREADS_PREFER_PTHREAD_FLAG ON)
-find_package(Threads REQUIRED)
-target_link_libraries(${PROJECT_NAME} PRIVATE Threads::Threads)
-
-# LibBSD
-target_link_libraries(${PROJECT_NAME} PRIVATE bsd)
 
 # Libevent
 find_package(Libevent CONFIG REQUIRED)
@@ -30,5 +28,25 @@ target_link_libraries(${PROJECT_NAME} PRIVATE libevent::core libevent::extra lib
 # effolkronium/random
 find_package(effolkronium_random CONFIG REQUIRED)
 target_link_libraries(${PROJECT_NAME} PRIVATE effolkronium_random)
+
+# fmt
+find_package(fmt CONFIG REQUIRED)
+target_link_libraries(${PROJECT_NAME} PRIVATE fmt::fmt)
+
+# spdlog
+find_package(spdlog CONFIG REQUIRED)
+target_link_libraries(${PROJECT_NAME} PRIVATE spdlog::spdlog)
+
+#
+# System-provided dependencies
+#
+
+# Pthreads
+set(THREADS_PREFER_PTHREAD_FLAG ON)
+find_package(Threads REQUIRED)
+target_link_libraries(${PROJECT_NAME} PRIVATE Threads::Threads)
+
+# LibBSD
+target_link_libraries(${PROJECT_NAME} PRIVATE bsd)
 
 target_link_libraries(${PROJECT_NAME} PRIVATE libpoly libsql libthecore)

@@ -12,6 +12,10 @@ add_executable(${PROJECT_NAME} ${sources})
 
 # Find dependencies
 
+#
+# vcpkg dependencies
+#
+
 # MySQL
 find_package(unofficial-libmysql REQUIRED)
 target_link_libraries(${PROJECT_NAME} unofficial::libmysql::libmysql)
@@ -28,17 +32,33 @@ target_link_libraries (${PROJECT_NAME} Boost::boost)
 find_package(Libevent CONFIG REQUIRED)
 target_link_libraries(${PROJECT_NAME} libevent::core libevent::extra libevent::pthreads)
 
-# DevIL
-find_package(DevIL REQUIRED)
-include_directories(${IL_INCLUDE_DIR})
-target_link_libraries(${PROJECT_NAME} ${IL_LIBRARIES})
-
 # LZO
 find_package(LZO REQUIRED)
 if (LZO_FOUND)
   include_directories(${LZO_INCLUDE_DIR})
   target_link_libraries(${PROJECT_NAME} ${LZO_LIBRARIES})
 endif (LZO_FOUND)
+
+# effolkronium/random
+find_package(effolkronium_random CONFIG REQUIRED)
+target_link_libraries(${PROJECT_NAME} effolkronium_random)
+
+# fmt
+find_package(fmt CONFIG REQUIRED)
+target_link_libraries(${PROJECT_NAME} fmt::fmt)
+
+# spdlog
+find_package(spdlog CONFIG REQUIRED)
+target_link_libraries(${PROJECT_NAME} spdlog::spdlog)
+
+#
+# System-provided dependencies
+#
+
+# DevIL
+find_package(DevIL REQUIRED)
+include_directories(${IL_INCLUDE_DIR})
+target_link_libraries(${PROJECT_NAME} ${IL_LIBRARIES})
 
 # Pthreads
 set(THREADS_PREFER_PTHREAD_FLAG ON)
@@ -48,8 +68,8 @@ target_link_libraries(${PROJECT_NAME} Threads::Threads)
 # LibBSD
 target_link_libraries(${PROJECT_NAME} bsd)
 
-# effolkronium/random
-find_package(effolkronium_random CONFIG REQUIRED)
-target_link_libraries(${PROJECT_NAME} effolkronium_random)
+#
+# Project-provided dependencies
+#
 
 target_link_libraries(${PROJECT_NAME} libgame libpoly libsql libthecore liblua)

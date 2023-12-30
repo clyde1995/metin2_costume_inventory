@@ -162,7 +162,7 @@ void ShutdownOnFatalError()
 {
 	if (!g_bShutdown)
 	{
-		sys_err("ShutdownOnFatalError!!!!!!!!!!");
+		SPDLOG_CRITICAL("ShutdownOnFatalError!!!!!!!!!!");
 		{
 			char buf[256];
 
@@ -258,7 +258,7 @@ void heartbeat(LPHEART ht, int pulse)
 
 					if (++count > 50)
 					{
-						sys_log(0, "FLUSH_SENT");
+						SPDLOG_DEBUG("FLUSH_SENT");
 						break;
 					}
 				}
@@ -273,7 +273,7 @@ void heartbeat(LPHEART ht, int pulse)
 				for (int i = 0; i < count; ++i, ++save_idx)
 					db_clientdesc->DBPacket(HEADER_GD_PLAYER_SAVE, 0, &g_vec_save[save_idx], sizeof(TPlayerTable));
 
-				sys_log(0, "SAVE_FLUSH %d", count);
+                SPDLOG_DEBUG("SAVE_FLUSH {}", count);
 			}
 		}
 	}
@@ -331,7 +331,7 @@ int main(int argc, char **argv)
 
 	ilInit(); // DevIL Initialize
 
-	WriteVersion(std::cout);
+	WriteVersion();
 	
 	SECTREE_MANAGER	sectree_manager;
 	CHARACTER_MANAGER	char_manager;
@@ -419,12 +419,12 @@ int main(int argc, char **argv)
 	const std::string strPackageCryptInfoDir = "package/";
 	if( !desc_manager.LoadClientPackageCryptInfo( strPackageCryptInfoDir.c_str() ) )
 	{
-		sys_err("Failed to Load ClientPackageCryptInfo File(%s)", strPackageCryptInfoDir.c_str());	
+		SPDLOG_WARN("Failed to Load ClientPackageCryptInfo Files ({})", strPackageCryptInfoDir);
 	}
 
 	while (idle());
 
-	sys_log(0, "<shutdown> Starting...");
+	SPDLOG_INFO("<shutdown> Starting...");
 	g_bShutdown = true;
 	g_bNoMoreClient = true;
 
@@ -438,7 +438,7 @@ int main(int argc, char **argv)
 		do
 		{
 			DWORD dwCount = DBManager::instance().CountQuery();
-			sys_log(0, "Queries %u", dwCount);
+			SPDLOG_DEBUG("Queries {}", dwCount);
 
 			if (dwCount == 0)
 				break;
@@ -451,38 +451,38 @@ int main(int argc, char **argv)
 		} while (1);
 	}
 
-	sys_log(0, "<shutdown> Destroying CArenaManager...");
+	SPDLOG_INFO("<shutdown> Destroying CArenaManager...");
 	arena_manager.Destroy();
-	sys_log(0, "<shutdown> Destroying COXEventManager...");
+	SPDLOG_INFO("<shutdown> Destroying COXEventManager...");
 	OXEvent_manager.Destroy();
 
-	sys_log(0, "<shutdown> Disabling signal timer...");
+	SPDLOG_INFO("<shutdown> Disabling signal timer...");
 	signal_timer_disable();
 
-	sys_log(0, "<shutdown> Shutting down CHARACTER_MANAGER...");
+	SPDLOG_INFO("<shutdown> Shutting down CHARACTER_MANAGER...");
 	char_manager.GracefulShutdown();
-	sys_log(0, "<shutdown> Shutting down ITEM_MANAGER...");
+	SPDLOG_INFO("<shutdown> Shutting down ITEM_MANAGER...");
 	item_manager.GracefulShutdown();
 
-	sys_log(0, "<shutdown> Flushing db_clientdesc...");
+	SPDLOG_INFO("<shutdown> Flushing db_clientdesc...");
 	db_clientdesc->FlushOutput();
-	sys_log(0, "<shutdown> Flushing p2p_manager...");
+	SPDLOG_INFO("<shutdown> Flushing p2p_manager...");
 	p2p_manager.FlushOutput();
 
-	sys_log(0, "<shutdown> Destroying CShopManager...");
+	SPDLOG_INFO("<shutdown> Destroying CShopManager...");
 	shop_manager.Destroy();
-	sys_log(0, "<shutdown> Destroying CHARACTER_MANAGER...");
+	SPDLOG_INFO("<shutdown> Destroying CHARACTER_MANAGER...");
 	char_manager.Destroy();
-	sys_log(0, "<shutdown> Destroying ITEM_MANAGER...");
+	SPDLOG_INFO("<shutdown> Destroying ITEM_MANAGER...");
 	item_manager.Destroy();
-	sys_log(0, "<shutdown> Destroying DESC_MANAGER...");
+	SPDLOG_INFO("<shutdown> Destroying DESC_MANAGER...");
 	desc_manager.Destroy();
-	sys_log(0, "<shutdown> Destroying quest::CQuestManager...");
+	SPDLOG_INFO("<shutdown> Destroying quest::CQuestManager...");
 	quest_manager.Destroy();
-	sys_log(0, "<shutdown> Destroying building::CManager...");
+	SPDLOG_INFO("<shutdown> Destroying building::CManager...");
 	building_manager.Destroy();
 
-	sys_log(0, "<shutdown> Flushing TrafficProfiler...");
+	SPDLOG_INFO("<shutdown> Flushing TrafficProfiler...");
 	trafficProfiler.Flush();
 
 	destroy();
@@ -592,23 +592,21 @@ int start(int argc, char **argv)
 	// In Windows dev mode, "verbose" option is [on] by default.
 	bVerbose = true;
 #endif
-	if (!bVerbose)
-		freopen("stdout", "a", stdout);
 
 	bool is_thecore_initialized = thecore_init(25, heartbeat);
 
 	if (!is_thecore_initialized)
 	{
-		fprintf(stderr, "Could not initialize thecore, check owner of pid, syslog\n");
-		exit(0);
+        SPDLOG_CRITICAL("Could not initialize thecore, check owner of pid, syslog");
+		exit(EXIT_FAILURE);
 	}
 
 	if (false == CThreeWayWar::instance().LoadSetting("forkedmapindex.txt"))
 	{
 		if (false == g_bAuthServer)
 		{
-			fprintf(stderr, "Could not Load ThreeWayWar Setting file");
-			exit(0);
+            SPDLOG_CRITICAL("Could not Load ThreeWayWar Setting file");
+			exit(EXIT_FAILURE);
 		}
 	}
 
@@ -618,25 +616,25 @@ int start(int argc, char **argv)
 
     // Check if the public and internal IP addresses were configured
     if (g_szInternalIP[0] == '0') {
-        fprintf(stderr, "Public IP address could not be automatically detected. Manually set the IP and try again.");
-        return 0;
+        SPDLOG_CRITICAL("Public IP address could not be automatically detected. Manually set the IP and try again.");
+        exit(EXIT_FAILURE);
     }
     if (g_szPublicIP[0] == '0') {
-        fprintf(stderr, "Public IP address could not be automatically detected. Manually set the IP and try again.");
-        return 0;
+        SPDLOG_CRITICAL("Public IP address could not be automatically detected. Manually set the IP and try again.");
+        exit(EXIT_FAILURE);
     }
 
     // Create a new libevent base and listen for new connections
     ev_base = event_base_new();
     if (!ev_base) {
-        sys_err("Libevent base initialization FAILED!");
-        return 0;
+        SPDLOG_CRITICAL("Libevent base initialization FAILED!");
+        exit(EXIT_FAILURE);
     }
 
     dns_base = evdns_base_new(ev_base, 1);
     if (!dns_base) {
-        sys_err("Libevent DNS base initialization FAILED!");
-        return 0;
+        SPDLOG_CRITICAL("Libevent DNS base initialization FAILED!");
+        exit(EXIT_FAILURE);
     }
 
     sockaddr_in sin = {};
@@ -653,10 +651,10 @@ int start(int argc, char **argv)
         (const sockaddr*)&sin, sizeof(sin)
     );
     if (!tcp_listener) {
-        sys_err("TCP listener initialization FAILED!");
-        return 0;
+        SPDLOG_CRITICAL("TCP listener initialization FAILED!");
+        exit(EXIT_FAILURE);
     }
-    fprintf(stdout, "TCP listening on %s:%u\n", g_szPublicBindIP, mother_port);
+    SPDLOG_INFO("TCP listening on {}:{}", g_szPublicBindIP, mother_port);
     evconnlistener_set_error_cb(tcp_listener, AcceptError);
 
     // Game P2P listener
@@ -671,10 +669,10 @@ int start(int argc, char **argv)
         (const sockaddr*)&sin, sizeof(sin)
     );
     if (!p2p_listener) {
-        sys_err("P2P listener initialization FAILED!");
-        return 0;
+        SPDLOG_CRITICAL("P2P listener initialization FAILED!");
+        exit(EXIT_FAILURE);
     }
-    fprintf(stdout, "P2P listening on %s:%u\n", g_szInternalBindIP, p2p_port);
+    SPDLOG_INFO("P2P listening on {}:{}", g_szInternalBindIP, p2p_port);
     evconnlistener_set_error_cb(p2p_listener, AcceptError);
 
     // Create client connections
@@ -687,7 +685,7 @@ int start(int argc, char **argv)
 	{
 		if (g_stAuthMasterIP.length() != 0)
 		{
-			fprintf(stderr, "SlaveAuth");
+            SPDLOG_INFO("SlaveAuth");
 			g_pkAuthMasterDesc = DESC_MANAGER::instance().CreateConnectionDesc(ev_base, dns_base, g_stAuthMasterIP.c_str(), g_wAuthMasterPort, PHASE_P2P, true);
 			P2P_MANAGER::instance().RegisterConnector(g_pkAuthMasterDesc);
 			g_pkAuthMasterDesc->SetP2P(g_wAuthMasterPort, g_bChannel);
@@ -695,7 +693,7 @@ int start(int argc, char **argv)
 		}
 		else
 		{
-			fprintf(stderr, "MasterAuth %d", LC_GetLocalType());
+            SPDLOG_INFO("MasterAuth {}", (int) LC_GetLocalType());
 		}
 	}
 	/* game server to teen server */
@@ -708,7 +706,7 @@ int start(int argc, char **argv)
 		extern unsigned int g_uiSpamBlockScore;
 		extern unsigned int g_uiSpamReloadCycle;
 
-		sys_log(0, "SPAM_CONFIG: duration %u score %u reload cycle %u\n",
+        SPDLOG_INFO("SPAM_CONFIG: duration {} score {} reload cycle {}",
 				g_uiSpamBlockDuration, g_uiSpamBlockScore, g_uiSpamReloadCycle);
 
 		extern void LoadSpamDB();
@@ -721,13 +719,13 @@ int start(int argc, char **argv)
 
 void destroy()
 {
-	sys_log(0, "<shutdown> Canceling ReloadSpamEvent...");
+    SPDLOG_INFO("<shutdown> Canceling ReloadSpamEvent...");
 	CancelReloadSpamEvent();
 
-	sys_log(0, "<shutdown> regen_free()...");
+    SPDLOG_INFO("<shutdown> regen_free()...");
 	regen_free();
 
-	sys_log(0, "<shutdown> Closing network stack...");
+    SPDLOG_INFO("<shutdown> Closing network stack...");
     if (tcp_listener) {
         evconnlistener_free(tcp_listener);
         tcp_listener = nullptr;
@@ -748,13 +746,13 @@ void destroy()
         ev_base = nullptr;
     }
 
-	sys_log(0, "<shutdown> event_destroy()...");
+    SPDLOG_INFO("<shutdown> event_destroy()...");
 	event_destroy();
 
-	sys_log(0, "<shutdown> CTextFileLoader::DestroySystem()...");
+    SPDLOG_INFO("<shutdown> CTextFileLoader::DestroySystem()...");
 	CTextFileLoader::DestroySystem();
 
-	sys_log(0, "<shutdown> thecore_destroy()...");
+    SPDLOG_INFO("<shutdown> thecore_destroy()...");
 	thecore_destroy();
 }
 
@@ -840,8 +838,7 @@ int idle()
 static void AcceptError(evconnlistener *listener, void *ctx) {
     struct event_base *base = evconnlistener_get_base(listener);
     int err = EVUTIL_SOCKET_ERROR();
-    fprintf(stderr, "Got an error %d (%s) on the listener. "
-                    "Shutting down.\n", err, evutil_socket_error_to_string(err));
+    SPDLOG_CRITICAL("Got an error {} ({}) on the listener. Shutting down.", err, evutil_socket_error_to_string(err));
 
     event_base_loopexit(base, nullptr);
     ShutdownOnFatalError();

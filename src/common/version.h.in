@@ -10,6 +10,6 @@
 #define __COMPILER__ "@METIN2_COMPILER@"
 #define __CPU_TARGET__ "@METIN2_CPU_TARGET@"
 
-void WriteVersion(std::ostream& out);
+void WriteVersion();
 
 #endif
