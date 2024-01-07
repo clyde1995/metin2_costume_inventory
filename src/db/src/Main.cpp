@@ -38,8 +38,6 @@ int g_iItemCacheFlushSeconds = 60*5;
 //g_iLogoutSeconds 수치는 g_iPlayerCacheFlushSeconds 와 g_iItemCacheFlushSeconds 보다 길어야 한다.
 int g_iLogoutSeconds = 60*10;
 
-int g_log = 1;
-
 
 // MYSHOP_PRICE_LIST
 int g_iItemPriceListTableCacheFlushSeconds = 540;
@@ -52,9 +50,9 @@ extern const char * _malloc_options;
 void emergency_sig(int sig)
 {
 	if (sig == SIGSEGV)
-		sys_log(0, "SIGNAL: SIGSEGV");
+		SPDLOG_DEBUG("SIGNAL: SIGSEGV");
 	else if (sig == SIGUSR1)
-		sys_log(0, "SIGNAL: SIGUSR1");
+		SPDLOG_DEBUG("SIGNAL: SIGUSR1");
 
 	if (sig == SIGSEGV)
 		abort();
@@ -93,7 +91,7 @@ int main()
 #ifdef __AUCTION__
 	AuctionManager::instance().Initialize();
 #endif
-	sys_log(0, "Metin2DBCacheServer Start\n");
+	SPDLOG_DEBUG("Metin2DBCacheServer Start");
 
 	CClientManager::instance().MainLoop();
 
@@ -113,7 +111,7 @@ int main()
 			break;
 
 		usleep(1000);
-		sys_log(0, "WAITING_QUERY_COUNT %d", iCount);
+		SPDLOG_DEBUG("WAITING_QUERY_COUNT {}", iCount);
 	}
 
 	return 1;
@@ -144,18 +142,6 @@ int Start()
 	else
         SPDLOG_INFO("Test Server");
 
-	if (!CConfig::instance().GetValue("LOG", &g_log))
-	{
-        SPDLOG_INFO("Log Off");
-		g_log= 0;
-	}
-	else
-	{
-		g_log = 1;
-        SPDLOG_INFO("Log On");
-	}
-	
-	
 	int tmpValue;
 
 	int heart_beat = 50;
@@ -286,7 +272,7 @@ int Start()
 	if (CConfig::instance().GetValue("SQL_ACCOUNT", line, 256))
 	{
 		sscanf(line, " %s %s %s %s %d ", szAddr, szDB, szUser, szPassword, &iPort);
-		sys_log(0, "connecting to MySQL server (account)");
+		SPDLOG_DEBUG("connecting to MySQL server (account)");
 
 		int iRetry = 5;
 
@@ -294,26 +280,26 @@ int Start()
 		{
 			if (CDBManager::instance().Connect(SQL_ACCOUNT, szAddr, iPort, szDB, szUser, szPassword))
 			{
-				sys_log(0, "   OK");
+				SPDLOG_DEBUG("   OK");
 				break;
 			}
 
-			sys_log(0, "   failed, retrying in 5 seconds");
-			fprintf(stderr, "   failed, retrying in 5 seconds");
+			SPDLOG_DEBUG("   failed, retrying in 5 seconds");
+			SPDLOG_ERROR("   failed, retrying in 5 seconds");
 			sleep(5);
 		} while (iRetry--);
-		fprintf(stderr, "Success ACCOUNT\n");
+		SPDLOG_INFO("Success ACCOUNT");
 	}
 	else
 	{
-		sys_err("SQL_ACCOUNT not configured");
+		SPDLOG_ERROR("SQL_ACCOUNT not configured");
 		return false;
 	}
 
 	if (CConfig::instance().GetValue("SQL_COMMON", line, 256))
 	{
 		sscanf(line, " %s %s %s %s %d ", szAddr, szDB, szUser, szPassword, &iPort);
-		sys_log(0, "connecting to MySQL server (common)");
+		SPDLOG_DEBUG("connecting to MySQL server (common)");
 
 		int iRetry = 5;
 
@@ -321,26 +307,26 @@ int Start()
 		{
 			if (CDBManager::instance().Connect(SQL_COMMON, szAddr, iPort, szDB, szUser, szPassword))
 			{
-				sys_log(0, "   OK");
+				SPDLOG_DEBUG("   OK");
 				break;
 			}
 
-			sys_log(0, "   failed, retrying in 5 seconds");
-			fprintf(stderr, "   failed, retrying in 5 seconds");
+			SPDLOG_DEBUG("   failed, retrying in 5 seconds");
+			SPDLOG_ERROR("   failed, retrying in 5 seconds");
 			sleep(5);
 		} while (iRetry--);
-		fprintf(stderr, "Success COMMON\n");
+        SPDLOG_INFO("Success COMMON");
 	}
 	else
 	{
-		sys_err("SQL_COMMON not configured");
+		SPDLOG_ERROR("SQL_COMMON not configured");
 		return false;
 	}
 
 	if (CConfig::instance().GetValue("SQL_HOTBACKUP", line, 256))
 	{
 		sscanf(line, " %s %s %s %s %d ", szAddr, szDB, szUser, szPassword, &iPort);
-		sys_log(0, "connecting to MySQL server (hotbackup)");
+		SPDLOG_DEBUG("connecting to MySQL server (hotbackup)");
 
 		int iRetry = 5;
 
@@ -348,21 +334,21 @@ int Start()
 		{
 			if (CDBManager::instance().Connect(SQL_HOTBACKUP, szAddr, iPort, szDB, szUser, szPassword))
 			{
-				sys_log(0, "   OK");
+				SPDLOG_DEBUG("   OK");
 				break;
 			}
 
-			sys_log(0, "   failed, retrying in 5 seconds");
-			fprintf(stderr, "   failed, retrying in 5 seconds");
+			SPDLOG_DEBUG("   failed, retrying in 5 seconds");
+			SPDLOG_ERROR("   failed, retrying in 5 seconds");
 			sleep(5);
 		}
 		while (iRetry--);
 
-		fprintf(stderr, "Success HOTBACKUP\n");
+        SPDLOG_INFO("Success HOTBACKUP");
 	}
 	else
 	{
-		sys_err("SQL_HOTBACKUP not configured");
+		SPDLOG_ERROR("SQL_HOTBACKUP not configured");
 		return false;
 	}
 

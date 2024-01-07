@@ -17,8 +17,6 @@
 #include <common/stl.h>
 #include <common/service.h>
 
-#include <spdlog/spdlog.h>
-
 #include <memory>
 #include <algorithm>
 #include <iostream>

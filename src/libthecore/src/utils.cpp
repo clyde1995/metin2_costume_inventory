@@ -215,11 +215,11 @@ void thecore_sleep(struct timeval* timeout)
 {
     if (select(0, (fd_set *) 0, (fd_set *) 0, (fd_set *) 0, timeout) < 0)
     {
-	if (errno != EINTR)
-	{
-	    sys_err("select sleep %s", strerror(errno));
-	    return;
-	}
+        if (errno != EINTR)
+        {
+            SPDLOG_ERROR("select sleep {}", strerror(errno));
+            return;
+        }
     }
 }
 
@@ -232,8 +232,8 @@ void thecore_msleep(DWORD dwMillisecond)
 }
 
 void core_dump_unix(const char *who, WORD line)
-{   
-    sys_err("*** Dumping Core %s:%d ***", who, line);
+{
+    SPDLOG_CRITICAL("*** Dumping Core {}:{} ***", who, line);
 
     fflush(stdout);
     fflush(stderr); 

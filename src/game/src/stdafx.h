@@ -14,8 +14,6 @@
 #include <common/utils.h>
 #include <common/service.h>
 
-#include <spdlog/spdlog.h>
-
 #include <iostream>
 #include <algorithm>
 #include <cmath>

@@ -1648,7 +1648,7 @@ namespace quest
 		vsnprintf(szMsg, sizeof(szMsg), fmt, args);
 		va_end(args);
 
-		_sys_err(func, line, "%s", szMsg);
+		SPDLOG_ERROR("Quest error occurred in [{}:{}}]: {}", func, line, szMsg);
 		if (test_server)
 		{
 			LPCHARACTER ch = GetCurrentCharacterPtr();

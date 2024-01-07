@@ -24,12 +24,11 @@ static int pid_init(void)
 	{
 		fprintf(fp, "%d", getpid());
 		fclose(fp);
-		sys_err("\nStart of pid: %d\n", getpid());
+		SPDLOG_INFO("Start of pid: {}", getpid());
 	}
 	else
 	{
-		printf("pid_init(): could not open file for writing. (filename: ./pid)");
-		sys_err("\nError writing pid file\n");
+		SPDLOG_ERROR("pid_init(): could not open file for writing. (filename: ./pid)");
 		return false;
 	}
 	return true;
@@ -42,7 +41,7 @@ static void pid_deinit(void)
     return;
 #else
     remove("./pid");
-	sys_err("\nEnd of pid\n");
+	SPDLOG_INFO("End of pid");
 #endif
 }
 

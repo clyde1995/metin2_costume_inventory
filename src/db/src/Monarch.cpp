@@ -1,3 +1,5 @@
+#include "stdafx.h"
+
 #include "Monarch.h"
 #include <common/utils.h>
 #include "Main.h"
@@ -53,8 +55,7 @@ void CMonarch::ElectMonarch()
 
 		++s[idx];
 
-		if (g_test_server)
-			sys_log (0, "[MONARCH_VOTE] pid(%d) come to vote candidacy pid(%d)", it->second->pid, m_vec_MonarchCandidacy[idx].pid);
+		SPDLOG_TRACE("[MONARCH_VOTE] pid({}) come to vote candidacy pid({})", it->second->pid, m_vec_MonarchCandidacy[idx].pid);
 	}
 
 	delete [] s;
@@ -167,8 +168,7 @@ bool CMonarch::TakeMoney(int Empire, DWORD pid, int64_t Money)
 
 	CDBManager::instance().AsyncQuery(szQuery);
 
-	if (g_test_server)
-		sys_log(0, "[MONARCH] Take money empire(%d) money(%lld)", Empire, m_MonarchInfo.money[Empire]);
+	SPDLOG_TRACE("[MONARCH] Take money empire({}) money({})", Empire, m_MonarchInfo.money[Empire]);
 	return true;
 }
 
@@ -197,8 +197,7 @@ bool CMonarch::LoadMonarch()
         str_to_number(p->money[Empire], row[idx++]);
 		strlcpy(p->date[Empire], row[idx++], sizeof(p->date[Empire]));
 
-		if (g_test_server)
-        	sys_log(0, "[LOAD_MONARCH] Empire %d pid %d money %lld windate %s", Empire, p->pid[Empire], p->money[Empire], p->date[Empire]);
+		SPDLOG_TRACE("[LOAD_MONARCH] Empire {} pid {} money {} windate {}", Empire, p->pid[Empire], p->money[Empire], p->date[Empire]);
     }
 
     delete pMsg;
@@ -230,8 +229,7 @@ bool CMonarch::SetMonarch(const char * name)
 		strlcpy(p->name[Empire], row[idx++], sizeof(p->name[Empire]));
         p->money[Empire] = atoll(row[idx++]);
 	
-		if (g_test_server)
-			sys_log(0, "[Set_MONARCH] Empire %d pid %d money %lld windate %s", Empire, p->pid[Empire], p->money[Empire], p->date[Empire]);
+		SPDLOG_TRACE("[Set_MONARCH] Empire {} pid {} money {} windate {}", Empire, p->pid[Empire], p->money[Empire], p->date[Empire]);
     }
     delete pMsg;
 
@@ -278,7 +276,7 @@ bool CMonarch::DelMonarch(const char * name)
 
 			if (pMsg->Get()->uiNumRows == 0)
 			{
-				sys_err(" DirectQuery failed(%s)", szQuery);
+				SPDLOG_ERROR(" DirectQuery failed({})", szQuery);
 				delete pMsg;
 				return false;
 			}

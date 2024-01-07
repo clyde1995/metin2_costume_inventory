@@ -1671,7 +1671,7 @@ void CInputMain::Move(LPCHARACTER ch, const char * data)
 */
 	/*
 	SPDLOG_TRACE(
-			"MOVE: %s Func:%u Arg:%u Pos:%dx%d Time:%u Dist:%.1f",
+			"MOVE: {} Func:{} Arg:{} Pos:{}x{} Time:{} Dist:{:.1f}",
 			ch->GetName(),
 			pinfo->bFunc,
 			pinfo->bArg,

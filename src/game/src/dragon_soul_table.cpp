@@ -113,7 +113,7 @@ bool DragonSoulTable::ReadVnumMapper()
 		int n = pGroupNode->GetRowCount();
 		if (0 == n)
 		{
-			sys_err	("Group VnumMapper is Empty.");
+            SPDLOG_ERROR("Group VnumMapper is Empty.");
 			return false;
 		}
 
