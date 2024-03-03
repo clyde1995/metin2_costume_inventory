@@ -17,6 +17,9 @@ if(CMAKE_BUILD_TYPE STREQUAL "Debug")
     target_compile_definitions(${PROJECT_NAME} PRIVATE SPDLOG_ACTIVE_LEVEL=SPDLOG_LEVEL_TRACE)
 endif()
 
+# Treat char variables as signed, especially useful for ARM builds
+target_compile_options(${PROJECT_NAME} PUBLIC -fsigned-char)
+
 # Find dependencies
 
 #
