@@ -11,14 +11,14 @@ namespace quest
 	{
 		if (!lua_isnumber(L,1) || !lua_isnumber(L,2))
 		{
-			sys_err("wrong argument");
+			SPDLOG_ERROR("wrong argument");
 		}
 
 		BYTE empire = lua_tonumber(L,1);
 
 		if (empire > 3)
 		{
-			sys_err("invalid empire");
+			SPDLOG_ERROR("invalid empire");
 			return 0;
 		}
 
@@ -26,11 +26,11 @@ namespace quest
 
 		if (wday < 0 || wday > 6)
 		{
-			sys_err ("wrong day");
+			SPDLOG_ERROR("wrong day");
 			return 0;
 		}
 
-		sys_log (0, "empire %d wday %d",empire, wday);
+		SPDLOG_DEBUG("empire {} wday {}",empire, wday);
 
 		std::list <HME> time_lst = CSpeedServerManager::instance().GetWdayExpTableOfEmpire(empire, wday);
 
@@ -38,7 +38,7 @@ namespace quest
 		for (std::list <HME>::iterator it = time_lst.begin();
 				it != time_lst.end(); it++)
 		{
-			sys_log (0, "%d",i);
+			SPDLOG_DEBUG("{}",i);
 			lua_pushnumber (L, it->hour);
 			lua_pushnumber (L, it->min);
 			lua_pushnumber (L, it->exp);
@@ -65,14 +65,14 @@ namespace quest
 	{
 		if (!lua_isnumber (L, 1) || !lua_isnumber (L, 2))
 		{
-			sys_err ("invalid argument.");
+			SPDLOG_ERROR("invalid argument.");
 			return 0;
 		}
 
 		BYTE empire = lua_tonumber (L, 1);
 		int wday = lua_tonumber (L, 2);
 		
-		sys_log (0, "init_wday %d %d",empire, wday);
+		SPDLOG_DEBUG("init_wday {} {}",empire, wday);
 
 		CSpeedServerManager::instance().InitWdayExpTableOfEmpire (empire, wday - 1);
 		
@@ -83,20 +83,20 @@ namespace quest
 	{
 		if (!lua_isnumber(L,1) || !lua_isnumber(L,2) || !lua_isnumber(L,3) || !lua_isnumber(L,4))
 		{
-			sys_err("wrong argument");
+			SPDLOG_ERROR("wrong argument");
 		}
 
 		BYTE empire = lua_tonumber(L,1);
 
 		if (empire > 4)
 		{
-			sys_err("invalid empire");
+			SPDLOG_ERROR("invalid empire");
 			return 0;
 		}
 
 		Date date = Date (lua_tonumber(L,2) - 1900, lua_tonumber(L,3) - 1, lua_tonumber(L,4));
 		
-		sys_log (0, "empire %d date %d %d %d", empire, date.year, date.mon, date.day);
+		SPDLOG_DEBUG("empire {} date {} {} {}", empire, date.year, date.mon, date.day);
 		
 		bool is_exist;
 
@@ -125,7 +125,7 @@ namespace quest
 		if (!lua_isnumber(L,1) || !lua_isnumber(L,2) || !lua_isnumber(L,3) || !lua_isnumber(L,4) 
 				|| !lua_isnumber(L,5) || !lua_isnumber(L,6) || !lua_isnumber(L,7))
 		{
-			sys_err("wrong argument");
+			SPDLOG_ERROR("wrong argument");
 		}
 
 		BYTE empire = lua_tonumber (L, 1);
@@ -134,7 +134,7 @@ namespace quest
 		BYTE end_minite = lua_tonumber(L, 6);
 		int exp_percent = lua_tonumber(L, 7);
 
-		sys_log (0,"h %d m %d e %d", end_hour, end_minite, exp_percent);
+		SPDLOG_DEBUG("h {} m {} e {}", end_hour, end_minite, exp_percent);
 
 		CSpeedServerManager::instance().SetHolidayExpTableOfEmpire (empire, date, HME (end_hour, end_minite, exp_percent));
 
@@ -145,7 +145,7 @@ namespace quest
 	{
 		if (!lua_isnumber(L,1) || !lua_isnumber(L,2) || !lua_isnumber(L,3) || !lua_isnumber(L,4))
 		{
-			sys_err("wrong argument");
+			SPDLOG_ERROR("wrong argument");
 		}
 
 		BYTE empire = lua_tonumber (L, 1);
@@ -160,7 +160,7 @@ namespace quest
 	{
 		if (!lua_isnumber (L, 1))
 		{
-			sys_err ("invalid empire");
+			SPDLOG_ERROR("invalid empire");
 			return 0;
 		}
 		BYTE empire = lua_tonumber(L, 1);
@@ -176,7 +176,7 @@ namespace quest
 		lua_pushnumber (L, duration);
 		lua_pushboolean (L, is_change);
 
-		sys_log (0, "empire : %d is_change : %d",empire, is_change);
+		SPDLOG_DEBUG("empire : {} is_change : {}",empire, is_change);
 
 		return 5;
 	}

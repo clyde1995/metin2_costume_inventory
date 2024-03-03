@@ -51,7 +51,7 @@ void Command_ApplyAffect(LPCHARACTER ch, const char* argument, const char* affec
 	char arg1[256];
 	one_argument(argument, arg1, sizeof(arg1));
 
-	sys_log(0, arg1);
+	SPDLOG_DEBUG(arg1);
 
 	if (!*arg1)
 	{
@@ -76,7 +76,7 @@ void Command_ApplyAffect(LPCHARACTER ch, const char* argument, const char* affec
 			break;
 	}
 
-	sys_log(0, "%s %s", arg1, affectName);
+	SPDLOG_DEBUG("{} {}", arg1, affectName);
 
 	ch->ChatPacket(CHAT_TYPE_INFO, "%s %s", arg1, affectName);
 }
@@ -175,7 +175,7 @@ ACMD(do_transfer)
 		else
 		{
 			ch->ChatPacket(CHAT_TYPE_INFO, "There is no character(%s) by that name", arg1);
-			sys_log(0, "There is no character(%s) by that name", arg1);
+			SPDLOG_DEBUG("There is no character({}) by that name", arg1);
 		}
 
 		return;
@@ -240,7 +240,7 @@ void CHARACTER_AddGotoInfo(const std::string& c_st_name, BYTE empire, int mapInd
 	newGotoInfo.y = y;
 	gs_vec_gotoInfo.push_back(newGotoInfo);
 
-	sys_log(0, "AddGotoInfo(name=%s, empire=%d, mapIndex=%d, pos=(%d, %d))", c_st_name.c_str(), empire, mapIndex, x, y);
+	SPDLOG_DEBUG("AddGotoInfo(name={}, empire={}, mapIndex={}, pos=({}, {}))", c_st_name.c_str(), empire, mapIndex, x, y);
 }
 
 bool FindInString(const char * c_pszFind, const char * c_pszIn)
@@ -605,8 +605,7 @@ ACMD(do_group)
 	DWORD dwVnum = 0;
 	str_to_number(dwVnum, arg1);
 
-	if (test_server)
-		sys_log(0, "COMMAND GROUP SPAWN %u at %u %u %u", dwVnum, ch->GetMapIndex(), ch->GetX(), ch->GetY());
+    SPDLOG_TRACE("COMMAND GROUP SPAWN {} at {} {} {}", dwVnum, ch->GetMapIndex(), ch->GetX(), ch->GetY());
 
 	CHARACTER_MANAGER::instance().SpawnGroup(dwVnum, ch->GetMapIndex(), ch->GetX() - 500, ch->GetY() - 500, ch->GetX() + 500, ch->GetY() + 500);
 }
@@ -892,7 +891,7 @@ struct FuncPurge
 		if (!m_bAll && iDist >= 1000)	// 10미터 이상에 있는 것들은 purge 하지 않는다.
 			return;
 
-		sys_log(0, "PURGE: %s %d", pkChr->GetName(), iDist);
+		SPDLOG_DEBUG("PURGE: {} {}", pkChr->GetName(), iDist);
 
 		if (pkChr->IsNPC() && !pkChr->IsPet() && pkChr->GetRider() == NULL)
 		{
@@ -915,7 +914,7 @@ ACMD(do_purge)
 	if (sectree) // #431
 		sectree->ForEachAround(func);
 	else
-		sys_err("PURGE_ERROR.NULL_SECTREE(mapIndex=%d, pos=(%d, %d)", ch->GetMapIndex(), ch->GetX(), ch->GetY());
+		SPDLOG_ERROR("PURGE_ERROR.NULL_SECTREE(mapIndex={}, pos=({}, {})", ch->GetMapIndex(), ch->GetX(), ch->GetY());
 }
 
 ACMD(do_item_purge)
@@ -1735,7 +1734,7 @@ ACMD(do_event_flag)
 	//quest::CQuestManager::instance().SetEventFlag(arg1, atoi(arg2));
 	quest::CQuestManager::instance().RequestSetEventFlag(arg1, value);
 	ch->ChatPacket(CHAT_TYPE_INFO, "RequestSetEventFlag %s %d", arg1, value);
-	sys_log(0, "RequestSetEventFlag %s %d", arg1, value);
+	SPDLOG_DEBUG("RequestSetEventFlag {} {}", arg1, value);
 }
 
 ACMD(do_get_event_flag)
@@ -2118,7 +2117,7 @@ ACMD(do_reload)
 			case 'a':
 				ch->ChatPacket(CHAT_TYPE_INFO, "Reloading Admin infomation.");
 				db_clientdesc->DBPacket(HEADER_GD_RELOAD_ADMIN, 0, NULL, 0);
-				sys_log(0, "Reloading admin infomation.");
+				SPDLOG_INFO("Reloading admin infomation.");
 				break;
 				//END_RELOAD_ADMIN
 			case 'c':	// cube
@@ -2531,7 +2530,7 @@ ACMD(do_priv_empire)
 	// 시간 단위로 변경
 	duration = duration * (60*60);
 
-	sys_log(0, "_give_empire_privileage(empire=%d, type=%d, value=%d, duration=%d) by command", 
+	SPDLOG_DEBUG("_give_empire_privileage(empire={}, type={}, value={}, duration={}) by command",
 			empire, type, value, duration);
 	CPrivManager::instance().RequestGiveEmpirePriv(empire, type, value, duration);
 	return;
@@ -2659,7 +2658,7 @@ ACMD(do_vote_block_chat)
 
 	const char* name = arg1;
 	int lBlockDuration = 10;
-	sys_log(0, "vote_block_chat %s %d", name, lBlockDuration);
+	SPDLOG_DEBUG("vote_block_chat {} {}", name, lBlockDuration);
 
 	LPCHARACTER tch = CHARACTER_MANAGER::instance().FindPC(name);
 
@@ -2729,7 +2728,7 @@ ACMD(do_block_chat)
 		return;
 	}
 
-	sys_log(0, "BLOCK CHAT %s %d", name, lBlockDuration);
+	SPDLOG_DEBUG("BLOCK CHAT {} {}", name, lBlockDuration);
 
 	LPCHARACTER tch = CHARACTER_MANAGER::instance().FindPC(name);
 
@@ -2781,7 +2780,7 @@ ACMD(do_build)
 	//       메세지를 전송하지 않고 에러를 출력한다.
 	if (!pkLand)
 	{
-		sys_err("%s trying to build on not buildable area.", ch->GetName());
+		SPDLOG_ERROR("{} trying to build on not buildable area.", ch->GetName());
 		return;
 	}
 
@@ -2797,14 +2796,14 @@ ACMD(do_build)
 		// 플레이어가 집을 지을 때는 땅이 내껀지 확인해야 한다.
 		if ((!ch->GetGuild() || ch->GetGuild()->GetID() != pkLand->GetOwner()))
 		{
-			sys_err("%s trying to build on not owned land.", ch->GetName());
+			SPDLOG_ERROR("{} trying to build on not owned land.", ch->GetName());
 			return;
 		}
 
 		// 내가 길마인가?
 		if (ch->GetGuild()->GetMasterPID() != ch->GetPlayerID())
 		{
-			sys_err("%s trying to build while not the guild master.", ch->GetName());
+			SPDLOG_ERROR("{} trying to build while not the guild master.", ch->GetName());
 			return;
 		}
 	}
@@ -2946,7 +2945,7 @@ ACMD(do_build)
 							if (dwItemVnum == 0)
 								break;
 
-							sys_log(0, "BUILD: material %d %u %u", i, dwItemVnum, dwItemCount);
+							SPDLOG_DEBUG("BUILD: material {} {} {}", i, dwItemVnum, dwItemCount);
 							ch->RemoveSpecifyItem(dwItemVnum, dwItemCount);
 						}
 					}
@@ -2981,7 +2980,7 @@ ACMD(do_build)
 
 				one_argument(line, arg1, sizeof(arg1));
 				
-				sys_log(0, "guild.wall.build map[%d] direction[%s]", mapIndex, arg1);
+				SPDLOG_DEBUG("guild.wall.build map[{}] direction[{}]", mapIndex, arg1);
 
 				switch (arg1[0])
 				{
@@ -2999,7 +2998,7 @@ ACMD(do_build)
 						break;
 					default:
 						ch->ChatPacket(CHAT_TYPE_INFO, "guild.wall.build unknown_direction[%s]", arg1);
-						sys_err("guild.wall.build unknown_direction[%s]", arg1);
+						SPDLOG_ERROR("guild.wall.build unknown_direction[{}]", arg1);
 						break;
 				}
 
@@ -3030,7 +3029,7 @@ ACMD(do_build)
 
 				if (setID != 14105 && setID != 14115 && setID != 14125)
 				{
-					sys_log(0, "BUILD_WALL: wrong wall set id %d", setID);
+					SPDLOG_WARN("BUILD_WALL: wrong wall set id {}", setID);
 					break;
 				}
 				else 

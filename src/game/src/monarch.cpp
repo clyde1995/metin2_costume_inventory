@@ -4,7 +4,6 @@
 #include "char.h"
 #include "sectree_manager.h"
 #include "desc_client.h"
-#include "dev_log.h"
 
 extern int test_server;
 extern int passes_per_sec;
@@ -56,14 +55,14 @@ int CMonarch::HealMyEmpire(LPCHARACTER ch ,DWORD price)
 	BYTE Empire = ch->GetEmpire();
 	DWORD pid = ch->GetPlayerID();
 
-	sys_log(0, "HealMyEmpire[%d] pid:%d price %d", pid, Empire, price);
+	SPDLOG_DEBUG("HealMyEmpire[{}] pid:{} price {}", pid, Empire, price);
 
 	if (IsMonarch(pid, Empire) == 0)
 	{
 		if (!ch->IsGM())
 		{
 			ch->ChatPacket(CHAT_TYPE_INFO ,LC_TEXT("군주의 자격을 가지고 있지 않습니다"));
-			sys_err("No Monarch pid %d ", pid);
+			SPDLOG_ERROR("No Monarch pid {} ", pid);
 			return 0;
 		}
 	}
@@ -113,7 +112,7 @@ bool CMonarch::IsMonarch(DWORD pid, BYTE bEmpire)
 
 bool CMonarch::IsMoneyOk(int price, BYTE bEmpire)
 {
-	dev_log(LOG_DEB1, "GetMoney(%d), price = (%d,%d)", bEmpire, GetMoney(bEmpire), price);
+	SPDLOG_TRACE("GetMoney({}), price = ({},{})", bEmpire, GetMoney(bEmpire), price);
 	return (GetMoney(bEmpire) >= price);
 }
 
@@ -209,8 +208,7 @@ bool CMonarch::CheckPowerUpCT(BYTE Empire)
 
 	if (m_PowerUpCT[Empire] > thecore_pulse())
 	{
-		if (test_server)
-			sys_log(0, "[TEST_ONLY] : CheckPowerUpCT CT%d Now%d 60sec %d", m_PowerUpCT[Empire], thecore_pulse(), PASSES_PER_SEC(60 * 10));
+        SPDLOG_TRACE("[TEST_ONLY] : CheckPowerUpCT CT{} Now{} 60sec {}", m_PowerUpCT[Empire], thecore_pulse(), PASSES_PER_SEC(60 * 10));
 		return false;
 	}
 
@@ -224,8 +222,7 @@ bool CMonarch::CheckDefenseUpCT(BYTE Empire)
 
 	if (m_DefenseUpCT[Empire] > thecore_pulse())
 	{
-		if (test_server)
-			sys_log(0, "[TEST_ONLY] : CheckPowerUpCT CT%d Now%d 60sec %d", m_PowerUpCT[Empire], thecore_pulse(), PASSES_PER_SEC(60 * 10));
+        SPDLOG_TRACE("[TEST_ONLY] : CheckPowerUpCT CT{} Now{} 60sec {}", m_PowerUpCT[Empire], thecore_pulse(), PASSES_PER_SEC(60 * 10));
 		return false;
 	}
 

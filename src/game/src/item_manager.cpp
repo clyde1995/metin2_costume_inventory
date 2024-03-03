@@ -13,7 +13,6 @@
 #include "unique_item.h"
 #include "safebox.h"
 #include "blend_item.h"
-#include "dev_log.h"
 #include "locale_service.h"
 #include "item.h"
 #include "item_manager.h"
@@ -85,9 +84,8 @@ bool ITEM_MANAGER::Initialize(TItemTable * table, int size)
 		if (m_vec_prototype[i].bType == ITEM_QUEST || IS_SET(m_vec_prototype[i].dwFlags, ITEM_FLAG_QUEST_USE | ITEM_FLAG_QUEST_USE_MULTIPLE))
 			quest::CQuestManager::instance().RegisterNPCVnum(m_vec_prototype[i].dwVnum);
 
-		m_map_vid.insert( std::map<DWORD,TItemTable>::value_type( m_vec_prototype[i].dwVnum, m_vec_prototype[i] ) ); 
-		if ( test_server )
-			sys_log( 0, "ITEM_INFO %d %s ", m_vec_prototype[i].dwVnum, m_vec_prototype[i].szName );	
+		m_map_vid.insert( std::map<DWORD,TItemTable>::value_type( m_vec_prototype[i].dwVnum, m_vec_prototype[i] ) );
+        SPDLOG_TRACE("ITEM_INFO {} {} ", m_vec_prototype[i].dwVnum, m_vec_prototype[i].szName );
 	}
 
 	int len = 0, len2;
@@ -104,8 +102,7 @@ bool ITEM_MANAGER::Initialize(TItemTable * table, int size)
 
 		if (!((i + 1) % 4))
 		{
-			if ( !test_server )
-				sys_log(0, "%s", buf);
+            SPDLOG_TRACE("{}", buf);
 			len = 0;
 		}
 		else
@@ -117,13 +114,12 @@ bool ITEM_MANAGER::Initialize(TItemTable * table, int size)
 
 	if ((i + 1) % 4)
 	{
-		if ( !test_server )
-			sys_log(0, "%s", buf);
+        SPDLOG_TRACE("{}", buf);
 	}
 
 	ITEM_VID_MAP::iterator it = m_VIDMap.begin();
 
-	sys_log (1, "ITEM_VID_MAP %d", m_VIDMap.size() );
+	SPDLOG_DEBUG("ITEM_VID_MAP {}", m_VIDMap.size() );
 
 	while (it != m_VIDMap.end())
 	{
@@ -134,7 +130,7 @@ bool ITEM_MANAGER::Initialize(TItemTable * table, int size)
 
 		if (NULL == tableInfo)
 		{
-			sys_err("cannot reset item table");
+			SPDLOG_ERROR("cannot reset item table");
 			item->SetProto(NULL);
 		}
 
@@ -190,7 +186,7 @@ LPITEM ITEM_MANAGER::CreateItem(DWORD vnum, DWORD count, DWORD id, bool bTryMagi
 	{
 		item = m_map_pkItemByID[id];
 		LPCHARACTER owner = item->GetOwner();
-		sys_err("ITEM_ID_DUP: %u %s owner %p", id, item->GetName(), get_pointer(owner));
+		SPDLOG_ERROR("ITEM_ID_DUP: {} {} owner {}", id, item->GetName(), (void*) get_pointer(owner));
 		return NULL;
 	}
 
@@ -446,11 +442,11 @@ void ITEM_MANAGER::SaveSingleItem(LPITEM item)
 		db_clientdesc->Packet(&dwID, sizeof(DWORD));
 		db_clientdesc->Packet(&dwOwnerID, sizeof(DWORD));
 
-		sys_log(1, "ITEM_DELETE %s:%u", item->GetName(), dwID);
+		SPDLOG_DEBUG("ITEM_DELETE {}:{}", item->GetName(), dwID);
 		return;
 	}
 
-	sys_log(1, "ITEM_SAVE %s:%d in %s window %d", item->GetName(), item->GetID(), item->GetOwner()->GetName(), item->GetWindow());
+	SPDLOG_DEBUG("ITEM_SAVE {}:{} in {} window {}", item->GetName(), item->GetID(), item->GetOwner()->GetName(), item->GetWindow());
 
 	TPlayerItem t;
 
@@ -531,12 +527,12 @@ void ITEM_MANAGER::DestroyItem(LPITEM item, const char* file, size_t line)
 	{
 		if (CHARACTER_MANAGER::instance().Find(item->GetOwner()->GetPlayerID()) != NULL)
 		{
-			sys_err("DestroyItem: GetOwner %s %s!!", item->GetName(), item->GetOwner()->GetName());
+			SPDLOG_ERROR("DestroyItem: GetOwner {} {}!!", item->GetName(), item->GetOwner()->GetName());
 			item->RemoveFromCharacter();
 		}
 		else
 		{
-			sys_err ("WTH! Invalid item owner. owner pointer : %p", item->GetOwner());
+			SPDLOG_ERROR("WTH! Invalid item owner. owner pointer : {}", (void*) item->GetOwner());
 		}
 	}
 
@@ -546,7 +542,7 @@ void ITEM_MANAGER::DestroyItem(LPITEM item, const char* file, size_t line)
 		m_set_pkItemForDelayedSave.erase(it);
 
 	DWORD dwID = item->GetID();
-	sys_log(2, "ITEM_DESTROY %s:%u", item->GetName(), dwID);
+	SPDLOG_TRACE("ITEM_DESTROY {}:{}", item->GetName(), dwID);
 
 	if (!item->GetSkipSave() && dwID)
 	{
@@ -558,7 +554,7 @@ void ITEM_MANAGER::DestroyItem(LPITEM item, const char* file, size_t line)
 	}
 	else
 	{
-		sys_log(2, "ITEM_DESTROY_SKIP %s:%u (skip=%d)", item->GetName(), dwID, item->GetSkipSave());
+		SPDLOG_TRACE("ITEM_DESTROY_SKIP {}:{} (skip={})", item->GetName(), dwID, item->GetSkipSave());
 	}
 
 	if (dwID)
@@ -810,7 +806,7 @@ bool ITEM_MANAGER::GetDropPct(LPCHARACTER pkChr, LPCHARACTER pkKiller, OUT int& 
 	else if (1 == Random::get(1, 10000))
 		iDeltaPercent += 500;
 
-	sys_log(3, "CreateDropItem for level: %d rank: %u pct: %d", iLevel, bRank, iDeltaPercent);
+	SPDLOG_TRACE("CreateDropItem for level: {} rank: {} pct: {}", iLevel, bRank, iDeltaPercent);
 	iDeltaPercent = iDeltaPercent * CHARACTER_MANAGER::instance().GetMobItemRate(pkKiller) / 100;
 
 	//if (pkKiller->GetPoint(POINT_MALL_ITEMBONUS) > 0)
@@ -862,7 +858,7 @@ bool ITEM_MANAGER::CreateDropItem(LPCHARACTER pkChr, LPCHARACTER pkKiller, std::
 			continue;
 
 		int iPercent = (c_rInfo.m_iPercent * iDeltaPercent) / 100;
-		sys_log(3, "CreateDropItem %d ~ %d %d(%d)", c_rInfo.m_iLevelStart, c_rInfo.m_iLevelEnd, c_rInfo.m_dwVnum, iPercent, c_rInfo.m_iPercent);
+		SPDLOG_TRACE("CreateDropItem {} ~ {} {}({})", c_rInfo.m_iLevelStart, c_rInfo.m_iLevelEnd, c_rInfo.m_dwVnum, iPercent, c_rInfo.m_iPercent);
 
 		if (iPercent >= Random::get(1, iRandRange))
 		{
@@ -1035,7 +1031,7 @@ bool ITEM_MANAGER::CreateDropItem(LPCHARACTER pkChr, LPCHARACTER pkKiller, std::
 	if (pkKiller->IsHorseRiding() && 
 			GetDropPerKillPct(1000, 1000000, iDeltaPercent, "horse_skill_book_drop") >= Random::get(1, iRandRange))
 	{
-		sys_log(0, "EVENT HORSE_SKILL_BOOK_DROP");
+		SPDLOG_DEBUG("EVENT HORSE_SKILL_BOOK_DROP");
 
 		if ((item = CreateItem(ITEM_HORSE_SKILL_TRAIN_BOOK, 1, 0, true)))
 			vec_item.push_back(item);
@@ -1192,14 +1188,13 @@ static void __DropEvent_CharStone_DropItem(CHARACTER & killer, CHARACTER & victi
 
 	if (Random::get(1, MaxRange) <= dropPercent)
 	{
-		int log_level = (test_server || killer.GetGMLevel() >= GM_LOW_WIZARD) ? 0 : 1;
 		int victim_level = victim.GetLevel();
 		int level_diff = victim_level - killer_level;
 
 		if (level_diff >= +gs_dropEvent_charStone.level_range || level_diff <= -gs_dropEvent_charStone.level_range)
 		{
-			sys_log(log_level, 
-					"dropevent.drop_char_stone.level_range_over: killer(%s: lv%d), victim(%s: lv:%d), level_diff(%d)",
+			SPDLOG_DEBUG(
+					"dropevent.drop_char_stone.level_range_over: killer({}: lv{}), victim({}: lv:{}), level_diff({})",
 					killer.GetName(), killer.GetLevel(), victim.GetName(), victim.GetLevel(), level_diff);	
 			return;
 		}
@@ -1213,8 +1208,8 @@ static void __DropEvent_CharStone_DropItem(CHARACTER & killer, CHARACTER & victi
 		{
 			vec_item.push_back(p_item);
 
-			sys_log(log_level, 
-					"dropevent.drop_char_stone.item_drop: killer(%s: lv%d), victim(%s: lv:%d), item_name(%s)",
+            SPDLOG_DEBUG(
+					"dropevent.drop_char_stone.item_drop: killer({}: lv{}), victim({}: lv:{}), item_name({})",
 					killer.GetName(), killer.GetLevel(), victim.GetName(), victim.GetLevel(), p_item->GetName());	
 		}
 	}
@@ -1227,9 +1222,9 @@ bool DropEvent_CharStone_SetValue(const std::string& name, int value)
 		gs_dropEvent_charStone.alive = value;
 
 		if (value)
-			sys_log(0, "dropevent.drop_char_stone = on");
+			SPDLOG_DEBUG("dropevent.drop_char_stone = on");
 		else
-			sys_log(0, "dropevent.drop_char_stone = off");
+			SPDLOG_DEBUG("dropevent.drop_char_stone = off");
 
 	}
 	else if (name == "drop_char_stone.percent_lv01_10")
@@ -1243,11 +1238,11 @@ bool DropEvent_CharStone_SetValue(const std::string& name, int value)
 	else
 		return false;
 
-	sys_log(0, "dropevent.drop_char_stone: %d", gs_dropEvent_charStone.alive ? true : false);
-	sys_log(0, "dropevent.drop_char_stone.percent_lv01_10: %f", gs_dropEvent_charStone.percent_lv01_10/100.0f);
-	sys_log(0, "dropevent.drop_char_stone.percent_lv11_30: %f", gs_dropEvent_charStone.percent_lv11_30/100.0f);
-	sys_log(0, "dropevent.drop_char_stone.percent_lv31_MX: %f", gs_dropEvent_charStone.percent_lv31_MX/100.0f);
-	sys_log(0, "dropevent.drop_char_stone.level_range: %d", gs_dropEvent_charStone.level_range);
+	SPDLOG_DEBUG("dropevent.drop_char_stone: {}", gs_dropEvent_charStone.alive ? true : false);
+	SPDLOG_DEBUG("dropevent.drop_char_stone.percent_lv01_10: {}", gs_dropEvent_charStone.percent_lv01_10/100.0f);
+	SPDLOG_DEBUG("dropevent.drop_char_stone.percent_lv11_30: {}", gs_dropEvent_charStone.percent_lv11_30/100.0f);
+	SPDLOG_DEBUG("dropevent.drop_char_stone.percent_lv31_MX: {}", gs_dropEvent_charStone.percent_lv31_MX/100.0f);
+	SPDLOG_DEBUG("dropevent.drop_char_stone.level_range: {}", gs_dropEvent_charStone.level_range);
 
 	return true;
 }
@@ -1299,8 +1294,8 @@ static LPITEM __DropEvent_RefineBox_GetDropItem(CHARACTER & killer, CHARACTER & 
 
 	//if (level_diff >= +gs_dropEvent_refineBox.level_range || level_diff <= -gs_dropEvent_refineBox.level_range)
 	//{
-	//	sys_log(log_level, 
-	//		"dropevent.drop_refine_box.level_range_over: killer(%s: lv%d), victim(%s: lv:%d), level_diff(%d)",
+	//	SPDLOG_DEBUG(
+	//		"dropevent.drop_refine_box.level_range_over: killer({}: lv{}), victim({}: lv:{}), level_diff({})",
 	//		killer.GetName(), killer.GetLevel(), victim.GetName(), victim.GetLevel(), level_diff);	
 	//	return NULL;
 	//}
@@ -1334,16 +1329,14 @@ static void __DropEvent_RefineBox_DropItem(CHARACTER & killer, CHARACTER & victi
 	if (!gs_dropEvent_refineBox.alive)
 		return;
 
-	int log_level = (test_server || killer.GetGMLevel() >= GM_LOW_WIZARD) ? 0 : 1;
-
 	LPITEM p_item = __DropEvent_RefineBox_GetDropItem(killer, victim, itemMgr);
 
 	if (p_item)
 	{
 		vec_item.push_back(p_item);
 
-		sys_log(log_level, 
-			"dropevent.drop_refine_box.item_drop: killer(%s: lv%d), victim(%s: lv:%d), item_name(%s)",
+		SPDLOG_DEBUG(
+			"dropevent.drop_refine_box.item_drop: killer({}: lv{}), victim({}: lv:{}), item_name({})",
 			killer.GetName(), killer.GetLevel(), victim.GetName(), victim.GetLevel(), p_item->GetName());	
 	}
 }
@@ -1355,9 +1348,9 @@ bool DropEvent_RefineBox_SetValue(const std::string& name, int value)
 		gs_dropEvent_refineBox.alive = value;
 
 		if (value)
-			sys_log(0, "refine_box_drop = on");
+			SPDLOG_DEBUG("refine_box_drop = on");
 		else
-			sys_log(0, "refine_box_drop = off");
+			SPDLOG_DEBUG("refine_box_drop = off");
 
 	}
 	else if (name == "refine_box_low")
@@ -1371,11 +1364,10 @@ bool DropEvent_RefineBox_SetValue(const std::string& name, int value)
 	else
 		return false;
 
-	sys_log(0, "refine_box_drop: %d", gs_dropEvent_refineBox.alive ? true : false);
-	sys_log(0, "refine_box_low: %d", gs_dropEvent_refineBox.percent_low);
-	sys_log(0, "refine_box_mid: %d", gs_dropEvent_refineBox.percent_mid);
-	sys_log(0, "refine_box_high: %d", gs_dropEvent_refineBox.percent_high);
-	//sys_log(0, "refine_box_low_level_range: %d", gs_dropEvent_refineBox.level_range);
+	SPDLOG_DEBUG("refine_box_drop: {}", gs_dropEvent_refineBox.alive ? true : false);
+	SPDLOG_DEBUG("refine_box_low: {}", gs_dropEvent_refineBox.percent_low);
+	SPDLOG_DEBUG("refine_box_mid: {}", gs_dropEvent_refineBox.percent_mid);
+	SPDLOG_DEBUG("refine_box_high: {}", gs_dropEvent_refineBox.percent_high);
 
 	return true;
 }
@@ -1392,7 +1384,7 @@ void ITEM_MANAGER::CreateQuestDropItem(LPCHARACTER pkChr, LPCHARACTER pkKiller, 
 	if (!pkKiller)
 		return;
 
-	sys_log(1, "CreateQuestDropItem victim(%s), killer(%s)", pkChr->GetName(), pkKiller->GetName() );
+	SPDLOG_DEBUG("CreateQuestDropItem victim({}), killer({})", pkChr->GetName(), pkKiller->GetName() );
 
 	// DROPEVENT_CHARSTONE
 	__DropEvent_CharStone_DropItem(*pkKiller, *pkChr, *this, vec_item);
@@ -1432,7 +1424,7 @@ void ITEM_MANAGER::CreateQuestDropItem(LPCHARACTER pkChr, LPCHARACTER pkKiller, 
 				iPercent *= 10;
 			}
 
-			sys_log(0, "SOCK DROP %d %d", iPercent, iRandRange);
+            SPDLOG_DEBUG("SOCK DROP {} {}", iPercent, iRandRange);
 			if (iPercent >= Random::get(1, iRandRange))
 			{
 				if ((item = CreateItem(SOCK_ITEM_VNUM, 1, 0, true)))
@@ -1490,7 +1482,7 @@ void ITEM_MANAGER::CreateQuestDropItem(LPCHARACTER pkChr, LPCHARACTER pkKiller, 
 	//육각보합
 	if (GetDropPerKillPct(100, g_iUseLocale ? 2000 : 800, iDeltaPercent, "2006_drop") >= Random::get(1, iRandRange))
 	{
-		sys_log(0, "육각보합 DROP EVENT ");
+        SPDLOG_DEBUG("육각보합 DROP EVENT ");
 
 		const static DWORD dwVnum = 50037;
 
@@ -1502,7 +1494,7 @@ void ITEM_MANAGER::CreateQuestDropItem(LPCHARACTER pkChr, LPCHARACTER pkKiller, 
 	//육각보합+
 	if (GetDropPerKillPct(100, g_iUseLocale ? 2000 : 800, iDeltaPercent, "2007_drop") >= Random::get(1, iRandRange))
 	{
-		sys_log(0, "육각보합 DROP EVENT ");
+        SPDLOG_DEBUG("육각보합 DROP EVENT ");
 
 		const static DWORD dwVnum = 50043;
 
@@ -1523,7 +1515,7 @@ void ITEM_MANAGER::CreateQuestDropItem(LPCHARACTER pkChr, LPCHARACTER pkKiller, 
 	// 새해 대보름 원소 이벤트
 	if (GetDropPerKillPct(100, 500, iDeltaPercent, "newyear_moon") >= Random::get(1, iRandRange))
 	{
-		sys_log(0, "EVENT NEWYEAR_MOON DROP");
+        SPDLOG_DEBUG("EVENT NEWYEAR_MOON DROP");
 
 		const static DWORD wonso_items[6] = { 50016, 50017, 50018, 50019, 50019, 50019, };
 		DWORD dwVnum = wonso_items[Random::get(0, 5)];
@@ -1535,7 +1527,7 @@ void ITEM_MANAGER::CreateQuestDropItem(LPCHARACTER pkChr, LPCHARACTER pkKiller, 
 	// 발렌타인 데이 이벤트. OGE의 요구에 따라 event 최소값을 1로 변경.(다른 이벤트는 일단 그대로 둠.)
 	if (GetDropPerKillPct(1, g_iUseLocale ? 2000 : 800, iDeltaPercent, "valentine_drop") >= Random::get(1, iRandRange))
 	{
-		sys_log(0, "EVENT VALENTINE_DROP");
+        SPDLOG_DEBUG("EVENT VALENTINE_DROP");
 
 		const static DWORD valentine_items[2] = { 50024, 50025 };
 		DWORD dwVnum = valentine_items[Random::get(0, 1)];
@@ -1610,7 +1602,7 @@ void ITEM_MANAGER::CreateQuestDropItem(LPCHARACTER pkChr, LPCHARACTER pkKiller, 
 	// 화이트 데이 이벤트
 	if (GetDropPerKillPct(100, g_iUseLocale ? 2000 : 800, iDeltaPercent, "whiteday_drop") >= Random::get(1, iRandRange))
 	{
-		sys_log(0, "EVENT WHITEDAY_DROP");
+        SPDLOG_DEBUG("EVENT WHITEDAY_DROP");
 		const static DWORD whiteday_items[2] = { ITEM_WHITEDAY_ROSE, ITEM_WHITEDAY_CANDY };
 		DWORD dwVnum = whiteday_items[Random::get(0, 1)];
 

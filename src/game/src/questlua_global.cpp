@@ -24,14 +24,6 @@
 #include "guild_manager.h" 
 #include "sectree_manager.h"
 
-#undef sys_err
-#ifndef __WIN32__
-#define sys_err(fmt, args...) quest::CQuestManager::instance().QuestError(__FUNCTION__, __LINE__, fmt, ##args)
-#else
-#define sys_err(fmt, ...) quest::CQuestManager::instance().QuestError(__FUNCTION__, __LINE__, fmt, __VA_ARGS__)
-
-#endif
-
 extern ACMD(do_block_chat);
 
 namespace quest
@@ -127,7 +119,7 @@ namespace quest
 		}
 		else
 		{
-			sys_err("QUEST wrong skin index");
+			quest_err("QUEST wrong skin index");
 		}
 
 		return 0;
@@ -139,7 +131,7 @@ namespace quest
 		if ((n != 2 || !lua_isnumber(L, 2) || !lua_isstring(L, 1)) &&
 				(n != 3 || !lua_isstring(L, 1) || !lua_isnumber(L, 2) || !lua_isnumber(L, 3)))
 		{
-			sys_err("QUEST set_server_timer argument count wrong.");
+			quest_err("QUEST set_server_timer argument count wrong.");
 			return 0;
 		}
 
@@ -165,7 +157,7 @@ namespace quest
 		if ((n != 2 || !lua_isnumber(L, 2) || !lua_isstring(L, 1)) &&
 				(n != 3 || !lua_isstring(L, 1) || !lua_isnumber(L, 2) || !lua_isnumber(L, 3)))
 		{
-			sys_err("QUEST set_server_timer argument count wrong.");
+			quest_err("QUEST set_server_timer argument count wrong.");
 			return 0;
 		}
 		const char * name = lua_tostring(L, 1);
@@ -197,7 +189,7 @@ namespace quest
 		int n = lua_gettop(L);
 
 		if (n != 2 || !lua_isnumber(L, -1) || !lua_isstring(L, -2))
-			sys_err("QUEST set_timer argument count wrong.");
+			quest_err("QUEST set_timer argument count wrong.");
 		else
 		{
 			const char * name = lua_tostring(L, -2);
@@ -220,7 +212,7 @@ namespace quest
 	int _set_timer(lua_State* L)
 	{
 		if (lua_gettop(L) != 1 || !lua_isnumber(L, -1))
-			sys_err("QUEST invalid argument.");
+			quest_err("QUEST invalid argument.");
 		else
 		{
 			double t = lua_tonumber(L, -1);
@@ -238,7 +230,7 @@ namespace quest
 
 		if (n != 2 || !lua_isnumber(L, -1) || !lua_isstring(L, -2))
 		{
-			sys_err("QUEST set_timer argument count wrong.");
+			quest_err("QUEST set_timer argument count wrong.");
 		}
 		else
 		{
@@ -266,7 +258,7 @@ namespace quest
 		int n = lua_gettop(L);
 
 		if (n != 1 || !lua_isstring(L, -1))
-			sys_err("QUEST set_timer argument count wrong.");
+			quest_err("QUEST set_timer argument count wrong.");
 		else
 		{
 			CQuestManager & q = CQuestManager::instance();
@@ -298,12 +290,11 @@ namespace quest
 
 	int _raw_script(lua_State* L)
 	{
-		if ( test_server )
-			sys_log ( 0, "_raw_script : %s ", lua_tostring(L,-1));
+        SPDLOG_TRACE("_raw_script : {} ", lua_tostring(L,-1));
 		if (lua_isstring(L, -1))
 			CQuestManager::Instance().AddScript(lua_tostring(L,-1));
 		else
-			sys_err("QUEST wrong argument: questname: %s", CQuestManager::instance().GetCurrentQuestName().c_str());
+			quest_err("QUEST wrong argument: questname: %s", CQuestManager::instance().GetCurrentQuestName().c_str());
 
 		return 0;
 	}
@@ -367,7 +358,7 @@ namespace quest
 		if (!ch)
 			return 0;
 
-		sys_log(0, "QUEST: quest: %s player: %s : %s", pc->GetCurrentQuestName().c_str(), ch->GetName(), lua_tostring(L, 2));
+		SPDLOG_DEBUG("QUEST: quest: {} player: {} : {}", pc->GetCurrentQuestName().c_str(), ch->GetName(), lua_tostring(L, 2));
 
 		if (true == test_server)
 		{
@@ -392,7 +383,7 @@ namespace quest
 		if (!ch)
 			return 0;
 
-		sys_err("QUEST: quest: %s player: %s : %s", pc->GetCurrentQuestName().c_str(), ch->GetName(), lua_tostring(L, 1));
+		quest_err("QUEST: quest: %s player: %s : %s", pc->GetCurrentQuestName().c_str(), ch->GetName(), lua_tostring(L, 1));
 		ch->ChatPacket(CHAT_TYPE_INFO, "QUEST_SYSERR %s", lua_tostring(L, 1));
 		return 0;
 	}
@@ -482,7 +473,7 @@ namespace quest
 
 		if (MAX_PRIV_NUM <= type)
 		{
-			sys_err("PRIV_MANAGER: _give_char_privilege: wrong empire priv type(%u)", type);
+			quest_err("PRIV_MANAGER: _give_char_privilege: wrong empire priv type(%u)", type);
 			return 0;
 		}
 
@@ -501,15 +492,15 @@ namespace quest
 
 		if (MAX_PRIV_NUM <= type)
 		{
-			sys_err("PRIV_MANAGER: _give_empire_privilege: wrong empire priv type(%u)", type);
+			quest_err("PRIV_MANAGER: _give_empire_privilege: wrong empire priv type(%u)", type);
 			return 0;
 		}
 
 		if (ch)
-			sys_log(0, "_give_empire_privileage(empire=%d, type=%d, value=%d, time=%d), by quest, %s", 
+			SPDLOG_DEBUG("_give_empire_privileage(empire={}, type={}, value={}, time={}), by quest, {}",
 					empire, type, value, time, ch->GetName());
 		else
-			sys_log(0, "_give_empire_privileage(empire=%d, type=%d, value=%d, time=%d), by quest, NULL",
+			SPDLOG_DEBUG("_give_empire_privileage(empire={}, type={}, value={}, time={}), by quest, NULL",
 					empire, type, value, time);
 
 		CPrivManager::instance().RequestGiveEmpirePriv(empire, type, value, time);
@@ -525,11 +516,11 @@ namespace quest
 
 		if (MAX_PRIV_NUM <= type)
 		{
-			sys_err("PRIV_MANAGER: _give_guild_privilege: wrong empire priv type(%u)", type);
+			quest_err("PRIV_MANAGER: _give_guild_privilege: wrong empire priv type(%u)", type);
 			return 0;
 		}
 
-		sys_log(0, "_give_guild_privileage(empire=%d, type=%d, value=%d, time=%d)", 
+		SPDLOG_DEBUG("_give_guild_privileage(empire={}, type={}, value={}, time={})",
 				guild_id, type, value, time);
 
 		CPrivManager::instance().RequestGiveGuildPriv(guild_id,type,value,time);
@@ -611,7 +602,7 @@ namespace quest
 	int _get_guildid_byname( lua_State* L )
 	{
 		if ( !lua_isstring( L, 1 ) ) {
-			sys_err( "_get_guildid_byname() - invalud argument" );
+			quest_err( "_get_guildid_byname() - invalud argument" );
 			lua_pushnumber( L, 0 );
 			return 1;
 		}
@@ -722,7 +713,7 @@ namespace quest
 	{
 		if (!lua_isstring(L, 1))
 		{
-			sys_err("invalid argument");
+			quest_err("invalid argument");
 			lua_pushnumber(L, 0);
 			return 1;
 		}
@@ -737,7 +728,7 @@ namespace quest
 	{
 		if (!lua_isnumber(L, 1) || !lua_isnumber(L, 2) || !lua_isnumber(L, 3))
 		{
-			sys_err("invalid argument");
+			quest_err("invalid argument");
 			lua_pushnumber(L, 0);
 			return 1;
 		}
@@ -749,13 +740,10 @@ namespace quest
 		LPCHARACTER ch = CQuestManager::instance().GetCurrentCharacterPtr();
 		LPCHARACTER tch;
 
-		if (test_server)
-		{
-			sys_log(0, "find_pc_cond map=%d, job=%d, level=%d~%d",
-					ch->GetMapIndex(),
-					uiJobFlag,
-					iMinLev, iMaxLev);
-		}
+        SPDLOG_TRACE("find_pc_cond map={}, job={}, level={}~{}",
+                ch->GetMapIndex(),
+                uiJobFlag,
+                iMinLev, iMaxLev);
 
 		tch = CHARACTER_MANAGER::instance().FindSpecifyPC(uiJobFlag,
 				ch->GetMapIndex(),
@@ -771,7 +759,7 @@ namespace quest
 	{
 		if (!lua_isnumber(L, 1))
 		{
-			sys_err("invalid argument");
+			quest_err("invalid argument");
 			lua_pushnumber(L, 0);
 			return 1;
 		}
@@ -796,7 +784,7 @@ namespace quest
 			}
 		}
 
-		//sys_err("not find(race=%d)", race);
+		//quest_err("not find(race=%d)", race);
 
 		lua_pushnumber(L, 0);
 		return 1;
@@ -815,7 +803,7 @@ namespace quest
 		if (L!=pqs->co) 
 		{
 			luaL_error(L, "running thread != current thread???");
-			sys_log(0,"running thread != current thread???");
+			SPDLOG_DEBUG("running thread != current thread???");
 			return -1;
 		}
 		if (pPC)
@@ -824,8 +812,7 @@ namespace quest
 			//const char* szStateName = lua_tostring(L, 2);
 			const string stQuestName(lua_tostring(L, 1));
 			const string stStateName(lua_tostring(L, 2));
-			if ( test_server )
-				sys_log(0,"set_state %s %s ", stQuestName.c_str(), stStateName.c_str() );
+            SPDLOG_TRACE("set_state {} {} ", stQuestName.c_str(), stStateName.c_str() );
 			if (pPC->GetCurrentQuestName() == stQuestName)
 			{
 				pqs->st = q.GetQuestStateIndex(pPC->GetCurrentQuestName(), lua_tostring(L, -1));
@@ -856,13 +843,11 @@ namespace quest
 
 			lua_pushnumber(L, nRet );
 
-			if ( test_server )
-				sys_log(0,"Get_quest_state name %s value %d", stQuestName.c_str(), nRet );
+            SPDLOG_TRACE("Get_quest_state name {} value {}", stQuestName.c_str(), nRet );
 		}
 		else
 		{
-			if ( test_server )
-				sys_log(0,"PC == 0 ");
+            SPDLOG_TRACE("PC == 0");
 
 			lua_pushnumber(L, 0);
 		}
@@ -911,7 +896,7 @@ namespace quest
 					BYTE bEmpire =  ch->GetEmpire();
 					if ( bEmpire == 0 )
 					{
-						sys_err( "Unkonwn Empire %s %d ", ch->GetName(), ch->GetPlayerID() );
+						quest_err( "Unkonwn Empire %s %d ", ch->GetName(), ch->GetPlayerID() );
 						return;
 					}
 
@@ -927,7 +912,7 @@ namespace quest
 
 		if ( info == NULL )
 		{
-			sys_err( "warp_all_to_village_event> <Factor> Null pointer" );
+			quest_err( "warp_all_to_village_event> <Factor> Null pointer" );
 			return 0;
 		}
 
@@ -1064,7 +1049,7 @@ namespace quest
 
 		if ( COXEventManager::instance().AddQuiz(level, quiz, answer) == false )
 		{
-			sys_log(0, "OXEVENT : Cannot add quiz. %d %s %d", level, quiz, answer);
+			SPDLOG_ERROR("OXEVENT : Cannot add quiz. {} {} {}", level, quiz, answer);
 		}
 
 		return 1;
@@ -1076,7 +1061,7 @@ namespace quest
 
 		if ( info == NULL )
 		{
-			sys_err( "warp_all_to_map_my_empire_event> <Factor> Null pointer" );
+			quest_err( "warp_all_to_map_my_empire_event> <Factor> Null pointer" );
 			return 0;
 		}
 
@@ -1161,7 +1146,7 @@ namespace quest
 				}
 			}
 
-			sys_log(0, "QUEST Spawn Monstster: VNUM(%u) COUNT(%u) isAggresive(%b)", dwVnum, SpawnCount, isAggresive);
+			SPDLOG_DEBUG("QUEST Spawn Monstster: VNUM({}) COUNT({}) isAggresive({})", dwVnum, SpawnCount, isAggresive);
 		}
 
 		lua_pushnumber(L, SpawnCount);
@@ -1229,7 +1214,7 @@ namespace quest
 
 		if (0 == mapIndex)
 		{
-			sys_err("_purge_area: cannot get a map index with (%u, %u)", x1, y1);
+			quest_err("_purge_area: cannot get a map index with (%u, %u)", x1, y1);
 			return 0;
 		}
 
@@ -1292,7 +1277,7 @@ namespace quest
 
 		if (0 == mapIndex)
 		{
-			sys_err("_warp_all_in_area_to_area: cannot get a map index with (%u, %u)", from_x1, from_y1);
+			quest_err("_warp_all_in_area_to_area: cannot get a map index with (%u, %u)", from_x1, from_y1);
 			lua_pushnumber(L, 0);
 			return 1;
 		}
@@ -1306,13 +1291,13 @@ namespace quest
 			pSectree->for_each(func);
 
 			lua_pushnumber(L, func.warpCount);
-			sys_log(0, "_warp_all_in_area_to_area: %u character warp", func.warpCount);
+			SPDLOG_DEBUG("_warp_all_in_area_to_area: {} character warp", func.warpCount);
 			return 1;
 		}
 		else
 		{
 			lua_pushnumber(L, 0);
-			sys_err("_warp_all_in_area_to_area: no sectree");
+			quest_err("_warp_all_in_area_to_area: no sectree");
 			return 1;
 		}
 	}
@@ -1323,7 +1308,7 @@ namespace quest
 
 		luaL_reg global_functions[] =
 		{
-			{	"sys_err",					_syserr					},
+			{	"quest_err",					_syserr					},
 			{	"sys_log",					_syslog					},
 			{	"char_log",					_char_log				},
 			{	"item_log",					_item_log				},

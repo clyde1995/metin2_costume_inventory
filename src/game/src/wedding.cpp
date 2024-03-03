@@ -31,7 +31,7 @@ namespace marriage
 
 		if ( info == NULL )
 		{
-			sys_err( "wedding_end_event> <Factor> Null pointer" );
+			SPDLOG_ERROR("wedding_end_event> <Factor> Null pointer" );
 			return 0;
 		}
 		
@@ -68,7 +68,7 @@ namespace marriage
 	{
 		if (m_pEndEvent)
 		{
-			sys_err("WeddingMap::SetEnded - ALREADY EndEvent(m_pEndEvent=%x)", get_pointer(m_pEndEvent));
+			SPDLOG_ERROR("WeddingMap::SetEnded - ALREADY EndEvent(m_pEndEvent={})", (void*) get_pointer(m_pEndEvent));
 			return;
 		}
 
@@ -140,7 +140,7 @@ namespace marriage
 	{
 		void operator() (LPCHARACTER ch)
 		{
-			sys_log(0, "WeddingMap::DestroyAll: %s", ch->GetName());
+			SPDLOG_DEBUG("WeddingMap::DestroyAll: {}", ch->GetName());
 
 			if (ch->GetDesc())
 				DESC_MANAGER::instance().DestroyDesc(ch->GetDesc());
@@ -151,7 +151,7 @@ namespace marriage
 
 	void WeddingMap::DestroyAll()
 	{
-		sys_log(0, "WeddingMap::DestroyAll: m_set_pkChr size %zu", m_set_pkChr.size());
+		SPDLOG_DEBUG("WeddingMap::DestroyAll: m_set_pkChr size {}", m_set_pkChr.size());
 		
 		FDestroyEveryone f;
 
@@ -164,7 +164,6 @@ namespace marriage
 		if (IsMember(ch) == true)
 			return;
 
-		//sys_log(0, "WeddingMap: IncMember %s", ch->GetName());
 		m_set_pkChr.insert(ch);
 
 		SendLocalEvent(ch);
@@ -180,7 +179,6 @@ namespace marriage
 		if (IsMember(ch) == false)
 			return;
 
-		//sys_log(0, "WeddingMap: DecMember %s", ch->GetName());
 		m_set_pkChr.erase(ch);
 
 		if (ch->GetLevel() < 10)
@@ -312,7 +310,7 @@ namespace marriage
 
 		if (!dwMapIndex)
 		{
-			sys_err("CreateWeddingMap(pid1=%d, pid2=%d) / CreatePrivateMap(%d) FAILED", dwPID1, dwPID2, WEDDING_MAP_INDEX);
+			SPDLOG_ERROR("CreateWeddingMap(pid1={}, pid2={}) / CreatePrivateMap({}) FAILED", dwPID1, dwPID2, WEDDING_MAP_INDEX);
 			return 0;
 		}
 
@@ -331,11 +329,11 @@ namespace marriage
 
 		if (!regen_do(st_weddingMapRegenFileName.c_str(), dwMapIndex, pkSectreeMap->m_setting.iBaseX, pkSectreeMap->m_setting.iBaseY, NULL, true))
 		{
-			sys_err("CreateWeddingMap(pid1=%d, pid2=%d) / regen_do(fileName=%s, mapIndex=%d, basePos=(%d, %d)) FAILED", dwPID1, dwPID2, st_weddingMapRegenFileName.c_str(), dwMapIndex, pkSectreeMap->m_setting.iBaseX, pkSectreeMap->m_setting.iBaseY);
+			SPDLOG_ERROR("CreateWeddingMap(pid1={}, pid2={}) / regen_do(fileName={}, mapIndex={}, basePos=({}, {})) FAILED", dwPID1, dwPID2, st_weddingMapRegenFileName.c_str(), dwMapIndex, pkSectreeMap->m_setting.iBaseX, pkSectreeMap->m_setting.iBaseY);
 		}
 		else
 		{
-			sys_log(0, "CreateWeddingMap(pid1=%d, pid2=%d) / regen_do(fileName=%s, mapIndex=%d, basePos=(%d, %d)) ok", dwPID1, dwPID2, st_weddingMapRegenFileName.c_str(), dwMapIndex, pkSectreeMap->m_setting.iBaseX, pkSectreeMap->m_setting.iBaseY);
+			SPDLOG_DEBUG("CreateWeddingMap(pid1={}, pid2={}) / regen_do(fileName={}, mapIndex={}, basePos=({}, {})) ok", dwPID1, dwPID2, st_weddingMapRegenFileName.c_str(), dwMapIndex, pkSectreeMap->m_setting.iBaseX, pkSectreeMap->m_setting.iBaseY);
 		}
 		// END_OF_LOCALE_SERVICE
 
@@ -344,7 +342,7 @@ namespace marriage
 	
 	void WeddingManager::DestroyWeddingMap(WeddingMap* pMap)
 	{
-		sys_log(0, "DestroyWeddingMap(index=%u)", pMap->GetMapIndex());
+		SPDLOG_DEBUG("DestroyWeddingMap(index={})", pMap->GetMapIndex());
 		pMap->DestroyAll();
 		m_mapWedding.erase(pMap->GetMapIndex());
 		SECTREE_MANAGER::instance().DestroyPrivateMap(pMap->GetMapIndex());
@@ -370,7 +368,7 @@ namespace marriage
 
 			if (!dwMapIndex)
 			{
-				sys_err("cannot create wedding map for %u, %u", dwPID1, dwPID2);
+				SPDLOG_ERROR("cannot create wedding map for {}, {}", dwPID1, dwPID2);
 				return;
 			}
 

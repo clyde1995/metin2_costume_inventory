@@ -4,13 +4,6 @@
 #include "questmanager.h"
 #include "char.h"
 
-#undef sys_err
-#ifndef __WIN32__
-#define sys_err(fmt, args...) quest::CQuestManager::instance().QuestError(__FUNCTION__, __LINE__, fmt, ##args)
-#else
-#define sys_err(fmt, ...) quest::CQuestManager::instance().QuestError(__FUNCTION__, __LINE__, fmt, __VA_ARGS__)
-#endif
-
 namespace quest 
 {
 	int ds_open_refine_window(lua_State* L)
@@ -18,7 +11,7 @@ namespace quest
 		const LPCHARACTER ch = CQuestManager::instance().GetCurrentCharacterPtr();
 		if (NULL == ch)
 		{
-			sys_err ("NULL POINT ERROR");
+			quest_err ("NULL POINT ERROR");
 			return 0;
 		}
 		if (ch->DragonSoul_IsQualified())
@@ -32,7 +25,7 @@ namespace quest
 		const LPCHARACTER ch = CQuestManager::instance().GetCurrentCharacterPtr();
 		if (NULL == ch)
 		{
-			sys_err ("NULL POINT ERROR");
+			quest_err ("NULL POINT ERROR");
 			return 0;
 		}
 		ch->DragonSoul_GiveQualification();
@@ -45,7 +38,7 @@ namespace quest
 		const LPCHARACTER ch = CQuestManager::instance().GetCurrentCharacterPtr();
 		if (NULL == ch)
 		{
-			sys_err ("NULL POINT ERROR");
+			quest_err ("NULL POINT ERROR");
 			lua_pushnumber(L, 0);
 			return 1;
 		}

@@ -79,7 +79,7 @@ TItemIDRangeTable CItemIDRangeManager::GetRange()
 	}
 
 	for (int i = 0; i < 10; ++i)
-		sys_err("ItemIDRange: NO MORE ITEM ID RANGE");
+		SPDLOG_ERROR("ItemIDRange: NO MORE ITEM ID RANGE");
 
 	return ret;
 }
@@ -112,7 +112,7 @@ bool CItemIDRangeManager::BuildRange(DWORD dwMin, DWORD dwMax, TItemIDRangeTable
 	
 	if ((dwMax < dwItemMaxID) || (dwMax - dwItemMaxID < cs_dwMinimumRemainCount))
 	{
-		sys_log(0, "ItemIDRange: Build %u ~ %u start: %u\tNOT USE remain count is below %u",
+		SPDLOG_DEBUG("ItemIDRange: Build {} ~ {} start: {}\tNOT USE remain count is below {}",
 			   	dwMin, dwMax, dwItemMaxID, cs_dwMinimumRemainCount);
 	}
 	else
@@ -136,12 +136,12 @@ bool CItemIDRangeManager::BuildRange(DWORD dwMin, DWORD dwMax, TItemIDRangeTable
 
 				if (count > 0)
 				{
-					sys_err("ItemIDRange: Build: %u ~ %u\thave a item", range.dwUsableItemIDMin, range.dwMax);
+					SPDLOG_ERROR("ItemIDRange: Build: {} ~ {}\thave a item", range.dwUsableItemIDMin, range.dwMax);
 					return false;
 				}
 				else
 				{
-					sys_log(0, "ItemIDRange: Build: %u ~ %u start:%u", range.dwMin, range.dwMax, range.dwUsableItemIDMin);
+					SPDLOG_TRACE("ItemIDRange: Build: {} ~ {} start:{}", range.dwMin, range.dwMax, range.dwUsableItemIDMin);
 					return true;
 				}
 			}

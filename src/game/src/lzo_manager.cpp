@@ -5,7 +5,7 @@ LZOManager::LZOManager()
 {
 	if (lzo_init() != LZO_E_OK)
 	{
-		fprintf(stderr, "lzo_init() failed\n");
+		SPDLOG_CRITICAL("lzo_init() failed");
 		abort();
 	}
 

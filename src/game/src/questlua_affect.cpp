@@ -15,7 +15,7 @@ namespace quest
 	{
 		if (!lua_isnumber(L, 1) || !lua_isnumber(L, 2) || !lua_isnumber(L, 3))
 		{
-			sys_err("invalid argument");
+			SPDLOG_ERROR("invalid argument");
 			return 0;
 		}
 
@@ -27,7 +27,7 @@ namespace quest
 
 		if (applyOn >= MAX_APPLY_NUM || applyOn < 1)
 		{
-			sys_err("apply is out of range : %d", applyOn);
+			SPDLOG_ERROR("apply is out of range : {}", applyOn);
 			return 0;
 		}
 
@@ -80,7 +80,7 @@ namespace quest
 	{
 		if (!lua_isnumber(L, 1) || !lua_isnumber(L, 2) || !lua_isnumber(L, 3))
 		{
-			sys_err("invalid argument");
+			SPDLOG_ERROR("invalid argument");
 			return 0;
 		}
 
@@ -92,7 +92,7 @@ namespace quest
 
 		if (applyOn >= MAX_APPLY_NUM || applyOn < 1)
 		{
-			sys_err("apply is out of range : %d", applyOn);
+			SPDLOG_ERROR("apply is out of range : {}", applyOn);
 			return 0;
 		}
 
@@ -131,7 +131,7 @@ namespace quest
 
 		if (!lua_isnumber(L, 1))
 		{
-			sys_err("invalid argument");
+			SPDLOG_ERROR("invalid argument");
 			return 0;
 		}
 
@@ -152,7 +152,7 @@ namespace quest
 	{
 		if (!lua_isnumber(L, 1) || !lua_isnumber(L, 2) || !lua_isnumber(L, 3))
 		{
-			sys_err("invalid argument");
+			SPDLOG_ERROR("invalid argument");
 			return 0;
 		}
 
@@ -164,7 +164,7 @@ namespace quest
 
 		if (applyOn >= MAX_APPLY_NUM || applyOn < 1)
 		{
-			sys_err("apply is out of range : %d", applyOn);
+			SPDLOG_ERROR("apply is out of range : {}", applyOn);
 			return 0;
 		}
 
@@ -180,7 +180,7 @@ namespace quest
 	{
 		if (!lua_isnumber(L, 1) || !lua_isnumber(L, 2) || !lua_isnumber(L, 3))
 		{
-			sys_err("invalid argument");
+			SPDLOG_ERROR("invalid argument");
 			return 0;
 		}
 
@@ -192,7 +192,7 @@ namespace quest
 
 		if (point_type >= POINT_MAX_NUM || point_type < 1)
 		{
-			sys_err("point is out of range : %d", point_type);
+			SPDLOG_ERROR("point is out of range : {}", point_type);
 			return 0;
 		}
 

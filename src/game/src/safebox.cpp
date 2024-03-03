@@ -56,7 +56,7 @@ bool CSafebox::Add(DWORD dwPos, LPITEM pkItem)
 {
 	if (!IsValidPosition(dwPos))
 	{
-		sys_err("SAFEBOX: item on wrong position at %d (size of grid = %d)", dwPos, m_pkGrid->GetSize());
+		SPDLOG_ERROR("SAFEBOX: item on wrong position at {} (size of grid = {})", dwPos, m_pkGrid->GetSize());
 		return false;
 	}
 
@@ -80,7 +80,7 @@ bool CSafebox::Add(DWORD dwPos, LPITEM pkItem)
 	memcpy(pack.aAttr, pkItem->GetAttributes(), sizeof(pack.aAttr));
 
 	m_pkChrOwner->GetDesc()->Packet(&pack, sizeof(pack));
-	sys_log(1, "SAFEBOX: ADD %s %s count %d", m_pkChrOwner->GetName(), pkItem->GetName(), pkItem->GetCount());
+	SPDLOG_DEBUG("SAFEBOX: ADD {} {} count {}", m_pkChrOwner->GetName(), pkItem->GetName(), pkItem->GetCount());
 	return true;
 }
 
@@ -100,7 +100,7 @@ LPITEM CSafebox::Remove(DWORD dwPos)
 		return NULL;
 
 	if (!m_pkGrid)
-		sys_err("Safebox::Remove : nil grid");
+		SPDLOG_ERROR("Safebox::Remove : nil grid");
 	else
 		m_pkGrid->Get(dwPos, 1, pkItem->GetSize());
 
@@ -114,7 +114,7 @@ LPITEM CSafebox::Remove(DWORD dwPos)
 	pack.pos	= dwPos;
 
 	m_pkChrOwner->GetDesc()->Packet(&pack, sizeof(pack));
-	sys_log(1, "SAFEBOX: REMOVE %s %s count %d", m_pkChrOwner->GetName(), pkItem->GetName(), pkItem->GetCount());
+	SPDLOG_DEBUG("SAFEBOX: REMOVE {} {} count {}", m_pkChrOwner->GetName(), pkItem->GetName(), pkItem->GetCount());
 	return pkItem;
 }
 
@@ -128,7 +128,7 @@ void CSafebox::Save()
 	t.dwGold = m_lGold;
 
 	db_clientdesc->DBPacket(HEADER_GD_SAFEBOX_SAVE, 0, &t, sizeof(TSafeboxTable));
-	sys_log(1, "SAFEBOX: SAVE %s", m_pkChrOwner->GetName());
+	SPDLOG_DEBUG("SAFEBOX: SAVE {}", m_pkChrOwner->GetName());
 }
 
 bool CSafebox::IsEmpty(DWORD dwPos, BYTE bSize)
@@ -159,7 +159,7 @@ LPITEM CSafebox::GetItem(BYTE bCell)
 {
 	if (bCell >= 5 * m_iSize)
 	{
-		sys_err("CHARACTER::GetItem: invalid item cell %d", bCell);
+		SPDLOG_ERROR("CHARACTER::GetItem: invalid item cell {}", bCell);
 		return NULL;
 	}
 
@@ -206,7 +206,7 @@ bool CSafebox::MoveItem(BYTE bCell, BYTE bDestCell, BYTE count)
 			item->SetCount(item->GetCount() - count);
 			item2->SetCount(item2->GetCount() + count);
 
-			sys_log(1, "SAFEBOX: STACK %s %d -> %d %s count %d", m_pkChrOwner->GetName(), bCell, bDestCell, item2->GetName(), item2->GetCount());
+			SPDLOG_DEBUG("SAFEBOX: STACK {} {} -> {} {} count {}", m_pkChrOwner->GetName(), bCell, bDestCell, item2->GetName(), item2->GetCount());
 			return true;
 		}
 
@@ -226,7 +226,7 @@ bool CSafebox::MoveItem(BYTE bCell, BYTE bDestCell, BYTE count)
 			m_pkGrid->Put(bCell, 1, item->GetSize());
 		}
 
-		sys_log(1, "SAFEBOX: MOVE %s %d -> %d %s count %d", m_pkChrOwner->GetName(), bCell, bDestCell, item->GetName(), item->GetCount());
+		SPDLOG_DEBUG("SAFEBOX: MOVE {} {} -> {} {} count {}", m_pkChrOwner->GetName(), bCell, bDestCell, item->GetName(), item->GetCount());
 
 		Remove(bCell);
 		Add(bDestCell, item);

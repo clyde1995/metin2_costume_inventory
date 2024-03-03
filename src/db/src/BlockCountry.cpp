@@ -50,7 +50,7 @@ bool CBlockCountry::Load()
 
 		if (pMsg->Get()->uiNumRows == 0)
 		{
-			sys_err(" DirectQuery failed(%s)", szQuery);
+			SPDLOG_ERROR(" DirectQuery failed({})", szQuery);
 			delete pMsg;
 			return false;
 		}
@@ -64,7 +64,7 @@ bool CBlockCountry::Load()
 			strlcpy(block_ip->country, row[2], sizeof(block_ip->country));
 
 			m_block_ip.push_back(block_ip);
-			sys_log(0, "BLOCKED_IP : %u - %u", block_ip->ip_from, block_ip->ip_to);
+			SPDLOG_DEBUG("BLOCKED_IP : {} - {}", block_ip->ip_from, block_ip->ip_to);
 
 		}
 		delete pMsg;
@@ -79,7 +79,7 @@ bool CBlockCountry::Load()
 
 		if (pMsg->Get()->uiNumRows == 0)
 		{
-			sys_err(" DirectQuery failed(%s)", szQuery);
+			SPDLOG_ERROR(" DirectQuery failed({})", szQuery);
 			delete pMsg;
 			return true;
 		}
@@ -91,7 +91,7 @@ bool CBlockCountry::Load()
 
 			m_block_exception.push_back(strdup(login));
 
-			sys_log(0, "BLOCK_EXCEPTION = %s", login);
+			SPDLOG_DEBUG("BLOCK_EXCEPTION = {}", login);
 
 		}
 		delete pMsg;
@@ -129,7 +129,7 @@ bool CBlockCountry::IsBlockedCountryIp(const char *user_ip)
 
 void CBlockCountry::SendBlockedCountryIp(CPeer *peer)
 {
-	sys_log(0, "SendBlockedCountryIp start");
+	SPDLOG_DEBUG("SendBlockedCountryIp start");
 	BLOCK_IP	*block_ip;
 	BLOCK_IP_VECTOR::iterator	iter;
 	TPacketBlockCountryIp	packet;
@@ -145,9 +145,9 @@ void CBlockCountry::SendBlockedCountryIp(CPeer *peer)
 		peer->Encode(&packet, sizeof(packet));
 	}
 
-	sys_log(0, "[DONE] CBlockCountry::SendBlockedCountryIp() : count = %d",
+	SPDLOG_DEBUG("[DONE] CBlockCountry::SendBlockedCountryIp() : count = {}",
 			m_block_ip.size());
-	sys_log(0, "SendBlockedCountryIp end");
+	SPDLOG_DEBUG("SendBlockedCountryIp end");
 } /* end of CBlockCountry::SendBlockedCountryIp() */
 
 

@@ -42,7 +42,7 @@ using Random = effolkronium::random_static;
 
 #define CREATE(result, type, number)  do { \
 	if (!((result) = (type *) calloc ((number), sizeof(type)))) { \
-		sys_err("calloc failed [%d] %s", errno, strerror(errno)); \
+		SPDLOG_CRITICAL("calloc failed [{}] {}", errno, strerror(errno)); \
 		abort(); } } while(0)
 
 #define RECREATE(result,type,number) do { \

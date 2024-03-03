@@ -26,7 +26,6 @@
 extern int g_iPlayerCacheFlushSeconds;
 extern int g_iItemCacheFlushSeconds;
 extern int g_test_server;
-extern int g_log;
 extern std::string g_stLocale;
 extern std::string g_stLocaleNameColumn;
 bool CreateItemTableFromRes(MYSQL_RES * res, std::vector<TPlayerItem> * pVec, DWORD dwPID);
@@ -67,18 +66,16 @@ static void AcceptConnection(
 static void AcceptError(evconnlistener *listener, void *ctx) {
     struct event_base *base = evconnlistener_get_base(listener);
     int err = EVUTIL_SOCKET_ERROR();
-    fprintf(stderr, "Got an error %d (%s) on the listener. "
-                    "Shutting down.\n", err, evutil_socket_error_to_string(err));
+    SPDLOG_CRITICAL("Got an error {} ({}) on the listener. Shutting down.", err, evutil_socket_error_to_string(err));
 
-    event_base_loopexit(base, NULL);
+    event_base_loopexit(base, nullptr);
 }
 
 static void DescReadHandler(bufferevent *bev, void *ctx) {
     auto* peer = (CPeer*) ctx;
 
     if (peer == CClientManager::Instance().GetAuthPeer())
-        if (g_log)
-            sys_log(0, "AUTH_PEER_READ: size %d", peer->GetRecvLength());
+        SPDLOG_TRACE("AUTH_PEER_READ: size {}", peer->GetRecvLength());
 
     CClientManager::Instance().ProcessPackets(peer);
 }
@@ -87,18 +84,17 @@ static void DescWriteHandler(bufferevent *bev, void *ctx) {
     auto* peer = (CPeer*) ctx;
 
     if (peer == CClientManager::Instance().GetAuthPeer())
-        if (g_log)
-            sys_log(0, "AUTH_PEER_WRITE: size %d", peer->GetSendLength());
+        SPDLOG_TRACE("AUTH_PEER_WRITE: size {}", peer->GetSendLength());
 }
 
 static void DescEventHandler(bufferevent *bev, short events, void *ctx) {
     auto* peer = (CPeer*) ctx;
 
     if (events & BEV_EVENT_ERROR)
-        sys_err("PEER libevent error, handle: %d", peer->GetHandle());
+        SPDLOG_ERROR("PEER libevent error, handle: {}", peer->GetHandle());
 
     if (events & BEV_EVENT_EOF)
-        sys_log(0, "PEER disconnected: handle %d", peer->GetHandle());
+        SPDLOG_DEBUG("PEER disconnected: handle {}", peer->GetHandle());
 
     // Either the socket was closed or an error occured, therefore we can disconnect this peer.
     if (events & (BEV_EVENT_EOF | BEV_EVENT_ERROR))
@@ -164,7 +160,7 @@ bool CClientManager::Initialize()
 	//BOOT_LOCALIZATION
 	if (!InitializeLocalization())
 	{
-		fprintf(stderr, "Failed Localization Infomation so exit\n");
+		SPDLOG_ERROR("Failed Localization Infomation so exit");
 		return false;
 	}
 		
@@ -173,14 +169,14 @@ bool CClientManager::Initialize()
 	
 	if (!InitializeNowItemID())
 	{
-		fprintf(stderr, " Item range Initialize Failed. Exit DBCache Server\n");
+		SPDLOG_ERROR(" Item range Initialize Failed. Exit DBCache Server");
 		return false;
 	}
 	//END_ITEM_UNIQUE_ID
 
 	if (!InitializeTables())
 	{
-		sys_err("Table Initialize FAILED");
+		SPDLOG_ERROR("Table Initialize FAILED");
 		return false;
 	}
 
@@ -197,7 +193,7 @@ bool CClientManager::Initialize()
     // Create a new libevent base and listen for new connections
     m_base = event_base_new();
     if (!m_base) {
-        sys_err("Libevent base initialization FAILED!");
+        SPDLOG_ERROR("Libevent base initialization FAILED!");
         return false;
     }
 
@@ -216,7 +212,7 @@ bool CClientManager::Initialize()
         (const sockaddr*)&sin, sizeof(sin)
     );
     if (!m_listener) {
-        sys_err("Libevent listener initialization FAILED!");
+        SPDLOG_ERROR("Libevent listener initialization FAILED!");
         return false;
     }
     evconnlistener_set_error_cb(m_listener, AcceptError);
@@ -228,7 +224,7 @@ bool CClientManager::Initialize()
 
 	if (!CConfig::instance().GetValue("PLAYER_DELETE_LEVEL_LIMIT", &m_iPlayerDeleteLevelLimit))
 	{
-		sys_err("conf.txt: Cannot find PLAYER_DELETE_LEVEL_LIMIT, use default level %d", PLAYER_MAX_LEVEL_CONST + 1);
+		SPDLOG_ERROR("conf.txt: Cannot find PLAYER_DELETE_LEVEL_LIMIT, use default level {}", PLAYER_MAX_LEVEL_CONST + 1);
 		m_iPlayerDeleteLevelLimit = PLAYER_MAX_LEVEL_CONST + 1;
 	}
 
@@ -237,8 +233,8 @@ bool CClientManager::Initialize()
 		m_iPlayerDeleteLevelLimitLower = 0;
 	}
 
-	sys_log(0, "PLAYER_DELETE_LEVEL_LIMIT set to %d", m_iPlayerDeleteLevelLimit);
-	sys_log(0, "PLAYER_DELETE_LEVEL_LIMIT_LOWER set to %d", m_iPlayerDeleteLevelLimitLower);
+	SPDLOG_DEBUG("PLAYER_DELETE_LEVEL_LIMIT set to {}", m_iPlayerDeleteLevelLimit);
+	SPDLOG_DEBUG("PLAYER_DELETE_LEVEL_LIMIT_LOWER set to {}", m_iPlayerDeleteLevelLimitLower);
 
 	m_bChinaEventServer = false;
 
@@ -247,7 +243,7 @@ bool CClientManager::Initialize()
 	if (CConfig::instance().GetValue("CHINA_EVENT_SERVER", &iChinaEventServer))
 		m_bChinaEventServer = (iChinaEventServer);
 
-	sys_log(0, "CHINA_EVENT_SERVER %s", CClientManager::instance().IsChinaEventServer()?"true":"false");
+	SPDLOG_DEBUG("CHINA_EVENT_SERVER {}", CClientManager::instance().IsChinaEventServer()?"true":"false");
 
 
 	LoadEventFlag();
@@ -263,7 +259,7 @@ void CClientManager::MainLoop()
 {
 	SQLMsg * tmp;
 
-	sys_log(0, "ClientManager pointer is %p", this);
+	SPDLOG_DEBUG("ClientManager pointer is {}", (void*) this);
 
 	// 메인루프
 	while (!m_bShutdowned)
@@ -276,14 +272,12 @@ void CClientManager::MainLoop()
 
 		if (!Process())
 			break;
-
-		log_rotate();
-	}
+    }
 
 	//
 	// 메인루프 종료처리
 	//
-	sys_log(0, "MainLoop exited, Starting cache flushing");
+	SPDLOG_DEBUG("MainLoop exited, Starting cache flushing");
 
 	signal_timer_disable();
 
@@ -341,7 +335,7 @@ void CClientManager::QUERY_BOOT(CPeer* peer, TPacketGDBoot * p)
 	__GetHostInfo(vHost);
 	__GetAdminInfo(p->szIP, vAdmin);	
 
-	sys_log(0, "QUERY_BOOT : AdminInfo (Request ServerIp %s) ", p->szIP);
+	SPDLOG_DEBUG("QUERY_BOOT : AdminInfo (Request ServerIp {}) ", p->szIP);
 
 	DWORD dwPacketSize = 
 		sizeof(DWORD) +
@@ -378,24 +372,24 @@ void CClientManager::QUERY_BOOT(CPeer* peer, TPacketGDBoot * p)
 	peer->Encode(&dwPacketSize, sizeof(DWORD));
 	peer->Encode(&bPacketVersion, sizeof(BYTE));
 
-	sys_log(0, "BOOT: PACKET: %d", dwPacketSize);
-	sys_log(0, "BOOT: VERSION: %d", bPacketVersion);
+	SPDLOG_DEBUG("BOOT: PACKET: {}", dwPacketSize);
+	SPDLOG_DEBUG("BOOT: VERSION: {}", bPacketVersion);
 
-	sys_log(0, "sizeof(TMobTable) = %d", sizeof(TMobTable));
-	sys_log(0, "sizeof(TItemTable) = %d", sizeof(TItemTable));
-	sys_log(0, "sizeof(TShopTable) = %d", sizeof(TShopTable));
-	sys_log(0, "sizeof(TSkillTable) = %d", sizeof(TSkillTable));
-	sys_log(0, "sizeof(TRefineTable) = %d", sizeof(TRefineTable));
-	sys_log(0, "sizeof(TItemAttrTable) = %d", sizeof(TItemAttrTable));
-	sys_log(0, "sizeof(TItemRareTable) = %d", sizeof(TItemAttrTable));
-	sys_log(0, "sizeof(TBanwordTable) = %d", sizeof(TBanwordTable));
-	sys_log(0, "sizeof(TLand) = %d", sizeof(building::TLand));
-	sys_log(0, "sizeof(TObjectProto) = %d", sizeof(building::TObjectProto));
-	sys_log(0, "sizeof(TObject) = %d", sizeof(building::TObject));
+	SPDLOG_DEBUG("sizeof(TMobTable) = {}", sizeof(TMobTable));
+	SPDLOG_DEBUG("sizeof(TItemTable) = {}", sizeof(TItemTable));
+	SPDLOG_DEBUG("sizeof(TShopTable) = {}", sizeof(TShopTable));
+	SPDLOG_DEBUG("sizeof(TSkillTable) = {}", sizeof(TSkillTable));
+	SPDLOG_DEBUG("sizeof(TRefineTable) = {}", sizeof(TRefineTable));
+	SPDLOG_DEBUG("sizeof(TItemAttrTable) = {}", sizeof(TItemAttrTable));
+	SPDLOG_DEBUG("sizeof(TItemRareTable) = {}", sizeof(TItemAttrTable));
+	SPDLOG_DEBUG("sizeof(TBanwordTable) = {}", sizeof(TBanwordTable));
+	SPDLOG_DEBUG("sizeof(TLand) = {}", sizeof(building::TLand));
+	SPDLOG_DEBUG("sizeof(TObjectProto) = {}", sizeof(building::TObjectProto));
+	SPDLOG_DEBUG("sizeof(TObject) = {}", sizeof(building::TObject));
 	//ADMIN_MANAGER
-	sys_log(0, "sizeof(tAdminInfo) = %d * %d ", sizeof(tAdminInfo) * vAdmin.size());
+	SPDLOG_DEBUG("sizeof(tAdminInfo) = {} * {} ", sizeof(tAdminInfo) * vAdmin.size());
 	//END_ADMIN_MANAGER
-	sys_log(0, "sizeof(TMonarchInfo) = %d * %d", sizeof(TMonarchInfo));
+	SPDLOG_DEBUG("sizeof(TMonarchInfo) = {} * {}", sizeof(TMonarchInfo));
 
 	peer->EncodeWORD(sizeof(TMobTable));
 	peer->EncodeWORD(m_vec_mobTable.size());
@@ -470,7 +464,7 @@ void CClientManager::QUERY_BOOT(CPeer* peer, TPacketGDBoot * p)
 	for (size_t n = 0; n < vHost.size(); ++n)
 	{
 		peer->Encode(vHost[n].c_str(), 16);
-		sys_log(0, "GMHosts %s", vHost[n].c_str());
+		SPDLOG_DEBUG("GMHosts {}", vHost[n].c_str());
 	}
 
 	peer->EncodeWORD(sizeof(tAdminInfo));
@@ -479,7 +473,7 @@ void CClientManager::QUERY_BOOT(CPeer* peer, TPacketGDBoot * p)
 	for (size_t n = 0; n < vAdmin.size(); ++n)
 	{
 		peer->Encode(&vAdmin[n], sizeof(tAdminInfo));
-		sys_log(0, "Admin name %s ConntactIP %s", vAdmin[n].m_szName, vAdmin[n].m_szContactIP);
+		SPDLOG_DEBUG("Admin name {} ConntactIP {}", vAdmin[n].m_szName, vAdmin[n].m_szContactIP);
 	}
 	//END_ADMIN_MANAGER
 
@@ -498,8 +492,7 @@ void CClientManager::QUERY_BOOT(CPeer* peer, TPacketGDBoot * p)
 	}
 	//END_MONARCE
 
-	if (g_test_server)
-		sys_log(0, "MONARCHCandidacy Size %d", CMonarch::instance().MonarchCandidacySize());
+	SPDLOG_TRACE("MONARCHCandidacy Size {}", CMonarch::instance().MonarchCandidacySize());
 
 	peer->EncodeWORD(0xffff);
 }
@@ -510,13 +503,13 @@ void CClientManager::SendPartyOnSetup(CPeer* pkPeer)
 
 	for (itertype(pm) it_party = pm.begin(); it_party != pm.end(); ++it_party)
 	{
-		sys_log(0, "PARTY SendPartyOnSetup Party [%u]", it_party->first);
+		SPDLOG_DEBUG("PARTY SendPartyOnSetup Party [{}]", it_party->first);
 		pkPeer->EncodeHeader(HEADER_DG_PARTY_CREATE, 0, sizeof(TPacketPartyCreate));
 		pkPeer->Encode(&it_party->first, sizeof(DWORD));
 
 		for (itertype(it_party->second) it_member = it_party->second.begin(); it_member != it_party->second.end(); ++it_member)
 		{
-			sys_log(0, "PARTY SendPartyOnSetup Party [%u] Member [%u]", it_party->first, it_member->first);
+			SPDLOG_DEBUG("PARTY SendPartyOnSetup Party [{}] Member [{}]", it_party->first, it_member->first);
 			pkPeer->EncodeHeader(HEADER_DG_PARTY_ADD, 0, sizeof(TPacketPartyAdd));
 			pkPeer->Encode(&it_party->first, sizeof(DWORD));
 			pkPeer->Encode(&it_member->first, sizeof(DWORD));
@@ -539,7 +532,7 @@ void CClientManager::QUERY_QUEST_SAVE(CPeer * pkPeer, TQuestTable * pTable, DWOR
 {
 	if (0 != (dwLen % sizeof(TQuestTable)))
 	{
-		sys_err("invalid packet size %d, sizeof(TQuestTable) == %d", dwLen, sizeof(TQuestTable));
+		SPDLOG_ERROR("invalid packet size {}, sizeof(TQuestTable) == {}", dwLen, sizeof(TQuestTable));
 		return;
 	}
 
@@ -579,9 +572,8 @@ void CClientManager::QUERY_SAFEBOX_LOAD(CPeer * pkPeer, DWORD dwHandle, TSafebox
 	snprintf(szQuery, sizeof(szQuery),
 			"SELECT account_id, size, password FROM safebox%s WHERE account_id=%u",
 			GetTablePostfix(), packet->dwID);
-	
-	if (g_log)
-		sys_log(0, "HEADER_GD_SAFEBOX_LOAD (handle: %d account.id %u is_mall %d)", dwHandle, packet->dwID, bMall ? 1 : 0);
+
+    SPDLOG_TRACE("HEADER_GD_SAFEBOX_LOAD (handle: {} account.id {} is_mall {})", dwHandle, packet->dwID, bMall ? 1 : 0);
 
 	CDBManager::instance().ReturnQuery(szQuery, QID_SAFEBOX_LOAD, pkPeer->GetHandle(), pi);
 }
@@ -646,10 +638,10 @@ void CClientManager::RESULT_SAFEBOX_LOAD(CPeer * pkPeer, SQLMsg * msg)
 			if (pi->ip[0] == 1)
 			{
 				pSafebox->bSize = 1;
-				sys_log(0, "MALL id[%d] size[%d]", pSafebox->dwID, pSafebox->bSize);
+				SPDLOG_DEBUG("MALL id[{}] size[{}]", pSafebox->dwID, pSafebox->bSize);
 			}
 			else
-				sys_log(0, "SAFEBOX id[%d] size[%d]", pSafebox->dwID, pSafebox->bSize);
+				SPDLOG_DEBUG("SAFEBOX id[{}] size[{}]", pSafebox->dwID, pSafebox->bSize);
 		}
 
 		if (0 == pSafebox->dwID)
@@ -679,7 +671,7 @@ void CClientManager::RESULT_SAFEBOX_LOAD(CPeer * pkPeer, SQLMsg * msg)
 
 		if (!pi->pSafebox)
 		{
-			sys_err("null safebox pointer!");
+			SPDLOG_ERROR("null safebox pointer!");
 			delete pi;
 			return;
 		}
@@ -689,7 +681,7 @@ void CClientManager::RESULT_SAFEBOX_LOAD(CPeer * pkPeer, SQLMsg * msg)
 		// 보이기 때문에 창고가 아얘 안열리는게 나음
 		if (!msg->Get()->pSQLResult)
 		{
-			sys_err("null safebox result");
+			SPDLOG_ERROR("null safebox result");
 			delete pi;
 			return;
 		}
@@ -714,7 +706,7 @@ void CClientManager::RESULT_SAFEBOX_LOAD(CPeer * pkPeer, SQLMsg * msg)
 				if (it == m_map_itemTableByVnum.end())
 				{
 					bEscape = true;
-					sys_err("invalid item vnum %u in safebox: login %s", r.vnum, pi->login);
+					SPDLOG_ERROR("invalid item vnum {} in safebox: login {}", r.vnum, pi->login);
 					break;
 				}
 
@@ -747,7 +739,7 @@ void CClientManager::RESULT_SAFEBOX_LOAD(CPeer * pkPeer, SQLMsg * msg)
 
 					if (it == m_map_itemTableByVnum.end())
 					{
-						sys_err("invalid item vnum %u in item_award: login %s", pItemAward->dwVnum, pi->login);
+						SPDLOG_ERROR("invalid item vnum {} in item_award: login {}", pItemAward->dwVnum, pi->login);
 						continue;
 					}
 
@@ -813,7 +805,7 @@ void CClientManager::RESULT_SAFEBOX_LOAD(CPeer * pkPeer, SQLMsg * msg)
 
 					if (GetItemID () > m_itemRange.dwMax)
 					{
-						sys_err("UNIQUE ID OVERFLOW!!");
+						SPDLOG_ERROR("UNIQUE ID OVERFLOW!!");
 						break;
 					}
 
@@ -821,13 +813,13 @@ void CClientManager::RESULT_SAFEBOX_LOAD(CPeer * pkPeer, SQLMsg * msg)
 						itertype(m_map_itemTableByVnum) it = m_map_itemTableByVnum.find (dwItemVnum);
 						if (it == m_map_itemTableByVnum.end())
 						{
-							sys_err ("Invalid item(vnum : %d). It is not in m_map_itemTableByVnum.", dwItemVnum);
+							SPDLOG_ERROR("Invalid item(vnum : {}). It is not in m_map_itemTableByVnum.", dwItemVnum);
 							continue;
 						}
 						TItemTable* item_table = it->second;
 						if (item_table == NULL)
 						{
-							sys_err ("Invalid item_table (vnum : %d). It's value is NULL in m_map_itemTableByVnum.", dwItemVnum);
+							SPDLOG_ERROR("Invalid item_table (vnum : {}). It's value is NULL in m_map_itemTableByVnum.", dwItemVnum);
 							continue;
 						}
 						if (0 == pItemAward->dwSocket0)
@@ -868,7 +860,7 @@ void CClientManager::RESULT_SAFEBOX_LOAD(CPeer * pkPeer, SQLMsg * msg)
 
 					std::unique_ptr<SQLMsg> pmsg(CDBManager::instance().DirectQuery(szQuery));
 					SQLResult * pRes = pmsg->Get();
-					sys_log(0, "SAFEBOX Query : [%s]", szQuery);
+					SPDLOG_DEBUG("SAFEBOX Query : [{}]", szQuery);
 
 					if (pRes->uiAffectedRows == 0 || pRes->uiInsertID == 0 || pRes->uiAffectedRows == (uint32_t)-1)
 						break;
@@ -1029,7 +1021,7 @@ void CClientManager::RESULT_PRICELIST_LOAD(CPeer* peer, SQLMsg* pMsg)
 	peer->Encode(&header, sizeof(header));
 	peer->Encode(table.aPriceInfo, sizePriceListSize);
 
-	sys_log(0, "Load MyShopPricelist handle[%d] pid[%d] count[%d]", pReqInfo->first, pReqInfo->second, header.byCount);
+	SPDLOG_DEBUG("Load MyShopPricelist handle[{}] pid[{}] count[{}]", pReqInfo->first, pReqInfo->second, header.byCount);
 
 	delete pReqInfo;
 }
@@ -1082,7 +1074,7 @@ void CClientManager::QUERY_EMPIRE_SELECT(CPeer * pkPeer, DWORD dwHandle, TEmpire
 	snprintf(szQuery, sizeof(szQuery), "UPDATE player_index%s SET empire=%u WHERE id=%u", GetTablePostfix(), p->bEmpire, p->dwAccountID);
 	delete CDBManager::instance().DirectQuery(szQuery);
 
-	sys_log(0, "EmpireSelect: %s", szQuery);
+	SPDLOG_DEBUG("EmpireSelect: {}", szQuery);
 	{
 		snprintf(szQuery, sizeof(szQuery),
 				"SELECT pid1, pid2, pid3, pid4 FROM player_index%s WHERE id=%u", GetTablePostfix(), p->dwAccountID);
@@ -1093,7 +1085,7 @@ void CClientManager::QUERY_EMPIRE_SELECT(CPeer * pkPeer, DWORD dwHandle, TEmpire
 
 		if (pRes->uiNumRows)
 		{
-			sys_log(0, "EMPIRE %lu", pRes->uiNumRows);
+			SPDLOG_DEBUG("EMPIRE {}", pRes->uiNumRows);
 
 			MYSQL_ROW row = mysql_fetch_row(pRes->pSQLResult);
 			DWORD pids[3];
@@ -1118,11 +1110,11 @@ void CClientManager::QUERY_EMPIRE_SELECT(CPeer * pkPeer, DWORD dwHandle, TEmpire
 			for (int i = 0; i < 3; ++i)
 			{
 				str_to_number(pids[i], row[i]);
-				sys_log(0, "EMPIRE PIDS[%d]", pids[i]);
+				SPDLOG_DEBUG("EMPIRE PIDS[{}]", pids[i]);
 
 				if (pids[i])
 				{
-					sys_log(0, "EMPIRE move to pid[%d] to villiage of %u, map_index %d", 
+					SPDLOG_DEBUG("EMPIRE move to pid[{}] to villiage of {}, map_index {}",
 							pids[i], p->bEmpire, g_start_map[p->bEmpire]);
 
 					snprintf(szQuery, sizeof(szQuery), "UPDATE player%s SET map_index=%u,x=%u,y=%u WHERE id=%u", 
@@ -1149,7 +1141,7 @@ void CClientManager::QUERY_SETUP(CPeer * peer, DWORD dwHandle, const char * c_pD
 
 	if (p->bAuthServer)
 	{
-		sys_log(0, "AUTH_PEER ptr %p", peer);
+		SPDLOG_DEBUG("AUTH_PEER ptr {}", (void*) peer);
 
 		m_pkAuthPeer = peer;
 		SendAllLoginToBilling();
@@ -1272,7 +1264,7 @@ void CClientManager::QUERY_SETUP(CPeer * peer, DWORD dwHandle, const char * c_pD
 	//
 	// 셋업 : 접속한 피어에 다른 피어들이 접속하게 만든다. (P2P 컨넥션 생성)
 	// 
-	sys_log(0, "SETUP: channel %u listen %u p2p %u count %u", peer->GetChannel(), p->wListenPort, p->wP2PPort, bMapCount);
+	SPDLOG_DEBUG("SETUP: channel {} listen {} p2p {} count {}", peer->GetChannel(), p->wListenPort, p->wP2PPort, bMapCount);
 
 	TPacketDGP2P p2pSetupPacket;
 	p2pSetupPacket.wPort = peer->GetP2PPort();
@@ -1319,7 +1311,7 @@ void CClientManager::QUERY_SETUP(CPeer * peer, DWORD dwHandle, const char * c_pD
 
 		if (InsertLogonAccount(pck->szLogin, peer->GetHandle(), pck->szHost))
 		{
-			sys_log(0, "SETUP: login %u %s login_key %u host %s", pck->dwID, pck->szLogin, pck->dwLoginKey, pck->szHost);
+			SPDLOG_DEBUG("SETUP: login {} {} login_key {} host {}", pck->dwID, pck->szLogin, pck->dwLoginKey, pck->szHost);
 			pkLD->SetPlay(true);
 
 			if (m_pkAuthPeer)
@@ -1332,12 +1324,12 @@ void CClientManager::QUERY_SETUP(CPeer * peer, DWORD dwHandle, const char * c_pD
 			}
 		}
 		else
-			sys_log(0, "SETUP: login_fail %u %s login_key %u", pck->dwID, pck->szLogin, pck->dwLoginKey);
+			SPDLOG_DEBUG("SETUP: login_fail {} {} login_key {}", pck->dwID, pck->szLogin, pck->dwLoginKey);
 	}
 
 	if (m_pkAuthPeer && !vec_repair.empty())
 	{
-		sys_log(0, "REPAIR size %d", vec_repair.size());
+		SPDLOG_DEBUG("REPAIR size {}", vec_repair.size());
 
 		m_pkAuthPeer->EncodeHeader(HEADER_DG_BILLING_REPAIR, 0, sizeof(DWORD) + sizeof(TPacketBillingRepair) * vec_repair.size());
 		m_pkAuthPeer->EncodeDWORD(vec_repair.size());
@@ -1355,8 +1347,7 @@ void CClientManager::QUERY_ITEM_FLUSH(CPeer * pkPeer, const char * c_pData)
 {
 	DWORD dwID = *(DWORD *) c_pData;
 
-	if (g_log)
-		sys_log(0, "HEADER_GD_ITEM_FLUSH: %u", dwID);
+    SPDLOG_TRACE("HEADER_GD_ITEM_FLUSH: {}", dwID);
 
 	CItemCache * c = GetItemCache(dwID);
 
@@ -1381,8 +1372,7 @@ void CClientManager::QUERY_ITEM_SAVE(CPeer * pkPeer, const char * c_pData)
 
 			if (it != m_map_pkItemCacheSetPtr.end())
 			{
-				if (g_test_server)
-					sys_log(0, "ITEM_CACHE: safebox owner %u id %u", c->Get()->owner, c->Get()->id);
+				SPDLOG_TRACE("ITEM_CACHE: safebox owner {} id {}", c->Get()->owner, c->Get()->id);
 
 				it->second->erase(c);
 			}
@@ -1426,14 +1416,13 @@ void CClientManager::QUERY_ITEM_SAVE(CPeer * pkPeer, const char * c_pData)
 #ifdef __AUCTION__
 	else if (p->window == AUCTION)
 	{
-		sys_err("invalid window. how can you enter this route?");
+		SPDLOG_ERROR("invalid window. how can you enter this route?");
 		return ;
 	}
 #endif
 	else
 	{
-		if (g_test_server)
-			sys_log(0, "QUERY_ITEM_SAVE => PutItemCache() owner %d id %d vnum %d ", p->owner, p->id, p->vnum);
+		SPDLOG_TRACE("QUERY_ITEM_SAVE => PutItemCache() owner {} id {} vnum {} ", p->owner, p->id, p->vnum);
 
 		PutItemCache(p);
 	}
@@ -1457,8 +1446,7 @@ void CClientManager::CreateItemCacheSet(DWORD pid)
 	TItemCacheSet * pSet = new TItemCacheSet;
 	m_map_pkItemCacheSetPtr.insert(TItemCacheSetPtrMap::value_type(pid, pSet));
 
-	if (g_log)
-		sys_log(0, "ITEM_CACHE: new cache %u", pid);
+    SPDLOG_TRACE("ITEM_CACHE: new cache {}", pid);
 }
 
 void CClientManager::FlushItemCacheSet(DWORD pid)
@@ -1467,7 +1455,7 @@ void CClientManager::FlushItemCacheSet(DWORD pid)
 
 	if (it == m_map_pkItemCacheSetPtr.end())
 	{
-		sys_log(0, "FLUSH_ITEMCACHESET : No ItemCacheSet pid(%d)", pid);
+		SPDLOG_DEBUG("FLUSH_ITEMCACHESET : No ItemCacheSet pid({})", pid);
 		return;
 	}
 
@@ -1488,8 +1476,7 @@ void CClientManager::FlushItemCacheSet(DWORD pid)
 
 	m_map_pkItemCacheSetPtr.erase(it);
 
-	if (g_log)
-		sys_log(0, "FLUSH_ITEMCACHESET : Deleted pid(%d)", pid);
+    SPDLOG_TRACE("FLUSH_ITEMCACHESET : Deleted pid({})", pid);
 }
 
 CItemCache * CClientManager::GetItemCache(DWORD id)
@@ -1511,8 +1498,7 @@ void CClientManager::PutItemCache(TPlayerItem * pNew, bool bSkipQuery)
 	// 아이템 새로 생성
 	if (!c)
 	{
-		if (g_log)
-			sys_log(0, "ITEM_CACHE: PutItemCache ==> New CItemCache id%d vnum%d new owner%d", pNew->id, pNew->vnum, pNew->owner);
+        SPDLOG_TRACE("ITEM_CACHE: PutItemCache ==> New CItemCache id{} vnum{} new owner{}", pNew->id, pNew->vnum, pNew->owner);
 
 		c = new CItemCache;
 		m_map_itemCache.insert(TItemCacheMap::value_type(pNew->id, c));
@@ -1520,8 +1506,8 @@ void CClientManager::PutItemCache(TPlayerItem * pNew, bool bSkipQuery)
 	// 있을시
 	else
 	{
-		if (g_log)
-			sys_log(0, "ITEM_CACHE: PutItemCache ==> Have Cache");
+        SPDLOG_TRACE("ITEM_CACHE: PutItemCache ==> Have Cache");
+
 		// 소유자가 틀리면
 		if (pNew->owner != c->Get()->owner)
 		{
@@ -1530,8 +1516,7 @@ void CClientManager::PutItemCache(TPlayerItem * pNew, bool bSkipQuery)
 
 			if (it != m_map_pkItemCacheSetPtr.end())
 			{
-				if (g_log)
-				sys_log(0, "ITEM_CACHE: delete owner %u id %u new owner %u", c->Get()->owner, c->Get()->id, pNew->owner);
+                SPDLOG_TRACE("ITEM_CACHE: delete owner {} id {} new owner {}", c->Get()->owner, c->Get()->id, pNew->owner);
 				it->second->erase(c);
 			}
 		}
@@ -1544,20 +1529,14 @@ void CClientManager::PutItemCache(TPlayerItem * pNew, bool bSkipQuery)
 
 	if (it != m_map_pkItemCacheSetPtr.end())
 	{
-		if (g_log)
-			sys_log(0, "ITEM_CACHE: save %u id %u", c->Get()->owner, c->Get()->id);
-		else
-			sys_log(1, "ITEM_CACHE: save %u id %u", c->Get()->owner, c->Get()->id);
+        SPDLOG_TRACE("ITEM_CACHE: save {} id {}", c->Get()->owner, c->Get()->id);
 		it->second->insert(c);
 	}
 	else
 	{
 		// 현재 소유자가 없으므로 바로 저장해야 다음 접속이 올 때 SQL에 쿼리하여
 		// 받을 수 있으므로 바로 저장한다.
-		if (g_log)
-			sys_log(0, "ITEM_CACHE: direct save %u id %u", c->Get()->owner, c->Get()->id);
-		else
-			sys_log(1, "ITEM_CACHE: direct save %u id %u", c->Get()->owner, c->Get()->id);
+        SPDLOG_TRACE("ITEM_CACHE: direct save {} id {}", c->Get()->owner, c->Get()->id);
 
 		c->OnFlush();
 	}
@@ -1608,8 +1587,7 @@ void CClientManager::UpdatePlayerCache()
 
 		if (c->CheckTimeout())
 		{
-			if (g_log)
-				sys_log(0, "UPDATE : UpdatePlayerCache() ==> FlushPlayerCache %d %s ", c->Get(false)->id, c->Get(false)->name);
+            SPDLOG_TRACE("UPDATE : UpdatePlayerCache() ==> FlushPlayerCache {} {} ", c->Get(false)->id, c->Get(false)->name);
 
 			c->Flush();
 
@@ -1625,7 +1603,7 @@ void CClientManager::UpdatePlayerCache()
 void CClientManager::SetCacheFlushCountLimit(int iLimit)
 {
 	m_iCacheFlushCountLimit = std::max(10, iLimit);
-	sys_log(0, "CACHE_FLUSH_LIMIT_PER_SECOND: %d", m_iCacheFlushCountLimit);
+	SPDLOG_DEBUG("CACHE_FLUSH_LIMIT_PER_SECOND: {}", m_iCacheFlushCountLimit);
 }
 
 void CClientManager::UpdateItemCache()
@@ -1642,8 +1620,7 @@ void CClientManager::UpdateItemCache()
 		// 아이템은 Flush만 한다.
 		if (c->CheckFlushTimeout())
 		{
-			if (g_test_server)
-				sys_log(0, "UpdateItemCache ==> Flush() vnum %d id owner %d", c->Get()->vnum, c->Get()->id, c->Get()->owner);
+			SPDLOG_TRACE("UpdateItemCache ==> Flush() vnum {} id owner {}", c->Get()->vnum, c->Get()->id, c->Get()->owner);
 
 			c->Flush();
 
@@ -1683,8 +1660,7 @@ void CClientManager::QUERY_ITEM_DESTROY(CPeer * pkPeer, const char * c_pData)
 		char szQuery[64];
 		snprintf(szQuery, sizeof(szQuery), "DELETE FROM item%s WHERE id=%u", GetTablePostfix(), dwID);
 
-		if (g_log)
-			sys_log(0, "HEADER_GD_ITEM_DESTROY: PID %u ID %u", dwPID, dwID);
+        SPDLOG_TRACE("HEADER_GD_ITEM_DESTROY: PID {} ID {}", dwPID, dwID);
 
 		if (dwPID == 0) // 아무도 가진 사람이 없었다면, 비동기 쿼리
 			CDBManager::instance().AsyncQuery(szQuery);
@@ -1702,7 +1678,7 @@ void CClientManager::QUERY_FLUSH_CACHE(CPeer * pkPeer, const char * c_pData)
 	if (!pkCache)
 		return;
 
-	sys_log(0, "FLUSH_CACHE: %u", dwPID);
+	SPDLOG_DEBUG("FLUSH_CACHE: {}", dwPID);
 
 	pkCache->Flush();
 	FlushItemCacheSet(dwPID);
@@ -1731,7 +1707,7 @@ void CClientManager::QUERY_RELOAD_PROTO()
 {
 	if (!InitializeTables())
 	{
-		sys_err("QUERY_RELOAD_PROTO: cannot load tables");
+		SPDLOG_ERROR("QUERY_RELOAD_PROTO: cannot load tables");
 		return;
 	}
 
@@ -1844,8 +1820,7 @@ void CClientManager::DeleteLoginData(CLoginData * pkLD)
 
 void CClientManager::QUERY_AUTH_LOGIN(CPeer * pkPeer, DWORD dwHandle, TPacketGDAuthLogin * p)
 {
-	if (g_test_server)
-		sys_log(0, "QUERY_AUTH_LOGIN %d %d %s", p->dwID, p->dwLoginKey, p->szLogin);
+	SPDLOG_TRACE("QUERY_AUTH_LOGIN {} {} {}", p->dwID, p->dwLoginKey, p->szLogin);
 	CLoginData * pkLD = GetLoginDataByLogin(p->szLogin);
 
 	if (pkLD)
@@ -1857,7 +1832,7 @@ void CClientManager::QUERY_AUTH_LOGIN(CPeer * pkPeer, DWORD dwHandle, TPacketGDA
 
 	if (GetLoginData(p->dwLoginKey))
 	{
-		sys_err("LoginData already exist key %u login %s", p->dwLoginKey, p->szLogin);
+		SPDLOG_ERROR("LoginData already exist key {} login {}", p->dwLoginKey, p->szLogin);
 		bResult = 0;
 
 		pkPeer->EncodeHeader(HEADER_DG_AUTH_LOGIN, dwHandle, sizeof(BYTE));
@@ -1880,7 +1855,7 @@ void CClientManager::QUERY_AUTH_LOGIN(CPeer * pkPeer, DWORD dwHandle, TPacketGDA
 		strlcpy(r.social_id, p->szSocialID, sizeof(r.social_id));
 		strlcpy(r.passwd, "TEMP", sizeof(r.passwd));
 
-		sys_log(0, "AUTH_LOGIN id(%u) login(%s) social_id(%s) login_key(%u), client_key(%u %u %u %u)",
+		SPDLOG_DEBUG("AUTH_LOGIN id({}) login({}) social_id({}) login_key({}), client_key({} {} {} {})",
 				p->dwID, p->szLogin, p->szSocialID, p->dwLoginKey,
 				p->adwClientKey[0], p->adwClientKey[1], p->adwClientKey[2], p->adwClientKey[3]);
 
@@ -1961,20 +1936,20 @@ void CClientManager::BillingCheck(const char * data)
 
 	std::vector<DWORD> vec;
 
-	sys_log(0, "BillingCheck: size %u", dwCount);
+	SPDLOG_DEBUG("BillingCheck: size {}", dwCount);
 
 	for (DWORD i = 0; i < dwCount; ++i)
 	{
 		DWORD dwKey = *(DWORD *) data;
 		data += sizeof(DWORD);
 
-		sys_log(0, "BillingCheck: %u", dwKey);
+		SPDLOG_DEBUG("BillingCheck: {}", dwKey);
 
 		TLoginDataByLoginKey::iterator it = m_map_pkLoginData.find(dwKey);
 
 		if (it == m_map_pkLoginData.end())
 		{
-			sys_log(0, "BillingCheck: key not exist: %u", dwKey);
+			SPDLOG_DEBUG("BillingCheck: key not exist: {}", dwKey);
 			vec.push_back(dwKey);
 		}
 		else
@@ -1983,7 +1958,7 @@ void CClientManager::BillingCheck(const char * data)
 
 			if (!pkLD->IsPlay() && curTime - pkLD->GetLastPlayTime() > 180)
 			{
-				sys_log(0, "BillingCheck: not login: %u", dwKey);
+				SPDLOG_DEBUG("BillingCheck: not login: {}", dwKey);
 				vec.push_back(dwKey);
 			}
 		}
@@ -2033,7 +2008,7 @@ void CClientManager::SendAllLoginToBilling()
 		p.dwLoginKey = pkLD->GetKey();
 		strlcpy(p.szLogin, pkLD->GetAccountRef().login, sizeof(p.szLogin));
 		strlcpy(p.szHost, pkLD->GetIP(), sizeof(p.szHost));
-		sys_log(0, "SendAllLoginToBilling %s %s", pkLD->GetAccountRef().login, pkLD->GetIP());
+		SPDLOG_DEBUG("SendAllLoginToBilling {} {}", pkLD->GetAccountRef().login, pkLD->GetIP());
 		vec.push_back(p);
 	}
 
@@ -2075,7 +2050,7 @@ void CClientManager::CreateObject(TPacketGDCreateObject * p)
 
 	if (pmsg->Get()->uiInsertID == 0)
 	{
-		sys_err("cannot insert object");
+		SPDLOG_ERROR("cannot insert object");
 		return;
 	}
 
@@ -2109,7 +2084,7 @@ void CClientManager::DeleteObject(DWORD dwID)
 
 	if (pmsg->Get()->uiAffectedRows == 0 || pmsg->Get()->uiAffectedRows == (uint32_t)-1)
 	{
-		sys_err("no object by id %u", dwID);
+		SPDLOG_ERROR("no object by id {}", dwID);
 		return;
 	}
 
@@ -2152,7 +2127,7 @@ void CClientManager::UpdateLand(DWORD * pdw)
 
 void CClientManager::VCard(TPacketGDVCard * p)
 {
-	sys_log(0, "VCARD: %u %s %s %s %s", 
+	SPDLOG_DEBUG("VCARD: {} {} {} {} {}",
 			p->dwID, p->szSellCharacter, p->szSellAccount, p->szBuyCharacter, p->szBuyAccount);
 
 	m_queue_vcard.push(*p);
@@ -2208,39 +2183,39 @@ void CClientManager::BlockChat(TPacketBlockChat* p)
 
 void CClientManager::MarriageAdd(TPacketMarriageAdd * p)
 {
-	sys_log(0, "MarriageAdd %u %u %s %s", p->dwPID1, p->dwPID2, p->szName1, p->szName2);
+	SPDLOG_DEBUG("MarriageAdd {} {} {} {}", p->dwPID1, p->dwPID2, p->szName1, p->szName2);
 	marriage::CManager::instance().Add(p->dwPID1, p->dwPID2, p->szName1, p->szName2);
 }
 
 void CClientManager::MarriageUpdate(TPacketMarriageUpdate * p)
 {
-	sys_log(0, "MarriageUpdate PID:%u %u LP:%d ST:%d", p->dwPID1, p->dwPID2, p->iLovePoint, p->byMarried);
+	SPDLOG_DEBUG("MarriageUpdate PID:{} {} LP:{} ST:{}", p->dwPID1, p->dwPID2, p->iLovePoint, p->byMarried);
 	marriage::CManager::instance().Update(p->dwPID1, p->dwPID2, p->iLovePoint, p->byMarried);
 }
 
 void CClientManager::MarriageRemove(TPacketMarriageRemove * p)
 {
-	sys_log(0, "MarriageRemove %u %u", p->dwPID1, p->dwPID2);
+	SPDLOG_DEBUG("MarriageRemove {} {}", p->dwPID1, p->dwPID2);
 	marriage::CManager::instance().Remove(p->dwPID1, p->dwPID2);
 }
 
 void CClientManager::WeddingRequest(TPacketWeddingRequest * p)
 {
-	sys_log(0, "WeddingRequest %u %u", p->dwPID1, p->dwPID2);
+	SPDLOG_DEBUG("WeddingRequest {} {}", p->dwPID1, p->dwPID2);
 	ForwardPacket(HEADER_DG_WEDDING_REQUEST, p, sizeof(TPacketWeddingRequest));
 	//marriage::CManager::instance().RegisterWedding(p->dwPID1, p->szName1, p->dwPID2, p->szName2);
 }
 
 void CClientManager::WeddingReady(TPacketWeddingReady * p)
 {
-	sys_log(0, "WeddingReady %u %u", p->dwPID1, p->dwPID2);
+	SPDLOG_DEBUG("WeddingReady {} {}", p->dwPID1, p->dwPID2);
 	ForwardPacket(HEADER_DG_WEDDING_READY, p, sizeof(TPacketWeddingReady));
 	marriage::CManager::instance().ReadyWedding(p->dwMapIndex, p->dwPID1, p->dwPID2);
 }
 
 void CClientManager::WeddingEnd(TPacketWeddingEnd * p)
 {
-	sys_log(0, "WeddingEnd %u %u", p->dwPID1, p->dwPID2);
+	SPDLOG_DEBUG("WeddingEnd {} {}", p->dwPID1, p->dwPID2);
 	marriage::CManager::instance().EndWedding(p->dwPID1, p->dwPID2);
 }
 
@@ -2252,7 +2227,7 @@ void CClientManager::MyshopPricelistUpdate(const TPacketMyshopPricelistHeader* p
 {
 	if (pPacket->byCount > SHOP_PRICELIST_MAX_NUM)
 	{
-		sys_err("count overflow!");
+		SPDLOG_ERROR("count overflow!");
 		return;
 	}
 
@@ -2293,7 +2268,7 @@ void CClientManager::MyshopPricelistRequest(CPeer* peer, DWORD dwHandle, DWORD d
 {
 	if (CItemPriceListTableCache* pCache = GetItemPriceListCache(dwPlayerID))
 	{
-		sys_log(0, "Cache MyShopPricelist handle[%d] pid[%d]", dwHandle, dwPlayerID);
+		SPDLOG_DEBUG("Cache MyShopPricelist handle[{}] pid[{}]", dwHandle, dwPlayerID);
 
 		TItemPriceListTable* pTable = pCache->Get(false);
 
@@ -2312,7 +2287,7 @@ void CClientManager::MyshopPricelistRequest(CPeer* peer, DWORD dwHandle, DWORD d
 	}
 	else
 	{
-		sys_log(0, "Query MyShopPricelist handle[%d] pid[%d]", dwHandle, dwPlayerID);
+		SPDLOG_DEBUG("Query MyShopPricelist handle[{}] pid[{}]", dwHandle, dwPlayerID);
 
 		char szQuery[QUERY_MAX_LEN];
 		snprintf(szQuery, sizeof(szQuery), "SELECT item_vnum, price FROM myshop_pricelist%s WHERE owner_id=%u", GetTablePostfix(), dwPlayerID);
@@ -2347,28 +2322,8 @@ void CClientManager::ProcessPackets(CPeer * peer)
 
 	while (peer->PeekPacket(i, header, dwHandle, dwLength, &data))
 	{
-		// DISABLE_DB_HEADER_LOG
-		// sys_log(0, "header %d %p size %d", header, this, dwLength);
-		// END_OF_DISABLE_DB_HEADER_LOG
 		m_bLastHeader = header;
 		++iCount;
-
-#ifdef _TEST	
-		if (header != 10)
-			sys_log(0, " ProcessPacket Header [%d] Handle[%d] Length[%d] iCount[%d]", header, dwHandle, dwLength, iCount);
-#endif
-		if (g_test_server)
-		{
-			if (header != 10)
-				sys_log(0, " ProcessPacket Header [%d] Handle[%d] Length[%d] iCount[%d]", header, dwHandle, dwLength, iCount);
-		}
-
-
-		// test log by mhh
-		{
-			if (HEADER_GD_BLOCK_COUNTRY_IP == header)
-				sys_log(0, "recved : HEADER_GD_BLOCK_COUNTRY_IP");
-		}
 
 		switch (header)
 		{
@@ -2384,28 +2339,28 @@ void CClientManager::ProcessPackets(CPeer * peer)
 				break;
 
 			case HEADER_GD_LOGOUT:
-				//sys_log(0, "HEADER_GD_LOGOUT (handle: %d length: %d)", dwHandle, dwLength);
+				//SPDLOG_DEBUG("HEADER_GD_LOGOUT (handle: {} length: {})", dwHandle, dwLength);
 				QUERY_LOGOUT(peer, dwHandle, data);
 				break;
 
 			case HEADER_GD_PLAYER_LOAD:
-				sys_log(1, "HEADER_GD_PLAYER_LOAD (handle: %d length: %d)", dwHandle, dwLength);
+				SPDLOG_TRACE("HEADER_GD_PLAYER_LOAD (handle: {} length: {})", dwHandle, dwLength);
 				QUERY_PLAYER_LOAD(peer, dwHandle, (TPlayerLoadPacket *) data);
 				break;
 
 			case HEADER_GD_PLAYER_SAVE:
-				sys_log(1, "HEADER_GD_PLAYER_SAVE (handle: %d length: %d)", dwHandle, dwLength);
+				SPDLOG_TRACE("HEADER_GD_PLAYER_SAVE (handle: {} length: {})", dwHandle, dwLength);
 				QUERY_PLAYER_SAVE(peer, dwHandle, (TPlayerTable *) data);
 				break;
 
 			case HEADER_GD_PLAYER_CREATE:
-				sys_log(0, "HEADER_GD_PLAYER_CREATE (handle: %d length: %d)", dwHandle, dwLength);
+				SPDLOG_DEBUG("HEADER_GD_PLAYER_CREATE (handle: {} length: {})", dwHandle, dwLength);
 				__QUERY_PLAYER_CREATE(peer, dwHandle, (TPlayerCreatePacket *) data);
-				sys_log(0, "END");
+				SPDLOG_DEBUG("END");
 				break;
 
 			case HEADER_GD_PLAYER_DELETE:
-				sys_log(1, "HEADER_GD_PLAYER_DELETE (handle: %d length: %d)", dwHandle, dwLength);
+				SPDLOG_TRACE("HEADER_GD_PLAYER_DELETE (handle: {} length: {})", dwHandle, dwLength);
 				__QUERY_PLAYER_DELETE(peer, dwHandle, (TPlayerDeletePacket *) data);
 				break;
 
@@ -2414,7 +2369,7 @@ void CClientManager::ProcessPackets(CPeer * peer)
 				break;
 
 			case HEADER_GD_QUEST_SAVE:
-				sys_log(1, "HEADER_GD_QUEST_SAVE (handle: %d length: %d)", dwHandle, dwLength);
+				SPDLOG_TRACE("HEADER_GD_QUEST_SAVE (handle: {} length: {})", dwHandle, dwLength);
 				QUERY_QUEST_SAVE(peer, (TQuestTable *) data, dwLength);
 				break;
 
@@ -2423,7 +2378,7 @@ void CClientManager::ProcessPackets(CPeer * peer)
 				break;
 
 			case HEADER_GD_SAFEBOX_SAVE:
-				sys_log(1, "HEADER_GD_SAFEBOX_SAVE (handle: %d length: %d)", dwHandle, dwLength);
+				SPDLOG_TRACE("HEADER_GD_SAFEBOX_SAVE (handle: {} length: {})", dwHandle, dwLength);
 				QUERY_SAFEBOX_SAVE(peer, (TSafeboxTable *) data);
 				break;
 
@@ -2512,12 +2467,12 @@ void CClientManager::ProcessPackets(CPeer * peer)
 				break;
 
 			case HEADER_GD_ADD_AFFECT:
-				sys_log(1, "HEADER_GD_ADD_AFFECT");
+				SPDLOG_TRACE("HEADER_GD_ADD_AFFECT");
 				QUERY_ADD_AFFECT(peer, (TPacketGDAddAffect *) data);
 				break;
 
 			case HEADER_GD_REMOVE_AFFECT:
-				sys_log(1, "HEADER_GD_REMOVE_AFFECT");
+				SPDLOG_TRACE("HEADER_GD_REMOVE_AFFECT");
 				QUERY_REMOVE_AFFECT(peer, (TPacketGDRemoveAffect *) data);
 				break;
 
@@ -2718,13 +2673,13 @@ void CClientManager::ProcessPackets(CPeer * peer)
 				break;
 
 			case HEADER_GD_BLOCK_COUNTRY_IP:
-				sys_log(0, "HEADER_GD_BLOCK_COUNTRY_IP received");
+				SPDLOG_DEBUG("HEADER_GD_BLOCK_COUNTRY_IP received");
 				CBlockCountry::instance().SendBlockedCountryIp(peer);
 				CBlockCountry::instance().SendBlockException(peer);
 				break;
 
 			case HEADER_GD_BLOCK_EXCEPTION:
-				sys_log(0, "HEADER_GD_BLOCK_EXCEPTION received");
+				SPDLOG_DEBUG("HEADER_GD_BLOCK_EXCEPTION received");
 				BlockException((TPacketBlockException*) data);
 				break;
 
@@ -2823,7 +2778,7 @@ void CClientManager::ProcessPackets(CPeer * peer)
 			break;
 #endif
 			default:					
-				sys_err("Unknown header (header: %d handle: %d length: %d)", header, dwHandle, dwLength);
+				SPDLOG_ERROR("Unknown header (header: {} handle: {} length: {})", header, dwHandle, dwLength);
 				break;
 		}
 	}
@@ -2868,7 +2823,7 @@ void CClientManager::RemovePeer(CPeer * pPeer)
 
 				if (pkLD->IsDeleted())
 				{
-					sys_log(0, "DELETING LoginData");
+					SPDLOG_DEBUG("DELETING LoginData");
 					delete pkLD;
 				}
 
@@ -2919,7 +2874,7 @@ int CClientManager::AnalyzeQueryResult(SQLMsg * msg)
 
 #ifdef _TEST
 	if (qi->iType != QID_ITEM_AWARD_LOAD)
-	sys_log(0, "AnalyzeQueryResult %d", qi->iType);
+	SPDLOG_DEBUG("AnalyzeQueryResult {}", qi->iType);
 #endif
 	switch (qi->iType)
 	{
@@ -2941,7 +2896,7 @@ int CClientManager::AnalyzeQueryResult(SQLMsg * msg)
 
 	if (!peer)
 	{	
-		//sys_err("CClientManager::AnalyzeQueryResult: peer not exist anymore. (ident: %d)", qi->dwIdent);
+		//SPDLOG_ERROR("CClientManager::AnalyzeQueryResult: peer not exist anymore. (ident: {})", qi->dwIdent);
 		delete qi;
 		return true;
 	}
@@ -2960,27 +2915,27 @@ int CClientManager::AnalyzeQueryResult(SQLMsg * msg)
 			break;
 
 		case QID_SAFEBOX_LOAD:
-			sys_log(0, "QUERY_RESULT: HEADER_GD_SAFEBOX_LOAD");
+			SPDLOG_DEBUG("QUERY_RESULT: HEADER_GD_SAFEBOX_LOAD");
 			RESULT_SAFEBOX_LOAD(peer, msg);
 			break;
 
 		case QID_SAFEBOX_CHANGE_SIZE:
-			sys_log(0, "QUERY_RESULT: HEADER_GD_SAFEBOX_CHANGE_SIZE");
+			SPDLOG_DEBUG("QUERY_RESULT: HEADER_GD_SAFEBOX_CHANGE_SIZE");
 			RESULT_SAFEBOX_CHANGE_SIZE(peer, msg);
 			break;
 
 		case QID_SAFEBOX_CHANGE_PASSWORD:
-			sys_log(0, "QUERY_RESULT: HEADER_GD_SAFEBOX_CHANGE_PASSWORD %p", msg);
+			SPDLOG_DEBUG("QUERY_RESULT: HEADER_GD_SAFEBOX_CHANGE_PASSWORD {}", (void*) msg);
 			RESULT_SAFEBOX_CHANGE_PASSWORD(peer, msg);
 			break;
 
 		case QID_SAFEBOX_CHANGE_PASSWORD_SECOND:
-			sys_log(0, "QUERY_RESULT: HEADER_GD_SAFEBOX_CHANGE_PASSWORD %p", msg);
+			SPDLOG_DEBUG("QUERY_RESULT: HEADER_GD_SAFEBOX_CHANGE_PASSWORD {}", (void*) msg);
 			RESULT_SAFEBOX_CHANGE_PASSWORD_SECOND(peer, msg);
 			break;
 
 		case QID_HIGHSCORE_REGISTER:
-			sys_log(0, "QUERY_RESULT: HEADER_GD_HIGHSCORE_REGISTER %p", msg);
+			SPDLOG_DEBUG("QUERY_RESULT: HEADER_GD_HIGHSCORE_REGISTER {}", (void*) msg);
 			RESULT_HIGHSCORE_REGISTER(peer, msg);
 			break;
 
@@ -3013,7 +2968,7 @@ int CClientManager::AnalyzeQueryResult(SQLMsg * msg)
 			// END_OF_MYSHOP_PRICE_LIST
 
 		default:
-			sys_log(0, "CClientManager::AnalyzeQueryResult unknown query result type: %d, str: %s", qi->iType, msg->stQuery.c_str());
+			SPDLOG_DEBUG("CClientManager::AnalyzeQueryResult unknown query result type: {}, str: {}", qi->iType, msg->stQuery);
 			break;
 	}
 
@@ -3067,7 +3022,7 @@ int CClientManager::Process()
 		{
 			g_iPlayerCacheFlushSeconds = std::max(60, rand() % 180);
 			g_iItemCacheFlushSeconds = std::max(60, rand() % 180);
-			sys_log(0, "[SAVE_TIME]Change saving time item %d player %d", g_iPlayerCacheFlushSeconds, g_iItemCacheFlushSeconds);
+			SPDLOG_DEBUG("[SAVE_TIME]Change saving time item {} player {}", g_iPlayerCacheFlushSeconds, g_iItemCacheFlushSeconds);
 		}
 		*/
 
@@ -3079,7 +3034,7 @@ int CClientManager::Process()
 				if (!(thecore_heart->pulse % thecore_heart->passes_per_sec * 10))	
 					
 				{
-					pt_log("[%9d] return %d/%d/%d/%d async %d/%d/%d/%d",
+					SPDLOG_TRACE("[{:9}] return {}/{}/{}/{} async {}/{}/{}/{}",
 							thecore_heart->pulse,
 							CDBManager::instance().CountReturnQuery(SQL_PLAYER),
 							CDBManager::instance().CountReturnResult(SQL_PLAYER),
@@ -3090,8 +3045,8 @@ int CClientManager::Process()
 							CDBManager::instance().CountAsyncQueryFinished(SQL_PLAYER),
 							CDBManager::instance().CountAsyncCopiedQuery(SQL_PLAYER));
 
-					if ((thecore_heart->pulse % 50) == 0) 
-						sys_log(0, "[%9d] return %d/%d/%d async %d/%d/%d",
+					if ((thecore_heart->pulse % 50) == 0)
+                        SPDLOG_TRACE("[{:9}] return {}/{}/{} async {}/{}/{}",
 								thecore_heart->pulse,
 								CDBManager::instance().CountReturnQuery(SQL_PLAYER),
 								CDBManager::instance().CountReturnResult(SQL_PLAYER),
@@ -3103,7 +3058,7 @@ int CClientManager::Process()
 			}
 			else
 			{
-				pt_log("[%9d] return %d/%d/%d/%d async %d/%d/%d%/%d",
+                SPDLOG_TRACE("[{:9}] return {}/{}/{}/{} async {}/{}/{}/{}",
 						thecore_heart->pulse,
 						CDBManager::instance().CountReturnQuery(SQL_PLAYER),
 						CDBManager::instance().CountReturnResult(SQL_PLAYER),
@@ -3114,16 +3069,16 @@ int CClientManager::Process()
 						CDBManager::instance().CountAsyncQueryFinished(SQL_PLAYER),
 						CDBManager::instance().CountAsyncCopiedQuery(SQL_PLAYER));
 
-						if ((thecore_heart->pulse % 50) == 0) 
-						sys_log(0, "[%9d] return %d/%d/%d async %d/%d/%d",
-							thecore_heart->pulse,
-							CDBManager::instance().CountReturnQuery(SQL_PLAYER),
-							CDBManager::instance().CountReturnResult(SQL_PLAYER),
-							CDBManager::instance().CountReturnQueryFinished(SQL_PLAYER),
-							CDBManager::instance().CountAsyncQuery(SQL_PLAYER),
-							CDBManager::instance().CountAsyncResult(SQL_PLAYER),
-							CDBManager::instance().CountAsyncQueryFinished(SQL_PLAYER));
-						}
+                if ((thecore_heart->pulse % 50) == 0)
+                    SPDLOG_TRACE("[{:9}] return {}/{}/{} async {}/{}/{}",
+                        thecore_heart->pulse,
+                        CDBManager::instance().CountReturnQuery(SQL_PLAYER),
+                        CDBManager::instance().CountReturnResult(SQL_PLAYER),
+                        CDBManager::instance().CountReturnQueryFinished(SQL_PLAYER),
+                        CDBManager::instance().CountAsyncQuery(SQL_PLAYER),
+                        CDBManager::instance().CountAsyncResult(SQL_PLAYER),
+                        CDBManager::instance().CountAsyncQueryFinished(SQL_PLAYER));
+            }
 
 			CDBManager::instance().ResetCounter();
 
@@ -3183,46 +3138,46 @@ int CClientManager::Process()
 				it++;
 			}
 
-			pt_log("QUERY:\n%s-------------------- MAX : %d\n", buf, count);
+			SPDLOG_TRACE("QUERY:\n{}-------------------- MAX : {}", buf, count);
 			g_query_info.Reset();
 			*/
-			pt_log("QUERY: MAIN[%d] ASYNC[%d]", g_query_count[0], g_query_count[1]);
-			g_query_count[0] = 0;
-			g_query_count[1] = 0;
-			/////////////////////////////////////////////////////////////////
+            SPDLOG_TRACE("QUERY: MAIN[{}] ASYNC[{}]", g_query_count[0], g_query_count[1]);
+            g_query_count[0] = 0;
+            g_query_count[1] = 0;
+            /////////////////////////////////////////////////////////////////
 
-			/////////////////////////////////////////////////////////////////
-			/*
-			buf[0] = '\0';
-			len = 0;
+            /////////////////////////////////////////////////////////////////
+            /*
+            buf[0] = '\0';
+            len = 0;
 
-			it = g_item_info.m_map_info.begin();
+            it = g_item_info.m_map_info.begin();
 
-			count = 0;
-			while (it != g_item_info.m_map_info.end())
-			{
-				len += snprintf(buf + len, sizeof(buf) - len, "%5d %3d\n", it->first, it->second);
-				count += it->second;
-				it++;
-			}
+            count = 0;
+            while (it != g_item_info.m_map_info.end())
+            {
+                len += snprintf(buf + len, sizeof(buf) - len, "%5d %3d\n", it->first, it->second);
+                count += it->second;
+                it++;
+            }
 
-			pt_log("ITEM:\n%s-------------------- MAX : %d\n", buf, count);
-			g_item_info.Reset();
-			*/
-			pt_log("ITEM:%d\n", g_item_count);
-			g_item_count = 0;
-			/////////////////////////////////////////////////////////////////
-		}
+            SPDLOG_TRACE("ITEM:\n{}-------------------- MAX : {}", buf, count);
+            g_item_info.Reset();
+            */
+            SPDLOG_TRACE("ITEM:{}", g_item_count);
+            g_item_count = 0;
+            /////////////////////////////////////////////////////////////////
+        }
 
-		if (!(thecore_heart->pulse % (thecore_heart->passes_per_sec * 60)))	// 60초에 한번
-		{
-			// 유니크 아이템을 위한 시간을 보낸다.
-			CClientManager::instance().SendTime();
-		}
+        if (!(thecore_heart->pulse % (thecore_heart->passes_per_sec * 60)))    // 60초에 한번
+        {
+            // 유니크 아이템을 위한 시간을 보낸다.
+            CClientManager::instance().SendTime();
+        }
 
-		if (!(thecore_heart->pulse % (thecore_heart->passes_per_sec * 3600)))	// 한시간에 한번
-		{
-			CMoneyLog::instance().Save();
+        if (!(thecore_heart->pulse % (thecore_heart->passes_per_sec * 3600)))    // 한시간에 한번
+        {
+            CMoneyLog::instance().Save();
 		}
 	}
 
@@ -3298,19 +3253,19 @@ bool CClientManager::InitializeNowItemID()
 	//아이템 ID를 초기화 한다.
 	if (!CConfig::instance().GetTwoValue("ITEM_ID_RANGE", &dwMin, &dwMax))
 	{
-		sys_err("conf.txt: Cannot find ITEM_ID_RANGE [start_item_id] [end_item_id]");
+		SPDLOG_ERROR("conf.txt: Cannot find ITEM_ID_RANGE [start_item_id] [end_item_id]");
 		return false;
 	}
 
-	sys_log(0, "ItemRange From File %u ~ %u ", dwMin, dwMax);
+	SPDLOG_DEBUG("ItemRange From File {} ~ {} ", dwMin, dwMax);
 	
 	if (CItemIDRangeManager::instance().BuildRange(dwMin, dwMax, m_itemRange) == false)
 	{
-		sys_err("Can not build ITEM_ID_RANGE");
+		SPDLOG_ERROR("Can not build ITEM_ID_RANGE");
 		return false;
 	}
 	
-	sys_log(0, " Init Success Start %u End %u Now %u\n", m_itemRange.dwMin, m_itemRange.dwMax, m_itemRange.dwUsableItemIDMin);
+	SPDLOG_DEBUG(" Init Success Start {} End {} Now {}", m_itemRange.dwMin, m_itemRange.dwMax, m_itemRange.dwUsableItemIDMin);
 
 	return true;
 }
@@ -3335,12 +3290,12 @@ bool CClientManager::InitializeLocalization()
 
 	if (pMsg->Get()->uiNumRows == 0)
 	{
-		sys_err("InitializeLocalization() ==> DirectQuery failed(%s)", szQuery);
+		SPDLOG_ERROR("InitializeLocalization() ==> DirectQuery failed({})", szQuery);
 		delete pMsg;
 		return false;
 	}
 
-	sys_log(0, "InitializeLocalization() - LoadLocaleTable(count:%d)", pMsg->Get()->uiNumRows);
+	SPDLOG_DEBUG("InitializeLocalization() - LoadLocaleTable(count:{})", pMsg->Get()->uiNumRows);
 
 	m_vec_Locale.clear();
 
@@ -3359,346 +3314,346 @@ bool CClientManager::InitializeLocalization()
 		{
 			if (strcmp(locale.szValue, "cibn") == 0)	
 			{
-				sys_log(0, "locale[LOCALE] = %s", locale.szValue);
+				SPDLOG_DEBUG("locale[LOCALE] = {}", locale.szValue);
 
 				if (g_stLocale != locale.szValue)
-					sys_log(0, "Changed g_stLocale %s to %s", g_stLocale.c_str(), "gb2312");
+					SPDLOG_DEBUG("Changed g_stLocale {} to {}", g_stLocale.c_str(), "gb2312");
 
 				g_stLocale = "gb2312";		
 				g_stLocaleNameColumn = "gb2312name";	
 			}
 			else if (strcmp(locale.szValue, "ymir") == 0)
 			{
-				sys_log(0, "locale[LOCALE] = %s", locale.szValue);
+				SPDLOG_DEBUG("locale[LOCALE] = {}", locale.szValue);
 
 				if (g_stLocale != locale.szValue)
-					sys_log(0, "Changed g_stLocale %s to %s", g_stLocale.c_str(), "euckr");
+					SPDLOG_DEBUG("Changed g_stLocale {} to {}", g_stLocale.c_str(), "euckr");
 
 				g_stLocale = "euckr";
 				g_stLocaleNameColumn = "name";	
 			}	
 			else if (strcmp(locale.szValue, "japan") == 0)
 			{
-				sys_log(0, "locale[LOCALE] = %s", locale.szValue);
+				SPDLOG_DEBUG("locale[LOCALE] = {}", locale.szValue);
 
 				if (g_stLocale != locale.szValue)
-					sys_log(0, "Changed g_stLocale %s to %s", g_stLocale.c_str(), "sjis");
+					SPDLOG_DEBUG("Changed g_stLocale {} to {}", g_stLocale.c_str(), "sjis");
 
 				g_stLocale = "sjis";		
 				g_stLocaleNameColumn = "locale_name";	
 			}
 			else if (strcmp(locale.szValue, "english") == 0)
 			{
-				sys_log(0, "locale[LOCALE] = %s", locale.szValue);
+				SPDLOG_DEBUG("locale[LOCALE] = {}", locale.szValue);
 
 				if (g_stLocale != locale.szValue)
-					sys_log(0, "Changed g_stLocale %s to %s", g_stLocale.c_str(), "euckr");
+					SPDLOG_DEBUG("Changed g_stLocale {} to {}", g_stLocale.c_str(), "euckr");
 
 				g_stLocale = "";
 				g_stLocaleNameColumn = "locale_name";
 			}
 			else if (strcmp(locale.szValue, "germany") == 0)
 			{
-				sys_log(0, "locale[LOCALE] = %s", locale.szValue);
+				SPDLOG_DEBUG("locale[LOCALE] = {}", locale.szValue);
 
 				if (g_stLocale != locale.szValue)
-					sys_log(0, "Changed g_stLocale %s to %s", g_stLocale.c_str(), "euckr");
+					SPDLOG_DEBUG("Changed g_stLocale {} to {}", g_stLocale.c_str(), "euckr");
 
 				g_stLocale = "latin1";
 				g_stLocaleNameColumn = "locale_name";
 			}
 			else if (strcmp(locale.szValue, "france") == 0)
 			{
-				sys_log(0, "locale[LOCALE] = %s", locale.szValue);
+				SPDLOG_DEBUG("locale[LOCALE] = {}", locale.szValue);
 
 				if (g_stLocale != locale.szValue)
-					sys_log(0, "Changed g_stLocale %s to %s", g_stLocale.c_str(), "euckr");
+					SPDLOG_DEBUG("Changed g_stLocale {} to {}", g_stLocale.c_str(), "euckr");
 
 				g_stLocale = "latin1";
 				g_stLocaleNameColumn = "locale_name";
 			}
 			else if (strcmp(locale.szValue, "italy") == 0)
 			{
-				sys_log(0, "locale[LOCALE] = %s", locale.szValue);
+				SPDLOG_DEBUG("locale[LOCALE] = {}", locale.szValue);
 
 				if (g_stLocale != locale.szValue)
-					sys_log(0, "Changed g_stLocale %s to %s", g_stLocale.c_str(), "euckr");
+					SPDLOG_DEBUG("Changed g_stLocale {} to {}", g_stLocale.c_str(), "euckr");
 
 				g_stLocale = "latin1";
 				g_stLocaleNameColumn = "locale_name";
 			}
 			else if (strcmp(locale.szValue, "spain") == 0)
 			{
-				sys_log(0, "locale[LOCALE] = %s", locale.szValue);
+				SPDLOG_DEBUG("locale[LOCALE] = {}", locale.szValue);
 
 				if (g_stLocale != locale.szValue)
-					sys_log(0, "Changed g_stLocale %s to %s", g_stLocale.c_str(), "euckr");
+					SPDLOG_DEBUG("Changed g_stLocale {} to {}", g_stLocale.c_str(), "euckr");
 
 				g_stLocale = "latin1";
 				g_stLocaleNameColumn = "locale_name";
 			}
 			else if (strcmp(locale.szValue, "uk") == 0)
 			{
-				sys_log(0, "locale[LOCALE] = %s", locale.szValue);
+				SPDLOG_DEBUG("locale[LOCALE] = {}", locale.szValue);
 
 				if (g_stLocale != locale.szValue)
-					sys_log(0, "Changed g_stLocale %s to %s", g_stLocale.c_str(), "euckr");
+					SPDLOG_DEBUG("Changed g_stLocale {} to {}", g_stLocale.c_str(), "euckr");
 
 				g_stLocale = "latin1";
 				g_stLocaleNameColumn = "locale_name";
 			}
 			else if (strcmp(locale.szValue, "turkey") == 0)
 			{
-				sys_log(0, "locale[LOCALE] = %s", locale.szValue);
+				SPDLOG_DEBUG("locale[LOCALE] = {}", locale.szValue);
 
 				if (g_stLocale != locale.szValue)
-					sys_log(0, "Changed g_stLocale %s to %s", g_stLocale.c_str(), "euckr");
+					SPDLOG_DEBUG("Changed g_stLocale {} to {}", g_stLocale.c_str(), "euckr");
 
 				g_stLocale = "latin5";
 				g_stLocaleNameColumn = "locale_name";
 			}
 			else if (strcmp(locale.szValue, "poland") == 0)
 			{
-				sys_log(0, "locale[LOCALE] = %s", locale.szValue);
+				SPDLOG_DEBUG("locale[LOCALE] = {}", locale.szValue);
 
 				if (g_stLocale != locale.szValue)
-					sys_log(0, "Changed g_stLocale %s to %s", g_stLocale.c_str(), "euckr");
+					SPDLOG_DEBUG("Changed g_stLocale {} to {}", g_stLocale.c_str(), "euckr");
 
 				g_stLocale = "latin2";
 				g_stLocaleNameColumn = "locale_name";
 			}
 			else if (strcmp(locale.szValue, "portugal") == 0)
 			{
-				sys_log(0, "locale[LOCALE] = %s", locale.szValue);
+				SPDLOG_DEBUG("locale[LOCALE] = {}", locale.szValue);
 
 				if (g_stLocale != locale.szValue)
-					sys_log(0, "Changed g_stLocale %s to %s", g_stLocale.c_str(), "euckr");
+					SPDLOG_DEBUG("Changed g_stLocale {} to {}", g_stLocale.c_str(), "euckr");
 
 				g_stLocale = "latin1";
 				g_stLocaleNameColumn = "locale_name";
 			}
 			else if (strcmp(locale.szValue, "hongkong") == 0)
 			{
-				sys_log(0, "locale[LOCALE] = %s", locale.szValue);
+				SPDLOG_DEBUG("locale[LOCALE] = {}", locale.szValue);
 
 				if (g_stLocale != locale.szValue)
-					sys_log(0, "Changed g_stLocale %s to %s", g_stLocale.c_str(), "big5");
+					SPDLOG_DEBUG("Changed g_stLocale {} to {}", g_stLocale.c_str(), "big5");
 
 				g_stLocale = "big5";
 				g_stLocaleNameColumn = "locale_name";
 			}
 			else if (strcmp(locale.szValue, "newcibn") == 0)
 			{
-				sys_log(0, "locale[LOCALE] = %s", locale.szValue);
+				SPDLOG_DEBUG("locale[LOCALE] = {}", locale.szValue);
 
 				if (g_stLocale != locale.szValue)
-					sys_log(0, "Changed g_stLocale %s to %s", g_stLocale.c_str(), "gb2312");
+					SPDLOG_DEBUG("Changed g_stLocale {} to {}", g_stLocale.c_str(), "gb2312");
 
 				g_stLocale = "gb2312";
 				g_stLocaleNameColumn = "gb2312name";
 			}
 			else if (strcmp(locale.szValue, "korea") == 0)
 			{
-				sys_log(0, "locale[LOCALE] = %s", locale.szValue);
+				SPDLOG_DEBUG("locale[LOCALE] = {}", locale.szValue);
 
 				if (g_stLocale != locale.szValue)
-					sys_log(0, "Changed g_stLocale %s to %s", g_stLocale.c_str(), "euckr");
+					SPDLOG_DEBUG("Changed g_stLocale {} to {}", g_stLocale.c_str(), "euckr");
 
 				g_stLocale = "euckr";
 				g_stLocaleNameColumn = "name";
 			}
 			else if (strcmp(locale.szValue, "canada") == 0)
 			{
-				sys_log(0, "locale[LOCALE] = %s", locale.szValue);
+				SPDLOG_DEBUG("locale[LOCALE] = {}", locale.szValue);
 
 				if (g_stLocale != locale.szValue)
-					sys_log(0, "Changed g_stLocale %s to %s", g_stLocale.c_str(), "latin1");
+					SPDLOG_DEBUG("Changed g_stLocale {} to {}", g_stLocale.c_str(), "latin1");
 
 				g_stLocale = "latin1";
 				g_stLocaleNameColumn = "gb2312name";
 			}
 			else if (strcmp(locale.szValue, "brazil") == 0)
 			{
-				sys_log(0, "locale[LOCALE] = %s", locale.szValue);
+				SPDLOG_DEBUG("locale[LOCALE] = {}", locale.szValue);
 
 				if (g_stLocale != locale.szValue)
-					sys_log(0, "Changed g_stLocale %s to %s", g_stLocale.c_str(), "latin1");
+					SPDLOG_DEBUG("Changed g_stLocale {} to {}", g_stLocale.c_str(), "latin1");
 
 				g_stLocale = "latin1";
 				g_stLocaleNameColumn = "locale_name";
 			}
 			else if (strcmp(locale.szValue, "greek") == 0)
 			{
-				sys_log(0, "locale[LOCALE] = %s", locale.szValue);
+				SPDLOG_DEBUG("locale[LOCALE] = {}", locale.szValue);
 
 				if (g_stLocale != locale.szValue)
-					sys_log(0, "Changed g_stLocale %s to %s", g_stLocale.c_str(), "latin1");
+					SPDLOG_DEBUG("Changed g_stLocale {} to {}", g_stLocale.c_str(), "latin1");
 
 				g_stLocale = "greek";
 				g_stLocaleNameColumn = "locale_name";
 			}
 			else if (strcmp(locale.szValue, "russia") == 0)
 			{
-				sys_log(0, "locale[LOCALE] = %s", locale.szValue);
+				SPDLOG_DEBUG("locale[LOCALE] = {}", locale.szValue);
 
 				if (g_stLocale != locale.szValue)
-					sys_log(0, "Changed g_stLocale %s to %s", g_stLocale.c_str(), "latin1");
+					SPDLOG_DEBUG("Changed g_stLocale {} to {}", g_stLocale.c_str(), "latin1");
 
 				g_stLocale = "cp1251";
 				g_stLocaleNameColumn = "locale_name";
 			}
 			else if (strcmp(locale.szValue, "denmark") == 0)
 			{
-				sys_log(0, "locale[LOCALE] = %s", locale.szValue);
+				SPDLOG_DEBUG("locale[LOCALE] = {}", locale.szValue);
 
 				if (g_stLocale != locale.szValue)
-					sys_log(0, "Changed g_stLocale %s to %s", g_stLocale.c_str(), "latin1");
+					SPDLOG_DEBUG("Changed g_stLocale {} to {}", g_stLocale.c_str(), "latin1");
 
 				g_stLocale = "latin1";
 				g_stLocaleNameColumn = "locale_name";
 			}
 			else if (strcmp(locale.szValue, "bulgaria") == 0)
 			{
-				sys_log(0, "locale[LOCALE] = %s", locale.szValue);
+				SPDLOG_DEBUG("locale[LOCALE] = {}", locale.szValue);
 
 				if (g_stLocale != locale.szValue)
-					sys_log(0, "Changed g_stLocale %s to %s", g_stLocale.c_str(), "latin1");
+					SPDLOG_DEBUG("Changed g_stLocale {} to {}", g_stLocale.c_str(), "latin1");
 
 				g_stLocale = "cp1251";
 				g_stLocaleNameColumn = "locale_name";
 			}
 			else if (strcmp(locale.szValue, "croatia") == 0)
 			{
-				sys_log(0, "locale[LOCALE] = %s", locale.szValue);
+				SPDLOG_DEBUG("locale[LOCALE] = {}", locale.szValue);
 
 				if (g_stLocale != locale.szValue)
-					sys_log(0, "Changed g_stLocale %s to %s", g_stLocale.c_str(), "latin1");
+					SPDLOG_DEBUG("Changed g_stLocale {} to {}", g_stLocale.c_str(), "latin1");
 
 				g_stLocale = "cp1251";
 				g_stLocaleNameColumn = "locale_name";
 			}
 			else if (strcmp(locale.szValue, "mexico") == 0)
 			{
-				sys_log(0, "locale[LOCALE] = %s", locale.szValue);
+				SPDLOG_DEBUG("locale[LOCALE] = {}", locale.szValue);
 
 				if (g_stLocale != locale.szValue)
-					sys_log(0, "Changed g_stLocale %s to %s", g_stLocale.c_str(), "euckr");
+					SPDLOG_DEBUG("Changed g_stLocale {} to {}", g_stLocale.c_str(), "euckr");
 
 				g_stLocale = "latin1";
 				g_stLocaleNameColumn = "locale_name";
 			}
 			else if (strcmp(locale.szValue, "arabia") == 0)
 			{
-				sys_log(0, "locale[LOCALE] = %s", locale.szValue);
+				SPDLOG_DEBUG("locale[LOCALE] = {}", locale.szValue);
 
 				if (g_stLocale != locale.szValue)
-					sys_log(0, "Changed g_stLocale %s to %s", g_stLocale.c_str(), "euckr");
+					SPDLOG_DEBUG("Changed g_stLocale {} to {}", g_stLocale.c_str(), "euckr");
 
 				g_stLocale = "cp1256";
 				g_stLocaleNameColumn = "locale_name";
 			}
 			else if (strcmp(locale.szValue, "czech") == 0)
 			{
-				sys_log(0, "locale[LOCALE] = %s", locale.szValue);
+				SPDLOG_DEBUG("locale[LOCALE] = {}", locale.szValue);
 
 				if (g_stLocale != locale.szValue)
-					sys_log(0, "Changed g_stLocale %s to %s", g_stLocale.c_str(), "euckr");
+					SPDLOG_DEBUG("Changed g_stLocale {} to {}", g_stLocale.c_str(), "euckr");
 
 				g_stLocale = "latin2";
 				g_stLocaleNameColumn = "locale_name";
 			}
 			else if (strcmp(locale.szValue, "hungary") == 0)
 			{
-				sys_log(0, "locale[LOCALE] = %s", locale.szValue);
+				SPDLOG_DEBUG("locale[LOCALE] = {}", locale.szValue);
 
 				if (g_stLocale != locale.szValue)
-					sys_log(0, "Changed g_stLocale %s to %s", g_stLocale.c_str(), "euckr");
+					SPDLOG_DEBUG("Changed g_stLocale {} to {}", g_stLocale.c_str(), "euckr");
 
 				g_stLocale = "latin2";
 				g_stLocaleNameColumn = "locale_name";
 			}
 			else if (strcmp(locale.szValue, "romania") == 0)
 			{
-				sys_log(0, "locale[LOCALE] = %s", locale.szValue);
+				SPDLOG_DEBUG("locale[LOCALE] = {}", locale.szValue);
 
 				if (g_stLocale != locale.szValue)
-					sys_log(0, "Changed g_stLocale %s to %s", g_stLocale.c_str(), "euckr");
+					SPDLOG_DEBUG("Changed g_stLocale {} to {}", g_stLocale.c_str(), "euckr");
 
 				g_stLocale = "latin2";
 				g_stLocaleNameColumn = "locale_name";
 			}
 			else if (strcmp(locale.szValue, "netherlands") == 0)
 			{
-				sys_log(0, "locale[LOCALE] = %s", locale.szValue);
+				SPDLOG_DEBUG("locale[LOCALE] = {}", locale.szValue);
 
 				if (g_stLocale != locale.szValue)
-					sys_log(0, "Changed g_stLocale %s to %s", g_stLocale.c_str(), "euckr");
+					SPDLOG_DEBUG("Changed g_stLocale {} to {}", g_stLocale.c_str(), "euckr");
 
 				g_stLocale = "latin1";
 				g_stLocaleNameColumn = "locale_name";
 			}
 			else if (strcmp(locale.szValue, "singapore") == 0)
 			{
-				sys_log(0, "locale[LOCALE] = %s", locale.szValue);
+				SPDLOG_DEBUG("locale[LOCALE] = {}", locale.szValue);
 
 				if (g_stLocale != locale.szValue)
-					sys_log(0, "Changed g_stLocale %s to %s", g_stLocale.c_str(), "latin1");
+					SPDLOG_DEBUG("Changed g_stLocale {} to {}", g_stLocale.c_str(), "latin1");
 
 				g_stLocale = "latin1";
 				g_stLocaleNameColumn = "locale_name";
 			}
 			else if (strcmp(locale.szValue, "vietnam") == 0)
 			{
-				sys_log(0, "locale[LOCALE] = %s", locale.szValue);
+				SPDLOG_DEBUG("locale[LOCALE] = {}", locale.szValue);
 
 				if (g_stLocale != locale.szValue)
-					sys_log(0, "Changed g_stLocale %s to %s", g_stLocale.c_str(), "latin1");
+					SPDLOG_DEBUG("Changed g_stLocale {} to {}", g_stLocale.c_str(), "latin1");
 
 				g_stLocale = "latin1";
 				g_stLocaleNameColumn = "locale_name";
 			}
 			else if (strcmp(locale.szValue, "thailand") == 0)
 			{
-				sys_log(0, "locale[LOCALE] = %s", locale.szValue);
+				SPDLOG_DEBUG("locale[LOCALE] = {}", locale.szValue);
 
 				if (g_stLocale != locale.szValue)
-					sys_log(0, "Changed g_stLocale %s to %s", g_stLocale.c_str(), "latin1");
+					SPDLOG_DEBUG("Changed g_stLocale {} to {}", g_stLocale.c_str(), "latin1");
 
 				g_stLocale = "latin1";
 				g_stLocaleNameColumn = "locale_name";
 			}
 			else if (strcmp(locale.szValue, "usa") == 0)
 			{
-				sys_log(0, "locale[LOCALE] = %s", locale.szValue);
+				SPDLOG_DEBUG("locale[LOCALE] = {}", locale.szValue);
 
 				if (g_stLocale != locale.szValue)
-					sys_log(0, "Changed g_stLocale %s to %s", g_stLocale.c_str(), "latin1");
+					SPDLOG_DEBUG("Changed g_stLocale {} to {}", g_stLocale.c_str(), "latin1");
 
 				g_stLocale = "latin1";
 				g_stLocaleNameColumn = "locale_name";
 			}
 			else if (strcmp(locale.szValue, "we_korea") == 0)
 			{
-				sys_log(0, "locale[LOCALE] = %s", locale.szValue);
+				SPDLOG_DEBUG("locale[LOCALE] = {}", locale.szValue);
 
 				if (g_stLocale != locale.szValue)
-					sys_log(0, "Changed g_stLocale %s to %s", g_stLocale.c_str(), "euckr");
+					SPDLOG_DEBUG("Changed g_stLocale {} to {}", g_stLocale.c_str(), "euckr");
 
 				g_stLocale = "euckr";
 				g_stLocaleNameColumn = "name";
 			}
 			else if (strcmp(locale.szValue, "taiwan") == 0)
 			{
-				sys_log(0, "locale[LOCALE] = %s", locale.szValue);
+				SPDLOG_DEBUG("locale[LOCALE] = {}", locale.szValue);
 
 				if (g_stLocale != locale.szValue)
-					sys_log(0, "Changed g_stLocale %s to %s", g_stLocale.c_str(), "big5");
+					SPDLOG_DEBUG("Changed g_stLocale {} to {}", g_stLocale.c_str(), "big5");
 				g_stLocale = "big5";
 				g_stLocaleNameColumn = "locale_name";
 			}
 			else
 			{
-				sys_err("locale[LOCALE] = UNKNOWN(%s)", locale.szValue);
+				SPDLOG_ERROR("locale[LOCALE] = UNKNOWN({})", locale.szValue);
 				exit(0);
 			}
 
@@ -3706,12 +3661,12 @@ bool CClientManager::InitializeLocalization()
 		}
 		else if (strcmp(locale.szKey, "DB_NAME_COLUMN") == 0)
 		{
-			sys_log(0, "locale[DB_NAME_COLUMN] = %s", locale.szValue);
+			SPDLOG_DEBUG("locale[DB_NAME_COLUMN] = {}", locale.szValue);
 			g_stLocaleNameColumn = locale.szValue;	
 		}
 		else
 		{
-			sys_log(0, "locale[UNKNOWN_KEY(%s)] = %s", locale.szKey, locale.szValue);
+			SPDLOG_DEBUG("locale[UNKNOWN_KEY({})] = {}", locale.szKey, locale.szValue);
 		}
 		m_vec_Locale.push_back(locale);
 	}	
@@ -3735,7 +3690,7 @@ bool CClientManager::__GetAdminInfo(const char *szIP, std::vector<tAdminInfo> & 
 
 	if (pMsg->Get()->uiNumRows == 0)
 	{
-		sys_err("__GetAdminInfo() ==> DirectQuery failed(%s)", szQuery);
+		SPDLOG_ERROR("__GetAdminInfo() ==> DirectQuery failed({})", szQuery);
 		delete pMsg;
 		return false;
 	}
@@ -3770,7 +3725,7 @@ bool CClientManager::__GetAdminInfo(const char *szIP, std::vector<tAdminInfo> & 
 
 		rAdminVec.push_back(Info);
 
-		sys_log(0, "GM: PID %u Login %s Character %s ContactIP %s ServerIP %s Authority %d[%s]",
+		SPDLOG_DEBUG("GM: PID {} Login {} Character {} ContactIP {} ServerIP {} Authority {}[{}]",
 			   	Info.m_ID, Info.m_szAccount, Info.m_szName, Info.m_szContactIP, Info.m_szServerIP, Info.m_Authority, stAuth.c_str());
 	}
 
@@ -3787,7 +3742,7 @@ bool CClientManager::__GetHostInfo(std::vector<std::string> & rIPVec)
 
 	if (pMsg->Get()->uiNumRows == 0)
 	{
-		sys_err("__GetHostInfo() ==> DirectQuery failed(%s)", szQuery);
+		SPDLOG_ERROR("__GetHostInfo() ==> DirectQuery failed({})", szQuery);
 		delete pMsg;
 		return false;
 	}
@@ -3801,7 +3756,7 @@ bool CClientManager::__GetHostInfo(std::vector<std::string> & rIPVec)
 		if (row[0] && *row[0])
 		{
 			rIPVec.push_back(row[0]);
-			sys_log(0, "GMHOST: %s", row[0]);
+			SPDLOG_DEBUG("GMHOST: {}", row[0]);
 		}
 	}
 
@@ -3843,7 +3798,7 @@ void CClientManager::ReloadAdmin(CPeer*, TPacketReloadAdmin* p)
 			peer->Encode(&vAdmin[n], sizeof(tAdminInfo));
 	}
 
-	sys_log(0, "ReloadAdmin End %s", p->szIP);
+	SPDLOG_DEBUG("ReloadAdmin End {}", p->szIP);
 }
 
 //BREAK_MARRIAGE
@@ -3857,7 +3812,7 @@ void CClientManager::BreakMarriage(CPeer * peer, const char * data)
 	pid2 = *(int *) data;
 	data += sizeof(int);
 
-	sys_log(0, "Breaking off a marriage engagement! pid %d and pid %d", pid1, pid2);
+	SPDLOG_DEBUG("Breaking off a marriage engagement! pid {} and pid {}", pid1, pid2);
 	marriage::CManager::instance().Remove(pid1, pid2);
 }
 //END_BREAK_MARIIAGE
@@ -3868,8 +3823,7 @@ void CClientManager::UpdateItemCacheSet(DWORD pid)
 
 	if (it == m_map_pkItemCacheSetPtr.end())
 	{
-		if (g_test_server)
-			sys_log(0, "UPDATE_ITEMCACHESET : UpdateItemCacheSet ==> No ItemCacheSet pid(%d)", pid);
+		SPDLOG_TRACE("UPDATE_ITEMCACHESET : UpdateItemCacheSet ==> No ItemCacheSet pid({})", pid);
 		return;
 	}
 
@@ -3882,8 +3836,7 @@ void CClientManager::UpdateItemCacheSet(DWORD pid)
 		c->Flush();
 	}
 
-	if (g_log)
-		sys_log(0, "UPDATE_ITEMCACHESET : UpdateItemCachsSet pid(%d)", pid);
+    SPDLOG_TRACE("UPDATE_ITEMCACHESET : UpdateItemCachsSet pid({})", pid);
 }
 
 void CClientManager::Election(CPeer * peer, DWORD dwHandle, const char* data)
@@ -3901,16 +3854,14 @@ void CClientManager::Election(CPeer * peer, DWORD dwHandle, const char* data)
 
 	if (!(Success = CMonarch::instance().VoteMonarch(selectingpid, idx)))
 	{
-		if (g_test_server)
-		sys_log(0, "[MONARCH_VOTE] Failed %d %d", idx, selectingpid);
+		SPDLOG_TRACE("[MONARCH_VOTE] Failed {} {}", idx, selectingpid);
 		peer->EncodeHeader(HEADER_DG_ELECT_MONARCH, dwHandle, sizeof(int));
 		peer->Encode(&Success, sizeof(int));
 		return;
 	}
 	else
 	{
-		if (g_test_server)
-		sys_log(0, "[MONARCH_VOTE] Success %d %d", idx, selectingpid);
+		SPDLOG_TRACE("[MONARCH_VOTE] Success {} {}", idx, selectingpid);
 		peer->EncodeHeader(HEADER_DG_ELECT_MONARCH, dwHandle, sizeof(int));
 		peer->Encode(&Success, sizeof(int));
 		return;
@@ -3926,8 +3877,7 @@ void CClientManager::Candidacy(CPeer *  peer, DWORD dwHandle, const char* data)
 
 	if (!CMonarch::instance().AddCandidacy(pid, data))
 	{
-		if (g_test_server)
-			sys_log(0, "[MONARCH_CANDIDACY] Failed %d %s", pid, data);
+		SPDLOG_TRACE("[MONARCH_CANDIDACY] Failed {} {}", pid, data);
 
 		peer->EncodeHeader(HEADER_DG_CANDIDACY, dwHandle, sizeof(int) + 32);
 		peer->Encode(0, sizeof(int));
@@ -3936,8 +3886,7 @@ void CClientManager::Candidacy(CPeer *  peer, DWORD dwHandle, const char* data)
 	}
 	else
 	{
-		if (g_test_server)
-			sys_log(0, "[MONARCH_CANDIDACY] Success %d %s", pid, data);
+		SPDLOG_TRACE("[MONARCH_CANDIDACY] Success {} {}", pid, data);
 
 		for (itertype(m_peerList) it = m_peerList.begin(); it != m_peerList.end(); ++it)
 		{
@@ -3973,8 +3922,7 @@ void CClientManager::AddMonarchMoney(CPeer * peer, DWORD dwHandle, const char * 
 	int Money = *(int *) data;
 	data += sizeof(int);
 
-	if (g_test_server)
-		sys_log(0, "[MONARCH] Add money Empire(%d) Money(%d)", Empire, Money);
+	SPDLOG_TRACE("[MONARCH] Add money Empire({}) Money({})", Empire, Money);
 
 	CMonarch::instance().AddMoney(Empire, Money);
 	
@@ -4008,8 +3956,7 @@ void CClientManager::DecMonarchMoney(CPeer * peer, DWORD dwHandle, const char * 
 	int Money = *(int *) data;
 	data += sizeof(int);
 		
-	if (g_test_server)
-		sys_log(0, "[MONARCH] Dec money Empire(%d) Money(%d)", Empire, Money);
+	SPDLOG_TRACE("[MONARCH] Dec money Empire({}) Money({})", Empire, Money);
 
 	CMonarch::instance().DecMoney(Empire, Money);
 	
@@ -4046,8 +3993,7 @@ void CClientManager::TakeMonarchMoney(CPeer * peer, DWORD dwHandle, const char *
 	int Money = *(int *) data;
 	data += sizeof(int);
 
-	if (g_test_server)
-		sys_log(0, "[MONARCH] Take money Empire(%d) Money(%d)", Empire, Money);
+	SPDLOG_TRACE("[MONARCH] Take money Empire({}) Money({})", Empire, Money);
 
 	if (CMonarch::instance().TakeMoney(Empire, pid, Money) == true)
 	{
@@ -4074,7 +4020,7 @@ void CClientManager::RMCandidacy(CPeer * peer, DWORD dwHandle, const char * data
 	char szName[32];
 
 	strlcpy(szName, data, sizeof(szName));
-	sys_log(0, "[MONARCH_GM] Remove candidacy name(%s)", szName); 
+	SPDLOG_DEBUG("[MONARCH_GM] Remove candidacy name({})", szName);
 
 	int iRet = CMonarch::instance().DelCandidacy(szName) ? 1 : 0;
 
@@ -4116,8 +4062,7 @@ void CClientManager::SetMonarch(CPeer * peer, DWORD dwHandle, const char * data)
 
 	strlcpy(szName, data, sizeof(szName));
 
-	if (g_test_server)
-		sys_log(0, "[MONARCH_GM] Set Monarch name(%s)", szName); 
+	SPDLOG_TRACE("[MONARCH_GM] Set Monarch name({})", szName);
 	
 	int iRet = CMonarch::instance().SetMonarch(szName) ? 1 : 0;
 
@@ -4159,8 +4104,7 @@ void CClientManager::RMMonarch(CPeer * peer, DWORD dwHandle, const char * data)
 
 	strlcpy(szName, data, sizeof(szName));
 	
-	if (g_test_server)
-		sys_log(0, "[MONARCH_GM] Remove Monarch name(%s)", szName); 
+	SPDLOG_TRACE("[MONARCH_GM] Remove Monarch name({})", szName);
 	
 	CMonarch::instance().DelMonarch(szName);
 	
@@ -4248,7 +4192,7 @@ void CClientManager::ChangeMonarchLord(CPeer * peer, DWORD dwHandle, TPacketChan
 
 void CClientManager::BlockException(TPacketBlockException *data)
 {
-	sys_log(0, "[BLOCK_EXCEPTION] CMD(%d) login(%s)", data->cmd, data->login);
+	SPDLOG_DEBUG("[BLOCK_EXCEPTION] CMD({}) login({})", data->cmd, data->login);
 
 	// save sql
 	{
@@ -4310,19 +4254,19 @@ void CClientManager::DeleteLoginKey(TPacketDC *data)
 // delete gift notify icon
 void CClientManager::DeleteAwardId(TPacketDeleteAwardID *data)
 {
-	//sys_log(0,"data from game server arrived %d",data->dwID);
+	//SPDLOG_DEBUG("data from game server arrived {}", data->dwID);
 	std::map<DWORD, TItemAward *>::iterator it;
 	it = ItemAwardManager::Instance().GetMapAward().find(data->dwID);
 	if ( it != ItemAwardManager::Instance().GetMapAward().end() )
 	{
 		std::set<TItemAward *> & kSet = ItemAwardManager::Instance().GetMapkSetAwardByLogin()[it->second->szLogin];
 		if(kSet.erase(it->second))
-			sys_log(0,"erase ItemAward id: %d from cache", data->dwID);
+			SPDLOG_DEBUG("erase ItemAward id: {} from cache", data->dwID);
 		ItemAwardManager::Instance().GetMapAward().erase(data->dwID);
 	}
 	else
 	{
-		sys_log(0,"DELETE_AWARDID : could not find the id: %d", data->dwID);
+        SPDLOG_DEBUG("DELETE_AWARDID : could not find the id: {}", data->dwID);
 	}
 
 }
@@ -4369,11 +4313,11 @@ void CClientManager::ChargeCash(const TRequestChargeCash* packet)
 		sprintf(szQuery, "update account set `mileage` = `mileage` + %d where id = %d limit 1", packet->dwAmount, packet->dwAID);
 	else
 	{
-		sys_err ("Invalid request charge type (type : %d, amount : %d, aid : %d)", packet->eChargeType, packet->dwAmount, packet->dwAID);
+		SPDLOG_ERROR("Invalid request charge type (type : {}, amount : {}, aid : {})", (int) packet->eChargeType, packet->dwAmount, packet->dwAID);
 		return;
 	}
 
-	sys_err ("Request Charge (type : %d, amount : %d, aid : %d)", packet->eChargeType, packet->dwAmount, packet->dwAID);
+	SPDLOG_ERROR("Request Charge (type : {}, amount : {}, aid : {})", (int) packet->eChargeType, packet->dwAmount, packet->dwAID);
 
 	CDBManager::Instance().AsyncQuery(szQuery, SQL_ACCOUNT);
 }
@@ -4385,21 +4329,21 @@ void CClientManager::EnrollInAuction (CPeer * peer, DWORD owner_id, AuctionEnrol
 
 	if (it == m_map_playerCache.end())
 	{
-		sys_err ("Invalid Player id %d. how can you get it?", owner_id);
+		SPDLOG_ERROR("Invalid Player id {}. how can you get it?", owner_id);
 		return;
 	}
 	CItemCache* c = GetItemCache (data->get_item_id());
 
 	if (c == NULL)
 	{
-		sys_err ("Item %d doesn't exist in db cache.", data->get_item_id());
+		SPDLOG_ERROR("Item {} doesn't exist in db cache.", data->get_item_id());
 		return;
 	}
 	TPlayerItem* item = c->Get(false);
 
 	if (item->owner != owner_id)
 	{
-		sys_err ("Player id %d doesn't have item %d.", owner_id, data->get_item_id());
+		SPDLOG_ERROR("Player id {} doesn't have item {}.", owner_id, data->get_item_id());
 		return;
 	}
 	// 현재 시각 + 24시간 후.
@@ -4429,7 +4373,7 @@ void CClientManager::EnrollInAuction (CPeer * peer, DWORD owner_id, AuctionEnrol
 			it->second->erase(c);
 		}
 		m_map_itemCache.erase(item->id);
-		sys_log(0, "Enroll In Auction Success. owner_id item_id %d %d", owner_id, item->id);
+		SPDLOG_DEBUG("Enroll In Auction Success. owner_id item_id {} {}", owner_id, item->id);
 
 		TPacketDGResultAuction enroll_result;
 		enroll_result.cmd = AUCTION_ENR_AUC;
@@ -4453,7 +4397,7 @@ void CClientManager::EnrollInSale (CPeer * peer, DWORD owner_id, AuctionEnrollSa
 
 	if (it == m_map_playerCache.end())
 	{
-		sys_err ("Invalid Player id %d. how can you get it?", owner_id);
+		SPDLOG_ERROR("Invalid Player id {}. how can you get it?", owner_id);
 		return;
 	}
 
@@ -4464,14 +4408,14 @@ void CClientManager::EnrollInSale (CPeer * peer, DWORD owner_id, AuctionEnrollSa
 
 	if (c == NULL)
 	{
-		sys_err ("Item %d doesn't exist in db cache.", data->get_item_id());
+		SPDLOG_ERROR("Item {} doesn't exist in db cache.", data->get_item_id());
 		return;
 	}
 	TPlayerItem* item = c->Get(false);
 
 	if (item->owner != owner_id)
 	{
-		sys_err ("Player id %d doesn't have item %d.", owner_id, data->get_item_id());
+		SPDLOG_ERROR("Player id {} doesn't have item {}.", owner_id, data->get_item_id());
 		return;
 	}
 	// 현재 시각 + 24시간 후.
@@ -4501,7 +4445,7 @@ void CClientManager::EnrollInSale (CPeer * peer, DWORD owner_id, AuctionEnrollSa
 			it->second->erase(c);
 		}
 		m_map_itemCache.erase(item->id);
-		sys_log(0, "Enroll In Sale Success. owner_id item_id %d %d", owner_id, item->id);
+		SPDLOG_DEBUG("Enroll In Sale Success. owner_id item_id {} {}", owner_id, item->id);
 
 		TPacketDGResultAuction enroll_result;
 		enroll_result.cmd = AUCTION_ENR_SALE;
@@ -4526,7 +4470,7 @@ void CClientManager::EnrollInWish (CPeer * peer, DWORD wisher_id, AuctionEnrollW
 
 	if (it == m_map_playerCache.end())
 	{
-		sys_err ("Invalid Player id %d. how can you get it?", wisher_id);
+		SPDLOG_ERROR("Invalid Player id {}. how can you get it?", wisher_id);
 		return;
 	}
 
@@ -4541,7 +4485,7 @@ void CClientManager::EnrollInWish (CPeer * peer, DWORD wisher_id, AuctionEnrollW
 
 	if (result <= AUCTION_FAIL)
 	{
-		sys_log(0, "Enroll In Wish Success. wisher_id item_num %d %d", wisher_id, data->get_item_num());
+		SPDLOG_DEBUG("Enroll In Wish Success. wisher_id item_num {} {}", wisher_id, data->get_item_num());
 
 		TPacketDGResultAuction enroll_result;
 		enroll_result.cmd = AUCTION_ENR_WISH;
@@ -4552,7 +4496,7 @@ void CClientManager::EnrollInWish (CPeer * peer, DWORD wisher_id, AuctionEnrollW
 	}
 	else
 	{
-		sys_log(0, "Enroll In Wish Fail. wisher_id item_num %d %d", wisher_id, data->get_item_num());
+		SPDLOG_DEBUG("Enroll In Wish Fail. wisher_id item_num {} {}", wisher_id, data->get_item_num());
 
 		TPacketDGResultAuction enroll_result;
 		enroll_result.cmd = AUCTION_ENR_WISH;
@@ -4576,7 +4520,7 @@ void CClientManager::AuctionBid (CPeer * peer, DWORD bidder_id, AuctionBidInfo* 
 
 	if (it == m_map_playerCache.end())
 	{
-		sys_err ("Invalid Player id %d. how can you get it?", bidder_id);
+		SPDLOG_ERROR("Invalid Player id {}. how can you get it?", bidder_id);
 		return;
 	}
 
@@ -4587,11 +4531,11 @@ void CClientManager::AuctionBid (CPeer * peer, DWORD bidder_id, AuctionBidInfo* 
 
 	if (result == AUCTION_FAIL)
 	{
-		sys_log(0, "Bid Fail. bidder_id item_id %d %d", bidder_id, data->get_item_id());
+		SPDLOG_DEBUG("Bid Fail. bidder_id item_id {} {}", bidder_id, data->get_item_id());
 	}
 	else
 	{
-		sys_log(0, "Bid Success. bidder_id item_id %d %d", bidder_id, data->get_item_id());
+		SPDLOG_DEBUG("Bid Success. bidder_id item_id {} {}", bidder_id, data->get_item_id());
 	}
 
 	if (result <= AUCTION_FAIL)
@@ -4630,7 +4574,7 @@ void CClientManager::AuctionImpur (CPeer * peer, DWORD purchaser_id, AuctionImpu
 
 	if (it == m_map_playerCache.end())
 	{
-		sys_err ("Invalid Player id %d. how can you get it?", purchaser_id);
+		SPDLOG_ERROR("Invalid Player id {}. how can you get it?", purchaser_id);
 		return;
 	}
 
@@ -4641,11 +4585,11 @@ void CClientManager::AuctionImpur (CPeer * peer, DWORD purchaser_id, AuctionImpu
 
 	if (result == AUCTION_FAIL)
 	{
-		sys_log(0, "Impur Fail. purchaser_id item_id %d %d", purchaser_id, data->get_item_id());
+		SPDLOG_DEBUG("Impur Fail. purchaser_id item_id {} {}", purchaser_id, data->get_item_id());
 	}
 	else
 	{
-		sys_log(0, "Impur Success. purchaser_id item_id %d %d", purchaser_id, data->get_item_id());
+		SPDLOG_DEBUG("Impur Success. purchaser_id item_id {} {}", purchaser_id, data->get_item_id());
 	}
 
 	if (result <= AUCTION_FAIL)
@@ -4682,7 +4626,7 @@ void CClientManager::AuctionGetAuctionedItem (CPeer * peer, DWORD actor_id, DWOR
 	AuctionResult result = AUCTION_FAIL;
 	if (it == m_map_playerCache.end())
 	{
-		sys_err ("Invalid Player id %d. how can you get it?", actor_id);
+		SPDLOG_ERROR("Invalid Player id {}. how can you get it?", actor_id);
 		return;
 	}
 
@@ -4722,7 +4666,7 @@ void CClientManager::AuctionBuySoldItem (CPeer * peer, DWORD actor_id, DWORD ite
 	AuctionResult result = AUCTION_FAIL;
 	if (it == m_map_playerCache.end())
 	{
-		sys_err ("Invalid Player id %d. how can you get it?", actor_id);
+		SPDLOG_ERROR("Invalid Player id {}. how can you get it?", actor_id);
 		return;
 	}
 
@@ -4762,7 +4706,7 @@ void CClientManager::AuctionCancelAuction (CPeer * peer, DWORD actor_id, DWORD i
 	AuctionResult result = AUCTION_FAIL;
 	if (it == m_map_playerCache.end())
 	{
-		sys_err ("Invalid Player id %d. how can you get it?", actor_id);
+		SPDLOG_ERROR("Invalid Player id {}. how can you get it?", actor_id);
 		return;
 	}
 
@@ -4802,7 +4746,7 @@ void CClientManager::AuctionCancelWish (CPeer * peer, DWORD actor_id, DWORD item
 	AuctionResult result = AUCTION_FAIL;
 	if (it == m_map_playerCache.end())
 	{
-		sys_err ("Invalid Player id %d. how can you get it?", actor_id);
+		SPDLOG_ERROR("Invalid Player id {}. how can you get it?", actor_id);
 		return;
 	}
 
@@ -4841,7 +4785,7 @@ void CClientManager::AuctionCancelSale (CPeer * peer, DWORD actor_id, DWORD item
 	AuctionResult result = AUCTION_FAIL;
 	if (it == m_map_playerCache.end())
 	{
-		sys_err ("Invalid Player id %d. how can you get it?", actor_id);
+		SPDLOG_ERROR("Invalid Player id {}. how can you get it?", actor_id);
 		return;
 	}
 
@@ -4881,7 +4825,7 @@ void CClientManager::AuctionDeleteAuctionItem (CPeer * peer, DWORD actor_id, DWO
 	AuctionResult result = AUCTION_FAIL;
 	if (it == m_map_playerCache.end())
 	{
-		sys_err ("Invalid Player id %d. how can you get it?", actor_id);
+		SPDLOG_ERROR("Invalid Player id {}. how can you get it?", actor_id);
 		return;
 	}
 
@@ -4893,7 +4837,7 @@ void CClientManager::AuctionDeleteSaleItem (CPeer * peer, DWORD actor_id, DWORD 
 	AuctionResult result = AUCTION_FAIL;
 	if (it == m_map_playerCache.end())
 	{
-		sys_err ("Invalid Player id %d. how can you get it?", actor_id);
+		SPDLOG_ERROR("Invalid Player id {}. how can you get it?", actor_id);
 		return;
 	}
 
@@ -4912,7 +4856,7 @@ void CClientManager::AuctionReBid (CPeer * peer, DWORD bidder_id, AuctionBidInfo
 
 	if (it == m_map_playerCache.end())
 	{
-		sys_err ("Invalid Player id %d. how can you get it?", bidder_id);
+		SPDLOG_ERROR("Invalid Player id {}. how can you get it?", bidder_id);
 		return;
 	}
 
@@ -4923,11 +4867,11 @@ void CClientManager::AuctionReBid (CPeer * peer, DWORD bidder_id, AuctionBidInfo
 
 	if (result == AUCTION_FAIL)
 	{
-		sys_log(0, "ReBid Fail. bidder_id item_id %d %d", bidder_id, data->get_item_id());
+		SPDLOG_DEBUG("ReBid Fail. bidder_id item_id {} {}", bidder_id, data->get_item_id());
 	}
 	else
 	{
-		sys_log(0, "ReBid Success. bidder_id item_id %d %d", bidder_id, data->get_item_id());
+		SPDLOG_DEBUG("ReBid Success. bidder_id item_id {} {}", bidder_id, data->get_item_id());
 	}
 	// 이건 FAIL이 떠서는 안돼.
 	// FAIL이 뜰 수가 없는게, MyBid에 있는 bidder_id에 대한 컨텐츠는 bidder_id만이 접근 할 수 있거든?

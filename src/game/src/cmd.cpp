@@ -598,7 +598,7 @@ void interpreter_set_privilege(const char *cmd, int lvl)
 		if (!str_cmp(cmd, cmd_info[i].command))
 		{
 			cmd_info[i].gm_level = lvl;
-			sys_log(0, "Setting command privilege: %s -> %d", cmd, lvl);
+			SPDLOG_INFO("Setting command privilege: {} -> {}", cmd, lvl);
 			break;
 		}
 	}
@@ -640,7 +640,7 @@ void interpret_command(LPCHARACTER ch, const char * argument, size_t len)
 {
 	if (NULL == ch)
 	{
-		sys_err ("NULL CHRACTER");
+		SPDLOG_ERROR("NULL CHRACTER");
 		return ;
 	}
 
@@ -694,7 +694,7 @@ void interpret_command(LPCHARACTER ch, const char * argument, size_t len)
 				   break;
 				 */
 			default:
-				sys_err("unknown position %d", ch->GetPosition());
+				SPDLOG_ERROR("unknown position {}", ch->GetPosition());
 				break;
 		}
 
@@ -714,7 +714,7 @@ void interpret_command(LPCHARACTER ch, const char * argument, size_t len)
 	}
 
 	if (strncmp("phase", cmd_info[icmd].command, 5) != 0) // 히든 명령어 처리 
-		sys_log(0, "COMMAND: %s: %s", ch->GetName(), cmd_info[icmd].command);
+		SPDLOG_DEBUG("COMMAND: {}: {}", ch->GetName(), cmd_info[icmd].command);
 
 	((*cmd_info[icmd].command_pointer) (ch, line, icmd, cmd_info[icmd].subcmd));
 

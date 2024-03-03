@@ -119,11 +119,11 @@ int CShopEx::Buy(LPCHARACTER ch, BYTE pos)
 	BYTE slotPos = pos % SHOP_HOST_ITEM_MAX_NUM;
 	if (tabIdx >= GetTabCount())
 	{
-		sys_log(0, "ShopEx::Buy : invalid position %d : %s", pos, ch->GetName());
+		SPDLOG_ERROR("ShopEx::Buy : invalid position {} : {}", pos, ch->GetName());
 		return SHOP_SUBHEADER_GC_INVALID_POS;
 	}
 
-	sys_log(0, "ShopEx::Buy : name %s pos %d", ch->GetName(), pos);
+	SPDLOG_DEBUG("ShopEx::Buy : name {} pos {}", ch->GetName(), pos);
 
 	GuestMapType::iterator it = m_map_guest.find(ch);
 
@@ -149,7 +149,7 @@ int CShopEx::Buy(LPCHARACTER ch, BYTE pos)
 
 		if (ch->GetGold() < (int) dwPrice)
 		{
-			sys_log(1, "ShopEx::Buy : Not enough money : %s has %d, price %d", ch->GetName(), ch->GetGold(), dwPrice);
+			SPDLOG_DEBUG("ShopEx::Buy : Not enough money : {} has {}, price {}", ch->GetName(), ch->GetGold(), dwPrice);
 			return SHOP_SUBHEADER_GC_NOT_ENOUGH_MONEY;
 		}
 		break;
@@ -158,7 +158,7 @@ int CShopEx::Buy(LPCHARACTER ch, BYTE pos)
 			int count = ch->CountSpecifyTypeItem(ITEM_SECONDARY_COIN);
 			if (count < dwPrice)
 			{
-				sys_log(1, "ShopEx::Buy : Not enough myeongdojun : %s has %d, price %d", ch->GetName(), count, dwPrice);
+				SPDLOG_DEBUG("ShopEx::Buy : Not enough myeongdojun : {} has {}, price {}", ch->GetName(), count, dwPrice);
 				return SHOP_SUBHEADER_GC_NOT_ENOUGH_MONEY_EX;
 			}
 		}
@@ -184,7 +184,7 @@ int CShopEx::Buy(LPCHARACTER ch, BYTE pos)
 
 	if (iEmptyPos < 0)
 	{
-		sys_log(1, "ShopEx::Buy : Inventory full : %s size %d", ch->GetName(), item->GetSize());
+		SPDLOG_DEBUG("ShopEx::Buy : Inventory full : {} size {}", ch->GetName(), item->GetSize());
 		M2_DESTROY_ITEM(item);
 		return SHOP_SUBHEADER_GC_INVENTORY_FULL;
 	}
@@ -216,7 +216,7 @@ int CShopEx::Buy(LPCHARACTER ch, BYTE pos)
 	DBManager::instance().SendMoneyLog(MONEY_LOG_SHOP, item->GetVnum(), -dwPrice);
 
 	if (item)
-		sys_log(0, "ShopEx: BUY: name %s %s(x %d):%u price %u", ch->GetName(), item->GetName(), item->GetCount(), item->GetID(), dwPrice);
+		SPDLOG_DEBUG("ShopEx: BUY: name {} {}(x {}):{} price {}", ch->GetName(), item->GetName(), item->GetCount(), item->GetID(), dwPrice);
 
 	if (LC_IsBrazil())
 	{

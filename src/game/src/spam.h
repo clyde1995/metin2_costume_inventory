@@ -43,7 +43,7 @@ class SpamManager : public singleton<SpamManager>
 		inline void Insert(const char * str, unsigned int score = 10)
 		{
 			m_vec_word.push_back(std::make_pair(str, score));
-			sys_log(0, "SPAM: %2d %s", score, str);
+			SPDLOG_DEBUG("SPAM: {:2} {}", score, str);
 		}
 
 	private:

@@ -56,7 +56,7 @@ bool CGuildMarkImage::Save(const char* c_szFileName)
 
 bool CGuildMarkImage::Build(const char * c_szFileName)
 {
-	sys_log(0, "GuildMarkImage: creating new file %s", c_szFileName);
+	SPDLOG_INFO("GuildMarkImage: creating new file {}", c_szFileName);
 
 	Destroy();
 	Create();
@@ -70,7 +70,7 @@ bool CGuildMarkImage::Build(const char * c_szFileName)
 
 	if (!ilTexImage(WIDTH, HEIGHT, 1, 4, IL_BGRA, IL_UNSIGNED_BYTE, data))
 	{
-		sys_err("GuildMarkImage: cannot initialize image");
+		SPDLOG_ERROR("GuildMarkImage: cannot initialize image");
 		return false;
 	}
 
@@ -95,19 +95,19 @@ bool CGuildMarkImage::Load(const char * c_szFileName)
 
 	if (!ilLoad(IL_TYPE_UNKNOWN, (const ILstring) c_szFileName))
 	{
-		sys_err("GuildMarkImage: %s cannot open file.", c_szFileName);
+		SPDLOG_ERROR("GuildMarkImage: {} cannot open file.", c_szFileName);
 		return false;
 	}
 
 	if (ilGetInteger(IL_IMAGE_WIDTH) != WIDTH)	
 	{
-		sys_err("GuildMarkImage: %s width must be %u", c_szFileName, WIDTH);
+		SPDLOG_ERROR("GuildMarkImage: {} width must be {}", c_szFileName, (int) WIDTH);
 		return false;
 	}
 
 	if (ilGetInteger(IL_IMAGE_HEIGHT) != HEIGHT)
 	{
-		sys_err("GuildMarkImage: %s height must be %u", c_szFileName, HEIGHT);
+		SPDLOG_ERROR("GuildMarkImage: {} height must be {}", c_szFileName, (int) HEIGHT);
 		return false;
 	}
 
@@ -139,7 +139,7 @@ bool CGuildMarkImage::SaveMark(DWORD posMark, BYTE * pbImage)
 {
 	if (posMark >= MARK_TOTAL_COUNT)
 	{
-		sys_err("GuildMarkImage::CopyMarkFromData: Invalid mark position %u", posMark);
+		SPDLOG_ERROR("GuildMarkImage::CopyMarkFromData: Invalid mark position {}", posMark);
 		return false;
 	}
 
@@ -178,13 +178,13 @@ bool CGuildMarkImage::SaveBlockFromCompressedData(DWORD posBlock, const BYTE * p
 
 	if (LZO_E_OK != lzo1x_decompress_safe(pbComp, dwCompSize, (BYTE *) apxBuf, &sizeBuf, CLZO::Instance().GetWorkMemory()))
 	{
-		sys_err("GuildMarkImage::CopyBlockFromCompressedData: cannot decompress, compressed size = %u", dwCompSize);
+		SPDLOG_ERROR("GuildMarkImage::CopyBlockFromCompressedData: cannot decompress, compressed size = {}", dwCompSize);
 		return false;
 	}
 
 	if (sizeBuf != sizeof(apxBuf))
 	{
-		sys_err("GuildMarkImage::CopyBlockFromCompressedData: image corrupted, decompressed size = %u", sizeBuf);
+		SPDLOG_ERROR("GuildMarkImage::CopyBlockFromCompressedData: image corrupted, decompressed size = {}", sizeBuf);
 		return false;
 	}
 
@@ -200,7 +200,7 @@ bool CGuildMarkImage::SaveBlockFromCompressedData(DWORD posBlock, const BYTE * p
 void CGuildMarkImage::BuildAllBlocks() // 이미지 전체를 블럭화
 {
 	Pixel apxBuf[SGuildMarkBlock::SIZE];
-	sys_log(0, "GuildMarkImage::BuildAllBlocks");
+	SPDLOG_INFO("GuildMarkImage::BuildAllBlocks");
 
 	for (UINT row = 0; row < BLOCK_ROW_COUNT; ++row)
 		for (UINT col = 0; col < BLOCK_COL_COUNT; ++col)
@@ -290,10 +290,9 @@ void SGuildMarkBlock::Compress(const Pixel * pxBuf)
 
 	if (LZO_E_OK != lzo1x_1_compress((const BYTE *) pxBuf, sizeof(Pixel) * SGuildMarkBlock::SIZE, m_abCompBuf, &m_sizeCompBuf, CLZO::Instance().GetWorkMemory()))
 	{
-		sys_err("SGuildMarkBlock::Compress: Error! %u > %u", sizeof(Pixel) * SGuildMarkBlock::SIZE, m_sizeCompBuf);
+		SPDLOG_ERROR("SGuildMarkBlock::Compress: Error! {} > {}", sizeof(Pixel) * SGuildMarkBlock::SIZE, m_sizeCompBuf);
 		return;
 	}
 
-	//sys_log(0, "SGuildMarkBlock::Compress %u > %u", sizeof(Pixel) * SGuildMarkBlock::SIZE, m_sizeCompBuf);
 	m_crc = GetCRC32((const char *) pxBuf, sizeof(Pixel) * SGuildMarkBlock::SIZE);
 }

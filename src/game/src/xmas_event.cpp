@@ -118,7 +118,7 @@ namespace xmas
 
 		if ( info == NULL )
 		{
-			sys_err( "spawn_santa_event> <Factor> Null pointer" );
+			SPDLOG_ERROR("spawn_santa_event> <Factor> Null pointer" );
 			return 0;
 		}
 
@@ -134,7 +134,7 @@ namespace xmas
 
 		if (CHARACTER_MANAGER::instance().SpawnMobRandomPosition(xmas::MOB_SANTA_VNUM, lMapIndex))
 		{
-			sys_log(0, "santa comes to town!");
+			SPDLOG_DEBUG("santa comes to town!");
 			return 0;
 		}
 
@@ -148,7 +148,7 @@ namespace xmas
 			iTimeGapSec /= 60;
 		}
 
-		sys_log(0, "santa respawn time = %d", iTimeGapSec);
+		SPDLOG_DEBUG("santa respawn time = {}", iTimeGapSec);
 		spawn_santa_info* info = AllocEventInfo<spawn_santa_info>();
 
 		info->lMapIndex = lMapIndex;
@@ -184,7 +184,7 @@ namespace xmas
 					PIXEL_POSITION posBase;
 					if (!SECTREE_MANAGER::instance().GetMapBasePositionByMapIndex(p->lMapIndex, posBase))
 					{
-						sys_err("cannot get map base position %d", p->lMapIndex);
+						SPDLOG_ERROR("cannot get map base position {}", p->lMapIndex);
 						p++;
 						continue;
 					}

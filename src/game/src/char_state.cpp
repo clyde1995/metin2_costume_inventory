@@ -128,8 +128,8 @@ namespace
 				{
 					CAffect * pkAff = pkChr->FindAffect(AFFECT_WAR_FLAG);
 
-					sys_log(0, "FlagBase %s dist %d aff %p flag gid %d chr gid %u",
-							pkChr->GetName(), iDist, pkAff, m_pkChr->GetPoint(POINT_STAT),
+					SPDLOG_DEBUG("FlagBase {} dist {} aff {} flag gid {} chr gid {}",
+							pkChr->GetName(), iDist, (void*) pkAff, m_pkChr->GetPoint(POINT_STAT),
 							pkChr->GetGuild()->GetID());
 
 					if (pkAff)
@@ -313,7 +313,7 @@ void CHARACTER::CowardEscape()
 			if (Goto(iDestX, iDestY))
 				SendMovePacket(FUNC_WAIT, 0, 0, 0, 0);
 
-			sys_log(0, "WAEGU move to %d %d (far)", iDestX, iDestY);
+			SPDLOG_TRACE("WAEGU move to {} {} (far)", iDestX, iDestY);
 			return;
 		}
 }
@@ -877,7 +877,7 @@ void CHARACTER::StateMove()
 	{
 		if (IsPC())
 		{
-			sys_log(1, "µµÂø %s %d %d", GetName(), x, y);
+			SPDLOG_DEBUG("µµÂø {} {} {}", GetName(), x, y);
 			GotoState(m_stateIdle);
 			StopStaminaConsume();
 		}
@@ -910,7 +910,7 @@ void CHARACTER::StateBattle()
 {
 	if (IsStone())
 	{
-		sys_err("Stone must not use battle state (name %s)", GetName());
+		SPDLOG_ERROR("Stone must not use battle state (name {})", GetName());
 		return;
 	}
 
@@ -982,7 +982,7 @@ void CHARACTER::StateBattle()
 
 								if (Goto((int) dx, (int) dy))
 								{
-									sys_log(0, "KILL_AND_GO: %s distance %.1f", GetName(), fDist);
+									SPDLOG_DEBUG("KILL_AND_GO: {} distance {:.1f}", GetName(), fDist);
 									SendMovePacket(FUNC_WAIT, 0, 0, 0, 0);
 								}
 							}
@@ -1101,8 +1101,7 @@ void CHARACTER::StateBattle()
 					float fDuration = CMotionManager::instance().GetMotionDuration(GetRaceNum(), MAKE_MOTION_KEY(MOTION_MODE_GENERAL, MOTION_SPECIAL_1 + iSkillIdx));
 					m_dwStateDuration = (DWORD) (fDuration == 0.0f ? PASSES_PER_SEC(2) : PASSES_PER_SEC(fDuration));
 
-					if (test_server)
-						sys_log(0, "USE_MOB_SKILL: %s idx %u motion %u duration %.0f", GetName(), iSkillIdx, MOTION_SPECIAL_1 + iSkillIdx, fDuration);
+                    SPDLOG_TRACE("USE_MOB_SKILL: {} idx {} motion {} duration {:.0f}", GetName(), iSkillIdx, MOTION_SPECIAL_1 + iSkillIdx, fDuration);
 
 					return;
 				}

@@ -16,84 +16,84 @@ bool CClientManager::InitializeTables()
 {
 	if (!InitializeMobTable())
 	{
-		sys_err("InitializeMobTable FAILED");
+		SPDLOG_ERROR("InitializeMobTable FAILED");
 		return false;
 	}
 	if (!MirrorMobTableIntoDB())
 	{
-		sys_err("MirrorMobTableIntoDB FAILED");
+		SPDLOG_ERROR("MirrorMobTableIntoDB FAILED");
 		return false; 
 	}
 
 	if (!InitializeItemTable())
 	{
-		sys_err("InitializeItemTable FAILED");
+		SPDLOG_ERROR("InitializeItemTable FAILED");
 		return false; 
 	}
 
 	if (!MirrorItemTableIntoDB())
 	{
-		sys_err("MirrorItemTableIntoDB FAILED");
+		SPDLOG_ERROR("MirrorItemTableIntoDB FAILED");
 		return false; 
 	}
 
 	if (!InitializeShopTable())
 	{
-		sys_err("InitializeShopTable FAILED");
+		SPDLOG_ERROR("InitializeShopTable FAILED");
 		return false;
 	}
 
 	if (!InitializeSkillTable())
 	{
-		sys_err("InitializeSkillTable FAILED");
+		SPDLOG_ERROR("InitializeSkillTable FAILED");
 		return false;
 	}
 
 	if (!InitializeRefineTable())
 	{
-		sys_err("InitializeRefineTable FAILED");
+		SPDLOG_ERROR("InitializeRefineTable FAILED");
 		return false;
 	}
 
 	if (!InitializeItemAttrTable())
 	{
-		sys_err("InitializeItemAttrTable FAILED");
+		SPDLOG_ERROR("InitializeItemAttrTable FAILED");
 		return false;
 	}
 
 	if (!InitializeItemRareTable())
 	{
-		sys_err("InitializeItemRareTable FAILED");
+		SPDLOG_ERROR("InitializeItemRareTable FAILED");
 		return false;
 	}
 
 	if (!InitializeBanwordTable())
 	{
-		sys_err("InitializeBanwordTable FAILED");
+		SPDLOG_ERROR("InitializeBanwordTable FAILED");
 		return false;
 	}
 
 	if (!InitializeLandTable())
 	{
-		sys_err("InitializeLandTable FAILED");
+		SPDLOG_ERROR("InitializeLandTable FAILED");
 		return false;
 	}
 
 	if (!InitializeObjectProto())
 	{
-		sys_err("InitializeObjectProto FAILED");
+		SPDLOG_ERROR("InitializeObjectProto FAILED");
 		return false;
 	}
 
 	if (!InitializeObjectTable())
 	{
-		sys_err("InitializeObjectTable FAILED");
+		SPDLOG_ERROR("InitializeObjectTable FAILED");
 		return false;
 	}
 
 	if (!InitializeMonarch())
 	{
-		sys_err("InitializeMonarch FAILED");
+		SPDLOG_ERROR("InitializeMonarch FAILED");
 		return false;
 	}
 
@@ -117,7 +117,7 @@ bool CClientManager::InitializeRefineTable()
 
 	if (m_pRefineTable)
 	{
-		sys_log(0, "RELOAD: refine_proto");
+		SPDLOG_DEBUG("RELOAD: refine_proto");
 		delete [] m_pRefineTable;
 		m_pRefineTable = NULL;
 	}
@@ -153,7 +153,7 @@ bool CClientManager::InitializeRefineTable()
 			}
 		}
 
-		sys_log(0, "REFINE: id %ld cost %d prob %d mat1 %lu cnt1 %d", prt->id, prt->cost, prt->prob, prt->materials[0].vnum, prt->materials[0].count);
+		SPDLOG_TRACE("REFINE: id {} cost {} prob {} mat1 {} cnt1 {}", prt->id, prt->cost, prt->prob, prt->materials[0].vnum, prt->materials[0].count);
 
 		prt++;
 	}
@@ -203,7 +203,7 @@ bool CClientManager::InitializeMobTable()
 	cCsvTable nameData;
 	if(!nameData.Load("mob_names.txt",'\t'))
 	{
-		fprintf(stderr, "mob_names.txt 파일을 읽어오지 못했습니다\n");
+		SPDLOG_ERROR("mob_names.txt 파일을 읽어오지 못했습니다");
 		isNameFile = false;
 	} else {
 		nameData.Next();	//설명row 생략.
@@ -224,7 +224,7 @@ bool CClientManager::InitializeMobTable()
 	cCsvTable test_data;
 	if(!test_data.Load("mob_proto_test.txt",'\t'))
 	{
-		fprintf(stderr, "테스트 파일이 없습니다. 그대로 진행합니다.\n");
+		SPDLOG_ERROR("테스트 파일이 없습니다. 그대로 진행합니다.");
 		isTestFile = false;
 	}
 	//2. (c)[test_map_mobTableByVnum](vnum:TMobTable) 맵 생성.
@@ -243,7 +243,7 @@ bool CClientManager::InitializeMobTable()
 
 			if (!Set_Proto_Mob_Table(test_mob_table, test_data, localMap))
 			{
-				fprintf(stderr, "몹 프로토 테이블 셋팅 실패.\n");			
+				SPDLOG_ERROR("몹 프로토 테이블 셋팅 실패.");
 			}
 
 			test_map_mobTableByVnum.insert(std::map<DWORD, TMobTable *>::value_type(test_mob_table->dwVnum, test_mob_table));
@@ -264,7 +264,7 @@ bool CClientManager::InitializeMobTable()
 	//1. 파일 읽기.
 	cCsvTable data;
 	if(!data.Load("mob_proto.txt",'\t')) {
-		fprintf(stderr, "mob_proto.txt 파일을 읽어오지 못했습니다\n");
+		SPDLOG_ERROR("mob_proto.txt 파일을 읽어오지 못했습니다");
 		return false;
 	}
 	data.Next();					//설명 row 넘어가기
@@ -283,14 +283,14 @@ bool CClientManager::InitializeMobTable()
 	data.Destroy();
 	if(!data.Load("mob_proto.txt",'\t'))
 	{
-		fprintf(stderr, "mob_proto.txt 파일을 읽어오지 못했습니다\n");
+		SPDLOG_ERROR("mob_proto.txt 파일을 읽어오지 못했습니다");
 		return false;
 	}
 	data.Next(); //맨 윗줄 제외 (아이템 칼럼을 설명하는 부분)
 	//2.2 크기에 맞게 mob_table 생성
 	if (!m_vec_mobTable.empty())
 	{
-		sys_log(0, "RELOAD: mob_proto");
+		SPDLOG_DEBUG("RELOAD: mob_proto");
 		m_vec_mobTable.clear();
 	}
 	m_vec_mobTable.resize(data.m_File.GetRowCount()-1 + addNumber);
@@ -378,7 +378,7 @@ bool CClientManager::InitializeMobTable()
 
 			if (!Set_Proto_Mob_Table(mob_table, data, localMap))
 			{
-				fprintf(stderr, "몹 프로토 테이블 셋팅 실패.\n");			
+				SPDLOG_ERROR("몹 프로토 테이블 셋팅 실패.");
 			}
 
 						
@@ -388,7 +388,7 @@ bool CClientManager::InitializeMobTable()
 		vnumSet.insert(mob_table->dwVnum);
 		
 
-		sys_log(1, "MOB #%-5d %-24s %-24s level: %-3u rank: %u empire: %d", mob_table->dwVnum, mob_table->szName, mob_table->szLocaleName, mob_table->bLevel, mob_table->bRank, mob_table->bEmpire);
+		SPDLOG_TRACE("MOB #{:<5} {:24} {:24} level: {:<3} rank: {} empire: {}", mob_table->dwVnum, mob_table->szName, mob_table->szLocaleName, mob_table->bLevel, mob_table->bRank, mob_table->bEmpire);
 		++mob_table;
 
 	}
@@ -402,7 +402,7 @@ bool CClientManager::InitializeMobTable()
 	test_data;
 	if(!test_data.Load("mob_proto_test.txt",'\t'))
 	{
-		fprintf(stderr, "테스트 파일이 없습니다. 그대로 진행합니다.\n");
+		SPDLOG_ERROR("테스트 파일이 없습니다. 그대로 진행합니다.");
 		isTestFile = false;
 	}
 	if(isTestFile) {
@@ -419,10 +419,10 @@ bool CClientManager::InitializeMobTable()
 
 			if (!Set_Proto_Mob_Table(mob_table, test_data, localMap))
 			{
-				fprintf(stderr, "몹 프로토 테이블 셋팅 실패.\n");			
+				SPDLOG_ERROR("몹 프로토 테이블 셋팅 실패.");
 			}
 
-			sys_log(0, "MOB #%-5d %-24s %-24s level: %-3u rank: %u empire: %d", mob_table->dwVnum, mob_table->szName, mob_table->szLocaleName, mob_table->bLevel, mob_table->bRank, mob_table->bEmpire);
+			SPDLOG_DEBUG("MOB #{:<5} {:24} {:24} level: {:<3} rank: {} empire: {}", mob_table->dwVnum, mob_table->szName, mob_table->szLocaleName, mob_table->bLevel, mob_table->bRank, mob_table->bEmpire);
 			++mob_table;
 
 		}
@@ -453,7 +453,7 @@ bool CClientManager::InitializeShopTable()
 
 	if (!pRes2->uiNumRows)
 	{
-		sys_err("InitializeShopTable : Table count is zero.");
+		SPDLOG_ERROR("InitializeShopTable : Table count is zero.");
 		return false;
 	}
 
@@ -508,7 +508,7 @@ bool CClientManager::InitializeShopTable()
 	while (it != map_shop.end())
 	{
 		memcpy((m_pShopTable + i), (it++)->second, sizeof(TShopTable));
-		sys_log(0, "SHOP: #%d items: %d", (m_pShopTable + i)->dwVnum, (m_pShopTable + i)->byItemCount);
+		SPDLOG_DEBUG("SHOP: #{} items: {}", (m_pShopTable + i)->dwVnum, (m_pShopTable + i)->byItemCount);
 		++i;
 	}
 
@@ -529,7 +529,7 @@ bool CClientManager::InitializeQuestItemTable()
 
 	if (!pRes->uiNumRows)
 	{
-		sys_err("query error or no rows: %s", query);
+		SPDLOG_ERROR("query error or no rows: {}", query);
 		return false;
 	}
 
@@ -556,7 +556,7 @@ bool CClientManager::InitializeQuestItemTable()
 
 		if (m_map_itemTableByVnum.find(tbl.dwVnum) != m_map_itemTableByVnum.end())
 		{
-			sys_err("QUEST_ITEM_ERROR! %lu vnum already exist! (name %s)", tbl.dwVnum, tbl.szLocaleName);
+			SPDLOG_ERROR("QUEST_ITEM_ERROR! {} vnum already exist! (name {})", tbl.dwVnum, tbl.szLocaleName);
 			continue;
 		}
 
@@ -603,7 +603,7 @@ bool CClientManager::InitializeItemTable()
 	cCsvTable nameData;
 	if(!nameData.Load("item_names.txt",'\t'))
 	{
-		fprintf(stderr, "item_names.txt 파일을 읽어오지 못했습니다\n");
+		SPDLOG_ERROR("item_names.txt 파일을 읽어오지 못했습니다");
 		isNameFile = false;
 	} else {
 		nameData.Next();
@@ -622,7 +622,7 @@ bool CClientManager::InitializeItemTable()
 	cCsvTable test_data;
 	if(!test_data.Load("item_proto_test.txt",'\t'))
 	{
-		fprintf(stderr, "item_proto_test.txt 파일을 읽어오지 못했습니다\n");
+		SPDLOG_ERROR("item_proto_test.txt 파일을 읽어오지 못했습니다");
 		//return false;
 	} else {
 		test_data.Next();	//설명 로우 넘어가기.
@@ -639,7 +639,7 @@ bool CClientManager::InitializeItemTable()
 
 			if (!Set_Proto_Item_Table(test_item_table, test_data, localMap))
 			{
-				fprintf(stderr, "아이템 프로토 테이블 셋팅 실패.\n");			
+				SPDLOG_ERROR("아이템 프로토 테이블 셋팅 실패.");
 			}
 
 			test_map_itemTableByVnum.insert(std::map<DWORD, TItemTable *>::value_type(test_item_table->dwVnum, test_item_table));
@@ -666,14 +666,14 @@ bool CClientManager::InitializeItemTable()
 	cCsvTable data;
 	if(!data.Load("item_proto.txt",'\t'))
 	{
-		fprintf(stderr, "item_proto.txt 파일을 읽어오지 못했습니다\n");
+		SPDLOG_ERROR("item_proto.txt 파일을 읽어오지 못했습니다");
 		return false;
 	}
 	data.Next(); //맨 윗줄 제외 (아이템 칼럼을 설명하는 부분)
 
 	if (!m_vec_itemTable.empty())
 	{
-		sys_log(0, "RELOAD: item_proto");
+		SPDLOG_DEBUG("RELOAD: item_proto");
 		m_vec_itemTable.clear();
 		m_map_itemTableByVnum.clear();
 	}
@@ -693,7 +693,7 @@ bool CClientManager::InitializeItemTable()
 	data.Destroy();
 	if(!data.Load("item_proto.txt",'\t'))
 	{
-		fprintf(stderr, "item_proto.txt 파일을 읽어오지 못했습니다\n");
+		SPDLOG_ERROR("item_proto.txt 파일을 읽어오지 못했습니다");
 		return false;
 	}
 	data.Next(); //맨 윗줄 제외 (아이템 칼럼을 설명하는 부분)
@@ -715,7 +715,7 @@ bool CClientManager::InitializeItemTable()
 			
 			if (!Set_Proto_Item_Table(item_table, data, localMap))
 			{
-				fprintf(stderr, "아이템 프로토 테이블 셋팅 실패.\n");			
+				SPDLOG_ERROR("아이템 프로토 테이블 셋팅 실패.");
 			}
 
 
@@ -782,7 +782,7 @@ bool CClientManager::InitializeItemTable()
 	test_data.Destroy();
 	if(!test_data.Load("item_proto_test.txt",'\t'))
 	{
-		fprintf(stderr, "item_proto_test.txt 파일을 읽어오지 못했습니다\n");
+		SPDLOG_ERROR("item_proto_test.txt 파일을 읽어오지 못했습니다");
 		//return false;
 	} else {
 		test_data.Next();	//설명 로우 넘어가기.
@@ -798,7 +798,7 @@ bool CClientManager::InitializeItemTable()
 			
 			if (!Set_Proto_Item_Table(item_table, test_data, localMap))
 			{
-				fprintf(stderr, "아이템 프로토 테이블 셋팅 실패.\n");			
+				SPDLOG_ERROR("아이템 프로토 테이블 셋팅 실패.");
 			}
 
 
@@ -823,7 +823,7 @@ bool CClientManager::InitializeItemTable()
 	{
 		TItemTable * item_table = &(*(it++));
 
-		sys_log(1, "ITEM: #%-5lu %-24s %-24s VAL: %ld %ld %ld %ld %ld %ld WEAR %lu ANTI %lu IMMUNE %lu REFINE %lu REFINE_SET %u MAGIC_PCT %u", 
+		SPDLOG_TRACE("ITEM: #{:<5} {:24} {:24} VAL: {} {} {} {} {} {} WEAR {} ANTI {} IMMUNE {} REFINE {} REFINE_SET {} MAGIC_PCT {}",
 				item_table->dwVnum,
 				item_table->szName,
 				item_table->szLocaleName,
@@ -865,13 +865,13 @@ bool CClientManager::InitializeSkillTable()
 
 	if (!pRes->uiNumRows)
 	{
-		sys_err("no result from skill_proto");
+		SPDLOG_ERROR("no result from skill_proto");
 		return false;
 	}
 
 	if (!m_vec_skillTable.empty())
 	{
-		sys_log(0, "RELOAD: skill_proto");
+		SPDLOG_DEBUG("RELOAD: skill_proto");
 		m_vec_skillTable.clear();
 	}
 
@@ -929,7 +929,7 @@ bool CClientManager::InitializeSkillTable()
 		str_to_number(t.bSkillAttrType, data[col++]);
 		str_to_number(t.dwTargetRange, data[col++]);
 
-		sys_log(0, "SKILL: #%d %s flag %u point %s affect %u cooldown %s", t.dwVnum, t.szName, t.dwFlag, t.szPointOn, t.dwAffectFlag, t.szCooldownPoly);
+		SPDLOG_TRACE("SKILL: #{} {} flag {} point {} affect {} cooldown {}", t.dwVnum, t.szName, t.dwFlag, t.szPointOn, t.dwAffectFlag, t.szCooldownPoly);
 
 		m_vec_skillTable.push_back(t);
 	}
@@ -961,7 +961,7 @@ bool CClientManager::InitializeBanwordTable()
 		}
 	}
 
-	sys_log(0, "BANWORD: total %d", m_vec_banwordTable.size());
+	SPDLOG_DEBUG("BANWORD: total {}", m_vec_banwordTable.size());
 	return true;
 }
 
@@ -977,13 +977,13 @@ bool CClientManager::InitializeItemAttrTable()
 
 	if (!pRes->uiNumRows)
 	{
-		sys_err("no result from item_attr");
+		SPDLOG_ERROR("no result from item_attr");
 		return false;
 	}
 
 	if (!m_vec_itemAttrTable.empty())
 	{
-		sys_log(0, "RELOAD: item_attr");
+		SPDLOG_DEBUG("RELOAD: item_attr");
 		m_vec_itemAttrTable.clear();
 	}
 
@@ -1016,7 +1016,7 @@ bool CClientManager::InitializeItemAttrTable()
 		str_to_number(t.bMaxLevelBySet[ATTRIBUTE_SET_SHIELD], data[col++]);
 		str_to_number(t.bMaxLevelBySet[ATTRIBUTE_SET_EAR], data[col++]);
 
-		sys_log(0, "ITEM_ATTR: %-20s %4lu { %3d %3d %3d %3d %3d } { %d %d %d %d %d %d %d }",
+		SPDLOG_TRACE("ITEM_ATTR: {:20} {:4} ( {:3} {:3} {:3} {:3} {:3} ) ( {} {} {} {} {} {} {} )",
 				t.szApply,
 				t.dwProb,
 				t.lValues[0],
@@ -1051,13 +1051,13 @@ bool CClientManager::InitializeItemRareTable()
 
 	if (!pRes->uiNumRows)
 	{
-		sys_err("no result from item_attr_rare");
+		SPDLOG_ERROR("no result from item_attr_rare");
 		return false;
 	}
 
 	if (!m_vec_itemRareTable.empty())
 	{
-		sys_log(0, "RELOAD: item_attr_rare");
+		SPDLOG_DEBUG("RELOAD: item_attr_rare");
 		m_vec_itemRareTable.clear();
 	}
 
@@ -1090,7 +1090,7 @@ bool CClientManager::InitializeItemRareTable()
 		str_to_number(t.bMaxLevelBySet[ATTRIBUTE_SET_SHIELD], data[col++]);
 		str_to_number(t.bMaxLevelBySet[ATTRIBUTE_SET_EAR], data[col++]);
 
-		sys_log(0, "ITEM_RARE: %-20s %4lu { %3d %3d %3d %3d %3d } { %d %d %d %d %d %d %d }",
+		SPDLOG_TRACE("ITEM_RARE: {:20} {:4} ( {:3} {:3} {:3} {:3} {:3} ) ( {} {} {} {} {} {} {} )",
 				t.szApply,
 				t.dwProb,
 				t.lValues[0],
@@ -1129,7 +1129,7 @@ bool CClientManager::InitializeLandTable()
 
 	if (!m_vec_kLandTable.empty())
 	{
-		sys_log(0, "RELOAD: land");
+		SPDLOG_DEBUG("RELOAD: land");
 		m_vec_kLandTable.clear();
 	}
 
@@ -1156,7 +1156,7 @@ bool CClientManager::InitializeLandTable()
 			str_to_number(t.bGuildLevelLimit, data[col++]);
 			str_to_number(t.dwPrice, data[col++]);
 
-			sys_log(0, "LAND: %lu map %-4ld %7ldx%-7ld w %-4ld h %-4ld", t.dwID, t.lMapIndex, t.x, t.y, t.width, t.height);
+			SPDLOG_TRACE("LAND: {} map {:<4} {:7}x{:<7} w {:<4} h {:<4}", t.dwID, t.lMapIndex, t.x, t.y, t.width, t.height);
 
 			m_vec_kLandTable.push_back(t);
 		}
@@ -1232,7 +1232,7 @@ bool CClientManager::InitializeObjectProto()
 
 	if (!m_vec_kObjectProto.empty())
 	{
-		sys_log(0, "RELOAD: object_proto");
+		SPDLOG_DEBUG("RELOAD: object_proto");
 		m_vec_kObjectProto.clear();
 	}
 
@@ -1280,7 +1280,7 @@ bool CClientManager::InitializeObjectProto()
 			t.lNPCY = std::max(t.lRegion[1], t.lRegion[3])+300;
 			// END_OF_ADD_BUILDING_NPC
 
-			sys_log(0, "OBJ_PROTO: vnum %lu price %lu mat %lu %lu",
+			SPDLOG_TRACE("OBJ_PROTO: vnum {} price {} mat {} {}",
 					t.dwVnum, t.dwPrice, t.kMaterials[0].dwItemVnum, t.kMaterials[0].dwCount);
 
 			m_vec_kObjectProto.push_back(t);
@@ -1301,7 +1301,7 @@ bool CClientManager::InitializeObjectTable()
 
 	if (!m_map_pkObjectTable.empty())
 	{
-		sys_log(0, "RELOAD: object");
+		SPDLOG_DEBUG("RELOAD: object");
 		m_map_pkObjectTable.clear();
 	}
 
@@ -1327,7 +1327,7 @@ bool CClientManager::InitializeObjectTable()
 			str_to_number(k->zRot, data[col++]);
 			str_to_number(k->lLife, data[col++]);
 
-			sys_log(0, "OBJ: %lu vnum %lu map %-4ld %7ldx%-7ld life %ld", 
+			SPDLOG_DEBUG("OBJ: {} vnum {} map {:<4} {:7}x{:<7} life {}",
 					k->dwID, k->dwVnum, k->lMapIndex, k->x, k->y, k->lLife);
 
 			m_map_pkObjectTable.insert(std::make_pair(k->dwID, k));

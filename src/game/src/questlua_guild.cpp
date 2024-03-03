@@ -9,13 +9,6 @@
 #include "guild.h"
 #include "guild_manager.h"
 
-#undef sys_err
-#ifndef __WIN32__
-#define sys_err(fmt, args...) quest::CQuestManager::instance().QuestError(__FUNCTION__, __LINE__, fmt, ##args)
-#else
-#define sys_err(fmt, ...) quest::CQuestManager::instance().QuestError(__FUNCTION__, __LINE__, fmt, __VA_ARGS__)
-#endif
-
 namespace quest
 {
 	//
@@ -85,7 +78,7 @@ namespace quest
 	{
 		if (!lua_isnumber(L, 1))
 		{
-			sys_err("invalid argument");
+			quest_err("invalid argument");
 			return 0;
 		}
 
@@ -103,7 +96,7 @@ namespace quest
 	{
 		if (!lua_isnumber(L, 1))
 		{
-			sys_err("invalid argument");
+			quest_err("invalid argument");
 			return 0;
 		}
 
@@ -135,7 +128,7 @@ namespace quest
 	{
 		if (!lua_isnumber(L, 1))
 		{
-			sys_err("invalid argument");
+			quest_err("invalid argument");
 			return 0;
 		}
 
@@ -182,7 +175,7 @@ namespace quest
 	{
 		if (!lua_isnumber(L, 1) || !lua_isnumber(L, 2) || !lua_isnumber(L, 3))
 		{
-			sys_err("invalid argument");
+			quest_err("invalid argument");
 			return 0;
 		}
 
@@ -195,7 +188,7 @@ namespace quest
 		p.dwGuild = (DWORD) lua_tonumber(L, 2);
 		p.dwGold = (DWORD) lua_tonumber(L, 3);
 
-		sys_log(0, "GUILD_WAR_BET: %s login %s war_id %u guild %u gold %u", 
+		SPDLOG_DEBUG("GUILD_WAR_BET: {} login {} war_id {} guild {} gold {}",
 				ch->GetName(), p.szLogin, p.dwWarID, p.dwGuild, p.dwGold);
 
 		db_clientdesc->DBPacket(HEADER_GD_GUILD_WAR_BET, 0, &p, sizeof(p));
@@ -206,7 +199,7 @@ namespace quest
 	{
 		if (!lua_isnumber(L, 1))
 		{
-			sys_err("invalid argument");
+			quest_err("invalid argument");
 			lua_pushboolean(L, true);
 			return 1;
 		}
@@ -232,7 +225,7 @@ namespace quest
 		int i = 0;
 		std::vector<CGuildWarReserveForGame *>::iterator it = con.begin();
 
-		sys_log(0, "con.size(): %d", con.size());
+		SPDLOG_DEBUG("con.size(): {}", con.size());
 
 		// stack : table1
 		lua_newtable(L);
@@ -246,7 +239,7 @@ namespace quest
 
 			lua_newtable(L);
 
-			sys_log(0, "con.size(): %u %u %u handi %d", p->dwID, p->dwGuildFrom, p->dwGuildTo, p->lHandicap);
+			SPDLOG_DEBUG("con.size(): {} {} {} handi {}", p->dwID, p->dwGuildFrom, p->dwGuildTo, p->lHandicap);
 
 			// stack : table1 table2
 			lua_pushnumber(L, p->dwID);

@@ -44,8 +44,7 @@ void CItemCache::Delete()
 
 	//char szQuery[QUERY_MAX_LEN];
 	//szQuery[QUERY_MAX_LEN] = '\0';
-	if (g_test_server)
-		sys_log(0, "ItemCache::Delete : DELETE %u", m_data.id);
+    SPDLOG_TRACE("ItemCache::Delete : DELETE {}", m_data.id);
 
 	m_data.vnum = 0;
 	m_bNeedQuery = true;
@@ -64,8 +63,7 @@ void CItemCache::OnFlush()
 		snprintf(szQuery, sizeof(szQuery), "DELETE FROM item%s WHERE id=%u", GetTablePostfix(), m_data.id);
 		CDBManager::instance().ReturnQuery(szQuery, QID_ITEM_DESTROY, 0, NULL);
 
-		if (g_test_server)
-			sys_log(0, "ItemCache::Flush : DELETE %u %s", m_data.id, szQuery);
+        SPDLOG_TRACE("ItemCache::Flush : DELETE {} {}", m_data.id, szQuery);
 	}
 	else
 	{
@@ -141,8 +139,7 @@ void CItemCache::OnFlush()
 		char szItemQuery[QUERY_MAX_LEN + QUERY_MAX_LEN + 100];
 		snprintf(szItemQuery, sizeof(szItemQuery), "REPLACE INTO item%s (%s) VALUES(%s)", GetTablePostfix(), szColumns, szValues);
 
-		if (g_test_server)	
-			sys_log(0, "ItemCache::Flush :REPLACE  (%s)", szItemQuery);
+		SPDLOG_TRACE("ItemCache::Flush :REPLACE  ({})", szItemQuery);
 
 		CDBManager::instance().ReturnQuery(szItemQuery, QID_ITEM_SAVE, 0, NULL);
 
@@ -167,8 +164,7 @@ CPlayerTableCache::~CPlayerTableCache()
 
 void CPlayerTableCache::OnFlush()
 {
-	if (g_test_server)
-		sys_log(0, "PlayerTableCache::Flush : %s", m_data.name);
+	SPDLOG_TRACE("PlayerTableCache::Flush : {}", m_data.name);
 
 	char szQuery[QUERY_MAX_LEN];
 	CreatePlayerSaveQuery(szQuery, sizeof(szQuery), &m_data);
@@ -211,7 +207,7 @@ void CItemPriceListTableCache::UpdateList(const TItemPriceListTable* pUpdateList
 
 	if (pUpdateList->byCount > SHOP_PRICELIST_MAX_NUM)
 	{
-		sys_err("Count overflow!");
+		SPDLOG_ERROR("Count overflow!");
 		return;
 	}
 
@@ -238,8 +234,8 @@ void CItemPriceListTableCache::UpdateList(const TItemPriceListTable* pUpdateList
 
 	m_bNeedQuery = true;
 
-	sys_log(0, 
-			"ItemPriceListTableCache::UpdateList : OwnerID[%u] Update [%u] Items, Delete [%u] Items, Total [%u] Items", 
+	SPDLOG_DEBUG(
+			"ItemPriceListTableCache::UpdateList : OwnerID[{}] Update [{}] Items, Delete [{}] Items, Total [{}] Items",
 			m_data.dwOwnerID, pUpdateList->byCount, nDeletedNum, m_data.byCount);
 }
 
@@ -266,7 +262,7 @@ void CItemPriceListTableCache::OnFlush()
 		CDBManager::instance().ReturnQuery(szQuery, QID_ITEMPRICE_SAVE, 0, NULL);
 	}
 
-	sys_log(0, "ItemPriceListTableCache::Flush : OwnerID[%u] Update [%u]Items", m_data.dwOwnerID, m_data.byCount);
+	SPDLOG_DEBUG("ItemPriceListTableCache::Flush : OwnerID[{}] Update [{}]Items", m_data.dwOwnerID, m_data.byCount);
 	
 	m_bNeedQuery = false;
 }
@@ -287,8 +283,7 @@ void CAuctionItemInfoCache::Delete()
 	if (m_data.item_num == 0)
 		return;
 
-	if (g_test_server)
-		sys_log(0, "CAuctionItemInfoCache::Delete : DELETE %u", m_data.item_id);
+	SPDLOG_TRACE("CAuctionItemInfoCache::Delete : DELETE {}", m_data.item_id);
 
 	m_data.item_num = 0;
 	m_bNeedQuery = true;

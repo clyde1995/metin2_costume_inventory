@@ -19,7 +19,7 @@ class CLoginSim
 		void AddPlayer(DWORD dwID)
 		{
 			vecID.push_back(dwID);
-			sys_log(0, "AddPlayer %lu", dwID);
+			SPDLOG_DEBUG("AddPlayer {}", dwID);
 		}
 
 		bool IsCheck()

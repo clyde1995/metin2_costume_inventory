@@ -32,11 +32,11 @@ void CHorseNameManager::UpdateHorseName(DWORD dwPlayerID, const char* szHorseNam
 {
 	if ( szHorseName == NULL )
 	{
-		sys_err("HORSE_NAME: NULL NAME (%u)", dwPlayerID);
+		SPDLOG_ERROR("HORSE_NAME: NULL NAME ({})", dwPlayerID);
 		szHorseName = "";
 	}
 
-	sys_log(0, "HORSENAME: update %u %s", dwPlayerID, szHorseName);
+	SPDLOG_DEBUG("HORSENAME: update {} {}", dwPlayerID, szHorseName);
 
 	m_mapHorseNames[dwPlayerID] = szHorseName;
 

@@ -6,13 +6,6 @@
 #include "over9refine.h"
 #include "log.h"
 
-#undef sys_err
-#ifndef __WIN32__
-#define sys_err(fmt, args...) quest::CQuestManager::instance().QuestError(__FUNCTION__, __LINE__, fmt, ##args)
-#else
-#define sys_err(fmt, ...) quest::CQuestManager::instance().QuestError(__FUNCTION__, __LINE__, fmt, __VA_ARGS__)
-#endif
-
 namespace quest
 {
 	//
@@ -97,7 +90,7 @@ namespace quest
 			if (q.GetCurrentCharacterPtr() == item->GetOwner()) {
 				ITEM_MANAGER::instance().RemoveItem(item);
 			} else {
-				sys_err("Tried to remove invalid item %p", get_pointer(item));
+				quest_err("Tried to remove invalid item %p", get_pointer(item));
 			}
 			q.ClearCurrentItem();
 		}
@@ -156,7 +149,7 @@ namespace quest
 
 		if (!lua_isnumber(L, 1))
 		{
-			sys_err("flag is not a number.");
+			quest_err("flag is not a number.");
 			lua_pushboolean(L, 0);
 			return 1;
 		}
@@ -186,7 +179,7 @@ namespace quest
 
 		if (!lua_isnumber(L, 1))
 		{
-			sys_err("index is not a number");
+			quest_err("index is not a number");
 			lua_pushnumber(L, 0);
 			return 1;
 		}
@@ -195,7 +188,7 @@ namespace quest
 
 		if (index < 0 || index >= ITEM_VALUES_MAX_NUM)
 		{
-			sys_err("index(%d) is out of range (0..%d)", index, ITEM_VALUES_MAX_NUM);
+			quest_err("index(%d) is out of range (0..%d)", index, ITEM_VALUES_MAX_NUM);
 			lua_pushnumber(L, 0);
 		}
 		else
@@ -217,7 +210,7 @@ namespace quest
 
 		if (false == (lua_isnumber(L, 1) && lua_isnumber(L, 2) && lua_isnumber(L, 3)))
 		{
-			sys_err("index is not a number");
+			quest_err("index is not a number");
 			lua_pushnumber(L, 0);
 			return 1;
 		}
@@ -322,7 +315,7 @@ namespace quest
 		}
 		else
 		{
-			sys_err("Cannot find item table of vnum %u", vnum);
+			quest_err("Cannot find item table of vnum %u", vnum);
 			lua_pushnumber(L, 0);
 		}
 		return 1;

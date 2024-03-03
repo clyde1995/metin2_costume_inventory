@@ -29,15 +29,15 @@ void CPeer::OnAccept()
 	static DWORD current_handle = 0;
 	m_dwHandle = ++current_handle;
 
-	sys_log(0, "Connection accepted. (host: %s handle: %u)", m_host, m_dwHandle);
+	SPDLOG_DEBUG("Connection accepted. (host: {} handle: {})", m_host, m_dwHandle);
 }
 
 void CPeer::OnClose()
 {
 	m_state = STATE_CLOSE;
 
-	sys_log(0, "Connection closed. (host: %s)", m_host);
-	sys_log(0, "ItemIDRange: returned. %u ~ %u", m_itemRange.dwMin, m_itemRange.dwMax);
+	SPDLOG_DEBUG("Connection closed. (host: {})", m_host);
+	SPDLOG_DEBUG("ItemIDRange: returned. {} ~ {}", m_itemRange.dwMin, m_itemRange.dwMax);
 
 	CItemIDRangeManager::instance().UpdateRange(m_itemRange.dwMin, m_itemRange.dwMax);
 
@@ -69,7 +69,7 @@ bool CPeer::PeekPacket(int & iBytesProceed, BYTE & header, DWORD & dwHandle, DWO
 
 	const char * buf = (const char *) GetRecvBuffer(iBytesProceed + 9);
     if (!buf) {
-        sys_err("PeekPacket: Failed to get network buffer!");
+        SPDLOG_ERROR("PeekPacket: Failed to get network buffer!");
         return false;
     }
 
@@ -87,7 +87,7 @@ bool CPeer::PeekPacket(int & iBytesProceed, BYTE & header, DWORD & dwHandle, DWO
     // Ensure that all the data was fully received
 	if (iBytesProceed + dwLength + 9 > (DWORD) GetRecvLength())
 	{
-		sys_log(0, "PeekPacket: not enough buffer size: len %u, recv %d", 
+		SPDLOG_DEBUG("PeekPacket: not enough buffer size: len {}, recv {}",
 				9+dwLength, GetRecvLength()-iBytesProceed);
 		return false;
 	}
@@ -95,7 +95,7 @@ bool CPeer::PeekPacket(int & iBytesProceed, BYTE & header, DWORD & dwHandle, DWO
     // Ensure that all the required data is available in a contiguous area
     buf = (const char *) GetRecvBuffer(iBytesProceed + dwLength + 9);
     if (!buf) {
-        sys_err("PeekPacket: Failed to get network buffer!");
+        SPDLOG_ERROR("PeekPacket: Failed to get network buffer!");
         return false;
     }
 
@@ -112,7 +112,7 @@ void CPeer::EncodeHeader(BYTE header, DWORD dwHandle, DWORD dwSize)
 {
 	HEADER h;
 
-	sys_log(1, "EncodeHeader %u handle %u size %u", header, dwHandle, dwSize);
+	SPDLOG_TRACE("EncodeHeader {} handle {} size {}", header, dwHandle, dwSize);
 
 	h.bHeader = header;
 	h.dwHandle = dwHandle;
@@ -149,7 +149,7 @@ void CPeer::SendSpareItemIDRange()
 
 		if (SetSpareItemIDRange(CItemIDRangeManager::instance().GetRange()) == false)
 		{
-			sys_log(0, "ItemIDRange: spare range set error");
+			SPDLOG_DEBUG("ItemIDRange: spare range set error");
 			m_itemSpareRange.dwMin = m_itemSpareRange.dwMax = m_itemSpareRange.dwUsableItemIDMin = 0;
 		}
 
@@ -163,7 +163,7 @@ bool CPeer::SetItemIDRange(TItemIDRangeTable itemRange)
 	if (itemRange.dwMin == 0 || itemRange.dwMax == 0 || itemRange.dwUsableItemIDMin == 0) return false;
 
 	m_itemRange = itemRange;
-	sys_log(0, "ItemIDRange: SET %s %u ~ %u start: %u", GetPublicIP(), m_itemRange.dwMin, m_itemRange.dwMax, m_itemRange.dwUsableItemIDMin);
+	SPDLOG_DEBUG("ItemIDRange: SET {} {} ~ {} start: {}", GetPublicIP(), m_itemRange.dwMin, m_itemRange.dwMax, m_itemRange.dwUsableItemIDMin);
 
 	return true;
 }
@@ -173,7 +173,7 @@ bool CPeer::SetSpareItemIDRange(TItemIDRangeTable itemRange)
 	if (itemRange.dwMin == 0 || itemRange.dwMax == 0 || itemRange.dwUsableItemIDMin == 0) return false;
 
 	m_itemSpareRange = itemRange;
-	sys_log(0, "ItemIDRange: SPARE SET %s %u ~ %u start: %u", GetPublicIP(), m_itemSpareRange.dwMin, m_itemSpareRange.dwMax,
+	SPDLOG_DEBUG("ItemIDRange: SPARE SET {} {} ~ {} start: {}", GetPublicIP(), m_itemSpareRange.dwMin, m_itemSpareRange.dwMax,
 			m_itemSpareRange.dwUsableItemIDMin);
 
 	return true;
@@ -183,14 +183,14 @@ bool CPeer::CheckItemIDRangeCollision(TItemIDRangeTable itemRange)
 {
 	if (m_itemRange.dwMin < itemRange.dwMax && m_itemRange.dwMax > itemRange.dwMin)
 	{
-		sys_err("ItemIDRange: Collision!! this %u ~ %u check %u ~ %u",
+		SPDLOG_ERROR("ItemIDRange: Collision!! this {} ~ {} check {} ~ {}",
 				m_itemRange.dwMin, m_itemRange.dwMax, itemRange.dwMin, itemRange.dwMax);
 		return false;
 	}
 
 	if (m_itemSpareRange.dwMin < itemRange.dwMax && m_itemSpareRange.dwMax > itemRange.dwMin)
 	{
-		sys_err("ItemIDRange: Collision with spare range this %u ~ %u check %u ~ %u",
+		SPDLOG_ERROR("ItemIDRange: Collision with spare range this {} ~ {} check {} ~ {}",
 				m_itemSpareRange.dwMin, m_itemSpareRange.dwMax, itemRange.dwMin, itemRange.dwMax);
 		return false;
 	}

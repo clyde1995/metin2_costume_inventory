@@ -84,7 +84,7 @@ EVENTFUNC( DragonLair_Collapse_Event )
 
 	if ( pInfo == NULL )
 	{
-		sys_err( "DragonLair_Collapse_Event> <Factor> Null pointer" );
+		SPDLOG_ERROR("DragonLair_Collapse_Event> <Factor> Null pointer" );
 		return 0;
 	}
 
@@ -146,7 +146,7 @@ DWORD CDragonLair::GetEstimatedTime() const
 
 void CDragonLair::OnDragonDead(LPCHARACTER pDragon)
 {
-	sys_log(0, "DragonLair: µµ¶ó°ïÀÌ Á×¾î½áÈ¿");
+	SPDLOG_DEBUG("DragonLair: µµ¶ó°ïÀÌ Á×¾î½áÈ¿");
 
 	LogManager::instance().DragonSlayLog(  GuildID_, pDragon->GetMobTable().dwVnum, StartTime_, get_global_time() );
 }
@@ -174,7 +174,7 @@ bool CDragonLairManager::Start(int MapIndexFrom, int BaseMapIndex, DWORD GuildID
 {
 	int instanceMapIndex = SECTREE_MANAGER::instance().CreatePrivateMap(BaseMapIndex);
 	if (instanceMapIndex == 0) {
-		sys_err("CDragonLairManager::Start() : no private map index available");
+		SPDLOG_ERROR("CDragonLairManager::Start() : no private map index available");
 		return false;
 	}
 
@@ -202,8 +202,6 @@ bool CDragonLairManager::Start(int MapIndexFrom, int BaseMapIndex, DWORD GuildID
 			std::string strMapBasePath( LocaleService_GetMapPath() );
 
 			strMapBasePath += "/" + pRegionInfo->strMapName + "/instance_regen.txt";
-
-			sys_log(0, "%s", strMapBasePath.c_str());
 
 			regen_do(strMapBasePath.c_str(), instanceMapIndex, pTargetMap->m_setting.iBaseX, pTargetMap->m_setting.iBaseY, NULL, true);
 

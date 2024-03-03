@@ -58,7 +58,7 @@ void CPVP::Packet(bool bDelete)
 	if (!m_players[0].dwVID || !m_players[1].dwVID)
 	{
 		if (bDelete)
-			sys_err("null vid when removing %u %u", m_players[0].dwVID, m_players[0].dwVID);
+			SPDLOG_ERROR("null vid when removing {} {}", m_players[0].dwVID, m_players[0].dwVID);
 
 		return;
 	}
@@ -265,7 +265,7 @@ void CPVPManager::GiveUp(LPCHARACTER pkChr, DWORD dwKillerPID) // This method is
 	if (it == m_map_pkPVPSetByID.end())
 		return;
 
-	sys_log(1, "PVPManager::Dead %d", pkChr->GetPlayerID());
+	SPDLOG_DEBUG("PVPManager::Dead {}", pkChr->GetPlayerID());
 	std::unordered_set<CPVP*>::iterator it2 = it->second.begin();
 
 	while (it2 != it->second.end())
@@ -310,7 +310,7 @@ bool CPVPManager::Dead(LPCHARACTER pkChr, DWORD dwKillerPID)
 
 	bool found = false;
 
-	sys_log(1, "PVPManager::Dead %d", pkChr->GetPlayerID());
+	SPDLOG_DEBUG("PVPManager::Dead {}", pkChr->GetPlayerID());
 	std::unordered_set<CPVP*>::iterator it2 = it->second.begin();
 
 	while (it2 != it->second.end())
@@ -616,7 +616,7 @@ void CPVPManager::SendList(LPDESC d)
 		}
 
 		d->Packet(&pack, sizeof(pack));
-		sys_log(1, "PVPManager::SendList %d %d", pack.dwVIDSrc, pack.dwVIDDst);
+		SPDLOG_DEBUG("PVPManager::SendList {} {}", pack.dwVIDSrc, pack.dwVIDDst);
 
 		if (pkPVP->m_players[0].dwVID == dwVID)
 		{

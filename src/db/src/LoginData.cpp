@@ -78,11 +78,11 @@ void CLoginData::SetPlay(bool bOn)
 {
 	if (bOn)
 	{
-		sys_log(0, "SetPlay on %lu %s", GetKey(), m_data.login);
+		SPDLOG_DEBUG("SetPlay on {} {}", GetKey(), m_data.login);
 		SetLogonTime();
 	}
 	else
-		sys_log(0, "SetPlay off %lu %s", GetKey(), m_data.login);
+		SPDLOG_DEBUG("SetPlay off {} {}", GetKey(), m_data.login);
 
 	m_bPlay = bOn;
 	m_lastPlayTime = CClientManager::instance().GetCurrentTime();

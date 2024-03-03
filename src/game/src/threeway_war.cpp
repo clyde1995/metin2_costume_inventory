@@ -35,13 +35,13 @@ EVENTFUNC(regen_mob_event)
 
 	if ( info == NULL )
 	{
-		sys_err( "regen_mob_event> <Factor> Null pointer" );
+		SPDLOG_ERROR("regen_mob_event> <Factor> Null pointer" );
 		return 0;
 	}
 
 	int iMapIndex = info->dwMapIndex;
 	
-	char filename[128];
+	char filename[256];
 	std::string szFilename(GetSungziMapPath());
 
 
@@ -93,7 +93,7 @@ int CThreeWayWar::GetKillScore( BYTE empire ) const
 {
 	if( empire <= 0 || empire >= EMPIRE_MAX_NUM )
 	{
-		sys_err("ThreeWayWar::GetKillScore Wrong Empire variable");
+		SPDLOG_ERROR("ThreeWayWar::GetKillScore Wrong Empire variable");
 		return 0;
 	}
 
@@ -104,7 +104,7 @@ void CThreeWayWar::SetKillScore( BYTE empire, int count )
 {
 	if( empire <= 0 || empire >= EMPIRE_MAX_NUM )
 	{
-		sys_err("ThreeWayWar::SetKillScore Wrong Empire variable");
+		SPDLOG_ERROR("ThreeWayWar::SetKillScore Wrong Empire variable");
 		return;
 	}
 
@@ -144,7 +144,7 @@ bool CThreeWayWar::LoadSetting(const char* szFileName)
 
 	if (NULL == pf)
 	{
-		sys_err("[INIT_FORKED] Do not open file (%s)", szPath );
+		SPDLOG_ERROR("[INIT_FORKED] Do not open file ({})", szPath );
 		return false;
 	}
 

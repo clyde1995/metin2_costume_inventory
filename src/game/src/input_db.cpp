@@ -35,7 +35,6 @@
 #include "block_country.h"
 #include "motion.h"
 
-#include "dev_log.h"
 
 #include "log.h"
 
@@ -78,7 +77,7 @@ bool GetServerLocation(TAccountTable & rTab, BYTE bEmpire)
 					rTab.players[i].lAddr,
 					rTab.players[i].wPort))
 		{
-			sys_err("location error name %s mapindex %d %d x %d empire %d",
+			SPDLOG_ERROR("location error name {} mapindex {} {} x {} empire {}",
 					rTab.players[i].szName, lIndex, rTab.players[i].x, rTab.players[i].y, rTab.bEmpire);
 
 			rTab.players[i].x = EMPIRE_START_X(rTab.bEmpire);
@@ -88,7 +87,7 @@ bool GetServerLocation(TAccountTable & rTab, BYTE bEmpire)
 
 			if (!CMapLocation::instance().Get(rTab.players[i].x, rTab.players[i].y, lIndex, rTab.players[i].lAddr, rTab.players[i].wPort))
 			{
-				sys_err("cannot find server for mapindex %d %d x %d (name %s)", 
+				SPDLOG_ERROR("cannot find server for mapindex {} {} x {} (name {})",
 						lIndex,
 						rTab.players[i].x,
 						rTab.players[i].y,
@@ -100,7 +99,7 @@ bool GetServerLocation(TAccountTable & rTab, BYTE bEmpire)
 
 		struct in_addr in;
 		in.s_addr = rTab.players[i].lAddr;
-		sys_log(0, "success to %s:%d", inet_ntoa(in), rTab.players[i].wPort);
+		SPDLOG_DEBUG("success to {}:{}", inet_ntoa(in), rTab.players[i].wPort);
 	}
 
 	return bFound;
@@ -111,14 +110,14 @@ extern std::map<DWORD, CLoginSim *> g_simByPID;
 
 void CInputDB::LoginSuccess(DWORD dwHandle, const char *data)
 {
-	sys_log(0, "LoginSuccess");
+	SPDLOG_DEBUG("LoginSuccess");
 
 	TAccountTable * pTab = (TAccountTable *) data;
 
 	itertype(g_sim) it = g_sim.find(pTab->id);
 	if (g_sim.end() != it)
 	{
-		sys_log(0, "CInputDB::LoginSuccess - already exist sim [%s]", pTab->login);
+		SPDLOG_ERROR("CInputDB::LoginSuccess - already exist sim [{}]", pTab->login);
 		it->second->SendLoad();
 		return;
 	}
@@ -127,7 +126,7 @@ void CInputDB::LoginSuccess(DWORD dwHandle, const char *data)
 
 	if (!d)
 	{
-		sys_log(0, "CInputDB::LoginSuccess - cannot find handle [%s]", pTab->login);
+		SPDLOG_ERROR("CInputDB::LoginSuccess - cannot find handle [{}]", pTab->login);
 
 		TLogoutPacket pack;
 
@@ -138,7 +137,7 @@ void CInputDB::LoginSuccess(DWORD dwHandle, const char *data)
 
 	if (strcmp(pTab->status, "OK")) // OK가 아니면
 	{
-		sys_log(0, "CInputDB::LoginSuccess - status[%s] is not OK [%s]", pTab->status, pTab->login);
+		SPDLOG_DEBUG("CInputDB::LoginSuccess - status[{}] is not OK [{}]", pTab->status, pTab->login);
 
 		TLogoutPacket pack;
 
@@ -152,7 +151,7 @@ void CInputDB::LoginSuccess(DWORD dwHandle, const char *data)
 	for (int i = 0; i != PLAYER_PER_ACCOUNT; ++i)
 	{
 		TSimplePlayer& player = pTab->players[i];
-		sys_log(0, "\tplayer(%s).job(%d)", player.szName, player.byJob);
+		SPDLOG_DEBUG("\tplayer({}).job({})", player.szName, player.byJob);
 	}
 
 	bool bFound = GetServerLocation(*pTab, pTab->bEmpire);
@@ -177,7 +176,7 @@ void CInputDB::LoginSuccess(DWORD dwHandle, const char *data)
 	d->SetPhase(PHASE_SELECT);
 	d->SendLoginSuccessPacket();
 
-	sys_log(0, "InputDB::login_success: %s", pTab->login);
+	SPDLOG_DEBUG("InputDB::login_success: {}", pTab->login);
 }
 
 void CInputDB::PlayerCreateFailure(LPDESC d, BYTE bType)
@@ -214,7 +213,7 @@ void CInputDB::PlayerCreateSuccess(LPDESC d, const char * data)
 				pPacketDB->player.lAddr,
 				pPacketDB->player.wPort))
 	{
-		sys_err("InputDB::PlayerCreateSuccess: cannot find server for mapindex %d %d x %d (name %s)", 
+		SPDLOG_ERROR("InputDB::PlayerCreateSuccess: cannot find server for mapindex {} {} x {} (name {})",
 				lIndex,
 				pPacketDB->player.x,
 				pPacketDB->player.y,
@@ -370,7 +369,7 @@ void CInputDB::PlayerLoad(LPDESC d, const char * data)
 	// by rtsummit
 	if (!SECTREE_MANAGER::instance().GetValidLocation(pTab->lMapIndex, pTab->x, pTab->y, lMapIndex, pos, d->GetEmpire()))
 	{
-		sys_err("InputDB::PlayerLoad : cannot find valid location %d x %d (name: %s)", pTab->x, pTab->y, pTab->name);
+		SPDLOG_ERROR("InputDB::PlayerLoad : cannot find valid location {} x {} (name: {})", pTab->x, pTab->y, pTab->name);
 		d->SetPhase(PHASE_CLOSE);
 		return;
 	}
@@ -382,13 +381,13 @@ void CInputDB::PlayerLoad(LPDESC d, const char * data)
 	if (d->GetCharacter() || d->IsPhase(PHASE_GAME))
 	{
 		LPCHARACTER p = d->GetCharacter();
-		sys_err("login state already has main state (character %s %p)", p->GetName(), get_pointer(p));
+		SPDLOG_ERROR("login state already has main state (character {} {})", p->GetName(), (void*) get_pointer(p));
 		return;
 	}
 
 	if (NULL != CHARACTER_MANAGER::Instance().FindPC(pTab->name))
 	{
-		sys_err("InputDB: PlayerLoad : %s already exist in game", pTab->name);
+		SPDLOG_ERROR("InputDB: PlayerLoad : {} already exist in game", pTab->name);
 		return;
 	}
 
@@ -444,7 +443,7 @@ void CInputDB::PlayerLoad(LPDESC d, const char * data)
 	//if (!map_allow_find(lMapIndex >= 10000 ? lMapIndex / 10000 : lMapIndex) || !CheckEmpire(ch, lMapIndex))
 	if (!map_allow_find(lPublicMapIndex))
 	{
-		sys_err("InputDB::PlayerLoad : entering %d map is not allowed here (name: %s, empire %u)", 
+		SPDLOG_ERROR("InputDB::PlayerLoad : entering {} map is not allowed here (name: {}, empire {})",
 				lMapIndex, pTab->name, d->GetEmpire());
 
 		ch->SetWarpLocation(EMPIRE_START_MAP(d->GetEmpire()),
@@ -463,7 +462,7 @@ void CInputDB::PlayerLoad(LPDESC d, const char * data)
 	ch->PointsPacket();
 	ch->SkillLevelPacket();
 
-	sys_log(0, "InputDB: player_load %s %dx%dx%d LEVEL %d MOV_SPEED %d JOB %d ATG %d DFG %d GMLv %d",
+	SPDLOG_DEBUG("InputDB: player_load {} {}x{}x{} LEVEL {} MOV_SPEED {} JOB {} ATG {} DFG {} GMLv {}",
 			pTab->name, 
 			ch->GetX(), ch->GetY(), ch->GetZ(),
 			ch->GetLevel(),
@@ -488,27 +487,27 @@ void CInputDB::Boot(const char* data)
 	BYTE bVersion = decode_byte(data);
 	data += 1;
 
-	sys_log(0, "BOOT: PACKET: %d", dwPacketSize);
-	sys_log(0, "BOOT: VERSION: %d", bVersion);
+	SPDLOG_INFO("BOOT: PACKET: {}", dwPacketSize);
+	SPDLOG_INFO("BOOT: VERSION: {}", bVersion);
 	if (bVersion != 6)
 	{
-		sys_err("boot version error");
+		SPDLOG_ERROR("boot version error");
 		thecore_shutdown();
 	}
 
-	sys_log(0, "sizeof(TMobTable) = %d", sizeof(TMobTable));
-	sys_log(0, "sizeof(TItemTable) = %d", sizeof(TItemTable));
-	sys_log(0, "sizeof(TShopTable) = %d", sizeof(TShopTable));
-	sys_log(0, "sizeof(TSkillTable) = %d", sizeof(TSkillTable));
-	sys_log(0, "sizeof(TRefineTable) = %d", sizeof(TRefineTable));
-	sys_log(0, "sizeof(TItemAttrTable) = %d", sizeof(TItemAttrTable));
-	sys_log(0, "sizeof(TItemRareTable) = %d", sizeof(TItemAttrTable));
-	sys_log(0, "sizeof(TBanwordTable) = %d", sizeof(TBanwordTable));
-	sys_log(0, "sizeof(TLand) = %d", sizeof(building::TLand));
-	sys_log(0, "sizeof(TObjectProto) = %d", sizeof(building::TObjectProto));
-	sys_log(0, "sizeof(TObject) = %d", sizeof(building::TObject));
+	SPDLOG_DEBUG("sizeof(TMobTable) = {}", sizeof(TMobTable));
+	SPDLOG_DEBUG("sizeof(TItemTable) = {}", sizeof(TItemTable));
+	SPDLOG_DEBUG("sizeof(TShopTable) = {}", sizeof(TShopTable));
+	SPDLOG_DEBUG("sizeof(TSkillTable) = {}", sizeof(TSkillTable));
+	SPDLOG_DEBUG("sizeof(TRefineTable) = {}", sizeof(TRefineTable));
+	SPDLOG_DEBUG("sizeof(TItemAttrTable) = {}", sizeof(TItemAttrTable));
+	SPDLOG_DEBUG("sizeof(TItemRareTable) = {}", sizeof(TItemAttrTable));
+	SPDLOG_DEBUG("sizeof(TBanwordTable) = {}", sizeof(TBanwordTable));
+	SPDLOG_DEBUG("sizeof(TLand) = {}", sizeof(building::TLand));
+	SPDLOG_DEBUG("sizeof(TObjectProto) = {}", sizeof(building::TObjectProto));
+	SPDLOG_DEBUG("sizeof(TObject) = {}", sizeof(building::TObject));
 	//ADMIN_MANAGER
-	sys_log(0, "sizeof(TAdminManager) = %d", sizeof (TAdminInfo) );
+	SPDLOG_DEBUG("sizeof(TAdminManager) = {}", sizeof (TAdminInfo) );
 	//END_ADMIN_MANAGER
 
 	WORD size;
@@ -519,7 +518,7 @@ void CInputDB::Boot(const char* data)
 
 	if (decode_2bytes(data)!=sizeof(TMobTable))
 	{
-		sys_err("mob table size error");
+		SPDLOG_ERROR("mob table size error");
 		thecore_shutdown();
 		return;
 	}
@@ -527,7 +526,7 @@ void CInputDB::Boot(const char* data)
 
 	size = decode_2bytes(data);
 	data += 2;
-	sys_log(0, "BOOT: MOB: %d", size);
+	SPDLOG_DEBUG("BOOT: MOB: {}", size);
 
 	if (size)
 	{
@@ -541,7 +540,7 @@ void CInputDB::Boot(const char* data)
 
 	if (decode_2bytes(data) != sizeof(TItemTable))
 	{
-		sys_err("item table size error");
+		SPDLOG_ERROR("item table size error");
 		thecore_shutdown();
 		return;
 	}
@@ -549,7 +548,7 @@ void CInputDB::Boot(const char* data)
 
 	size = decode_2bytes(data);
 	data += 2;
-	sys_log(0, "BOOT: ITEM: %d", size);
+	SPDLOG_DEBUG("BOOT: ITEM: {}", size);
 
 
 	if (size)
@@ -564,7 +563,7 @@ void CInputDB::Boot(const char* data)
 
 	if (decode_2bytes(data) != sizeof(TShopTable))
 	{
-		sys_err("shop table size error");
+		SPDLOG_ERROR("shop table size error");
 		thecore_shutdown();
 		return;
 	}
@@ -572,14 +571,14 @@ void CInputDB::Boot(const char* data)
 
 	size = decode_2bytes(data);
 	data += 2;
-	sys_log(0, "BOOT: SHOP: %d", size);
+	SPDLOG_DEBUG("BOOT: SHOP: {}", size);
 
 
 	if (size)
 	{
 		if (!CShopManager::instance().Initialize((TShopTable *) data, size))
 		{
-			sys_err("shop table Initialize error");
+			SPDLOG_ERROR("shop table Initialize error");
 			thecore_shutdown();
 			return;
 		}
@@ -592,7 +591,7 @@ void CInputDB::Boot(const char* data)
 
 	if (decode_2bytes(data) != sizeof(TSkillTable))
 	{
-		sys_err("skill table size error");
+		SPDLOG_ERROR("skill table size error");
 		thecore_shutdown();
 		return;
 	}
@@ -600,13 +599,13 @@ void CInputDB::Boot(const char* data)
 
 	size = decode_2bytes(data);
 	data += 2;
-	sys_log(0, "BOOT: SKILL: %d", size);
+	SPDLOG_DEBUG("BOOT: SKILL: {}", size);
 
 	if (size)
 	{
 		if (!CSkillManager::instance().Initialize((TSkillTable *) data, size))
 		{
-			sys_err("cannot initialize skill table");
+			SPDLOG_ERROR("cannot initialize skill table");
 			thecore_shutdown();
 			return;
 		}
@@ -618,7 +617,7 @@ void CInputDB::Boot(const char* data)
 	 */
 	if (decode_2bytes(data) != sizeof(TRefineTable))
 	{
-		sys_err("refine table size error");
+		SPDLOG_ERROR("refine table size error");
 		thecore_shutdown();
 		return;
 	}
@@ -626,7 +625,7 @@ void CInputDB::Boot(const char* data)
 
 	size = decode_2bytes(data);
 	data += 2;
-	sys_log(0, "BOOT: REFINE: %d", size);
+	SPDLOG_DEBUG("BOOT: REFINE: {}", size);
 
 	if (size)
 	{
@@ -639,7 +638,7 @@ void CInputDB::Boot(const char* data)
 	 */
 	if (decode_2bytes(data) != sizeof(TItemAttrTable))
 	{
-		sys_err("item attr table size error");
+		SPDLOG_ERROR("item attr table size error");
 		thecore_shutdown();
 		return;
 	}
@@ -647,7 +646,7 @@ void CInputDB::Boot(const char* data)
 
 	size = decode_2bytes(data);
 	data += 2;
-	sys_log(0, "BOOT: ITEM_ATTR: %d", size);
+	SPDLOG_DEBUG("BOOT: ITEM_ATTR: {}", size);
 
 	if (size)
 	{
@@ -659,7 +658,7 @@ void CInputDB::Boot(const char* data)
 				continue;
 
 			g_map_itemAttr[p->dwApplyIndex] = *p;
-			sys_log(0, "ITEM_ATTR[%d]: %s %u", p->dwApplyIndex, p->szApply, p->dwProb);
+			SPDLOG_DEBUG("ITEM_ATTR[{}]: {} {}", p->dwApplyIndex, p->szApply, p->dwProb);
 		}
 	}
 
@@ -671,7 +670,7 @@ void CInputDB::Boot(const char* data)
      */
 	if (decode_2bytes(data) != sizeof(TItemAttrTable))
 	{
-		sys_err("item rare table size error");
+		SPDLOG_ERROR("item rare table size error");
 		thecore_shutdown();
 		return;
 	}
@@ -679,7 +678,7 @@ void CInputDB::Boot(const char* data)
 
 	size = decode_2bytes(data);
 	data += 2;
-	sys_log(0, "BOOT: ITEM_RARE: %d", size);
+	SPDLOG_DEBUG("BOOT: ITEM_RARE: {}", size);
 
 	if (size)
 	{
@@ -691,7 +690,7 @@ void CInputDB::Boot(const char* data)
 				continue;
 
 			g_map_itemRare[p->dwApplyIndex] = *p;
-			sys_log(0, "ITEM_RARE[%d]: %s %u", p->dwApplyIndex, p->szApply, p->dwProb);
+			SPDLOG_DEBUG("ITEM_RARE[{}]: {} {}", p->dwApplyIndex, p->szApply, p->dwProb);
 		}
 	}
 
@@ -704,7 +703,7 @@ void CInputDB::Boot(const char* data)
 
 	if (decode_2bytes(data) != sizeof(TBanwordTable))
 	{
-		sys_err("ban word table size error");
+		SPDLOG_ERROR("ban word table size error");
 		thecore_shutdown();
 		return;
 	}
@@ -725,7 +724,7 @@ void CInputDB::Boot(const char* data)
 
 		if (decode_2bytes(data) != sizeof(TLand))
 		{
-			sys_err("land table size error");
+			SPDLOG_ERROR("land table size error");
 			thecore_shutdown();
 			return;
 		}
@@ -746,7 +745,7 @@ void CInputDB::Boot(const char* data)
 
 		if (decode_2bytes(data) != sizeof(TObjectProto))
 		{
-			sys_err("object proto table size error");
+			SPDLOG_ERROR("object proto table size error");
 			thecore_shutdown();
 			return;
 		}
@@ -763,7 +762,7 @@ void CInputDB::Boot(const char* data)
 		 */
 		if (decode_2bytes(data) != sizeof(TObject))
 		{
-			sys_err("object table size error");
+			SPDLOG_ERROR("object table size error");
 			thecore_shutdown();
 			return;
 		}
@@ -787,7 +786,7 @@ void CInputDB::Boot(const char* data)
 
 	if (decode_2bytes(data) != sizeof(TItemIDRangeTable) )
 	{
-		sys_err("ITEM ID RANGE size error");
+		SPDLOG_ERROR("ITEM ID RANGE size error");
 		thecore_shutdown();
 		return;
 	}
@@ -808,11 +807,11 @@ void CInputDB::Boot(const char* data)
 	data += 2;
 	int HostSize = decode_2bytes(data );
 	data += 2;
-	sys_log(0, "GM Value Count %d %d", HostSize, ChunkSize  );
+	SPDLOG_INFO("GM Value Count {} {}", HostSize, ChunkSize  );
 	for (int n = 0; n < HostSize; ++n )
 	{
 		gm_new_host_inert(data );
-		sys_log(0, "GM HOST : IP[%s] ", data );		
+		SPDLOG_INFO("GM HOST : IP[{}] ", data );
 		data += ChunkSize;
 	}
 	
@@ -844,7 +843,7 @@ void CInputDB::Boot(const char* data)
 	for (int n = 1; n < 4; ++n)
 	{
 		if (p.name[n] && *p.name[n])
-			sys_log(0, "[MONARCH] Empire %d Pid %d Money %d %s", n, p.pid[n], p.money[n], p.name[n]);
+			SPDLOG_DEBUG("[MONARCH] Empire {} Pid {} Money {} {}", n, p.pid[n], p.money[n], p.name[n]);
 	}
 	
 	int CandidacySize = decode_2bytes(data);
@@ -853,8 +852,7 @@ void CInputDB::Boot(const char* data)
 	int CandidacyCount = decode_2bytes(data);
 	data += 2;
 
-	if (test_server)
-		sys_log (0, "[MONARCH] Size %d Count %d", CandidacySize, CandidacyCount);
+    SPDLOG_TRACE("[MONARCH] Size {} Count {}", CandidacySize, CandidacyCount);
 
 	data += CandidacySize * CandidacyCount;
 
@@ -864,24 +862,24 @@ void CInputDB::Boot(const char* data)
 	WORD endCheck=decode_2bytes(data);
 	if (endCheck != 0xffff)
 	{
-		sys_err("boot packet end check error [%x]!=0xffff", endCheck);
+		SPDLOG_CRITICAL("boot packet end check error [{}]!=0xffff", endCheck);
 		thecore_shutdown();
 		return;
 	}
 	else
-		sys_log(0, "boot packet end check ok [%x]==0xffff", endCheck );
+		SPDLOG_DEBUG("boot packet end check ok [{}]==0xffff", endCheck );
 	data +=2; 
 
 	if (!ITEM_MANAGER::instance().SetMaxItemID(*range))
 	{
-		sys_err("not enough item id contact your administrator!");
+		SPDLOG_CRITICAL("not enough item id contact your administrator!");
 		thecore_shutdown();
 		return;
 	}
 
 	if (!ITEM_MANAGER::instance().SetMaxSpareItemID(*rangespare))
 	{
-		sys_err("not enough item id for spare contact your administrator!");
+		SPDLOG_CRITICAL("not enough item id for spare contact your administrator!");
 		thecore_shutdown();
 		return;
 	}
@@ -916,72 +914,72 @@ void CInputDB::Boot(const char* data)
 	snprintf(szDragonSoulTableFileName, sizeof(szDragonSoulTableFileName),
 			"%s/dragon_soul_table.txt", LocaleService_GetBasePath().c_str());
 
-	sys_log(0, "Initializing Informations of Cube System");
+	SPDLOG_DEBUG("Initializing Informations of Cube System");
 	if (!Cube_InformationInitialize())
 	{
-		sys_err("cannot init cube infomation.");
+		SPDLOG_ERROR("cannot init cube infomation.");
 		thecore_shutdown();
 		return;
 	}
 
-	sys_log(0, "LoadLocaleFile: CommonDropItem: %s", szCommonDropItemFileName);
+	SPDLOG_DEBUG("LoadLocaleFile: CommonDropItem: {}", szCommonDropItemFileName);
 	if (!ITEM_MANAGER::instance().ReadCommonDropItemFile(szCommonDropItemFileName))
 	{
-		sys_err("cannot load CommonDropItem: %s", szCommonDropItemFileName);
+		SPDLOG_ERROR("cannot load CommonDropItem: {}", szCommonDropItemFileName);
 		thecore_shutdown();
 		return;
 	}
 
-	sys_log(0, "LoadLocaleFile: ETCDropItem: %s", szETCDropItemFileName);
+	SPDLOG_DEBUG("LoadLocaleFile: ETCDropItem: {}", szETCDropItemFileName);
 	if (!ITEM_MANAGER::instance().ReadEtcDropItemFile(szETCDropItemFileName))
 	{
-		sys_err("cannot load ETCDropItem: %s", szETCDropItemFileName);
+		SPDLOG_ERROR("cannot load ETCDropItem: {}", szETCDropItemFileName);
 		thecore_shutdown();
 		return;
 	}
 
-	sys_log(0, "LoadLocaleFile: DropItemGroup: %s", szDropItemGroupFileName);
+	SPDLOG_DEBUG("LoadLocaleFile: DropItemGroup: {}", szDropItemGroupFileName);
 	if (!ITEM_MANAGER::instance().ReadDropItemGroup(szDropItemGroupFileName))
 	{
-		sys_err("cannot load DropItemGroup: %s", szDropItemGroupFileName);
+		SPDLOG_ERROR("cannot load DropItemGroup: {}", szDropItemGroupFileName);
 		thecore_shutdown();
 		return;
 	}
 
-	sys_log(0, "LoadLocaleFile: SpecialItemGroup: %s", szSpecialItemGroupFileName);
+	SPDLOG_DEBUG("LoadLocaleFile: SpecialItemGroup: {}", szSpecialItemGroupFileName);
 	if (!ITEM_MANAGER::instance().ReadSpecialDropItemFile(szSpecialItemGroupFileName))
 	{
-		sys_err("cannot load SpecialItemGroup: %s", szSpecialItemGroupFileName);
+		SPDLOG_ERROR("cannot load SpecialItemGroup: {}", szSpecialItemGroupFileName);
 		thecore_shutdown();
 		return;
 	}
 
-	sys_log(0, "LoadLocaleFile: ItemVnumMaskTable : %s", szItemVnumMaskTableFileName);
+	SPDLOG_DEBUG("LoadLocaleFile: ItemVnumMaskTable : {}", szItemVnumMaskTableFileName);
 	if (!ITEM_MANAGER::instance().ReadItemVnumMaskTable(szItemVnumMaskTableFileName))
 	{
-		sys_log(0, "Could not open MaskItemTable");
+		SPDLOG_ERROR("Could not open MaskItemTable");
 	}
 
-	sys_log(0, "LoadLocaleFile: MOBDropItemFile: %s", szMOBDropItemFileName);
+	SPDLOG_DEBUG("LoadLocaleFile: MOBDropItemFile: {}", szMOBDropItemFileName);
 	if (!ITEM_MANAGER::instance().ReadMonsterDropItemGroup(szMOBDropItemFileName))
 	{
-		sys_err("cannot load MOBDropItemFile: %s", szMOBDropItemFileName);
+		SPDLOG_ERROR("cannot load MOBDropItemFile: {}", szMOBDropItemFileName);
 		thecore_shutdown();
 		return;
 	}
 
-	sys_log(0, "LoadLocaleFile: MapIndex: %s", szMapIndexFileName);
+	SPDLOG_DEBUG("LoadLocaleFile: MapIndex: {}", szMapIndexFileName);
 	if (!SECTREE_MANAGER::instance().Build(szMapIndexFileName, LocaleService_GetMapPath().c_str()))
 	{
-		sys_err("cannot load MapIndex: %s", szMapIndexFileName);
+		SPDLOG_ERROR("cannot load MapIndex: {}", szMapIndexFileName);
 		thecore_shutdown();
 		return;
 	}
 
-	sys_log(0, "LoadLocaleFile: DragonSoulTable: %s", szDragonSoulTableFileName);
+	SPDLOG_DEBUG("LoadLocaleFile: DragonSoulTable: {}", szDragonSoulTableFileName);
 	if (!DSManager::instance().ReadDragonSoulTableFile(szDragonSoulTableFileName))
 	{
-		sys_err("cannot load DragonSoulTable: %s", szDragonSoulTableFileName);
+		SPDLOG_ERROR("cannot load DragonSoulTable: {}", szDragonSoulTableFileName);
 		//thecore_shutdown();
 		//return;
 	}
@@ -1008,7 +1006,7 @@ void CInputDB::Boot(const char* data)
 	// request blocked_country_ip
 	{
 		db_clientdesc->DBPacket(HEADER_GD_BLOCK_COUNTRY_IP, 0, NULL, 0);
-		dev_log(LOG_DEB0, "<sent HEADER_GD_BLOCK_COUNTRY_IP>");
+		SPDLOG_TRACE("<sent HEADER_GD_BLOCK_COUNTRY_IP>");
 	}
 }
 
@@ -1028,7 +1026,7 @@ EVENTFUNC(quest_login_event)
 
 	if ( info == NULL )
 	{
-		sys_err( "quest_login_event> <Factor> Null pointer" );
+		SPDLOG_ERROR("quest_login_event> <Factor> Null pointer" );
 		return 0;
 	}
 
@@ -1058,13 +1056,13 @@ EVENTFUNC(quest_login_event)
 	}
 	else if (d->IsPhase(PHASE_GAME))
 	{
-		sys_log(0, "QUEST_LOAD: Login pc %d by event", ch->GetPlayerID());
+		SPDLOG_DEBUG("QUEST_LOAD: Login pc {} by event", ch->GetPlayerID());
 		quest::CQuestManager::instance().Login(ch->GetPlayerID());
 		return 0;
 	}
 	else
 	{
-		sys_err(0, "input_db.cpp:quest_login_event INVALID PHASE pid %d", ch->GetPlayerID());
+		SPDLOG_ERROR("input_db.cpp:quest_login_event INVALID PHASE pid {}", ch->GetPlayerID());
 		return 0;
 	}
 }
@@ -1089,18 +1087,18 @@ void CInputDB::QuestLoad(LPDESC d, const char * c_pData)
 		{
 			if (ch->GetPlayerID() != pQuestTable[0].dwPID)
 			{
-				sys_err("PID differs %u %u", ch->GetPlayerID(), pQuestTable[0].dwPID);
+				SPDLOG_ERROR("PID differs {} {}", ch->GetPlayerID(), pQuestTable[0].dwPID);
 				return;
 			}
 		}
 
-		sys_log(0, "QUEST_LOAD: count %d", dwCount);
+		SPDLOG_DEBUG("QUEST_LOAD: count {}", dwCount);
 
 		quest::PC * pkPC = quest::CQuestManager::instance().GetPCForce(ch->GetPlayerID());
 
 		if (!pkPC)
 		{
-			sys_err("null quest::PC with id %u", pQuestTable[0].dwPID);
+			SPDLOG_ERROR("null quest::PC with id {}", pQuestTable[0].dwPID);
 			return;
 		}
 
@@ -1114,7 +1112,7 @@ void CInputDB::QuestLoad(LPDESC d, const char * c_pData)
 			st += ".";
 			st += pQuestTable[i].szState;
 
-			sys_log(0,  "            %s %d", st.c_str(), pQuestTable[i].lValue);
+			SPDLOG_DEBUG("            {} {}", st.c_str(), pQuestTable[i].lValue);
 			pkPC->SetFlag(st.c_str(), pQuestTable[i].lValue, false);
 		}
 
@@ -1123,7 +1121,7 @@ void CInputDB::QuestLoad(LPDESC d, const char * c_pData)
 
 		if (ch->GetDesc()->IsPhase(PHASE_GAME))
 		{
-			sys_log(0, "QUEST_LOAD: Login pc %d", pQuestTable[0].dwPID);
+			SPDLOG_DEBUG("QUEST_LOAD: Login pc {}", pQuestTable[0].dwPID);
 			quest::CQuestManager::instance().Login(pQuestTable[0].dwPID);
 		}
 		else
@@ -1145,7 +1143,7 @@ void CInputDB::SafeboxLoad(LPDESC d, const char * c_pData)
 
 	if (d->GetAccountTable().id != p->dwID)
 	{
-		sys_err("SafeboxLoad: safebox has different id %u != %u", d->GetAccountTable().id, p->dwID);
+		SPDLOG_ERROR("SafeboxLoad: safebox has different id {} != {}", d->GetAccountTable().id, p->dwID);
 		return;
 	}
 
@@ -1237,7 +1235,7 @@ void CInputDB::MallLoad(LPDESC d, const char * c_pData)
 
 	if (d->GetAccountTable().id != p->dwID)
 	{
-		sys_err("safebox has different id %u != %u", d->GetAccountTable().id, p->dwID);
+		SPDLOG_ERROR("safebox has different id {} != {}", d->GetAccountTable().id, p->dwID);
 		return;
 	}
 
@@ -1277,7 +1275,7 @@ void CInputDB::LoginAlready(LPDESC d, const char * c_pData)
 
 void CInputDB::EmpireSelect(LPDESC d, const char * c_pData)
 {
-	sys_log(0, "EmpireSelect %p", get_pointer(d));
+	SPDLOG_DEBUG("EmpireSelect {}", (void*) get_pointer(d));
 
 	if (!d)
 		return;
@@ -1306,7 +1304,7 @@ void CInputDB::MapLocations(const char * c_pData)
 {
 	BYTE bCount = *(BYTE *) (c_pData++);
 
-	sys_log(0, "InputDB::MapLocations %d", bCount);
+	SPDLOG_DEBUG("InputDB::MapLocations {}", bCount);
 
 	TMapLocation * pLoc = (TMapLocation *) c_pData;
 
@@ -1336,7 +1334,7 @@ void CInputDB::P2P(const char * c_pData)
 	if (false == DESC_MANAGER::instance().IsP2PDescExist(p->szHost, p->wPort))
 	{
 	    LPCLIENT_DESC pkDesc = NULL;
-		sys_log(0, "InputDB:P2P %s:%u", p->szHost, p->wPort);
+		SPDLOG_DEBUG("InputDB:P2P {}:{}", p->szHost, p->wPort);
 	    pkDesc = DESC_MANAGER::instance().CreateConnectionDesc(ev_base, dns_base, p->szHost, p->wPort, PHASE_P2P, false);
 		mgr.RegisterConnector(pkDesc);
 		pkDesc->SetP2P(p->wPort, p->bChannel);
@@ -1365,7 +1363,7 @@ void CInputDB::GuildWar(const char* c_pData)
 {
 	TPacketGuildWar * p = (TPacketGuildWar*) c_pData;
 
-	sys_log(0, "InputDB::GuildWar %u %u state %d", p->dwGuildFrom, p->dwGuildTo, p->bWar);
+	SPDLOG_DEBUG("InputDB::GuildWar {} {} state {}", p->dwGuildFrom, p->dwGuildTo, p->bWar);
 
 	switch (p->bWar)
 	{
@@ -1403,7 +1401,7 @@ void CInputDB::GuildWar(const char* c_pData)
 			break;
 
 		default:
-			sys_err("Unknown guild war state");
+			SPDLOG_ERROR("Unknown guild war state");
 			break;
 	}
 }
@@ -1423,7 +1421,7 @@ void CInputDB::GuildSkillRecharge()
 void CInputDB::GuildExpUpdate(const char* c_pData)
 {
 	TPacketGuildSkillUpdate * p = (TPacketGuildSkillUpdate *) c_pData;
-	sys_log(1, "GuildExpUpdate %d", p->amount);
+	SPDLOG_DEBUG("GuildExpUpdate {}", p->amount);
 
 	CGuild * g = CGuildManager::instance().TouchGuild(p->guild_id);
 
@@ -1460,7 +1458,7 @@ void CInputDB::GuildChangeGrade(const char* c_pData)
 
 void CInputDB::GuildChangeMemberData(const char* c_pData)
 {
-	sys_log(0, "Recv GuildChangeMemberData");
+	SPDLOG_DEBUG("Recv GuildChangeMemberData");
 	TPacketGuildChangeMemberData * p = (TPacketGuildChangeMemberData *) c_pData;
 	CGuild * g = CGuildManager::instance().TouchGuild(p->guild_id);
 
@@ -1477,7 +1475,7 @@ void CInputDB::GuildDisband(const char* c_pData)
 void CInputDB::GuildLadder(const char* c_pData)
 {
 	TPacketGuildLadder* p = (TPacketGuildLadder*) c_pData;
-	sys_log(0, "Recv GuildLadder %u %d / w %d d %d l %d", p->dwGuild, p->lLadderPoint, p->lWin, p->lDraw, p->lLoss);
+	SPDLOG_DEBUG("Recv GuildLadder {} {} / w {} d {} l {}", p->dwGuild, p->lLadderPoint, p->lWin, p->lDraw, p->lLoss);
 	CGuild * g = CGuildManager::instance().TouchGuild(p->dwGuild);
 
 	g->SetLadderPoint(p->lLadderPoint);
@@ -1497,7 +1495,7 @@ void CInputDB::ItemLoad(LPDESC d, const char * c_pData)
 	DWORD dwCount = decode_4bytes(c_pData);
 	c_pData += sizeof(DWORD);
 
-	sys_log(0, "ITEM_LOAD: COUNT %s %u", ch->GetName(), dwCount);
+	SPDLOG_INFO("ITEM_LOAD: COUNT {} {}", ch->GetName(), dwCount);
 
 	std::vector<LPITEM> v;
 
@@ -1509,7 +1507,7 @@ void CInputDB::ItemLoad(LPDESC d, const char * c_pData)
 
 		if (!item)
 		{
-			sys_err("cannot create item by vnum %u (name %s id %u)", p->vnum, ch->GetName(), p->id);
+			SPDLOG_ERROR("cannot create item by vnum {} (name {} id {})", p->vnum, ch->GetName(), p->id);
 			continue;
 		}
 
@@ -1520,7 +1518,7 @@ void CInputDB::ItemLoad(LPDESC d, const char * c_pData)
 		if ((p->window == INVENTORY && ch->GetInventoryItem(p->pos)) ||
 				(p->window == EQUIPMENT && ch->GetWear(p->pos)))
 		{
-			sys_log(0, "ITEM_RESTORE: %s %s", ch->GetName(), item->GetName());
+			SPDLOG_INFO("ITEM_RESTORE: {} {}", ch->GetName(), item->GetName());
 			v.push_back(item);
 		}
 		else
@@ -1549,7 +1547,7 @@ void CInputDB::ItemLoad(LPDESC d, const char * c_pData)
 		}
 
 		if (false == item->OnAfterCreatedItem())
-			sys_err("Failed to call ITEM::OnAfterCreatedItem (vnum: %d, id: %d)", item->GetVnum(), item->GetID());
+			SPDLOG_ERROR("Failed to call ITEM::OnAfterCreatedItem (vnum: {}, id: {})", item->GetVnum(), item->GetID());
 
 		item->SetSkipSave(false);
 	}
@@ -1684,7 +1682,7 @@ void CInputDB::ReloadProto(const char * c_pData)
 	 */
 	wSize = decode_2bytes(c_pData);
 	c_pData += 2;
-	sys_log(0, "RELOAD: ITEM: %d", wSize);
+	SPDLOG_INFO("RELOAD: ITEM: {}", wSize);
 
 	if (wSize)
 	{
@@ -1697,7 +1695,7 @@ void CInputDB::ReloadProto(const char * c_pData)
 	 */
 	wSize = decode_2bytes(c_pData);
 	c_pData += 2;
-	sys_log(0, "RELOAD: MOB: %d", wSize);
+	SPDLOG_INFO("RELOAD: MOB: {}", wSize);
 
 	if (wSize)
 	{
@@ -1751,7 +1749,7 @@ void CInputDB::AuthLogin(LPDESC d, const char * c_pData)
 	ptoc.bResult = bResult;
 
 	d->Packet(&ptoc, sizeof(TPacketGCAuthSuccess));
-	sys_log(0, "AuthLogin result %u key %u", bResult, d->GetLoginKey());
+	SPDLOG_INFO("AuthLogin result {} key {}", bResult, d->GetLoginKey());
 }
 
 void CInputDB::ChangeEmpirePriv(const char* c_pData)
@@ -1858,7 +1856,7 @@ void CInputDB::BillingRepair(const char * c_pData)
 		pkLD->SetLogin(p->szLogin);
 		pkLD->SetIP(p->szHost);
 
-		sys_log(0, "BILLING: REPAIR %s host %s", p->szLogin, p->szHost);
+		SPDLOG_INFO("BILLING: REPAIR {} host {}", p->szLogin, p->szHost);
 	}
 }
 
@@ -1876,7 +1874,7 @@ void CInputDB::BillingExpire(const char * c_pData)
 	if (p->dwRemainSeconds <= 60)
 	{
 		int i = std::max<int>(5, p->dwRemainSeconds);
-		sys_log(0, "BILLING_EXPIRE: %s %u", p->szLogin, p->dwRemainSeconds);
+		SPDLOG_INFO("BILLING_EXPIRE: {} {}", p->szLogin, p->dwRemainSeconds);
 		d->DelayedDisconnect(i);
 	}
 	else
@@ -1919,7 +1917,7 @@ void CInputDB::BillingCheck(const char * c_pData)
 		DWORD dwKey = *(DWORD *) c_pData;
 		c_pData += sizeof(DWORD);
 
-		sys_log(0, "BILLING: NOT_LOGIN %u", dwKey);
+		SPDLOG_INFO("BILLING: NOT_LOGIN {}", dwKey);
 		DBManager::instance().SetBilling(dwKey, 0, true);
 	}
 }
@@ -1931,7 +1929,7 @@ void CInputDB::Notice(const char * c_pData)
 	char szBuf[256+1];
 	strlcpy(szBuf, c_pData, sizeof(szBuf));
 
-	sys_log(0, "InputDB:: Notice: %s", szBuf);
+	SPDLOG_INFO("InputDB:: Notice: {}", szBuf);
 
 	//SendNotice(LC_TEXT(szBuf));
 	SendNotice(szBuf);
@@ -1941,12 +1939,12 @@ void CInputDB::VCard(const char * c_pData)
 {
 	TPacketGDVCard * p = (TPacketGDVCard *) c_pData;
 
-	sys_log(0, "VCARD: %u %s %s %s %s", p->dwID, p->szSellCharacter, p->szSellAccount, p->szBuyCharacter, p->szBuyAccount);
+	SPDLOG_DEBUG("VCARD: {} {} {} {} {}", p->dwID, p->szSellCharacter, p->szSellAccount, p->szBuyCharacter, p->szBuyAccount);
 
 	std::unique_ptr<SQLMsg> pmsg(DBManager::instance().DirectQuery("SELECT sell_account, buy_account, time FROM vcard WHERE id=%u", p->dwID));
 	if (pmsg->Get()->uiNumRows != 1)
 	{
-		sys_log(0, "VCARD_FAIL: no data");
+		SPDLOG_ERROR("VCARD_FAIL: no data");
 		return;
 	}
 
@@ -1954,13 +1952,13 @@ void CInputDB::VCard(const char * c_pData)
 
 	if (strcmp(row[0], p->szSellAccount))
 	{
-		sys_log(0, "VCARD_FAIL: sell account differ %s", row[0]);
+        SPDLOG_ERROR("VCARD_FAIL: sell account differ {}", row[0]);
 		return;
 	}
 
 	if (!row[1] || *row[1])
 	{
-		sys_log(0, "VCARD_FAIL: buy account already exist");
+        SPDLOG_ERROR("VCARD_FAIL: buy account already exist");
 		return;
 	}
 
@@ -1969,7 +1967,7 @@ void CInputDB::VCard(const char * c_pData)
 
 	if (!row[2] || time < 0)
 	{
-		sys_log(0, "VCARD_FAIL: time null");
+        SPDLOG_ERROR("VCARD_FAIL: time null");
 		return;
 	}
 
@@ -1977,7 +1975,7 @@ void CInputDB::VCard(const char * c_pData)
 
 	if (pmsg1->Get()->uiAffectedRows == 0 || pmsg1->Get()->uiAffectedRows == (uint32_t)-1)
 	{
-		sys_log(0, "VCARD_FAIL: cannot modify GameTime table");
+        SPDLOG_ERROR("VCARD_FAIL: cannot modify GameTime table");
 		return;
 	}
 
@@ -1985,11 +1983,11 @@ void CInputDB::VCard(const char * c_pData)
 
 	if (pmsg2->Get()->uiAffectedRows == 0 || pmsg2->Get()->uiAffectedRows == (uint32_t)-1)
 	{
-		sys_log(0, "VCARD_FAIL: cannot modify vcard table");
+        SPDLOG_ERROR("VCARD_FAIL: cannot modify vcard table");
 		return;
 	}
 
-	sys_log(0, "VCARD_SUCCESS: %s %s", p->szBuyAccount, p->szBuyCharacter);
+	SPDLOG_DEBUG("VCARD_SUCCESS: {} {}", p->szBuyAccount, p->szBuyCharacter);
 }
 
 void CInputDB::GuildWarReserveAdd(TGuildWarReserve * p)
@@ -2009,19 +2007,19 @@ void CInputDB::GuildWarBet(TPacketGDGuildWarBet * p)
 
 void CInputDB::MarriageAdd(TPacketMarriageAdd * p)
 {
-	sys_log(0, "MarriageAdd %u %u %u %s %s", p->dwPID1, p->dwPID2, (DWORD)p->tMarryTime, p->szName1, p->szName2);
+    SPDLOG_DEBUG("MarriageAdd {} {} {} {} {}", p->dwPID1, p->dwPID2, (DWORD)p->tMarryTime, p->szName1, p->szName2);
 	marriage::CManager::instance().Add(p->dwPID1, p->dwPID2, p->tMarryTime, p->szName1, p->szName2);
 }
 
 void CInputDB::MarriageUpdate(TPacketMarriageUpdate * p)
 {
-	sys_log(0, "MarriageUpdate %u %u %d %d", p->dwPID1, p->dwPID2, p->iLovePoint, p->byMarried);
+    SPDLOG_DEBUG("MarriageUpdate {} {} {} {}", p->dwPID1, p->dwPID2, p->iLovePoint, p->byMarried);
 	marriage::CManager::instance().Update(p->dwPID1, p->dwPID2, p->iLovePoint, p->byMarried);
 }
 
 void CInputDB::MarriageRemove(TPacketMarriageRemove * p)
 {
-	sys_log(0, "MarriageRemove %u %u", p->dwPID1, p->dwPID2);
+    SPDLOG_DEBUG("MarriageRemove {} {}", p->dwPID1, p->dwPID2);
 	marriage::CManager::instance().Remove(p->dwPID1, p->dwPID2);
 }
 
@@ -2032,19 +2030,19 @@ void CInputDB::WeddingRequest(TPacketWeddingRequest* p)
 
 void CInputDB::WeddingReady(TPacketWeddingReady* p)
 {
-	sys_log(0, "WeddingReady %u %u %u", p->dwPID1, p->dwPID2, p->dwMapIndex);
+    SPDLOG_DEBUG("WeddingReady {} {} {}", p->dwPID1, p->dwPID2, p->dwMapIndex);
 	marriage::CManager::instance().WeddingReady(p->dwPID1, p->dwPID2, p->dwMapIndex);
 }
 
 void CInputDB::WeddingStart(TPacketWeddingStart* p)
 {
-	sys_log(0, "WeddingStart %u %u", p->dwPID1, p->dwPID2);
+    SPDLOG_DEBUG("WeddingStart {} {}", p->dwPID1, p->dwPID2);
 	marriage::CManager::instance().WeddingStart(p->dwPID1, p->dwPID2);
 }
 
 void CInputDB::WeddingEnd(TPacketWeddingEnd* p)
 {
-	sys_log(0, "WeddingEnd %u %u", p->dwPID1, p->dwPID2);
+    SPDLOG_DEBUG("WeddingEnd {} {}", p->dwPID1, p->dwPID2);
 	marriage::CManager::instance().WeddingEnd(p->dwPID1, p->dwPID2);
 }
 
@@ -2056,8 +2054,8 @@ void CInputDB::MyshopPricelistRes(LPDESC d, const TPacketMyshopPricelistHeader* 
 	if (!d || !(ch = d->GetCharacter()) )
 		return;
 
-	sys_log(0, "RecvMyshopPricelistRes name[%s]", ch->GetName());
-	ch->UseSilkBotaryReal(p );
+    SPDLOG_DEBUG("RecvMyshopPricelistRes name[{}]", ch->GetName());
+	ch->UseSilkBotaryReal(p);
 
 }
 // END_OF_MYSHOP_PRICE_LIST
@@ -2150,11 +2148,9 @@ int CInputDB::Analyze(LPDESC d, BYTE bHeader, const char * c_pData)
 		break;
 
 	case HEADER_DG_PLAYER_LOAD_FAILED:
-		//sys_log(0, "PLAYER_LOAD_FAILED");
 		break;
 
 	case HEADER_DG_PLAYER_DELETE_FAILED:
-		//sys_log(0, "PLAYER_DELETE_FAILED");
 		PlayerDeleteFail(DESC_MANAGER::instance().FindByHandle(m_dwHandle));
 		break;
 
@@ -2490,7 +2486,7 @@ bool CInputDB::Process(LPDESC d, const void * orig, int bytes, int & r_iBytesPro
 		m_dwHandle	= *((DWORD *) (c_pData + 1));	// 4
 		iSize		= *((DWORD *) (c_pData + 5));	// 4
 
-		sys_log(1, "DBCLIENT: header %d handle %d size %d bytes %d", bHeader, m_dwHandle, iSize, bytes); 
+		SPDLOG_TRACE("DBCLIENT: header {} handle {} size {} bytes {}", bHeader, m_dwHandle, iSize, bytes);
 
 		if (m_iBufferLeft - 9 < iSize)
 			return true;
@@ -2499,7 +2495,7 @@ bool CInputDB::Process(LPDESC d, const void * orig, int bytes, int & r_iBytesPro
 
 		if (Analyze(d, bHeader, pRealData) < 0)
 		{
-			sys_err("in InputDB: UNKNOWN HEADER: %d, LAST HEADER: %d(%d), REMAIN BYTES: %d",
+			SPDLOG_ERROR("in InputDB: UNKNOWN HEADER: {}, LAST HEADER: {}({}), REMAIN BYTES: {}",
 					bHeader, bLastHeader, iLastPacketLen, m_iBufferLeft);
 
 			//printdata((BYTE*) orig, bytes);
@@ -2589,7 +2585,7 @@ void CInputDB::ChangeMonarchLord(TPacketChangeMonarchLordACK* info)
 void CInputDB::UpdateMonarchInfo(TMonarchInfo* info)
 {
 	CMonarch::instance().SetMonarchInfo(info);
-	sys_log(0, "MONARCH INFO UPDATED");
+	SPDLOG_INFO("MONARCH INFO UPDATED");
 }
 
 void CInputDB::AddBlockCountryIp(TPacketBlockCountryIp * data)

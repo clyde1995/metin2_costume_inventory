@@ -8,20 +8,12 @@
 #include "config.h"
 #include "mob_manager.h"
 #include "castle.h"
-#include "dev_log.h"
 #include "char.h"
 #include "char_manager.h"
 #include "utils.h"
 #include "p2p.h"
 #include "guild.h"
 #include "sectree_manager.h"
-
-#undef sys_err
-#ifndef __WIN32__
-#define sys_err(fmt, args...) quest::CQuestManager::instance().QuestError(__FUNCTION__, __LINE__, fmt, ##args)
-#else
-#define sys_err(fmt, ...) quest::CQuestManager::instance().QuestError(__FUNCTION__, __LINE__, fmt, __VA_ARGS__)
-#endif
 
 ACMD(do_monarch_mob);
 
@@ -60,7 +52,7 @@ namespace quest
 
 		if ( info == NULL )
 		{
-			sys_err( "monarch_powerup_event> <Factor> Null pointer" );
+			quest_err( "monarch_powerup_event> <Factor> Null pointer" );
 			return 0;
 		}
 
@@ -84,7 +76,7 @@ namespace quest
 
 		if ( info == NULL )
 		{
-			sys_err( "monarch_defenseup_event> <Factor> Null pointer" );
+			quest_err( "monarch_defenseup_event> <Factor> Null pointer" );
 			return 0;
 		}
 
@@ -104,7 +96,7 @@ namespace quest
 		int nEmpire = ch->GetEmpire();
 		nMoney = nMoney * 10000;
 		
-		sys_log(0 ,"[MONARCH] Take Money Empire(%d) pid(%d) Money(%d)", ch->GetEmpire(), ch->GetPlayerID(), nMoney);
+		SPDLOG_DEBUG("[MONARCH] Take Money Empire({}) pid({}) Money({})", ch->GetEmpire(), ch->GetPlayerID(), nMoney);
 
 
 		db_clientdesc->DBPacketHeader(HEADER_GD_TAKE_MONARCH_MONEY, ch->GetDesc()->GetHandle(), sizeof(int) * 3);
@@ -146,7 +138,7 @@ namespace quest
 			if (!ch->IsGM())
 			{
 				ch->ChatPacket(CHAT_TYPE_INFO ,LC_TEXT("군주의 자격을 가지고 있지 않습니다"));
-				sys_err("No Monarch pid %d ", ch->GetPlayerID());
+				quest_err("No Monarch pid %d ", ch->GetPlayerID());
 				return 0;
 			}
 		}
@@ -182,7 +174,7 @@ namespace quest
 			if (!ch->IsGM())
 			{
 				ch->ChatPacket(CHAT_TYPE_INFO ,LC_TEXT("군주의 자격을 가지고 있지 않습니다"));
-				sys_err("No Monarch pid %d ", ch->GetPlayerID());
+				quest_err("No Monarch pid %d ", ch->GetPlayerID());
 				return 0;
 			}
 		}
@@ -240,7 +232,7 @@ namespace quest
 			if (!ch->IsGM())
 			{
 				ch->ChatPacket(CHAT_TYPE_INFO ,LC_TEXT("군주의 자격을 가지고 있지 않습니다"));
-				sys_err("No Monarch pid %d ", ch->GetPlayerID());
+				quest_err("No Monarch pid %d ", ch->GetPlayerID());
 				return 0;
 			}
 		}
@@ -295,7 +287,7 @@ namespace quest
 	{
 		if (!lua_isnumber(L, 1))
 		{
-			sys_err("invalid argument");
+			quest_err("invalid argument");
 			return 0;
 		}
 
@@ -320,7 +312,7 @@ namespace quest
 			if (!ch->IsGM())
 			{
 				ch->ChatPacket(CHAT_TYPE_INFO ,LC_TEXT("군주의 자격을 가지고 있지 않습니다"));
-				sys_err("No Monarch pid %d ", ch->GetPlayerID());
+				quest_err("No Monarch pid %d ", ch->GetPlayerID());
 				return 0;
 			}
 		}
@@ -382,7 +374,7 @@ namespace quest
 		// mob_level(0-2), region(0~3)
 		if (!lua_isnumber(L, 1) || !lua_isnumber(L, 2))
 		{
-			sys_err("invalid argument");
+			quest_err("invalid argument");
 			return 0;
 		}
 
@@ -408,7 +400,7 @@ namespace quest
 			if (!ch->IsGM())
 			{
 				ch->ChatPacket(CHAT_TYPE_INFO ,LC_TEXT("군주의 자격을 가지고 있지 않습니다"));
-				sys_err("No Monarch pid %d ", ch->GetPlayerID());
+				quest_err("No Monarch pid %d ", ch->GetPlayerID());
 				return 0;
 			}
 		}
@@ -457,7 +449,7 @@ namespace quest
 			if (!ch->IsGM())
 			{
 				ch->ChatPacket(CHAT_TYPE_INFO ,LC_TEXT("군주의 자격을 가지고 있지 않습니다"));
-				sys_err("No Monarch pid %d ", ch->GetPlayerID());
+				quest_err("No Monarch pid %d ", ch->GetPlayerID());
 				return 0;
 			}
 		}
@@ -481,7 +473,7 @@ namespace quest
 	{
 		if (!lua_isstring(L, 1))
 		{
-			sys_err("invalid argument");
+			quest_err("invalid argument");
 			return 0;
 		}
 
@@ -637,7 +629,7 @@ namespace quest
 	{
 		if (!lua_isstring(L, 1))
 		{
-			sys_err("invalid argument");
+			quest_err("invalid argument");
 			return 0;
 		}
 
@@ -804,7 +796,7 @@ namespace quest
 
 		if ( info == NULL )
 		{
-			sys_err( "monarch_transfer2_event> <Factor> Null pointer" );
+			quest_err( "monarch_transfer2_event> <Factor> Null pointer" );
 			return 0;
 		}
 

@@ -28,6 +28,8 @@
 
 #include <bsd/string.h>
 
+#include <spdlog/spdlog.h>
+
 #include <pthread.h>
 #include <semaphore.h>
 

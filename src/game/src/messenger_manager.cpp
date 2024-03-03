@@ -62,7 +62,7 @@ void MessengerManager::LoadList(SQLMsg * msg)
 
 	std::string account;
 
-	sys_log(1, "Messenger::LoadList");
+	SPDLOG_DEBUG("Messenger::LoadList");
 
 	for (uint i = 0; i < msg->Get()->uiNumRows; ++i)
 	{
@@ -149,7 +149,7 @@ void MessengerManager::AuthToAdd(MessengerManager::keyA account, MessengerManage
 
 	if (m_set_requestToAdd.find(dwComplex) == m_set_requestToAdd.end())
 	{
-		sys_log(0, "MessengerManager::AuthToAdd : request not exist %s -> %s", companion.c_str(), account.c_str());
+		SPDLOG_ERROR("MessengerManager::AuthToAdd : request not exist {} -> {}", companion.c_str(), account.c_str());
 		return;
 	}
 
@@ -191,7 +191,7 @@ void MessengerManager::AddToList(MessengerManager::keyA account, MessengerManage
 	if (m_Relation[account].find(companion) != m_Relation[account].end())
 		return;
 
-	sys_log(0, "Messenger Add %s %s", account.c_str(), companion.c_str());
+	SPDLOG_DEBUG("Messenger Add {} {}", account.c_str(), companion.c_str());
 	DBManager::instance().Query("INSERT INTO messenger_list%s VALUES ('%s', '%s')", 
 			get_table_postfix(), account.c_str(), companion.c_str());
 
@@ -222,7 +222,7 @@ void MessengerManager::RemoveFromList(MessengerManager::keyA account, MessengerM
 	if (companion.size() == 0)
 		return;
 
-	sys_log(1, "Messenger Remove %s %s", account.c_str(), companion.c_str());
+	SPDLOG_DEBUG("Messenger Remove {} {}", account.c_str(), companion.c_str());
 	DBManager::instance().Query("DELETE FROM messenger_list%s WHERE account='%s' AND companion = '%s'",
 			get_table_postfix(), account.c_str(), companion.c_str());
 

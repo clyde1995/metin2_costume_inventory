@@ -33,7 +33,7 @@ void ClientDescEventHandler(bufferevent *bev, short events, void *ptr) {
     auto * clientDesc = static_cast<LPCLIENT_DESC>(ptr);
 
     if (events & BEV_EVENT_CONNECTED) {
-        sys_log(0, "SYSTEM: connected to server (ptr %p)", clientDesc);
+        SPDLOG_DEBUG("SYSTEM: connected to server (ptr {})", (void*) clientDesc);
         clientDesc->OnConnectSuccessful();
 
         // Now that we're connected, we can set the read/write/event handlers (and therefore stop using this handler)
@@ -43,10 +43,10 @@ void ClientDescEventHandler(bufferevent *bev, short events, void *ptr) {
         if (events & BEV_EVENT_ERROR) {
             int err = bufferevent_socket_get_dns_error(bev);
             if (err)
-                sys_err("SYSTEM: Client connection DNS error: %s", evutil_gai_strerror(err));
+                SPDLOG_ERROR("SYSTEM: Client connection DNS error: {}", evutil_gai_strerror(err));
         }
 
-        sys_log(0, "SYSTEM: closing client connection (ptr %p)", clientDesc);
+        SPDLOG_DEBUG("SYSTEM: closing client connection (ptr {})", (void*) clientDesc);
         clientDesc->SetPhase(PHASE_CLOSE);
     }
 }
@@ -78,7 +78,7 @@ void CLIENT_DESC::Destroy()
 		DBManager::instance().StopAllBilling();
 	}
 
-	sys_log(0, "SYSTEM: closing client socket.");
+	SPDLOG_DEBUG("SYSTEM: closing client socket.");
 
 	bufferevent_free(m_bufevent);
     m_bufevent = nullptr;
@@ -105,14 +105,14 @@ bool CLIENT_DESC::Connect(int iPhaseWhenSucceed)
 	if (m_bufevent != nullptr)
 		return false;
 
-	sys_log(0, "SYSTEM: Trying to connect to %s:%d", m_stHost.c_str(), m_wPort);
+	SPDLOG_DEBUG("SYSTEM: Trying to connect to {}:{}", m_stHost.c_str(), m_wPort);
 
     if (m_evbase == nullptr) {
-        sys_err("SYSTEM: event base not set!");
+        SPDLOG_ERROR("SYSTEM: event base not set!");
         return false;
     }
     if (m_dnsBase == nullptr) {
-        sys_err("SYSTEM: DNS event base not set!");
+        SPDLOG_ERROR("SYSTEM: DNS event base not set!");
         return false;
     }
 
@@ -126,7 +126,7 @@ bool CLIENT_DESC::Connect(int iPhaseWhenSucceed)
 }
 
 void CLIENT_DESC::OnConnectSuccessful() {
-    sys_log(0, "SYSTEM: connected to server (ptr %p)", this);
+    SPDLOG_DEBUG("SYSTEM: connected to server (ptr {})", (void*) this);
     SetPhase(m_iPhaseWhenSucceed);
 }
 
@@ -144,13 +144,13 @@ void CLIENT_DESC::SetPhase(int iPhase)
 	switch (iPhase)
 	{
 		case PHASE_CLIENT_CONNECTING:
-			sys_log(1, "PHASE_CLIENT_DESC::CONNECTING");
+			SPDLOG_DEBUG("PHASE_CLIENT_DESC::CONNECTING");
 			m_pInputProcessor = NULL;
 			break;
 
 		case PHASE_DBCLIENT:
 			{
-				sys_log(1, "PHASE_DBCLIENT");
+				SPDLOG_DEBUG("PHASE_DBCLIENT");
 
 				if (!g_bAuthServer)
 				{
@@ -218,7 +218,7 @@ void CLIENT_DESC::SetPhase(int iPhase)
 						}
 					}
 
-					sys_log(0, "DB_SETUP current user %d size %d", p.dwLoginCount, buf.size());
+					SPDLOG_DEBUG("DB_SETUP current user {} size {}", p.dwLoginCount, buf.size());
 
 					// 파티를 처리할 수 있게 됨.
 					CPartyManager::instance().EnablePCParty();
@@ -236,7 +236,7 @@ void CLIENT_DESC::SetPhase(int iPhase)
 			break;
 
 		case PHASE_P2P:
-			sys_log(1, "PHASE_P2P");
+			SPDLOG_DEBUG("PHASE_P2P");
 			m_pInputProcessor = &m_inputP2P;
 			break;
 
@@ -264,11 +264,11 @@ void CLIENT_DESC::DBPacketHeader(BYTE bHeader, DWORD dwHandle, DWORD dwSize)
 void CLIENT_DESC::DBPacket(BYTE bHeader, DWORD dwHandle, const void * c_pvData, DWORD dwSize)
 {
 	if (m_bufevent == nullptr) {
-		sys_log(0, "CLIENT_DESC [%s] trying DBPacket() while not connected",
+		SPDLOG_INFO("CLIENT_DESC [{}] trying DBPacket() while not connected",
 			GetKnownClientDescName(this));
 		return;
 	}
-	sys_log(1, "DB_PACKET: header %d handle %d size %d", bHeader, dwHandle, dwSize);
+	SPDLOG_TRACE("DB_PACKET: header {} handle {} size {}", bHeader, dwHandle, dwSize);
 	DBPacketHeader(bHeader, dwHandle, dwSize);
 
 	if (c_pvData)
@@ -278,7 +278,7 @@ void CLIENT_DESC::DBPacket(BYTE bHeader, DWORD dwHandle, const void * c_pvData, 
 void CLIENT_DESC::Packet(const void * c_pvData, int iSize)
 {
 	if (m_bufevent == nullptr) {
-		sys_log(0, "CLIENT_DESC [%s] trying Packet() while not connected",
+		SPDLOG_INFO("CLIENT_DESC [{}] trying Packet() while not connected",
 			GetKnownClientDescName(this));
 		return;
 	}

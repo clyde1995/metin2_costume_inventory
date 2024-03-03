@@ -109,8 +109,6 @@ class DESC
 
 		bool			IsPhase(int phase) const	{ return m_iPhase == phase ? true : false; }
 
-		void			Log(const char * format, ...);
-
 		// 핸드쉐이크 (시간 동기화)
 		void			StartHandshake(DWORD _dw);
 		void			SendHandshake(DWORD dwCurTime, LONG lNewDelta);
@@ -197,7 +195,6 @@ class DESC
 		LPCHARACTER		m_lpCharacter;
 		TAccountTable		m_accountTable;
 
-		FILE *			m_pLogFile;
 		std::string		m_stRelayName;
 
 		WORD			m_wP2PPort;

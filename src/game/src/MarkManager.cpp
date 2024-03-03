@@ -80,7 +80,7 @@ bool CGuildMarkManager::SaveMarkIndex()
 
 	if (!fp)
 	{
-		sys_err("MarkManager::SaveMarkIndex: cannot open index file.");
+		SPDLOG_ERROR("MarkManager::SaveMarkIndex: cannot open index file.");
 		return false;
 	}
 
@@ -88,7 +88,7 @@ bool CGuildMarkManager::SaveMarkIndex()
 		fprintf(fp, "%u %u\n", it->first, it->second);
 
 	fclose(fp);
-	sys_log(0, "MarkManager::SaveMarkIndex: index count %d", m_mapGID_MarkID.size());
+	SPDLOG_INFO("MarkManager::SaveMarkIndex: index count {}", m_mapGID_MarkID.size());
 	return true;
 }
 
@@ -116,7 +116,7 @@ void CGuildMarkManager::SaveMarkImage(DWORD imgIdx)
 
 	if (GetMarkImageFilename(imgIdx, path))
 		if (!__GetImage(imgIdx)->Save(path.c_str()))
-			sys_err("%s Save failed\n", path.c_str());
+			SPDLOG_ERROR("{} Save failed", path.c_str());
 }
 
 CGuildMarkImage * CGuildMarkManager::__GetImage(DWORD imgIdx)
@@ -152,7 +152,6 @@ bool CGuildMarkManager::AddMarkIDByGuildID(DWORD guildID, DWORD markID)
 	if (markID >= MAX_IMAGE_COUNT * CGuildMarkImage::MARK_TOTAL_COUNT)
 		return false;
 
-	//sys_log(0, "MarkManager: guild_id=%d mark_id=%d", guildID, markID);
 	m_mapGID_MarkID.insert(std::map<DWORD, DWORD>::value_type(guildID, markID));
 	m_setFreeMarkID.erase(markID);
 	return true;
@@ -217,14 +216,14 @@ DWORD CGuildMarkManager::SaveMark(DWORD guildID, BYTE * pbMarkImage)
 	{
 		if ((idMark = __AllocMarkID(guildID)) == INVALID_MARK_ID)
 		{
-			sys_err("CGuildMarkManager: cannot alloc mark id %u", guildID);
+			SPDLOG_ERROR("CGuildMarkManager: cannot alloc mark id {}", guildID);
 			return false;
 		}
 		else
-			sys_log(0, "SaveMark: mark id alloc %u", idMark);
+			SPDLOG_INFO("SaveMark: mark id alloc {}", idMark);
 	}
 	else
-		sys_log(0, "SaveMark: mark id found %u", idMark);
+		SPDLOG_INFO("SaveMark: mark id found {}", idMark);
 
 	DWORD imgIdx = (idMark / CGuildMarkImage::MARK_TOTAL_COUNT);
 	CGuildMarkImage * pkImage = __GetImage(imgIdx);
@@ -267,7 +266,7 @@ void CGuildMarkManager::GetDiffBlocks(DWORD imgIdx, const DWORD * crcList, std::
 	// 클라이언트에서 서버에 없는 이미지를 요청할 수는 없다.
 	if (m_mapIdx_Image.end() == m_mapIdx_Image.find(imgIdx))
 	{
-		sys_err("invalid idx %u", imgIdx);
+		SPDLOG_ERROR("invalid idx {}", imgIdx);
 		return;
 	}
 
@@ -294,7 +293,7 @@ bool CGuildMarkManager::GetBlockCRCList(DWORD imgIdx, DWORD * crcList)
 	// 클라이언트에서 서버에 없는 이미지를 요청할 수는 없다.
 	if (m_mapIdx_Image.end() == m_mapIdx_Image.find(imgIdx))
 	{
-		sys_err("invalid idx %u", imgIdx);
+		SPDLOG_ERROR("invalid idx {}", imgIdx);
 		return false;
 	}
 
@@ -354,7 +353,7 @@ void CGuildMarkManager::SaveSymbol(const char* filename)
 	FILE* fp = fopen(filename, "wb");
 	if (!fp)
 	{
-		sys_err("Cannot open Symbol file (name: %s)", filename);
+		SPDLOG_ERROR("Cannot open Symbol file (name: {})", filename);
 		return;
 	}
 
@@ -375,7 +374,7 @@ void CGuildMarkManager::SaveSymbol(const char* filename)
 
 void CGuildMarkManager::UploadSymbol(DWORD guildID, int iSize, const BYTE* pbyData)
 {
-	sys_log(0, "GuildSymbolUpload guildID %u Size %d", guildID, iSize);
+	SPDLOG_INFO("GuildSymbolUpload guildID {} Size {}", guildID, iSize);
 	
 	if (m_mapSymbol.find(guildID) == m_mapSymbol.end())
 		m_mapSymbol.insert(std::make_pair(guildID, TGuildSymbol()));

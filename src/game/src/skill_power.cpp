@@ -11,7 +11,7 @@ bool CTableBySkill::Check() const
 	{
 		if (!m_aiSkillPowerByLevelFromType[job])
 		{
-			fprintf( stderr, "[NO SETTING SKILL] aiSkillPowerByLevelFromType[%d]", job);
+			SPDLOG_ERROR("[NO SETTING SKILL] aiSkillPowerByLevelFromType[{}]", job);
 			return false;
 		}
 	}

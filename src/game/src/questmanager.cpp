@@ -90,9 +90,9 @@ namespace quest
 			int line = 0;
 
 			if (!inf.is_open())
-				sys_err( "QUEST Cannot open 'questnpc.txt'");
+				SPDLOG_ERROR("QUEST Cannot open 'questnpc.txt'");
 			else
-				sys_log(0, "QUEST can open 'questnpc.txt' (%s)", g_stQuestDir.c_str() );
+				SPDLOG_DEBUG("QUEST can open 'questnpc.txt' ({})", g_stQuestDir.c_str() );
 
 			while (1)
 			{
@@ -113,7 +113,7 @@ namespace quest
 
 				if (ri < li) 
 				{
-					sys_err("QUEST questnpc.txt:%d:npc name error",line);
+					SPDLOG_ERROR("QUEST questnpc.txt:{}:npc name error",line);
 					continue;
 				}
 
@@ -124,9 +124,7 @@ namespace quest
 				if (n)
 					continue;
 
-				//cout << '-' << s << '-' << endl;
-				if ( test_server )
-					sys_log(0, "QUEST reading script of %s(%d)", s.c_str(), vnum);
+                SPDLOG_TRACE("QUEST reading script of {}({})", s.c_str(), vnum);
 				m_mapNPC[vnum].Set(vnum, s);
 				m_mapNPCNameID[s] = vnum;
 			}
@@ -177,19 +175,19 @@ namespace quest
 
 		if (!pPC->IsRunning())
 		{
-			sys_err("no quest running for pc, cannot process input : %u", pc);
+			SPDLOG_ERROR("no quest running for pc, cannot process input : {}", pc);
 			return;
 		}
 
 		if (pPC->GetRunningQuestState()->suspend_state != SUSPEND_STATE_CONFIRM)
 		{
-			sys_err("not wait for a confirm : %u %d", pc, pPC->GetRunningQuestState()->suspend_state);
+			SPDLOG_ERROR("not wait for a confirm : {} {}", pc, pPC->GetRunningQuestState()->suspend_state);
 			return;
 		}
 
 		if (pc2 && !pPC->IsConfirmWait(pc2))
 		{
-			sys_err("not wait for a confirm : %u %d", pc, pPC->GetRunningQuestState()->suspend_state);
+			SPDLOG_ERROR("not wait for a confirm : {} {}", pc, pPC->GetRunningQuestState()->suspend_state);
 			return;
 		}
 
@@ -217,19 +215,19 @@ namespace quest
 		PC* pPC = GetPC(pc);
 		if (!pPC)
 		{
-			sys_err("no pc! : %u",pc);
+			SPDLOG_ERROR("no pc! : {}",pc);
 			return;
 		}
 
 		if (!pPC->IsRunning())
 		{
-			sys_err("no quest running for pc, cannot process input : %u", pc);
+			SPDLOG_ERROR("no quest running for pc, cannot process input : {}", pc);
 			return;
 		}
 
 		if (pPC->GetRunningQuestState()->suspend_state != SUSPEND_STATE_INPUT)
 		{
-			sys_err("not wait for a input : %u %d", pc, pPC->GetRunningQuestState()->suspend_state);
+			SPDLOG_ERROR("not wait for a input : {} {}", pc, pPC->GetRunningQuestState()->suspend_state);
 			return;
 		}
 
@@ -288,7 +286,7 @@ namespace quest
 		}
 		else
 		{
-			sys_err("wrong QUEST_SELECT request! : %d",pc);
+			SPDLOG_ERROR("wrong QUEST_SELECT request! : {}",pc);
 		}
 	}
 
@@ -314,7 +312,7 @@ namespace quest
 			//cerr << pPC->GetRunningQuestState()->suspend_state;
 			//cerr << SUSPEND_STATE_WAIT << endl;
 			//cerr << "wrong QUEST_WAIT request! : " << pc << endl;
-			sys_err("wrong QUEST_WAIT request! : %d",pc);
+			SPDLOG_ERROR("wrong QUEST_WAIT request! : {}",pc);
 		}
 	}
 
@@ -329,7 +327,7 @@ namespace quest
 			m_mapNPC[QUEST_NO_NPC].OnEnterState(*pPC, quest_index, state);
 		}
 		else
-			sys_err("QUEST no such pc id : %d", pc);
+			SPDLOG_ERROR("QUEST no such pc id : {}", pc);
 	}
 
 	void CQuestManager::LeaveState(DWORD pc, DWORD quest_index, int state)
@@ -343,7 +341,7 @@ namespace quest
 			m_mapNPC[QUEST_NO_NPC].OnLeaveState(*pPC, quest_index, state);
 		}
 		else
-			sys_err("QUEST no such pc id : %d", pc);
+			SPDLOG_ERROR("QUEST no such pc id : {}", pc);
 	}
 
 	void CQuestManager::Letter(DWORD pc, DWORD quest_index, int state)
@@ -357,7 +355,7 @@ namespace quest
 			m_mapNPC[QUEST_NO_NPC].OnLetter(*pPC, quest_index, state);
 		}
 		else
-			sys_err("QUEST no such pc id : %d", pc);
+			SPDLOG_ERROR("QUEST no such pc id : {}", pc);
 	}
 
 	void CQuestManager::LogoutPC(LPCHARACTER ch)
@@ -398,7 +396,7 @@ namespace quest
 		}
 		else
 		{
-			sys_err("QUEST no such pc id : %d", pc);
+			SPDLOG_ERROR("QUEST no such pc id : {}", pc);
 		}
 	}
 
@@ -414,7 +412,7 @@ namespace quest
 			m_mapNPC[QUEST_NO_NPC].OnLogout(*pPC);
 		}
 		else
-			sys_err("QUEST no such pc id : %d", pc);
+			SPDLOG_ERROR("QUEST no such pc id : {}", pc);
 	}
 
 	void CQuestManager::Kill(unsigned int pc, unsigned int npc)
@@ -422,7 +420,7 @@ namespace quest
 		//m_CurrentNPCRace = npc;
 		PC * pPC;
 
-		sys_log(0, "CQuestManager::Kill QUEST_KILL_EVENT (pc=%d, npc=%d)", pc, npc);
+		SPDLOG_DEBUG("CQuestManager::Kill QUEST_KILL_EVENT (pc={}, npc={})", pc, npc);
 
 		if ((pPC = GetPC(pc)))
 		{
@@ -460,13 +458,13 @@ namespace quest
 			}
 		}
 		else
-			sys_err("QUEST: no such pc id : %d", pc);
+			SPDLOG_ERROR("QUEST: no such pc id : {}", pc);
 	}
 
 	bool CQuestManager::ServerTimer(unsigned int npc, unsigned int arg)
 	{
 		SetServerTimerArg(arg);
-		sys_log(0, "XXX ServerTimer Call NPC %p", GetPCForce(0));
+		SPDLOG_DEBUG("XXX ServerTimer Call NPC {}", (void*) GetPCForce(0));
 		m_pCurrentPC = GetPCForce(0);
 		m_pCurrentCharacter = NULL;
 		m_pSelectedDungeon = NULL;
@@ -489,7 +487,7 @@ namespace quest
 		else
 		{
 			//cout << "no such pc id : " << pc;
-			sys_err("QUEST TIMER_EVENT no such pc id : %d", pc);
+			SPDLOG_ERROR("QUEST TIMER_EVENT no such pc id : {}", pc);
 			return false;
 		}
 		//cerr << "QUEST TIMER" << endl;
@@ -508,7 +506,7 @@ namespace quest
 		}
 		else
 		{
-			sys_err("QUEST LEVELUP_EVENT no such pc id : %d", pc);
+			SPDLOG_ERROR("QUEST LEVELUP_EVENT no such pc id : {}", pc);
 		}
 	}
 
@@ -527,7 +525,7 @@ namespace quest
 		else
 		{
 			//cout << "no such pc id : " << pc;
-			sys_err("QUEST no such pc id : %d", pc);
+			SPDLOG_ERROR("QUEST no such pc id : {}", pc);
 		}
 	}
 
@@ -547,7 +545,7 @@ namespace quest
 		else
 		{
 			//cout << "no such pc id : " << pc;
-			sys_err("QUEST no such pc id : %d", pc);
+			SPDLOG_ERROR("QUEST no such pc id : {}", pc);
 		}
 	}
 
@@ -589,7 +587,7 @@ namespace quest
 		else
 		{
 			//cout << "no such pc id : " << pc;
-			sys_err("QUEST INFO_EVENT no such pc id : %d", pc);
+			SPDLOG_ERROR("QUEST INFO_EVENT no such pc id : {}", pc);
 		}
 	}
 
@@ -613,7 +611,7 @@ namespace quest
 		else
 		{
 			//cout << "no such pc id : " << pc;
-			sys_err("QUEST CLICK_EVENT no such pc id : %d", pc);
+			SPDLOG_ERROR("QUEST CLICK_EVENT no such pc id : {}", pc);
 		}
 	}
 
@@ -640,15 +638,14 @@ namespace quest
 		else
 		{
 			//cout << "no such pc id : " << pc;
-			sys_err("QUEST USE_ITEM_EVENT no such pc id : %d", pc);
+			SPDLOG_ERROR("QUEST USE_ITEM_EVENT no such pc id : {}", pc);
 			return false;
 		}
 	}
 
 	bool CQuestManager::UseItem(unsigned int pc, LPITEM item, bool bReceiveAll)
 	{
-		if (test_server)
-			sys_log( 0, "questmanager::UseItem Start : itemVnum : %d PC : %d", item->GetOriginalVnum(), pc);
+        SPDLOG_TRACE("questmanager::UseItem Start : itemVnum : {} PC : {}", item->GetOriginalVnum(), pc);
 		PC* pPC;
 		if ((pPC = GetPC(pc)))
 		{
@@ -666,16 +663,15 @@ namespace quest
 			/*
 			if (test_server)
 			{
-				sys_log( 0, "Quest UseItem Start : itemVnum : %d PC : %d", item->GetOriginalVnum(), pc);
+				SPDLOG_DEBUG("Quest UseItem Start : itemVnum : {} PC : {}", item->GetOriginalVnum(), pc);
 				itertype(m_mapNPC) it = m_mapNPC.begin();
 				itertype(m_mapNPC) end = m_mapNPC.end();
 				for( ; it != end ; ++it)
 				{
-					sys_log( 0, "Quest UseItem : vnum : %d item Vnum : %d", it->first, item->GetOriginalVnum());
+					SPDLOG_DEBUG("Quest UseItem : vnum : {} item Vnum : {}", it->first, item->GetOriginalVnum());
 				}
 			}
-			if(test_server)
-			sys_log( 0, "questmanager:useItem: mapNPCVnum : %d\n", m_mapNPC[item->GetVnum()].GetVnum());
+			SPDLOG_TRACE("questmanager:useItem: mapNPCVnum : {}", m_mapNPC[item->GetVnum()].GetVnum());
 			*/
 
 			return m_mapNPC[item->GetVnum()].OnUseItem(*pPC, bReceiveAll);
@@ -683,7 +679,7 @@ namespace quest
 		else
 		{
 			//cout << "no such pc id : " << pc;
-			sys_err("QUEST USE_ITEM_EVENT no such pc id : %d", pc);
+			SPDLOG_ERROR("QUEST USE_ITEM_EVENT no such pc id : {}", pc);
 			return false;
 		}
 	}
@@ -691,8 +687,7 @@ namespace quest
 	// Speical Item Group에 정의된 Group Use
 	bool CQuestManager::SIGUse(unsigned int pc, DWORD sig_vnum, LPITEM item, bool bReceiveAll)
 	{
-		if (test_server)
-			sys_log( 0, "questmanager::SIGUse Start : itemVnum : %d PC : %d", item->GetOriginalVnum(), pc);
+        SPDLOG_TRACE("questmanager::SIGUse Start : itemVnum : {} PC : {}", item->GetOriginalVnum(), pc);
 		PC* pPC;
 		if ((pPC = GetPC(pc)))
 		{
@@ -713,7 +708,7 @@ namespace quest
 		else
 		{
 			//cout << "no such pc id : " << pc;
-			sys_err("QUEST USE_ITEM_EVENT no such pc id : %d", pc);
+			SPDLOG_ERROR("QUEST USE_ITEM_EVENT no such pc id : {}", pc);
 			return false;
 		}
 	}
@@ -761,10 +756,7 @@ namespace quest
 			}
 
 			TargetInfo * pInfo = CTargetManager::instance().GetTargetInfo(pc, TARGET_TYPE_VID, pkChrTarget->GetVID());
-			if (test_server)
-			{
-				sys_log(0, "CQuestManager::Click(pid=%d, npc_name=%s) - target_info(%x)", pc, pkChrTarget->GetName(), pInfo);
-			}
+            SPDLOG_TRACE("CQuestManager::Click(pid={}, npc_name={}) - target_info({})", pc, pkChrTarget->GetName(), (void*) pInfo);
 
 			if (pInfo)
 			{
@@ -781,7 +773,7 @@ namespace quest
 
 				if (it == m_mapNPC.end())
 				{
-					sys_err("CQuestManager::Click(pid=%d, target_npc_name=%s) - NOT EXIST NPC RACE VNUM[%d]",
+					SPDLOG_ERROR("CQuestManager::Click(pid={}, target_npc_name={}) - NOT EXIST NPC RACE VNUM[{}]",
 							pc, 
 							pkChrTarget->GetName(), 
 							dwCurrentNPCRace);
@@ -792,13 +784,11 @@ namespace quest
 				if (it->second.HasChat())
 				{
 					// if have chat, give chat
-					if (test_server)
-						sys_log(0, "CQuestManager::Click->OnChat");
+                    SPDLOG_TRACE("CQuestManager::Click->OnChat");
 
 					if (!it->second.OnChat(*pPC))
 					{
-						if (test_server)
-							sys_log(0, "CQuestManager::Click->OnChat Failed");
+                        SPDLOG_TRACE("CQuestManager::Click->OnChat Failed");
 
 						return it->second.OnClick(*pPC);
 					}
@@ -816,7 +806,7 @@ namespace quest
 		else
 		{
 			//cout << "no such pc id : " << pc;
-			sys_err("QUEST CLICK_EVENT no such pc id : %d", pc);
+			SPDLOG_ERROR("QUEST CLICK_EVENT no such pc id : {}", pc);
 			return false;
 		}
 		//cerr << "QUEST CLICk" << endl;
@@ -834,7 +824,7 @@ namespace quest
 			m_mapNPC[QUEST_NO_NPC].OnUnmount(*pPC);
 		}
 		else
-			sys_err("QUEST no such pc id : %d", pc);
+			SPDLOG_ERROR("QUEST no such pc id : {}", pc);
 	}
 	//독일 선물 기능 테스트
 	void CQuestManager::ItemInformer(unsigned int pc,unsigned int vnum)
@@ -860,7 +850,7 @@ namespace quest
 
 			if (inf.is_open())
 			{
-				sys_log(0, "QUEST loading begin condition for %s", quest_name.c_str());
+				SPDLOG_DEBUG("QUEST loading begin condition for {}", quest_name.c_str());
 
 				istreambuf_iterator<char> ib(inf), ie;
 				copy(ib, ie, back_inserter(m_hmQuestStartScript[idx]));
@@ -958,7 +948,6 @@ namespace quest
 			m_iCurrentSkin = QUEST_SKIN_NOWINDOW;
 		}
 
-		//sys_log(0, "Send Quest Script to %s", GetCurrentCharacterPtr()->GetName());
 		//send -_-!
 		struct ::packet_script packet_script;
 
@@ -973,8 +962,7 @@ namespace quest
 
 		GetCurrentCharacterPtr()->GetDesc()->Packet(buf.read_peek(), buf.size());
 
-		if (test_server)
-			sys_log(0, "m_strScript %s size %d", m_strScript.c_str(), buf.size());
+        SPDLOG_TRACE("m_strScript {} size {}", m_strScript.c_str(), buf.size());
 
 		ClearScript();
 	}
@@ -985,7 +973,7 @@ namespace quest
 		lua_getglobal(L, quest_name.c_str());
 		if (lua_isnil(L,-1))
 		{
-			sys_err("QUEST wrong quest state file %s.%d", quest_name.c_str(), state_index);
+			SPDLOG_ERROR("QUEST wrong quest state file {}.{}", quest_name.c_str(), state_index);
 			lua_settop(L,x);
 			return "";
 		}
@@ -1003,7 +991,7 @@ namespace quest
 		lua_getglobal(L, quest_name.c_str());
 		if (lua_isnil(L,-1))
 		{
-			sys_err("QUEST wrong quest state file %s.%s",quest_name.c_str(),state_name.c_str()  );
+			SPDLOG_ERROR("QUEST wrong quest state file {}.{}",quest_name.c_str(),state_name.c_str()  );
 			lua_settop(L,x);
 			return 0;
 		}
@@ -1012,8 +1000,7 @@ namespace quest
 
 		int v = (int)rint(lua_tonumber(L,-1));
 		lua_settop(L, x);
-		if ( test_server )
-			sys_log( 0,"[QUESTMANAGER] GetQuestStateIndex x(%d) v(%d) %s %s", v,x, quest_name.c_str(), state_name.c_str() );
+        SPDLOG_TRACE("[QUESTMANAGER] GetQuestStateIndex x({}) v({}) {} {}", v,x, quest_name.c_str(), state_name.c_str() );
 		return v;
 	}
 
@@ -1104,7 +1091,7 @@ namespace quest
 		LoadStartQuest(stQuestName, idx);
 		m_mapQuestNameByIndex.insert(make_pair(idx, stQuestName));
 
-		sys_log(0, "QUEST: Register %4u %s", idx, stQuestName.c_str());
+		SPDLOG_DEBUG("QUEST: Register {:4} {}", idx, stQuestName.c_str());
 	}
 
 	unsigned int CQuestManager::GetQuestIndexByName(const string& name)
@@ -1123,7 +1110,7 @@ namespace quest
 
 		if ((it = m_mapQuestNameByIndex.find(idx)) == m_mapQuestNameByIndex.end())
 		{
-			sys_err("cannot find quest name by index %u", idx);
+			SPDLOG_ERROR("cannot find quest name by index {}", idx);
 			assert(!"cannot find quest name by index");
 
 			static std::string st = "";
@@ -1167,7 +1154,7 @@ namespace quest
 
 		int prev_value = m_mapEventFlag[name];
 
-		sys_log(0, "QUEST eventflag %s %d prev_value %d", name.c_str(), value, m_mapEventFlag[name]);
+        SPDLOG_TRACE("QUEST eventflag {} {} prev_value {}", name, value, m_mapEventFlag[name]);
 		m_mapEventFlag[name] = value;
 
 		if (name == "mob_item")
@@ -1307,7 +1294,7 @@ namespace quest
 						PIXEL_POSITION posBase;
 						if (!SECTREE_MANAGER::instance().GetMapBasePositionByMapIndex(p->lMapIndex, posBase))
 						{
-							sys_err("cannot get map base position %d", p->lMapIndex);
+							SPDLOG_ERROR("cannot get map base position {}", p->lMapIndex);
 							++p;
 							continue;
 						}
@@ -1360,7 +1347,7 @@ namespace quest
 
 						if (!SECTREE_MANAGER::instance().GetMapBasePositionByMapIndex(pPosition->lMapIndex, pos))
 						{
-							sys_err("cannot get map base position %d", pPosition->lMapIndex);
+							SPDLOG_ERROR("cannot get map base position {}", pPosition->lMapIndex);
 							++pPosition;
 							continue;
 						}
@@ -1619,13 +1606,13 @@ namespace quest
 		{
 			const string& stQuestObjectDir = *it;
 			snprintf(buf, sizeof(buf), "%s/%u", stQuestObjectDir.c_str(), dwVnum);
-			sys_log(0, "%s", buf);
+            SPDLOG_TRACE("{}", buf);
 
 			if ((dir = opendir(buf)))
 			{
 				closedir(dir);
 				snprintf(buf, sizeof(buf), "%u", dwVnum);
-				sys_log(0, "%s", buf);
+                SPDLOG_TRACE("{}", buf);
 
 				m_mapNPC[dwVnum].Set(dwVnum, buf);
 			}
@@ -1646,7 +1633,7 @@ namespace quest
 			}
 		}
 
-		sys_err("LUA_ERROR: quest %s.%s %s", GetCurrentQuestName().c_str(), state_name, event_index_name.c_str() );
+		SPDLOG_ERROR("LUA_ERROR: quest {}.{} {}", GetCurrentQuestName().c_str(), state_name, event_index_name.c_str() );
 		if (GetCurrentCharacterPtr() && test_server)
 			GetCurrentCharacterPtr()->ChatPacket(CHAT_TYPE_PARTY, "LUA_ERROR: quest %s.%s %s", GetCurrentQuestName().c_str(), state_name, event_index_name.c_str() );
 	}
@@ -1661,7 +1648,7 @@ namespace quest
 		vsnprintf(szMsg, sizeof(szMsg), fmt, args);
 		va_end(args);
 
-		_sys_err(func, line, "%s", szMsg);
+		SPDLOG_ERROR("Quest error occurred in [{}:{}}]: {}", func, line, szMsg);
 		if (test_server)
 		{
 			LPCHARACTER ch = GetCurrentCharacterPtr();
@@ -1682,7 +1669,7 @@ namespace quest
 		vsnprintf(szMsg, sizeof(szMsg), fmt, args);
 		va_end(args);
 
-		_sys_err(func, line, "%s", szMsg);
+		_SPDLOG_ERROR(func, line, "%s", szMsg);
 		if (test_server)
 		{
 			LPCHARACTER ch = GetCurrentCharacterPtr();
@@ -1697,10 +1684,10 @@ namespace quest
 
 	void CQuestManager::AddServerTimer(const std::string& name, DWORD arg, LPEVENT event)
 	{
-		sys_log(0, "XXX AddServerTimer %s %d %p", name.c_str(), arg, get_pointer(event));
+		SPDLOG_DEBUG("XXX AddServerTimer {} {} {}", name, arg, (void*) get_pointer(event));
 		if (m_mapServerTimer.find(make_pair(name, arg)) != m_mapServerTimer.end())
 		{
-			sys_err("already registered server timer name:%s arg:%u", name.c_str(), arg);
+			SPDLOG_ERROR("already registered server timer name:{} arg:{}", name, arg);
 			return;
 		}
 		m_mapServerTimer.insert(make_pair(make_pair(name, arg), event));
@@ -1757,8 +1744,7 @@ namespace quest
 	
 	bool CQuestManager::PickupItem(unsigned int pc, LPITEM item)
 	{
-		if (test_server)
-			sys_log( 0, "questmanager::PickupItem Start : itemVnum : %d PC : %d", item->GetOriginalVnum(), pc);
+        SPDLOG_TRACE("questmanager::PickupItem Start : itemVnum : {} PC : {}", item->GetOriginalVnum(), pc);
 		PC* pPC;
 		if ((pPC = GetPC(pc)))
 		{
@@ -1778,7 +1764,7 @@ namespace quest
 		}
 		else
 		{
-			sys_err("QUEST PICK_ITEM_EVENT no such pc id : %d", pc);
+			SPDLOG_ERROR("QUEST PICK_ITEM_EVENT no such pc id : {}", pc);
 			return false;
 		}
 	}
@@ -1787,7 +1773,7 @@ namespace quest
 		LPCHARACTER ch = GetCurrentCharacterPtr();
 		if (NULL == ch)
 		{
-			sys_err("NULL?");
+			SPDLOG_ERROR("NULL?");
 			return;
 		}
 		/*
@@ -1812,7 +1798,7 @@ namespace quest
 	{
 		if (m_vecPCStack.size() == 0)
 		{
-			sys_err("m_vecPCStack is alread empty. CurrentQuest{Name(%s), State(%s)}", GetCurrentQuestName().c_str(), GetCurrentState()->_title.c_str());
+			SPDLOG_ERROR("m_vecPCStack is alread empty. CurrentQuest{Name({}), State({})}", GetCurrentQuestName().c_str(), GetCurrentState()->_title.c_str());
 			return;
 		}
 		DWORD pc = m_vecPCStack.back();

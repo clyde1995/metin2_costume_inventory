@@ -8,13 +8,6 @@
 #include "questmanager.h"
 #include "packet.h"
 
-#undef sys_err
-#ifndef __WIN32__
-#define sys_err(fmt, args...) quest::CQuestManager::instance().QuestError(__FUNCTION__, __LINE__, fmt, ##args)
-#else
-#define sys_err(fmt, ...) quest::CQuestManager::instance().QuestError(__FUNCTION__, __LINE__, fmt, __VA_ARGS__)
-#endif
-
 namespace quest
 {
 	using namespace std;
@@ -66,11 +59,11 @@ namespace quest
 
         void operator()(LPCHARACTER ch)
         {
-            sys_log(0, "CINEMASEND_TRY %s", ch->GetName());
+            SPDLOG_DEBUG("CINEMASEND_TRY {}", ch->GetName());
 
             if (ch->GetDesc())
             {
-                sys_log(0, "CINEMASEND %s", ch->GetName());
+                SPDLOG_DEBUG("CINEMASEND {}", ch->GetName());
                 ch->GetDesc()->RawPacket(&pack, sizeof(struct packet_script));
                 ch->GetDesc()->Packet(data.c_str(),data.size());
             }
@@ -82,7 +75,7 @@ namespace quest
 		if (!lua_isstring(L, 1))
 			return 0;
 		
-		sys_log(0, "RUN_CINEMA %s", lua_tostring(L, 1));
+		SPDLOG_DEBUG("RUN_CINEMA {}", lua_tostring(L, 1));
 		LPCHARACTER ch = CQuestManager::instance().GetCurrentCharacterPtr();
 
 		if (ch->GetParty())
@@ -115,11 +108,11 @@ namespace quest
 
 		void operator()(LPCHARACTER ch)
 		{
-			sys_log(0, "CINEMASEND_TRY %s", ch->GetName());
+			SPDLOG_DEBUG("CINEMASEND_TRY {}", ch->GetName());
 
 			if (ch->GetDesc())
 			{
-				sys_log(0, "CINEMASEND %s", ch->GetName());
+				SPDLOG_DEBUG("CINEMASEND {}", ch->GetName());
                 ch->GetDesc()->RawPacket(&packet_script, sizeof(struct packet_script));
 				ch->GetDesc()->Packet(str,len);
 			}
@@ -131,7 +124,7 @@ namespace quest
 		if (!lua_isstring(L, 1))
 			return 0;
 
-		sys_log(0, "CINEMA %s", lua_tostring(L, 1));
+		SPDLOG_DEBUG("CINEMA {}", lua_tostring(L, 1));
 		LPCHARACTER ch = CQuestManager::instance().GetCurrentCharacterPtr();
 
 		if (ch->GetParty())

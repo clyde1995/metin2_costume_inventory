@@ -406,13 +406,13 @@ AuctionResult AuctionManager::EnrollInAuction(CItemCache* item_cache, TAuctionIt
 	CItemCache* c = GetItemCache (item_info.item_id);
 	if (c != NULL)
 	{
-		sys_err ("item id : %d is already in AuctionManager", item_info.item_id);
+		SPDLOG_ERROR("item id : {} is already in AuctionManager", item_info.item_id);
 		return AUCTION_FAIL;
 	}
 
 	if (!Auction.InsertItemInfo (&item_info))
 	{
-		sys_err ("item id : %d is already in AuctionBoard", item_info.item_id);
+		SPDLOG_ERROR("item id : {} is already in AuctionBoard", item_info.item_id);
 		return AUCTION_FAIL;
 	}
 
@@ -429,19 +429,19 @@ AuctionResult AuctionManager::EnrollInSale(CItemCache* item_cache, TSaleItemInfo
 	CItemCache* c = GetItemCache (item_info.item_id);
 	if (c != NULL)
 	{
-		sys_err ("item id : %d is already in AuctionManager", item_info.item_id);
+		SPDLOG_ERROR("item id : {} is already in AuctionManager", item_info.item_id);
 		return AUCTION_FAIL;
 	}
 
 	if (!Wish.GetItemInfoCache (WishBoard::Key (item_info.item_num, item_info.wisher_id)))
 	{
-		sys_err ("item_num : %d, wisher_id : %d is not in wish auction.", item_info.item_num, item_info.wisher_id);
+		SPDLOG_ERROR("item_num : {}, wisher_id : {} is not in wish auction.", item_info.item_num, item_info.wisher_id);
 		return AUCTION_FAIL;
 	}
 	
 	if (!Sale.InsertItemInfo (&item_info))
 	{
-		sys_err ("item id : %d is already in SaleBoard", item_info.item_id);
+		SPDLOG_ERROR("item id : {} is already in SaleBoard", item_info.item_id);
 		return AUCTION_FAIL;
 	}
 	
@@ -457,7 +457,7 @@ AuctionResult AuctionManager::EnrollInWish(TWishItemInfo &item_info)
 {
 	if (!Wish.InsertItemInfo (&item_info))
 	{
-		sys_err ("wisher_id : %d, item_num : %d is already in WishBoard", item_info.offer_id, item_info.item_num);
+		SPDLOG_ERROR("wisher_id : {}, item_num : {} is already in WishBoard", item_info.offer_id, item_info.item_num);
 		return AUCTION_FAIL;
 	}
 		
@@ -469,7 +469,7 @@ AuctionResult AuctionManager::Bid(DWORD bidder_id, const char* bidder_name, DWOR
 	CItemCache* c = GetItemCache (item_id);
 	if (c == NULL)
 	{
-		sys_err ("item id : %d does not exist in auction.", item_id);
+		SPDLOG_ERROR("item id : {} does not exist in auction.", item_id);
 		return AUCTION_FAIL;
 	}
 
@@ -506,7 +506,7 @@ AuctionResult AuctionManager::Impur(DWORD purchaser_id, const char* purchaser_na
 	CItemCache* c = GetItemCache (item_id);
 	if (c == NULL)
 	{
-		sys_err ("item id : %d does not exist in auction.", item_id);
+		SPDLOG_ERROR("item id : {} does not exist in auction.", item_id);
 		return AUCTION_FAIL;
 	}
 
@@ -533,14 +533,14 @@ AuctionResult AuctionManager::GetAuctionedItem (DWORD actor_id, DWORD item_id, T
 	CItemCache* c = GetItemCache (item_id);
 	if (c == NULL)
 	{
-		sys_err ("item id : %d does not exist in auction.", item_id);
+		SPDLOG_ERROR("item id : {} does not exist in auction.", item_id);
 		return AUCTION_FAIL;
 	}
 
 	CAuctionItemInfoCache* item_info_cache = Auction.GetItemInfoCache(item_id);
 	if (item_info_cache == NULL)
 	{
-		sys_err ("how can this accident happen?");
+		SPDLOG_ERROR("how can this accident happen?");
 		return AUCTION_FAIL;
 	}
 
@@ -561,14 +561,14 @@ AuctionResult AuctionManager::BuySoldItem (DWORD actor_id, DWORD item_id, TPlaye
 	CItemCache* c = GetItemCache (item_id);
 	if (c == NULL)
 	{
-		sys_err ("item id : %d does not exist in auction.", item_id);
+		SPDLOG_ERROR("item id : {} does not exist in auction.", item_id);
 		return AUCTION_FAIL;
 	}
 
 	CSaleItemInfoCache* item_info_cache = Sale.GetItemInfoCache(item_id);
 	if (item_info_cache == NULL)
 	{
-		sys_err ("how can this accident happen?");
+		SPDLOG_ERROR("how can this accident happen?");
 		return AUCTION_FAIL;
 	}
 
@@ -584,14 +584,14 @@ AuctionResult AuctionManager::CancelAuction (DWORD actor_id, DWORD item_id, TPla
 	CItemCache* c = GetItemCache (item_id);
 	if (c == NULL)
 	{
-		sys_err ("item id : %d does not exist in auction.", item_id);
+		SPDLOG_ERROR("item id : {} does not exist in auction.", item_id);
 		return AUCTION_FAIL;
 	}
 
 	CAuctionItemInfoCache* item_info_cache = Auction.GetItemInfoCache(item_id);
 	if (item_info_cache == NULL)
 	{
-		sys_err ("how can this accident happen?");
+		SPDLOG_ERROR("how can this accident happen?");
 		return AUCTION_FAIL;
 	}
 	TAuctionItemInfo* item_info = item_info_cache->Get(false);
@@ -618,14 +618,14 @@ AuctionResult AuctionManager::CancelSale (DWORD actor_id, DWORD item_id, TPlayer
 	CItemCache* c = GetItemCache (item_id);
 	if (c == NULL)
 	{
-		sys_err ("item id : %d does not exist in auction.", item_id);
+		SPDLOG_ERROR("item id : {} does not exist in auction.", item_id);
 		return AUCTION_FAIL;
 	}
 
 	CSaleItemInfoCache* item_info_cache = Sale.GetItemInfoCache(item_id);
 	if (item_info_cache == NULL)
 	{
-		sys_err ("how can this accident happen?");
+		SPDLOG_ERROR("how can this accident happen?");
 		return AUCTION_FAIL;
 	}
 	TSaleItemInfo* item_info = item_info_cache->Get(false);
@@ -639,13 +639,13 @@ AuctionResult AuctionManager::DeleteAuctionItem (DWORD actor_id, DWORD item_id)
 {
 	if (DeleteItemCache (item_id) == false)
 	{
-		sys_err ("item id : %d does not exist in auction.", item_id);
+		SPDLOG_ERROR("item id : {} does not exist in auction.", item_id);
 		return AUCTION_FAIL;
 	}
 
 	if (Auction.DeleteItemInfoCache (item_id) == NULL)
 	{
-		sys_err ("how can this accident happen?");
+		SPDLOG_ERROR("how can this accident happen?");
 		return AUCTION_FAIL;
 	}
 	return AUCTION_SUCCESS;
@@ -655,13 +655,13 @@ AuctionResult AuctionManager::DeleteSaleItem (DWORD actor_id, DWORD item_id)
 {
 	if (DeleteItemCache (item_id) == false)
 	{
-		sys_err ("item id : %d does not exist in auction.", item_id);
+		SPDLOG_ERROR("item id : {} does not exist in auction.", item_id);
 		return AUCTION_FAIL;
 	}
 
 	if (Sale.DeleteItemInfoCache (item_id) == NULL)
 	{
-		sys_err ("how can this accident happen?");
+		SPDLOG_ERROR("how can this accident happen?");
 		return AUCTION_FAIL;
 	}
 	return AUCTION_SUCCESS;
@@ -672,7 +672,7 @@ AuctionResult AuctionManager::ReBid(DWORD bidder_id, const char* bidder_name, DW
 	CItemCache* c = GetItemCache (item_id);
 	if (c == NULL)
 	{
-		sys_err ("item id : %d does not exist in auction.", item_id);
+		SPDLOG_ERROR("item id : {} does not exist in auction.", item_id);
 		return AUCTION_FAIL;
 	}
 

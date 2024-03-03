@@ -15,7 +15,6 @@
 #include "war_map.h"
 #include "locale_service.h"
 #include "config.h"
-#include "dev_log.h"
 #include "db.h"
 #include "skill_power.h"
 
@@ -161,24 +160,24 @@ void map_allow_log()
 	std::set<int>::iterator i;
 
 	for (i = s_set_map_allows.begin(); i != s_set_map_allows.end(); ++i)
-		sys_log(0, "MAP_ALLOW: %d", *i);
+		SPDLOG_INFO("MAP_ALLOW: {}", *i);
 }
 
 void map_allow_add(int index)
 {
 	if (map_allow_find(index) == true)
 	{
-		fprintf(stdout, "!!! FATAL ERROR !!! multiple MAP_ALLOW setting!!\n");
-		exit(1);
+        SPDLOG_CRITICAL("!!! FATAL ERROR !!! multiple MAP_ALLOW setting!!");
+		exit(EXIT_FAILURE);
 	}
 
     if (s_set_map_allows.size() >= MAP_ALLOW_MAX_LEN)
     {
-        fprintf(stdout, "Fatal error: maximum allowed maps reached!\n");
-        exit(1);
+        SPDLOG_CRITICAL("Fatal error: maximum allowed maps reached!");
+        exit(EXIT_FAILURE);
     }
 
-	fprintf(stdout, "MAP ALLOW %d\n", index);
+	SPDLOG_INFO("MAP ALLOW {}", index);
 	s_set_map_allows.insert(index);
 }
 
@@ -214,11 +213,11 @@ static void FN_log_adminpage()
 
 	while (iter != g_stAdminPageIP.end())
 	{
-		dev_log(LOG_DEB0, "ADMIN_PAGE_IP = %s", (*iter).c_str());
+		SPDLOG_TRACE("ADMIN_PAGE_IP = {}", (*iter).c_str());
 		++iter;
 	}
 
-	dev_log(LOG_DEB0, "ADMIN_PAGE_PASSWORD = %s", g_stAdminPagePassword.c_str());
+	SPDLOG_TRACE("ADMIN_PAGE_PASSWORD = {}", g_stAdminPagePassword.c_str());
 }
 
 /**
@@ -271,13 +270,13 @@ bool GetIPInfo()
 		{
             char * ip = inet_ntoa(sai->sin_addr);
             strlcpy(g_szInternalIP, ip, sizeof(g_szInternalIP));
-			fprintf(stderr, "Internal IP automatically configured: %s interface %s\n", ip, ifap->ifa_name);
+			SPDLOG_WARN("Internal IP automatically configured: {} interface {}", ip, ifap->ifa_name);
 		}
 		else if (g_szPublicIP[0] == '0')
 		{
             char * ip = inet_ntoa(sai->sin_addr);
             strlcpy(g_szPublicIP, ip, sizeof(g_szPublicIP));
-			fprintf(stderr, "Public IP automatically configured: %s interface %s\n", ip, ifap->ifa_name);
+            SPDLOG_WARN("Public IP automatically configured: {} interface {}", ip, ifap->ifa_name);
 		}
 	}
 
@@ -308,14 +307,14 @@ void config_init(const string& st_localeServiceName)
 
 	if (!(fp = fopen(st_configFileName.c_str(), "r")))
 	{
-		fprintf(stderr, "Can not open [%s]\n", st_configFileName.c_str());
-		exit(1);
+        SPDLOG_CRITICAL("Can not open [{}]", st_configFileName);
+		exit(EXIT_FAILURE);
 	}
 
 	if (!GetIPInfo())
 	{
-		fprintf(stderr, "Failure in retrieving IP address information!\n");
-		exit(1);
+        SPDLOG_CRITICAL("Failure in retrieving IP address information!");
+		exit(EXIT_FAILURE);
 	}
 
 	char db_host[2][64], db_user[2][64], db_pwd[2][64], db_db[2][64];
@@ -351,8 +350,8 @@ void config_init(const string& st_localeServiceName)
 
 	if (!(fpOnlyForDB = fopen(st_configFileName.c_str(), "r")))
 	{
-		fprintf(stderr, "Can not open [%s]\n", st_configFileName.c_str());
-		exit(1);
+        SPDLOG_CRITICAL("Can not open [{}]", st_configFileName);
+		exit(EXIT_FAILURE);
 	}
 
 	while (fgets(buf, 256, fpOnlyForDB))
@@ -396,7 +395,7 @@ void config_init(const string& st_localeServiceName)
 		TOKEN("hostname")
 		{
 			g_stHostname = value_string;
-			fprintf(stdout, "HOSTNAME: %s\n", g_stHostname.c_str());
+			SPDLOG_INFO("HOSTNAME: {}", g_stHostname);
 			continue;
 		}
 
@@ -420,8 +419,8 @@ void config_init(const string& st_localeServiceName)
 
 			if (!*db_host[0] || !*db_user[0] || !*db_pwd[0] || !*db_db[0])
 			{
-				fprintf(stderr, "PLAYER_SQL syntax: logsql <host user password db>\n");
-				exit(1);
+				SPDLOG_CRITICAL("PLAYER_SQL syntax: logsql <host user password db>");
+				exit(EXIT_FAILURE);
 			}
 
 			char buf[1024];
@@ -444,8 +443,8 @@ void config_init(const string& st_localeServiceName)
 
 			if (!*db_host[1] || !*db_user[1] || !*db_pwd[1] || !*db_db[1])
 			{
-				fprintf(stderr, "COMMON_SQL syntax: logsql <host user password db>\n");
-				exit(1);
+                SPDLOG_CRITICAL("COMMON_SQL syntax: logsql <host user password db>");
+				exit(EXIT_FAILURE);
 			}
 
 			char buf[1024];
@@ -468,8 +467,8 @@ void config_init(const string& st_localeServiceName)
 
 			if (!*log_host || !*log_user || !*log_pwd || !*log_db)
 			{
-				fprintf(stderr, "LOG_SQL syntax: logsql <host user password db>\n");
-				exit(1);
+                SPDLOG_CRITICAL("LOG_SQL syntax: logsql <host user password db>");
+				exit(EXIT_FAILURE);
 			}
 
 			char buf[1024];
@@ -490,7 +489,7 @@ void config_init(const string& st_localeServiceName)
 		puts("------------------------------------------------");
 		puts("COMMON_SQL: HOST USER PASSWORD DATABASE");
 		puts("");
-		exit(1);
+		exit(EXIT_FAILURE);
 	}
 
 	if (!isPlayerSQL)
@@ -501,7 +500,7 @@ void config_init(const string& st_localeServiceName)
 		puts("------------------------------------------------");
 		puts("PLAYER_SQL: HOST USER PASSWORD DATABASE");
 		puts("");
-		exit(1);
+		exit(EXIT_FAILURE);
 	}
 
 	// Common DB 가 Locale 정보를 가지고 있기 때문에 가장 먼저 접속해야 한다.
@@ -509,11 +508,11 @@ void config_init(const string& st_localeServiceName)
 
 	if (false == AccountDB::instance().IsConnected())
 	{
-		fprintf(stderr, "cannot start server while no common sql connected\n");
-		exit(1);
+		SPDLOG_CRITICAL("cannot start server while no common sql connected");
+		exit(EXIT_FAILURE);
 	}
 
-	fprintf(stdout, "CommonSQL connected\n");
+	SPDLOG_INFO("CommonSQL connected");
 
 	// 로케일 정보를 가져오자 
 	// <경고> 쿼리문에 절대 조건문(WHERE) 달지 마세요. (다른 지역에서 문제가 생길수 있습니다)
@@ -525,8 +524,8 @@ void config_init(const string& st_localeServiceName)
 
 		if (pMsg->Get()->uiNumRows == 0)
 		{
-			fprintf(stderr, "COMMON_SQL: DirectQuery failed : %s\n", szQuery);
-			exit(1);
+            SPDLOG_CRITICAL("COMMON_SQL: DirectQuery failed: {}", szQuery);
+			exit(EXIT_FAILURE);
 		}
 
 		MYSQL_ROW row; 
@@ -538,8 +537,8 @@ void config_init(const string& st_localeServiceName)
 			{
 				if (LocaleService_Init(row[1]) == false)
 				{
-					fprintf(stderr, "COMMON_SQL: invalid locale key %s\n", row[1]);
-					exit(1);
+					SPDLOG_CRITICAL("COMMON_SQL: invalid locale key {}", row[1]);
+					exit(EXIT_FAILURE);
 				}
 			}
 		}
@@ -547,7 +546,7 @@ void config_init(const string& st_localeServiceName)
 
 	// 로케일 정보를 COMMON SQL에 세팅해준다.
 	// 참고로 g_stLocale 정보는 LocaleService_Init() 내부에서 세팅된다.
-	fprintf(stdout, "Setting DB to locale %s\n", g_stLocale.c_str());
+	SPDLOG_INFO("Setting DB to locale {}", g_stLocale.c_str());
 
 	AccountDB::instance().SetLocale(g_stLocale);
 
@@ -558,11 +557,11 @@ void config_init(const string& st_localeServiceName)
 
 	if (!DBManager::instance().IsConnected())
 	{
-		fprintf(stderr, "PlayerSQL.ConnectError\n");
-		exit(1);
+		SPDLOG_CRITICAL("PlayerSQL.ConnectError");
+		exit(EXIT_FAILURE);
 	}
 
-	fprintf(stdout, "PlayerSQL connected\n");
+	SPDLOG_INFO("PlayerSQL connected");
 
 	if (false == g_bAuthServer) // 인증 서버가 아닐 경우
 	{
@@ -571,11 +570,11 @@ void config_init(const string& st_localeServiceName)
 
 		if (!LogManager::instance().IsConnected())
 		{
-			fprintf(stderr, "LogSQL.ConnectError\n");
-			exit(1);
+			SPDLOG_CRITICAL("LogSQL.ConnectError");
+			exit(EXIT_FAILURE);
 		}
 
-		fprintf(stdout, "LogSQL connected\n");
+		SPDLOG_INFO("LogSQL connected");
 
 		LogManager::instance().BootLog(g_stHostname.c_str(), g_bChannel);
 	}
@@ -590,8 +589,8 @@ void config_init(const string& st_localeServiceName)
 
 		if (pMsg->Get()->uiNumRows == 0)
 		{
-			fprintf(stderr, "[SKILL_PERCENT] Query failed: %s", szQuery);
-			exit(1);
+			SPDLOG_CRITICAL("[SKILL_PERCENT] Query failed: {}", szQuery);
+			exit(EXIT_FAILURE);
 		}
 
 		MYSQL_ROW row; 
@@ -603,22 +602,21 @@ void config_init(const string& st_localeServiceName)
 		char num[128];
 		int aiBaseSkillPowerByLevelTable[SKILL_MAX_LEVEL+1];
 
-		fprintf(stdout, "SKILL_POWER_BY_LEVEL %s\n", p);
+		SPDLOG_INFO("SKILL_POWER_BY_LEVEL {}", p);
 		while (*p != '\0' && cnt < (SKILL_MAX_LEVEL + 1))
 		{
 			p = one_argument(p, num, sizeof(num));
 			aiBaseSkillPowerByLevelTable[cnt++] = atoi(num);
 
-			//fprintf(stdout, "%d %d\n", cnt - 1, aiBaseSkillPowerByLevelTable[cnt - 1]);
 			if (*p == '\0')
 			{
 				if (cnt != (SKILL_MAX_LEVEL + 1))
 				{
-					fprintf(stderr, "[SKILL_PERCENT] locale table has not enough skill information! (count: %d query: %s)", cnt, szQuery);
-					exit(1);
+					SPDLOG_CRITICAL("[SKILL_PERCENT] locale table has not enough skill information! (count: {} query: {})", cnt, szQuery);
+					exit(EXIT_FAILURE);
 				}
 
-				fprintf(stdout, "SKILL_POWER_BY_LEVEL: Done! (count %d)\n", cnt);
+				SPDLOG_INFO("SKILL_POWER_BY_LEVEL: Done! (count {})", cnt);
 				break;
 			}
 		}
@@ -641,22 +639,21 @@ void config_init(const string& st_localeServiceName)
 			p = row[0];
 			int aiSkillTable[SKILL_MAX_LEVEL + 1];
 
-			fprintf(stdout, "SKILL_POWER_BY_JOB %d %s\n", job, p);
+			SPDLOG_INFO("SKILL_POWER_BY_JOB {} {}", job, p);
 			while (*p != '\0' && cnt < (SKILL_MAX_LEVEL + 1))
 			{			
 				p = one_argument(p, num, sizeof(num));
 				aiSkillTable[cnt++] = atoi(num);
 
-				//fprintf(stdout, "%d %d\n", cnt - 1, aiBaseSkillPowerByLevelTable[cnt - 1]);
 				if (*p == '\0')
 				{
 					if (cnt != (SKILL_MAX_LEVEL + 1))
 					{
-						fprintf(stderr, "[SKILL_PERCENT] locale table has not enough skill information! (count: %d query: %s)", cnt, szQuery);
-						exit(1);
+						SPDLOG_CRITICAL("[SKILL_PERCENT] locale table has not enough skill information! (count: {} query: {})", cnt, szQuery);
+						exit(EXIT_FAILURE);
 					}
 
-					fprintf(stdout, "SKILL_POWER_BY_JOB: Done! (job: %d count: %d)\n", job, cnt);
+					SPDLOG_INFO("SKILL_POWER_BY_JOB: Done! (job: {} count: {})", job, cnt);
 					break;
 				}
 			}
@@ -665,10 +662,6 @@ void config_init(const string& st_localeServiceName)
 		}		
 	}
 	// END_SKILL_POWER_BY_LEVEL
-
-	// LOG_KEEP_DAYS_EXTEND
-	log_set_expiration_days(2);
-	// END_OF_LOG_KEEP_DAYS_EXTEND
 
 	while (fgets(buf, 256, fp))
 	{
@@ -695,11 +688,11 @@ void config_init(const string& st_localeServiceName)
 			continue;
 		}
 
-		TOKEN("log_keep_days")
+		TOKEN("log_level")
 		{
 			int i = 0;
 			str_to_number(i, value_string);
-			log_set_expiration_days(std::clamp(i, 1, 90));
+			log_set_level(std::clamp(i, SPDLOG_LEVEL_TRACE, SPDLOG_LEVEL_OFF));
 			continue;
 		}
 
@@ -902,20 +895,20 @@ void config_init(const string& st_localeServiceName)
 
 			if (!*szIP || (!*szPort && strcasecmp(szIP, "master")))
 			{
-				fprintf(stderr, "AUTH_SERVER: syntax error: <ip|master> <port>\n");
-				exit(1);
+				SPDLOG_CRITICAL("AUTH_SERVER: syntax error: <ip|master> <port>");
+				exit(EXIT_FAILURE);
 			}
 
 			g_bAuthServer = true;
 
 			if (!strcasecmp(szIP, "master"))
-				fprintf(stdout, "AUTH_SERVER: I am the master\n");
+				SPDLOG_INFO("AUTH_SERVER: I am the master");
 			else
 			{
 				g_stAuthMasterIP = szIP;
 				str_to_number(g_wAuthMasterPort, szPort);
 
-				fprintf(stdout, "AUTH_SERVER: master %s %u\n", g_stAuthMasterIP.c_str(), g_wAuthMasterPort);
+				SPDLOG_INFO("AUTH_SERVER: master {} {}", g_stAuthMasterIP.c_str(), g_wAuthMasterPort);
 			}
 			continue;
 		}
@@ -927,7 +920,7 @@ void config_init(const string& st_localeServiceName)
 
 		TOKEN("quest_dir")
 		{
-			sys_log(0, "QUEST_DIR SETTING : %s", value_string);
+			SPDLOG_INFO("QUEST_DIR SETTING : {}", value_string);
 			g_stQuestDir = value_string;
 		}
 
@@ -935,7 +928,7 @@ void config_init(const string& st_localeServiceName)
 		{
 			//g_stQuestObjectDir = value_string;
 			std::istringstream is(value_string);
-			sys_log(0, "QUEST_OBJECT_DIR SETTING : %s", value_string);
+			SPDLOG_INFO("QUEST_OBJECT_DIR SETTING : {}", value_string);
 			string dir;
 			while (!is.eof())
 			{
@@ -943,7 +936,7 @@ void config_init(const string& st_localeServiceName)
 				if (is.fail())
 					break;
 				g_setQuestObjectDir.insert(dir);
-				sys_log(0, "QUEST_OBJECT_DIR INSERT : %s", dir .c_str());
+				SPDLOG_INFO("QUEST_OBJECT_DIR INSERT : {}", dir .c_str());
 			}
 		}
 
@@ -1033,7 +1026,7 @@ void config_init(const string& st_localeServiceName)
 		TOKEN("pk_protect_level")
 		{
 		    str_to_number(PK_PROTECT_LEVEL, value_string);
-		    fprintf(stderr, "PK_PROTECT_LEVEL: %d", PK_PROTECT_LEVEL);
+		    SPDLOG_INFO("PK_PROTECT_LEVEL: {}", PK_PROTECT_LEVEL);
 		}
 
 		TOKEN("max_level")
@@ -1042,7 +1035,7 @@ void config_init(const string& st_localeServiceName)
 
 			gPlayerMaxLevel = std::clamp<int>(gPlayerMaxLevel, 1, PLAYER_MAX_LEVEL_CONST);
 
-			fprintf(stderr, "PLAYER_MAX_LEVEL: %d\n", gPlayerMaxLevel);
+			SPDLOG_INFO("PLAYER_MAX_LEVEL: {}", gPlayerMaxLevel);
 		}
 
 		TOKEN("block_char_creation")
@@ -1065,20 +1058,20 @@ void config_init(const string& st_localeServiceName)
 
 	if (0 == db_port)
 	{
-		fprintf(stderr, "DB_PORT not configured\n");
-		exit(1);
+		SPDLOG_CRITICAL("DB_PORT not configured");
+		exit(EXIT_FAILURE);
 	}
 
 	if (0 == g_bChannel)
 	{
-		fprintf(stderr, "CHANNEL not configured\n");
-		exit(1);
+		SPDLOG_CRITICAL("CHANNEL not configured");
+		exit(EXIT_FAILURE);
 	}
 
 	if (g_stHostname.empty())
 	{
-		fprintf(stderr, "HOSTNAME must be configured.\n");
-		exit(1);
+		SPDLOG_CRITICAL("HOSTNAME must be configured.");
+		exit(EXIT_FAILURE);
 	}
 
 	// LOCALE_SERVICE 
@@ -1100,8 +1093,8 @@ void config_init(const string& st_localeServiceName)
 
 			if (!*cmd || !*levelname)
 			{
-				fprintf(stderr, "CMD syntax error: <cmd> <DISABLE | LOW_WIZARD | WIZARD | HIGH_WIZARD | GOD>\n");
-				exit(1);
+				SPDLOG_CRITICAL("CMD syntax error: <cmd> <DISABLE | LOW_WIZARD | WIZARD | HIGH_WIZARD | GOD>");
+				exit(EXIT_FAILURE);
 			}
 
 			if (!strcasecmp(levelname, "LOW_WIZARD"))
@@ -1118,8 +1111,8 @@ void config_init(const string& st_localeServiceName)
 				level = GM_IMPLEMENTOR + 1;
 			else
 			{
-				fprintf(stderr, "CMD syntax error: <cmd> <DISABLE | LOW_WIZARD | WIZARD | HIGH_WIZARD | GOD>\n");
-				exit(1);
+				SPDLOG_CRITICAL("CMD syntax error: <cmd> <DISABLE | LOW_WIZARD | WIZARD | HIGH_WIZARD | GOD>");
+				exit(EXIT_FAILURE);
 			}
 
 			interpreter_set_privilege(cmd, level);
@@ -1164,7 +1157,7 @@ void LoadValidCRCList()
 			s_set_dwProcessCRC.insert(dwValidClientProcessCRC);
 			s_set_dwFileCRC.insert(dwValidClientFileCRC);
 
-			fprintf(stderr, "CLIENT_CRC: %u %u\n", dwValidClientProcessCRC, dwValidClientFileCRC);
+			SPDLOG_INFO("CLIENT_CRC: {} {}", dwValidClientProcessCRC, dwValidClientFileCRC);
 		}
 
 		fclose(fp);
@@ -1184,7 +1177,7 @@ bool LoadClientVersion()
 	char * p = strchr(buf, '\n');
 	if (p) *p = '\0';
 
-	fprintf(stderr, "VERSION: \"%s\"\n", buf);
+	SPDLOG_INFO("VERSION: \"{}\"", buf);
 
 	g_stClientVersion = buf;
 	fclose(fp);

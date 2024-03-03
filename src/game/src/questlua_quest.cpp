@@ -3,13 +3,6 @@
 #include "questlua.h"
 #include "questmanager.h"
 
-#undef sys_err
-#ifndef __WIN32__
-#define sys_err(fmt, args...) quest::CQuestManager::instance().QuestError(__FUNCTION__, __LINE__, fmt, ##args)
-#else
-#define sys_err(fmt, ...) quest::CQuestManager::instance().QuestError(__FUNCTION__, __LINE__, fmt, __VA_ARGS__)
-#endif
-
 namespace quest
 {
 	//
@@ -113,7 +106,7 @@ namespace quest
 	{
 		if (lua_tostring(L, -1)==NULL)
 		{
-			sys_err("state name is empty");
+			quest_err("state name is empty");
 			return 0;
 		}
 
@@ -125,8 +118,7 @@ namespace quest
 		if (L!=pqs->co) 
 		{
 			luaL_error(L, "running thread != current thread???");
-			if ( test_server )
-				sys_log(0 ,"running thread != current thread???");
+            SPDLOG_ERROR("running thread != current thread???");
 			return 0;
 		}
 
@@ -138,8 +130,7 @@ namespace quest
 			//cerr << endl;
 			//
 			std::string stCurrentState = lua_tostring(L,-1);
-			if ( test_server )
-				sys_log ( 0 ,"questlua->setstate( %s, %s )", pPC->GetCurrentQuestName().c_str(), stCurrentState.c_str() );
+            SPDLOG_TRACE("questlua->setstate( {}, {} )", pPC->GetCurrentQuestName().c_str(), stCurrentState.c_str() );
 			pqs->st = q.GetQuestStateIndex(pPC->GetCurrentQuestName(), stCurrentState);
 			pPC->SetCurrentQuestStateName(stCurrentState );
 		}
@@ -152,21 +143,21 @@ namespace quest
 		// other_pc_block 내부에서는 yield가 일어나서는 안된다. 절대로.
 		if (q.IsInOtherPCBlock())
 		{
-			sys_err("FATAL ERROR! Yield occur in other_pc_block.");
+			quest_err("FATAL ERROR! Yield occur in other_pc_block.");
 			PC* pPC = q.GetOtherPCBlockRootPC();
 			if (NULL == pPC)
 			{
-				sys_err("	... FFFAAATTTAAALLL Error. RootPC is NULL");
+				quest_err("	... FFFAAATTTAAALLL Error. RootPC is NULL");
 				return 0;
 			}
 			QuestState* pQS = pPC->GetRunningQuestState();
 			if (NULL == pQS || NULL == q.GetQuestStateName(pPC->GetCurrentQuestName(), pQS->st))
 			{
-				sys_err("	... WHO AM I? WHERE AM I? I only know QuestName(%s)...", pPC->GetCurrentQuestName().c_str());
+				quest_err("	... WHO AM I? WHERE AM I? I only know QuestName(%s)...", pPC->GetCurrentQuestName().c_str());
 			}
 			else
 			{
-				sys_err("	Current Quest(%s). State(%s)", pPC->GetCurrentQuestName().c_str(), q.GetQuestStateName(pPC->GetCurrentQuestName(), pQS->st));
+				quest_err("	Current Quest(%s). State(%s)", pPC->GetCurrentQuestName().c_str(), q.GetQuestStateName(pPC->GetCurrentQuestName(), pQS->st));
 			}
 			return 0;
 		}

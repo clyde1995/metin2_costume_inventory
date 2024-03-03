@@ -60,11 +60,11 @@ bool CShop::Create(DWORD dwVnum, DWORD dwNPCVnum, TShopItemTable * pTable)
 	/*
 	   if (NULL == CMobManager::instance().Get(dwNPCVnum))
 	   {
-	   sys_err("No such a npc by vnum %d", dwNPCVnum);
+	   SPDLOG_ERROR("No such a npc by vnum {}", dwNPCVnum);
 	   return false;
 	   }
 	 */
-	sys_log(0, "SHOP #%d (Shopkeeper %d)", dwVnum, dwNPCVnum);
+	SPDLOG_DEBUG("SHOP #{} (Shopkeeper {})", dwVnum, dwNPCVnum);
 
 	m_dwVnum = dwVnum;
 	m_dwNPCVnum = dwNPCVnum;
@@ -100,7 +100,7 @@ void CShop::SetShopItems(TShopItemTable * pTable, BYTE bItemCount)
 
 			if (!pkItem)
 			{
-				sys_err("cannot find item on pos (%d, %d) (name: %s)", pTable->pos.window_type, pTable->pos.cell, m_pkPC->GetName());
+				SPDLOG_ERROR("cannot find item on pos ({}, {}) (name: {})", pTable->pos.window_type, pTable->pos.cell, m_pkPC->GetName());
 				continue;
 			}
 
@@ -116,7 +116,7 @@ void CShop::SetShopItems(TShopItemTable * pTable, BYTE bItemCount)
 
 		if (!item_table)
 		{
-			sys_err("Shop: no item table by item vnum #%d", pTable->vnum);
+			SPDLOG_ERROR("Shop: no item table by item vnum #{}", pTable->vnum);
 			continue;
 		}
 
@@ -124,7 +124,7 @@ void CShop::SetShopItems(TShopItemTable * pTable, BYTE bItemCount)
 
 		if (IsPCShop())
 		{
-			sys_log(0, "MyShop: use position %d", pTable->display_pos);
+			SPDLOG_DEBUG("MyShop: use position {}", pTable->display_pos);
 			iPos = pTable->display_pos;
 		}
 		else
@@ -132,7 +132,7 @@ void CShop::SetShopItems(TShopItemTable * pTable, BYTE bItemCount)
 
 		if (iPos < 0)
 		{
-			sys_err("not enough shop window");
+			SPDLOG_ERROR("not enough shop window");
 			continue;
 		}
 
@@ -140,11 +140,11 @@ void CShop::SetShopItems(TShopItemTable * pTable, BYTE bItemCount)
 		{
 			if (IsPCShop())
 			{
-				sys_err("not empty position for pc shop %s[%d]", m_pkPC->GetName(), m_pkPC->GetPlayerID());
+				SPDLOG_ERROR("not empty position for pc shop {}[{}]", m_pkPC->GetName(), m_pkPC->GetPlayerID());
 			}
 			else
 			{
-				sys_err("not empty position for npc shop");
+				SPDLOG_ERROR("not empty position for npc shop");
 			}
 			continue;
 		}
@@ -179,10 +179,7 @@ void CShop::SetShopItems(TShopItemTable * pTable, BYTE bItemCount)
 				item.price = item_table->dwGold * item.count;
 		}
 
-		char name[64];
-		snprintf(name, sizeof(name), "%-20s(#%-5d) (x %d)", item_table->szName, (int) item.vnum, item.count);
-
-		sys_log(0, "SHOP_ITEM: %-36s PRICE %-5d", name, item.price);
+		SPDLOG_DEBUG("SHOP_ITEM: {:20}(#{:5}) (x {}) PRICE {}", item_table->szName, (int) item.vnum, item.count, item.price);
 		++pTable;
 	}
 }
@@ -191,11 +188,11 @@ int CShop::Buy(LPCHARACTER ch, BYTE pos)
 {
 	if (pos >= m_itemVector.size())
 	{
-		sys_log(0, "Shop::Buy : invalid position %d : %s", pos, ch->GetName());
+		SPDLOG_ERROR("Shop::Buy : invalid position {} : {}", pos, ch->GetName());
 		return SHOP_SUBHEADER_GC_INVALID_POS;
 	}
 
-	sys_log(0, "Shop::Buy : name %s pos %d", ch->GetName(), pos);
+	SPDLOG_DEBUG("Shop::Buy : name {} pos {}", ch->GetName(), pos);
 
 	GuestMapType::iterator it = m_map_guest.find(ch);
 
@@ -216,7 +213,7 @@ int CShop::Buy(LPCHARACTER ch, BYTE pos)
 	{
 		if (!pkSelectedItem)
 		{
-			sys_log(0, "Shop::Buy : Critical: This user seems to be a hacker : invalid pcshop item : BuyerPID:%d SellerPID:%d",
+			SPDLOG_WARN("Shop::Buy : Critical: This user seems to be a hacker : invalid pcshop item : BuyerPID:{} SellerPID:{}",
 					ch->GetPlayerID(),
 					m_pkPC->GetPlayerID());
 
@@ -225,7 +222,7 @@ int CShop::Buy(LPCHARACTER ch, BYTE pos)
 
 		if ((pkSelectedItem->GetOwner() != m_pkPC))
 		{
-			sys_log(0, "Shop::Buy : Critical: This user seems to be a hacker : invalid pcshop item : BuyerPID:%d SellerPID:%d",
+			SPDLOG_WARN("Shop::Buy : Critical: This user seems to be a hacker : invalid pcshop item : BuyerPID:{} SellerPID:{}",
 					ch->GetPlayerID(),
 					m_pkPC->GetPlayerID());
 
@@ -240,7 +237,7 @@ int CShop::Buy(LPCHARACTER ch, BYTE pos)
 
 	if (ch->GetGold() < (int) dwPrice)
 	{
-		sys_log(1, "Shop::Buy : Not enough money : %s has %d, price %d", ch->GetName(), ch->GetGold(), dwPrice);
+		SPDLOG_DEBUG("Shop::Buy : Not enough money : {} has {}, price {}", ch->GetName(), ch->GetGold(), dwPrice);
 		return SHOP_SUBHEADER_GC_NOT_ENOUGH_MONEY;
 	}
 
@@ -280,12 +277,12 @@ int CShop::Buy(LPCHARACTER ch, BYTE pos)
 	{
 		if (m_pkPC)
 		{
-			sys_log(1, "Shop::Buy at PC Shop : Inventory full : %s size %d", ch->GetName(), item->GetSize());
+			SPDLOG_DEBUG("Shop::Buy at PC Shop : Inventory full : {} size {}", ch->GetName(), item->GetSize());
 			return SHOP_SUBHEADER_GC_INVENTORY_FULL;
 		}
 		else
 		{
-			sys_log(1, "Shop::Buy : Inventory full : %s size %d", ch->GetName(), item->GetSize());
+			SPDLOG_DEBUG("Shop::Buy : Inventory full : {} size {}", ch->GetName(), item->GetSize());
 			M2_DESTROY_ITEM(item);
 			return SHOP_SUBHEADER_GC_INVENTORY_FULL;
 		}
@@ -403,7 +400,7 @@ int CShop::Buy(LPCHARACTER ch, BYTE pos)
 	}
 
 	if (item)
-		sys_log(0, "SHOP: BUY: name %s %s(x %d):%u price %u", ch->GetName(), item->GetName(), item->GetCount(), item->GetID(), dwPrice);
+		SPDLOG_DEBUG("SHOP: BUY: name {} {}(x {}):{} price {}", ch->GetName(), item->GetName(), item->GetCount(), item->GetID(), dwPrice);
 
     ch->Save();
 
@@ -494,7 +491,7 @@ void CShop::RemoveGuest(LPCHARACTER ch)
 
 void CShop::Broadcast(const void * data, int bytes)
 {
-	sys_log(1, "Shop::Broadcast %p %d", data, bytes);
+	SPDLOG_DEBUG("Shop::Broadcast {} {}", data, bytes);
 
 	GuestMapType::iterator it;
 

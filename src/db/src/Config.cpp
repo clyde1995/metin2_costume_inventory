@@ -171,7 +171,7 @@ bool CConfig::GetParam(const char*key, int index, DWORD *Param)
 
 	str_to_number(*Param, szParam[index]);
 
-	sys_log(0, "GetParam %d", *Param);
+	SPDLOG_DEBUG("GetParam {}", *Param);
 	return true;
 }
 const char * CConfig::Get(const char* key)

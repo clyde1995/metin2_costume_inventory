@@ -1,15 +1,8 @@
+#include <fmt/core.h>
 #include <version.h>
 
-void WriteVersion(std::ostream& out) {
-    out << "Metin2 DB Cache version " << __COMMIT_TAG__ << " "
-        << "(rev. " << __REVISION__ << ", date: " << __COMMIT_DATE__ << ")"
-        << std::endl;
-
-    out << "OS: " <<  __OS_NAME__ << ", "
-        << "target arch: " <<  __CPU_TARGET__ << ", "
-        << "compiler: " << __COMPILER__
-        << std::endl;
-
-    out << std::endl;
+void WriteVersion() {
+    fmt::println("Metin2 DB Cache version {} (rev. {}, date: {})", __COMMIT_TAG__, __REVISION__, __COMMIT_DATE__);
+    fmt::println("OS: {}, target arch: {}, compiler: {}", __OS_NAME__, __CPU_TARGET__, __COMPILER__);
 }
 

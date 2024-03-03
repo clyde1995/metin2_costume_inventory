@@ -30,7 +30,7 @@ EVENTFUNC(petsystem_update_event)
 	petsystem_event_info* info = dynamic_cast<petsystem_event_info*>( event->info );
 	if ( info == NULL )
 	{
-		sys_err( "check_speedhack_event> <Factor> Null pointer" );
+		SPDLOG_ERROR("check_speedhack_event> <Factor> Null pointer" );
 		return 0;
 	}
 
@@ -166,7 +166,7 @@ DWORD CPetActor::Summon(const char* petName, LPITEM pSummonItem, bool bSpawnFar)
 
 	if (0 == m_pkChar)
 	{
-		sys_err("[CPetSystem::Summon] Failed to summon the pet. (vnum: %d)", m_dwVnum);
+		SPDLOG_ERROR("[CPetSystem::Summon] Failed to summon the pet. (vnum: {})", m_dwVnum);
 		return 0;
 	}
 
@@ -223,7 +223,7 @@ bool CPetActor::_UpdateFollowAI()
 {
 	if (0 == m_pkChar->m_pkMobData)
 	{
-		//sys_err("[CPetActor::_UpdateFollowAI] m_pkChar->m_pkMobData is NULL");
+		SPDLOG_ERROR("[CPetActor::_UpdateFollowAI] m_pkChar->m_pkMobData is NULL");
 		return false;
 	}
 	
@@ -480,14 +480,14 @@ void CPetSystem::DeletePet(DWORD mobVnum)
 
 	if (m_petActorMap.end() == iter)
 	{
-		sys_err("[CPetSystem::DeletePet] Can't find pet on my list (VNUM: %d)", mobVnum);
+		SPDLOG_ERROR("[CPetSystem::DeletePet] Can't find pet on my list (VNUM: {})", mobVnum);
 		return;
 	}
 
 	CPetActor* petActor = iter->second;
 
 	if (0 == petActor)
-		sys_err("[CPetSystem::DeletePet] Null Pointer (petActor)");
+		SPDLOG_ERROR("[CPetSystem::DeletePet] Null Pointer (petActor)");
 	else
 		delete petActor;
 
@@ -508,7 +508,7 @@ void CPetSystem::DeletePet(CPetActor* petActor)
 		}
 	}
 
-	sys_err("[CPetSystem::DeletePet] Can't find petActor(0x%x) on my list(size: %d) ", petActor, m_petActorMap.size());
+	SPDLOG_ERROR("[CPetSystem::DeletePet] Can't find petActor({}) on my list(size: {}) ", (void*) petActor, m_petActorMap.size());
 }
 
 void CPetSystem::Unsummon(DWORD vnum, bool bDeleteFromList)
@@ -517,7 +517,7 @@ void CPetSystem::Unsummon(DWORD vnum, bool bDeleteFromList)
 
 	if (0 == actor)
 	{
-		sys_err("[CPetSystem::GetByVnum(%d)] Null Pointer (petActor)", vnum);
+		SPDLOG_ERROR("[CPetSystem::GetByVnum({})] Null Pointer (petActor)", vnum);
 		return;
 	}
 	actor->Unsummon();
@@ -576,7 +576,7 @@ CPetActor* CPetSystem::GetByVID(DWORD vid) const
 
 		if (0 == petActor)
 		{
-			sys_err("[CPetSystem::GetByVID(%d)] Null Pointer (petActor)", vid);
+			SPDLOG_ERROR("[CPetSystem::GetByVID({})] Null Pointer (petActor)", vid);
 			continue;
 		}
 

@@ -47,7 +47,7 @@ time_t CHARACTER::GetSkillNextReadTime(DWORD dwVnum) const
 {
 	if (dwVnum >= SKILL_MAX_NUM)
 	{
-		sys_err("vnum overflow (vnum: %u)", dwVnum);
+		SPDLOG_ERROR("vnum overflow (vnum: {})", dwVnum);
 		return 0;
 	}
 
@@ -66,24 +66,24 @@ bool TSkillUseInfo::HitOnce(DWORD dwVnum)
 	if (!bUsed)
 		return false;
 
-	sys_log(1, "__HitOnce NextUse %u current %u count %d scount %d", dwNextSkillUsableTime, get_dword_time(), iHitCount, iSplashCount);
+	SPDLOG_DEBUG("__HitOnce NextUse {} current {} count {} scount {}", dwNextSkillUsableTime, get_dword_time(), iHitCount, iSplashCount);
 
 	if (dwNextSkillUsableTime && dwNextSkillUsableTime<get_dword_time() && dwVnum != SKILL_MUYEONG && dwVnum != SKILL_HORSE_WILDATTACK)
 	{
-		sys_log(1, "__HitOnce can't hit");
+		SPDLOG_DEBUG("__HitOnce can't hit");
 
 		return false;
 	}
 
 	if (iHitCount == -1)
 	{
-		sys_log(1, "__HitOnce OK %d %d %d", dwNextSkillUsableTime, get_dword_time(), iHitCount);
+		SPDLOG_DEBUG("__HitOnce OK {} {} {}", dwNextSkillUsableTime, get_dword_time(), iHitCount);
 		return true;
 	}
 
 	if (iHitCount)
 	{
-		sys_log(1, "__HitOnce OK %d %d %d", dwNextSkillUsableTime, get_dword_time(), iHitCount);
+		SPDLOG_DEBUG("__HitOnce OK {} {} {}", dwNextSkillUsableTime, get_dword_time(), iHitCount);
 		iHitCount--;
 		return true;
 	}
@@ -100,7 +100,7 @@ bool TSkillUseInfo::UseSkill(bool isGrandMaster, DWORD vid, DWORD dwCooltime, in
 	// 아직 쿨타임이 끝나지 않았다.
 	if (bUsed && dwNextSkillUsableTime > dwCur)
 	{
-		sys_log(0, "cooltime is not over delta %u", dwNextSkillUsableTime - dwCur);
+		SPDLOG_DEBUG("cooltime is not over delta {}", dwNextSkillUsableTime - dwCur);
 		iHitCount = 0;
 		return false;
 	}
@@ -115,8 +115,7 @@ bool TSkillUseInfo::UseSkill(bool isGrandMaster, DWORD vid, DWORD dwCooltime, in
 	iRange = range;
 	iMaxHitCount = iHitCount = hitcount;
 
-	if (test_server)
-		sys_log(0, "UseSkill NextUse %u  current %u cooltime %d hitcount %d/%d", dwNextSkillUsableTime, dwCur, dwCooltime, iHitCount, iMaxHitCount);
+    SPDLOG_TRACE("UseSkill NextUse {}  current {} cooltime {} hitcount {}/{}", dwNextSkillUsableTime, dwCur, dwCooltime, iHitCount, iMaxHitCount);
 
 	dwVID = vid;
 	iSplashCount = splashcount;
@@ -174,7 +173,7 @@ void CHARACTER::SetSkillLevel(DWORD dwVnum, BYTE bLev)
 
 	if (dwVnum >= SKILL_MAX_NUM)
 	{
-		sys_err("vnum overflow (vnum %u)", dwVnum);
+		SPDLOG_ERROR("vnum overflow (vnum {})", dwVnum);
 		return;
 	}
 
@@ -272,7 +271,7 @@ bool CHARACTER::LearnGrandMasterSkill(DWORD dwSkillVnum)
 		return false;
 	}
 
-	sys_log(0, "learn grand master skill[%d] cur %d, next %d", dwSkillVnum, get_global_time(), GetSkillNextReadTime(dwSkillVnum));
+	SPDLOG_DEBUG("learn grand master skill[{}] cur {}, next {}", dwSkillVnum, get_global_time(), GetSkillNextReadTime(dwSkillVnum));
 
 	/*
 	   if (get_global_time() < GetSkillNextReadTime(dwSkillVnum))
@@ -322,7 +321,7 @@ bool CHARACTER::LearnGrandMasterSkill(DWORD dwSkillVnum)
 
 	int idx = std::min(9, GetSkillLevel(dwSkillVnum) - 30);
 
-	sys_log(0, "LearnGrandMasterSkill %s table idx %d value %d", GetName(), idx, aiGrandMasterSkillBookCountForLevelUp[idx]);
+	SPDLOG_DEBUG("LearnGrandMasterSkill {} table idx {} value {}", GetName(), idx, aiGrandMasterSkillBookCountForLevelUp[idx]);
 
 	int iTotalReadCount = GetQuestFlag(strTrainSkill) + 1;
 	SetQuestFlag(strTrainSkill, iTotalReadCount);
@@ -365,11 +364,11 @@ bool CHARACTER::LearnGrandMasterSkill(DWORD dwSkillVnum)
 	}
 
 	int n = Random::get(1, iBookCount);
-	sys_log(0, "Number(%d)", n);
+	SPDLOG_TRACE("Number({})", n);
 
 	DWORD nextTime = get_global_time() + Random::get(28800, 43200);
 
-	sys_log(0, "GrandMaster SkillBookCount min %d cur %d max %d (next_time=%d)", iMinReadCount, iTotalReadCount, iMaxReadCount, nextTime);
+	SPDLOG_DEBUG("GrandMaster SkillBookCount min {} cur {} max {} (next_time={})", iMinReadCount, iTotalReadCount, iMaxReadCount, nextTime);
 
 	bool bSuccess = n == 2;
 
@@ -483,26 +482,24 @@ bool CHARACTER::LearnSkillByBook(DWORD dwSkillVnum, BYTE bProb)
 		}
 		// END_OF_SKILL_BOOK_BONUS
 
-		sys_log(0, "LearnSkillByBook Pct %u prob %d", dwSkillVnum, bProb);
+		SPDLOG_DEBUG("LearnSkillByBook Pct {} prob {}", dwSkillVnum, bProb);
 
 		if (Random::get(1, 100) <= bProb)
 		{
-			if (test_server)
-				sys_log(0, "LearnSkillByBook %u SUCC", dwSkillVnum);
+            SPDLOG_TRACE("LearnSkillByBook {} SUCC", dwSkillVnum);
 
 			SkillLevelUp(dwSkillVnum, SKILL_UP_BY_BOOK);
 		}
 		else
 		{
-			if (test_server)
-				sys_log(0, "LearnSkillByBook %u FAIL", dwSkillVnum);
+            SPDLOG_TRACE("LearnSkillByBook {} FAIL", dwSkillVnum);
 		}
 	}
 	else
 	{
 		int idx = std::min(9, GetSkillLevel(dwSkillVnum) - 20);
 
-		sys_log(0, "LearnSkillByBook %s table idx %d value %d", GetName(), idx, aiSkillBookCountForLevelUp[idx]);
+		SPDLOG_DEBUG("LearnSkillByBook {} table idx {} value {}", GetName(), idx, aiSkillBookCountForLevelUp[idx]);
 
 		if (!LC_IsYMIR()) 
 		{
@@ -635,7 +632,7 @@ bool CHARACTER::SkillLevelDown(DWORD dwVnum)
 
 	if (!pkSk)
 	{
-		sys_err("There is no such skill by number %u", dwVnum);
+		SPDLOG_ERROR("There is no such skill by number {}", dwVnum);
 		return false;
 	}
 
@@ -671,7 +668,7 @@ bool CHARACTER::SkillLevelDown(DWORD dwVnum)
 			idx = POINT_HORSE_SKILL;
 			break;
 		default:
-			sys_err("Wrong skill type %d skill vnum %d", pkSk->dwType, pkSk->dwVnum);
+			SPDLOG_ERROR("Wrong skill type {} skill vnum {}", pkSk->dwType, pkSk->dwVnum);
 			return false;
 
 	}
@@ -679,7 +676,7 @@ bool CHARACTER::SkillLevelDown(DWORD dwVnum)
 	PointChange(idx, +1);
 	SetSkillLevel(pkSk->dwVnum, m_pSkillLevels[pkSk->dwVnum].bLevel - 1);
 
-	sys_log(0, "SkillDown: %s %u %u %u type %u", GetName(), pkSk->dwVnum, m_pSkillLevels[pkSk->dwVnum].bMasterType, m_pSkillLevels[pkSk->dwVnum].bLevel, pkSk->dwType);
+	SPDLOG_DEBUG("SkillDown: {} {} {} {} type {}", GetName(), pkSk->dwVnum, m_pSkillLevels[pkSk->dwVnum].bMasterType, m_pSkillLevels[pkSk->dwVnum].bLevel, pkSk->dwType);
 	Save();
 
 	ComputePoints();
@@ -711,13 +708,13 @@ void CHARACTER::SkillLevelUp(DWORD dwVnum, BYTE bMethod)
 
 	if (!pkSk)
 	{
-		sys_err("There is no such skill by number (vnum %u)", dwVnum);
+		SPDLOG_ERROR("There is no such skill by number (vnum {})", dwVnum);
 		return;
 	}
 
 	if (pkSk->dwVnum >= SKILL_MAX_NUM)
 	{
-		sys_err("Skill Vnum overflow (vnum %u)", dwVnum);
+		SPDLOG_ERROR("Skill Vnum overflow (vnum {})", dwVnum);
 		return;
 	}
 
@@ -789,7 +786,7 @@ void CHARACTER::SkillLevelUp(DWORD dwVnum, BYTE bMethod)
 				break;
 
 			default:
-				sys_err("Wrong skill type %d skill vnum %d", pkSk->dwType, pkSk->dwVnum);
+				SPDLOG_ERROR("Wrong skill type {} skill vnum {}", pkSk->dwType, pkSk->dwVnum);
 				return;
 		}
 
@@ -846,7 +843,7 @@ void CHARACTER::SkillLevelUp(DWORD dwVnum, BYTE bMethod)
 	snprintf(szSkillUp, sizeof(szSkillUp), "SkillUp: %s %u %d %d[Before:%d] type %u",
 			GetName(), pkSk->dwVnum, m_pSkillLevels[pkSk->dwVnum].bMasterType, m_pSkillLevels[pkSk->dwVnum].bLevel, SkillPointBefore, pkSk->dwType);
 
-	sys_log(0, "%s", szSkillUp);
+	SPDLOG_DEBUG("{}", szSkillUp);
 
 	LogManager::instance().CharLog(this, pkSk->dwVnum, "SKILLUP", szSkillUp);
 	Save();
@@ -904,7 +901,7 @@ void CHARACTER::ComputePassiveSkill(DWORD dwVnum)
 	pkSk->SetPointVar("k", GetSkillLevel(dwVnum));
 	int iAmount = (int) pkSk->kPointPoly.Eval();
 
-	sys_log(2, "%s passive #%d on %d amount %d", GetName(), dwVnum, pkSk->bPointOn, iAmount);
+	SPDLOG_TRACE("{} passive #{} on {} amount {}", GetName(), dwVnum, pkSk->bPointOn, iAmount);
 	PointChange(pkSk->bPointOn, iAmount);
 }
 
@@ -991,11 +988,11 @@ EVENTFUNC(ChainLightningEvent)
 
 	if (!pkChr || !pkChrVictim)
 	{
-		sys_log(1, "use chainlighting, but no character");
+		SPDLOG_DEBUG("use chainlighting, but no character");
 		return 0;
 	}
 
-	sys_log(1, "chainlighting event %s", pkChr->GetName());
+	SPDLOG_DEBUG("chainlighting event {}", pkChr->GetName());
 
 	if (pkChrVictim->GetParty()) // 파티 먼저
 	{
@@ -1025,7 +1022,7 @@ EVENTFUNC(ChainLightningEvent)
 	}
 	else
 	{
-		sys_log(1, "%s use chainlighting, but find victim failed near %s", pkChr->GetName(), pkChrVictim->GetName());
+		SPDLOG_DEBUG("{} use chainlighting, but find victim failed near {}", pkChr->GetName(), pkChrVictim->GetName());
 	}
 
 	return 0;
@@ -1075,7 +1072,6 @@ struct FuncSplashDamage
 	{
 		if (!ent->IsType(ENTITY_CHARACTER))
 		{
-			//if (m_pkSk->dwVnum == SKILL_CHAIN) sys_log(0, "CHAIN target not character %s", m_pkChr->GetName());
 			return;
 		}
 
@@ -1083,15 +1079,13 @@ struct FuncSplashDamage
 
 		if (DISTANCE_APPROX(m_x - pkChrVictim->GetX(), m_y - pkChrVictim->GetY()) > m_pkSk->iSplashRange)
 		{
-			if(test_server)
-				sys_log(0, "XXX target too far %s", m_pkChr->GetName());
+            SPDLOG_TRACE("XXX target too far {}", m_pkChr->GetName());
 			return;
 		}
 
 		if (!battle_is_attackable(m_pkChr, pkChrVictim))
 		{
-			if(test_server)
-				sys_log(0, "XXX target not attackable %s", m_pkChr->GetName());
+            SPDLOG_TRACE("XXX target not attackable {}", m_pkChr->GetName());
 			return;
 		}
 
@@ -1100,8 +1094,7 @@ struct FuncSplashDamage
 			if (!(m_pkSk->dwVnum >= GUILD_SKILL_START && m_pkSk->dwVnum <= GUILD_SKILL_END))
 				if (!m_bDisableCooltime && m_pInfo && !m_pInfo->HitOnce(m_pkSk->dwVnum) && m_pkSk->dwVnum != SKILL_MUYEONG)
 				{
-					if(test_server)
-						sys_log(0, "check guild skill %s", m_pkChr->GetName());
+                    SPDLOG_TRACE("check guild skill {}", m_pkChr->GetName());
 					return;
 				}
 
@@ -1243,7 +1236,6 @@ struct FuncSplashDamage
 			iAmount = (int) (iAmount * adjust);
 		}
 		////////////////////////////////////////////////////////////////////////////////
-		//sys_log(0, "name: %s skill: %s amount %d to %s", m_pkChr->GetName(), m_pkSk->szName, iAmount, pkChrVictim->GetName());
 
 		iDam = CalcBattleDamage(iAmount, m_pkChr->GetLevel(), pkChrVictim->GetLevel());
 
@@ -1317,7 +1309,7 @@ struct FuncSplashDamage
 				break;
 
 			default:
-				sys_err("Unknown skill attr type %u vnum %u", m_pkSk->bSkillAttrType, m_pkSk->dwVnum);
+				SPDLOG_ERROR("Unknown skill attr type {} vnum {}", m_pkSk->bSkillAttrType, m_pkSk->dwVnum);
 				break;
 		}
 
@@ -1355,7 +1347,7 @@ struct FuncSplashDamage
 			pkChrVictim->BeginFight(m_pkChr);
 
 		if (m_pkSk->dwVnum == SKILL_CHAIN)
-			sys_log(0, "%s CHAIN INDEX %d DAM %d DT %d", m_pkChr->GetName(), m_pkChr->GetChainLightningIndex() - 1, iDam, dt);
+			SPDLOG_DEBUG("{} CHAIN INDEX {} DAM {} DT {}", m_pkChr->GetName(), m_pkChr->GetChainLightningIndex() - 1, iDam, (int) dt);
 
 		{
 			BYTE AntiSkillID = 0;
@@ -1381,7 +1373,7 @@ struct FuncSplashDamage
 					CSkillProto* pkSk = CSkillManager::instance().Get(AntiSkillID);
 					if (!pkSk)
 					{
-						sys_err ("There is no anti skill(%d) in skill proto", AntiSkillID);
+						SPDLOG_ERROR("There is no anti skill({}) in skill proto", AntiSkillID);
 					}
 					else
 					{
@@ -1389,7 +1381,7 @@ struct FuncSplashDamage
 
 						double ResistAmount = pkSk->kPointPoly.Eval();
 
-						sys_log(0, "ANTI_SKILL: Resist(%lf) Orig(%d) Reduce(%d)", ResistAmount, iDam, int(iDam * (ResistAmount/100.0)));
+						SPDLOG_DEBUG("ANTI_SKILL: Resist({}) Orig({}) Reduce({})", ResistAmount, iDam, int(iDam * (ResistAmount/100.0)));
 
 						iDam -= iDam * (ResistAmount/100.0);
 					}
@@ -1478,7 +1470,7 @@ struct FuncSplashDamage
 				}
 
 				GetDeltaByDegree(degree, fCrushSlidingLength, &fx, &fy);
-				sys_log(0, "CRUSH! %s -> %s (%d %d) -> (%d %d)", m_pkChr->GetName(), pkChrVictim->GetName(), pkChrVictim->GetX(), pkChrVictim->GetY(), (int)(pkChrVictim->GetX()+fx), (int)(pkChrVictim->GetY()+fy));
+				SPDLOG_TRACE("CRUSH! {} -> {} ({} {}) -> ({} {})", m_pkChr->GetName(), pkChrVictim->GetName(), pkChrVictim->GetX(), pkChrVictim->GetY(), (int)(pkChrVictim->GetX()+fx), (int)(pkChrVictim->GetY()+fy));
 				int tx = (int)(pkChrVictim->GetX()+fx);
 				int ty = (int)(pkChrVictim->GetY()+fy);
 
@@ -1522,8 +1514,7 @@ struct FuncSplashDamage
 
 			event_create(ChainLightningEvent, info, passes_per_sec / 5);
 		}
-		if(test_server)
-			sys_log(0, "FuncSplashDamage End :%s ", m_pkChr->GetName());
+        SPDLOG_TRACE("FuncSplashDamage End :{} ", m_pkChr->GetName());
 	}
 
 	int		m_x;
@@ -1568,12 +1559,10 @@ struct FuncSplashAffect
 		{
 			LPCHARACTER pkChr = (LPCHARACTER) ent;
 
-			if (test_server)
-				sys_log(0, "FuncSplashAffect step 1 : name:%s vnum:%d iDur:%d", pkChr->GetName(), m_dwVnum, m_iDuration);
+            SPDLOG_TRACE("FuncSplashAffect step 1 : name:{} vnum:{} iDur:{}", pkChr->GetName(), m_dwVnum, m_iDuration);
 			if (DISTANCE_APPROX(m_x - pkChr->GetX(), m_y - pkChr->GetY()) < m_iDist)
 			{
-				if (test_server)
-					sys_log(0, "FuncSplashAffect step 2 : name:%s vnum:%d iDur:%d", pkChr->GetName(), m_dwVnum, m_iDuration);
+                SPDLOG_TRACE("FuncSplashAffect step 2 : name:{} vnum:{} iDur:{}", pkChr->GetName(), m_dwVnum, m_iDuration);
 				if (m_dwVnum == SKILL_TUSOK)
 					if (pkChr->CanBeginFight())
 						pkChr->BeginFight(m_pkChrAttacker);
@@ -1621,7 +1610,7 @@ EVENTFUNC(skill_gwihwan_event)
 
 	if ( info == NULL )
 	{
-		sys_err( "skill_gwihwan_event> <Factor> Null pointer" );
+		SPDLOG_ERROR("skill_gwihwan_event> <Factor> Null pointer" );
 		return 0;
 	}
 
@@ -1641,12 +1630,12 @@ EVENTFUNC(skill_gwihwan_event)
 		// 성공
 		if (SECTREE_MANAGER::instance().GetRecallPositionByEmpire(ch->GetMapIndex(), ch->GetEmpire(), pos))
 		{
-			sys_log(1, "Recall: %s %d %d -> %d %d", ch->GetName(), ch->GetX(), ch->GetY(), pos.x, pos.y);
+			SPDLOG_DEBUG("Recall: {} {} {} -> {} {}", ch->GetName(), ch->GetX(), ch->GetY(), pos.x, pos.y);
 			ch->WarpSet(pos.x, pos.y);
 		}
 		else
 		{
-			sys_err("CHARACTER::UseItem : cannot find spawn position (name %s, %d x %d)", ch->GetName(), ch->GetX(), ch->GetY());
+			SPDLOG_ERROR("CHARACTER::UseItem : cannot find spawn position (name {}, {} x {})", ch->GetName(), ch->GetX(), ch->GetY());
 			ch->WarpSet(EMPIRE_START_X(ch->GetEmpire()), EMPIRE_START_Y(ch->GetEmpire()));
 		}
 	}
@@ -1674,11 +1663,8 @@ int CHARACTER::ComputeSkillAtPosition(DWORD dwVnum, const PIXEL_POSITION& posTar
 	if (!pkSk)
 		return BATTLE_NONE;
 
-	if (test_server)
-	{
-		sys_log(0, "ComputeSkillAtPosition %s vnum %d x %d y %d level %d", 
-				GetName(), dwVnum, posTarget.x, posTarget.y, bSkillLevel); 
-	}
+    SPDLOG_TRACE("ComputeSkillAtPosition {} vnum {} x {} y {} level {}",
+            GetName(), dwVnum, posTarget.x, posTarget.y, bSkillLevel);
 
 	// 나에게 쓰는 스킬은 내 위치를 쓴다.
 	//if (IS_SET(pkSk->dwFlag, SKILL_FLAG_SELFONLY))
@@ -1800,20 +1786,17 @@ int CHARACTER::ComputeSkillAtPosition(DWORD dwVnum, const PIXEL_POSITION& posTar
 			}
 			else
 			{
-				//if (dwVnum == SKILL_CHAIN) sys_log(0, "CHAIN skill call FuncSplashDamage %s", GetName());
 				f(this);
 			}
 		}
 		else
 		{
-			//if (dwVnum == SKILL_CHAIN) sys_log(0, "CHAIN skill no damage %d %s", iAmount, GetName());
 			int iDur = (int) pkSk->kDurationPoly.Eval();
 
 			if (IsPC())
 				if (!(dwVnum >= GUILD_SKILL_START && dwVnum <= GUILD_SKILL_END)) // 길드 스킬은 쿨타임 처리를 하지 않는다.
 					if (!m_bDisableCooltime && !m_SkillUseInfo[dwVnum].HitOnce(dwVnum) && dwVnum != SKILL_MUYEONG)
 					{
-						//if (dwVnum == SKILL_CHAIN) sys_log(0, "CHAIN skill cannot hit %s", GetName());
 						return BATTLE_NONE;
 					}
 
@@ -1840,7 +1823,7 @@ int CHARACTER::ComputeSkillAtPosition(DWORD dwVnum, const PIXEL_POSITION& posTar
 		{
 			int iDur = (int) pkSk->kDurationPoly2.Eval();
 
-			sys_log(1, "try second %u %d %d", pkSk->dwVnum, pkSk->bPointOn2, iDur);
+			SPDLOG_DEBUG("try second {} {} {}", pkSk->dwVnum, pkSk->bPointOn2, iDur);
 
 			if (iDur > 0)
 			{
@@ -1990,21 +1973,19 @@ int CHARACTER::ComputeSkill(DWORD dwVnum, LPCHARACTER pkVictim, BYTE bSkillLevel
 
 	if (!pkVictim)
 	{
-		if (test_server)
-			sys_log(0, "ComputeSkill: %s Victim == null, skill %d", GetName(), dwVnum);
+        SPDLOG_TRACE("ComputeSkill: {} Victim == null, skill {}", GetName(), dwVnum);
 
 		return BATTLE_NONE;
 	}
 
 	if (pkSk->dwTargetRange && DISTANCE_SQRT(GetX() - pkVictim->GetX(), GetY() - pkVictim->GetY()) >= pkSk->dwTargetRange + 50)
 	{
-		if (test_server)
-			sys_log(0, "ComputeSkill: Victim too far, skill %d : %s to %s (distance %u limit %u)", 
-					dwVnum,
-					GetName(),
-					pkVictim->GetName(),
-					(int)DISTANCE_SQRT(GetX() - pkVictim->GetX(), GetY() - pkVictim->GetY()),
-					pkSk->dwTargetRange);
+        SPDLOG_TRACE("ComputeSkill: Victim too far, skill {} : {} to {} (distance {} limit {})",
+                dwVnum,
+                GetName(),
+                pkVictim->GetName(),
+                (int)DISTANCE_SQRT(GetX() - pkVictim->GetX(), GetY() - pkVictim->GetY()),
+                pkSk->dwTargetRange);
 
 		return BATTLE_NONE;
 	}
@@ -2013,8 +1994,7 @@ int CHARACTER::ComputeSkill(DWORD dwVnum, LPCHARACTER pkVictim, BYTE bSkillLevel
 	{
 		if ((bSkillLevel = GetSkillLevel(pkSk->dwVnum)) == 0)
 		{
-			if (test_server)
-				sys_log(0, "ComputeSkill : name:%s vnum:%d  skillLevelBySkill : %d ", GetName(), pkSk->dwVnum, bSkillLevel);
+            SPDLOG_TRACE("ComputeSkill : name:{} vnum:{}  skillLevelBySkill : {} ", GetName(), pkSk->dwVnum, bSkillLevel);
 			return BATTLE_NONE;
 		}
 	}
@@ -2095,7 +2075,7 @@ int CHARACTER::ComputeSkill(DWORD dwVnum, LPCHARACTER pkVictim, BYTE bSkillLevel
 	int iAmount3 = (int) pkSk->kPointPoly3.Eval();
 
 	if (test_server && IsPC())
-		sys_log(0, "iAmount: %d %d %d , atk:%f skLevel:%f k:%f GetSkillPower(%d) MaxLevel:%d Per:%f",
+        SPDLOG_TRACE("iAmount: {} {} {} , atk:{} skLevel:{} k:{} GetSkillPower({}) MaxLevel:{} Per:{}",
 				iAmount, iAmount2, iAmount3,
 				pkSk->kPointPoly.GetVar("atk"),
 				pkSk->kPointPoly.GetVar("k"),
@@ -2116,8 +2096,6 @@ int CHARACTER::ComputeSkill(DWORD dwVnum, LPCHARACTER pkVictim, BYTE bSkillLevel
 		ChatPacket(CHAT_TYPE_INFO, "효과가 없습니다. 스킬 공식을 확인하세요");
 	}
 	// END_OF_ADD_GRANDMASTER_SKILL
-
-	//sys_log(0, "XXX SKILL Calc %d Amount %d", dwVnum, iAmount);
 
 	// REMOVE_BAD_AFFECT_BUG_FIX
 	if (IS_SET(pkSk->dwFlag, SKILL_FLAG_REMOVE_BAD_AFFECT))
@@ -2281,13 +2259,12 @@ int CHARACTER::ComputeSkill(DWORD dwVnum, LPCHARACTER pkVictim, BYTE bSkillLevel
 
 				if (iDur2 > 0)
 				{
-					if (test_server)
-						sys_log(0, "SKILL_AFFECT: %s %s Dur:%d To:%d Amount:%d", 
-								GetName(),
-								pkSk->szName,
-								iDur2,
-								pkSk->bPointOn2,
-								iAmount2);
+                    SPDLOG_TRACE("SKILL_AFFECT: {} {} Dur:{} To:{} Amount:{}",
+                            GetName(),
+                            pkSk->szName,
+                            iDur2,
+                            pkSk->bPointOn2,
+                            iAmount2);
 
 					iDur2 += GetPoint(POINT_PARTY_BUFFER_BONUS);
 					pkVictim->AddAffect(pkSk->dwVnum, pkSk->bPointOn2, iAmount2, pkSk->dwAffectFlag2, iDur2, 0, false);
@@ -2323,13 +2300,12 @@ int CHARACTER::ComputeSkill(DWORD dwVnum, LPCHARACTER pkVictim, BYTE bSkillLevel
 			}
 			else
 			{
-				if (test_server)
-					sys_log(0, "SKILL_AFFECT: %s %s Dur:%d To:%d Amount:%d", 
-							GetName(),
-							pkSk->szName,
-							iDur,
-							pkSk->bPointOn,
-							iAmount);
+                SPDLOG_TRACE("SKILL_AFFECT: {} {} Dur:{} To:{} Amount:{}",
+                        GetName(),
+                        pkSk->szName,
+                        iDur,
+                        pkSk->bPointOn,
+                        iAmount);
 
 				pkVictim->AddAffect(pkSk->dwVnum,
 						pkSk->bPointOn,
@@ -2379,7 +2355,7 @@ int CHARACTER::ComputeSkill(DWORD dwVnum, LPCHARACTER pkVictim, BYTE bSkillLevel
 			pkSk->kDurationPoly3.SetVar("k", k/*bSkillLevel*/);
 			int iDur = (int) pkSk->kDurationPoly3.Eval();
 
-			sys_log(0, "try third %u %d %d %d 1894", pkSk->dwVnum, pkSk->bPointOn3, iDur, iAmount3);
+			SPDLOG_DEBUG("try third {} {} {} {} 1894", pkSk->dwVnum, pkSk->bPointOn3, iDur, iAmount3);
 
 			if (iDur > 0)
 			{
@@ -2457,7 +2433,7 @@ bool CHARACTER::UseSkill(DWORD dwVnum, LPCHARACTER pkVictim, bool bUseGrandMaste
 		return false;
 
 	CSkillProto * pkSk = CSkillManager::instance().Get(dwVnum);
-	sys_log(0, "%s: USE_SKILL: %d pkVictim %p", GetName(), dwVnum, get_pointer(pkVictim));
+	SPDLOG_DEBUG("{}: USE_SKILL: {} pkVictim {}", GetName(), dwVnum, (void*) get_pointer(pkVictim));
 
 	if (!pkSk)
 		return false;
@@ -2541,7 +2517,7 @@ bool CHARACTER::UseSkill(DWORD dwVnum, LPCHARACTER pkVictim, bool bUseGrandMaste
 
 	if (dwVnum == SKILL_TERROR && m_SkillUseInfo[dwVnum].bUsed && m_SkillUseInfo[dwVnum].dwNextSkillUsableTime > dwCur )
 	{
-		sys_log(0, " SKILL_TERROR's Cooltime is not delta over %u", m_SkillUseInfo[dwVnum].dwNextSkillUsableTime  - dwCur );
+		SPDLOG_DEBUG(" SKILL_TERROR's Cooltime is not delta over {}", m_SkillUseInfo[dwVnum].dwNextSkillUsableTime  - dwCur );
 		return false;
 	}
 
@@ -2658,7 +2634,7 @@ int CHARACTER::GetSkillMasterType(DWORD dwVnum) const
 
 	if (dwVnum >= SKILL_MAX_NUM)
 	{
-		sys_err("%s skill vnum overflow %u", GetName(), dwVnum);
+		SPDLOG_ERROR("{} skill vnum overflow {}", GetName(), dwVnum);
 		return 0;
 	}
 
@@ -2690,7 +2666,7 @@ int CHARACTER::GetSkillPower(DWORD dwVnum, BYTE bLevel) const
 
 	if (dwVnum >= SKILL_MAX_NUM)
 	{
-		sys_err("%s skill vnum overflow %u", GetName(), dwVnum);
+		SPDLOG_ERROR("{} skill vnum overflow {}", GetName(), dwVnum);
 		return 0;
 	}
 
@@ -2703,8 +2679,7 @@ int CHARACTER::GetSkillLevel(DWORD dwVnum) const
 {
 	if (dwVnum >= SKILL_MAX_NUM)
 	{
-		sys_err("%s skill vnum overflow %u", GetName(), dwVnum);
-		sys_log(0, "%s skill vnum overflow %u", GetName(), dwVnum);
+		SPDLOG_ERROR("{} skill vnum overflow {}", GetName(), dwVnum);
 		return 0;
 	}
 
@@ -2717,7 +2692,7 @@ EVENTFUNC(skill_muyoung_event)
 
 	if ( info == NULL )
 	{
-		sys_err( "skill_muyoung_event> <Factor> Null pointer" );
+		SPDLOG_ERROR("skill_muyoung_event> <Factor> Null pointer" );
 		return 0;
 	}
 
@@ -2896,7 +2871,7 @@ EVENTFUNC(mob_skill_hit_event)
 
 	if ( info == NULL )
 	{
-		sys_err( "mob_skill_event_info> <Factor> Null pointer" );
+		SPDLOG_ERROR("mob_skill_event_info> <Factor> Null pointer" );
 		return 0;
 	}
 
@@ -2935,11 +2910,11 @@ bool CHARACTER::UseMobSkill(unsigned int idx)
 
 	m_adwMobSkillCooltime[idx] = get_dword_time() + iCooltime;
 
-	sys_log(0, "USE_MOB_SKILL: %s idx %d vnum %u cooltime %d", GetName(), idx, dwVnum, iCooltime);
+	SPDLOG_DEBUG("USE_MOB_SKILL: {} idx {} vnum {} cooltime {}", GetName(), idx, dwVnum, iCooltime);
 
 	if (m_pkMobData->m_mobSkillInfo[idx].vecSplashAttack.empty())
 	{
-		sys_err("No skill hit data for mob %s index %d", GetName(), idx);
+		SPDLOG_ERROR("No skill hit data for mob {} index {}", GetName(), idx);
 		return false;
 	}
 
@@ -2958,8 +2933,7 @@ bool CHARACTER::UseMobSkill(unsigned int idx)
 
 		if (rInfo.dwTiming)
 		{
-			if (test_server)
-				sys_log(0, "               timing %ums", rInfo.dwTiming);
+            SPDLOG_TRACE("               timing {}ms", rInfo.dwTiming);
 
 			mob_skill_event_info* info = AllocEventInfo<mob_skill_event_info>();
 
@@ -3350,7 +3324,7 @@ bool CHARACTER::IsUsableSkillMotion(DWORD dwMotionIndex) const
 
 	if (dwMotionIndex >= MOTION_MAX_NUM)
 	{
-		sys_err("OUT_OF_MOTION_VNUM: name=%s, motion=%d/%d", GetName(), dwMotionIndex, MOTION_MAX_NUM);
+		SPDLOG_ERROR("OUT_OF_MOTION_VNUM: name={}, motion={}/{}", GetName(), dwMotionIndex, MOTION_MAX_NUM);
 		return false;
 	}
 
@@ -3359,7 +3333,7 @@ bool CHARACTER::IsUsableSkillMotion(DWORD dwMotionIndex) const
 	DWORD skillCount = *skillVNums++;
 	if (skillCount >= SKILL_LIST_MAX_COUNT)
 	{
-		sys_err("OUT_OF_SKILL_LIST: name=%s, count=%d/%d", GetName(), skillCount, SKILL_LIST_MAX_COUNT);
+		SPDLOG_ERROR("OUT_OF_SKILL_LIST: name={}, count={}/{}", GetName(), skillCount, SKILL_LIST_MAX_COUNT);
 		return false;
 	}
 
@@ -3367,7 +3341,7 @@ bool CHARACTER::IsUsableSkillMotion(DWORD dwMotionIndex) const
 	{
 		if (skillIndex >= SKILL_MAX_NUM)
 		{
-			sys_err("OUT_OF_SKILL_VNUM: name=%s, skill=%d/%d", GetName(), skillIndex, SKILL_MAX_NUM);
+			SPDLOG_ERROR("OUT_OF_SKILL_VNUM: name={}, skill={}/{}", GetName(), skillIndex, (int) SKILL_MAX_NUM);
 			return false;
 		}
 
@@ -3418,7 +3392,7 @@ void CHARACTER::ClearSubSkill()
 
 	if (m_pSkillLevels == NULL)
 	{
-		sys_err("m_pSkillLevels nil (name: %s)", GetName());
+		SPDLOG_ERROR("m_pSkillLevels nil (name: {})", GetName());
 		return;
 	}
 
@@ -3443,13 +3417,13 @@ bool CHARACTER::ResetOneSkill(DWORD dwVnum)
 {
 	if (NULL == m_pSkillLevels)
 	{
-		sys_err("m_pSkillLevels nil (name %s, vnum %u)", GetName(), dwVnum);
+		SPDLOG_ERROR("m_pSkillLevels nil (name {}, vnum {})", GetName(), dwVnum);
 		return false;
 	}
 
 	if (dwVnum >= SKILL_MAX_NUM)
 	{
-		sys_err("vnum overflow (name %s, vnum %u)", GetName(), dwVnum);
+		SPDLOG_ERROR("vnum overflow (name {}, vnum {})", GetName(), dwVnum);
 		return false;
 	}
 
@@ -3534,7 +3508,7 @@ bool CHARACTER::CheckSkillHitCount(const BYTE SkillID, const VID TargetVID)
 
 	if (iter == m_SkillUseInfo.end())
 	{
-		sys_log(0, "SkillHack: Skill(%u) is not in container", SkillID);
+		SPDLOG_WARN("SkillHack: Skill({}) is not in container", SkillID);
 		return false;
 	}
 
@@ -3542,7 +3516,7 @@ bool CHARACTER::CheckSkillHitCount(const BYTE SkillID, const VID TargetVID)
 
 	if (false == rSkillUseInfo.bUsed)
 	{
-		sys_log(0, "SkillHack: not used skill(%u)", SkillID);
+		SPDLOG_WARN("SkillHack: not used skill({})", SkillID);
 		return false;
 	}
 
@@ -3552,7 +3526,7 @@ bool CHARACTER::CheckSkillHitCount(const BYTE SkillID, const VID TargetVID)
 		case SKILL_HWAYEOMPOK:
 		case SKILL_DAEJINGAK:
 		case SKILL_PAERYONG:
-			sys_log(0, "SkillHack: cannot use attack packet for skill(%u)", SkillID);
+			SPDLOG_WARN("SkillHack: cannot use attack packet for skill({})", SkillID);
 			return false;
 	}
 
@@ -3584,7 +3558,7 @@ bool CHARACTER::CheckSkillHitCount(const BYTE SkillID, const VID TargetVID)
 
 		if (iterTargetMap->second >= MaxAttackCountPerTarget)
 		{
-			sys_log(0, "SkillHack: Too Many Hit count from SkillID(%u) count(%u)", SkillID, iterTargetMap->second);
+			SPDLOG_WARN("SkillHack: Too Many Hit count from SkillID({}) count({})", SkillID, iterTargetMap->second);
 			return false;
 		}
 

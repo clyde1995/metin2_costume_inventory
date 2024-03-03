@@ -144,7 +144,7 @@ ACMD(do_emotion)
 
 	if (*emotion_types[i].command == '\n')
 	{
-		sys_err("cannot find emotion");
+		SPDLOG_ERROR("cannot find emotion");
 		return;
 	}
 
@@ -260,8 +260,8 @@ ACMD(do_emotion)
 	ch->PacketAround(buf.read_peek(), buf.size());
 
 	if (victim)
-		sys_log(1, "ACTION: %s TO %s", emotion_types[i].command, victim->GetName());
+		SPDLOG_DEBUG("ACTION: {} TO {}", emotion_types[i].command, victim->GetName());
 	else
-		sys_log(1, "ACTION: %s", emotion_types[i].command);
+		SPDLOG_DEBUG("ACTION: {}", emotion_types[i].command);
 }
 

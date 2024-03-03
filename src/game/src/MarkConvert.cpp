@@ -14,7 +14,7 @@ static Pixel * LoadOldGuildMarkImageFile()
 
 	if (!fp)
 	{
-		sys_err("cannot open %s", OLD_MARK_INDEX_FILENAME);
+		SPDLOG_ERROR("cannot open {}", OLD_MARK_INDEX_FILENAME);
 		return NULL;
 	}
 
@@ -69,7 +69,7 @@ bool GuildMarkConvert(const std::vector<DWORD> & vecGuildID)
 	pkImage->PutData(0, 0, 512, 512, oldImagePtr);
 	pkImage->Save("guild_mark_real.tga");
 	*/
-	sys_log(0, "Guild Mark Converting Start.");
+	SPDLOG_INFO("Guild Mark Converting Start.");
 
 	char line[256];
 	DWORD guild_id;
@@ -82,7 +82,7 @@ bool GuildMarkConvert(const std::vector<DWORD> & vecGuildID)
 
 		if (find(vecGuildID.begin(), vecGuildID.end(), guild_id) == vecGuildID.end())
 		{
-			sys_log(0, "  skipping guild ID %u", guild_id);
+			SPDLOG_INFO("  skipping guild ID {}", guild_id);
 			continue;
 		}
 
@@ -92,7 +92,7 @@ bool GuildMarkConvert(const std::vector<DWORD> & vecGuildID)
 
 		if (row >= 42)
 		{
-			sys_err("invalid mark_id %u", mark_id);
+			SPDLOG_ERROR("invalid mark_id {}", mark_id);
 			continue;
 		}
 
@@ -128,7 +128,7 @@ bool GuildMarkConvert(const std::vector<DWORD> & vecGuildID)
 	system("move /Y guild_mark.tga guild_mark.tga.removable");
 #endif
 
-	sys_log(0, "Guild Mark Converting Complete.");
+	SPDLOG_INFO("Guild Mark Converting Complete.");
 
 	return true;
 }

@@ -30,7 +30,7 @@ void CMob::AddSkillSplash(int iIndex, DWORD dwTiming, DWORD dwHitDistance)
 	if (iIndex >= MOB_SKILL_MAX_NUM || iIndex < 0)
 		return;
 
-	sys_log(0, "MOB_SPLASH %s idx %d timing %u hit_distance %u",
+	SPDLOG_TRACE("MOB_SPLASH {} idx {} timing {} hit_distance {}",
 			m_table.szLocaleName, iIndex, dwTiming, dwHitDistance);
 
 	m_mobSkillInfo[iIndex].vecSplashAttack.push_back(TMobSplashAttackInfo(dwTiming, dwHitDistance));
@@ -76,7 +76,7 @@ bool CMobManager::Initialize(TMobTable * pTable, int iSize)
 			if (pkMob->m_table.Skills[j].dwVnum)
 				++SkillCount;
 
-		sys_log(0, "MOB: #%-5d %-30s LEVEL %u HP %u DEF %u EXP %u DROP_ITEM_VNUM %u SKILL_COUNT %d", 
+        SPDLOG_TRACE("MOB: #{:5} {:30} LEVEL {} HP {} DEF {} EXP {} DROP_ITEM_VNUM {} SKILL_COUNT {}",
 				t->dwVnum, t->szLocaleName, t->bLevel, t->dwMaxHP, t->wDef, t->dwExp, t->dwDropItemVnum, SkillCount);
 
 		if (t->bType == CHAR_TYPE_NPC || t->bType == CHAR_TYPE_WARP || t->bType == CHAR_TYPE_GOTO)
@@ -98,17 +98,17 @@ bool CMobManager::Initialize(TMobTable * pTable, int iSize)
 	
 	if (!LoadGroup(szGroupFileName))
 	{
-		sys_err("cannot load %s", szGroupFileName);
+		SPDLOG_ERROR("cannot load {}", szGroupFileName);
 		thecore_shutdown();
 	}
 	if (!LoadGroupGroup(szGroupGroupFileName))
 	{
-		sys_err("cannot load %s", szGroupGroupFileName);
+		SPDLOG_ERROR("cannot load {}", szGroupGroupFileName);
 		thecore_shutdown();
 	}
 	// END_OF_LOCALE_SERVICE
 
-	//exit(1);
+	//exit(EXIT_FAILURE);
 	CHARACTER_MANAGER::instance().for_each_pc(std::bind1st(std::mem_fun(&CMobManager::RebindMobProto),this));
 	return true;
 }
@@ -264,7 +264,7 @@ bool CMobManager::LoadGroupGroup(const char * c_pszFileName)
 
 		if (!loader.GetTokenInteger("vnum", &iVnum))
 		{
-			sys_err("LoadGroupGroup : Syntax error %s : no vnum, node %s", c_pszFileName, stName.c_str());
+			SPDLOG_ERROR("LoadGroupGroup : Syntax error {} : no vnum, node {}", c_pszFileName, stName.c_str());
 			loader.SetParentNode();
 			continue;
 		}
@@ -325,7 +325,7 @@ bool CMobManager::LoadGroup(const char * c_pszFileName)
 
 		if (!loader.GetTokenInteger("vnum", &iVnum))
 		{
-			sys_err("LoadGroup : Syntax error %s : no vnum, node %s", c_pszFileName, stName.c_str());
+			SPDLOG_ERROR("LoadGroup : Syntax error {} : no vnum, node {}", c_pszFileName, stName.c_str());
 			loader.SetParentNode();
 			continue;
 		}
@@ -334,14 +334,14 @@ bool CMobManager::LoadGroup(const char * c_pszFileName)
 
 		if (!loader.GetTokenVector("leader", &pTok))
 		{
-			sys_err("LoadGroup : Syntax error %s : no leader, node %s", c_pszFileName, stName.c_str());
+			SPDLOG_ERROR("LoadGroup : Syntax error {} : no leader, node {}", c_pszFileName, stName.c_str());
 			loader.SetParentNode();
 			continue;
 		}
 
 		if (pTok->size() < 2)
 		{
-			sys_err("LoadGroup : Syntax error %s : no leader vnum, node %s", c_pszFileName, stName.c_str());
+			SPDLOG_ERROR("LoadGroup : Syntax error {} : no leader vnum, node {}", c_pszFileName, stName.c_str());
 			loader.SetParentNode();
 			continue;
 		}
@@ -353,8 +353,8 @@ bool CMobManager::LoadGroup(const char * c_pszFileName)
 		str_to_number(vnum, pTok->at(1).c_str());
 		pkGroup->AddMember(vnum);
 
-		sys_log(0, "GROUP: %-5d %s", iVnum, stName.c_str());
-		sys_log(0, "               %s %s", pTok->at(0).c_str(), pTok->at(1).c_str());
+        SPDLOG_TRACE("GROUP: {:<5} {}", iVnum, stName);
+        SPDLOG_TRACE("               {} {}", pTok->at(0), pTok->at(1));
 
 		for (int k = 1; k < 256; ++k)
 		{
@@ -363,7 +363,7 @@ bool CMobManager::LoadGroup(const char * c_pszFileName)
 
 			if (loader.GetTokenVector(buf, &pTok))
 			{
-				sys_log(0, "               %s %s", pTok->at(0).c_str(), pTok->at(1).c_str());
+                SPDLOG_TRACE("               {} {}", pTok->at(0), pTok->at(1));
 				DWORD vnum = 0;
 				str_to_number(vnum, pTok->at(1).c_str());
 				pkGroup->AddMember(vnum);

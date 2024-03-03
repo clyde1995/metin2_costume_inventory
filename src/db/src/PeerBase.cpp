@@ -23,12 +23,12 @@ void CPeerBase::Destroy()
 bool CPeerBase::Accept(bufferevent* bufev, sockaddr* addr)
 {
     if (!bufev) {
-        sys_err("Cannot accept empty bufferevent!");
+        SPDLOG_ERROR("Cannot accept empty bufferevent!");
         return false;
     }
 
     if (m_bufferevent != nullptr) {
-        sys_err("Peer is already initialized");
+        SPDLOG_ERROR("Peer is already initialized");
         return false;
     }
 
@@ -57,7 +57,7 @@ bool CPeerBase::Accept(bufferevent* bufev, sockaddr* addr)
     // Trigger the OnAccept event
 	OnAccept();
 
-	sys_log(0, "ACCEPT FROM %s", m_host);
+	SPDLOG_DEBUG("ACCEPT FROM {}", m_host);
 
 	return true;
 }
@@ -86,12 +86,12 @@ void CPeerBase::Encode(const void* data, size_t size)
 {
 	if (!m_bufferevent)
 	{
-		sys_err("Bufferevent not ready!");
+		SPDLOG_ERROR("Bufferevent not ready!");
 		return;
 	}
 
 	if (bufferevent_write(m_bufferevent, data, size) != 0) {
-        sys_err("Buffer write error!");
+        SPDLOG_ERROR("Buffer write error!");
         return;
     }
 }
@@ -100,7 +100,7 @@ void CPeerBase::RecvEnd(size_t proceed_bytes)
 {
     if (!m_bufferevent)
     {
-        sys_err("Bufferevent not ready!");
+        SPDLOG_ERROR("Bufferevent not ready!");
         return;
     }
 
@@ -112,7 +112,7 @@ size_t CPeerBase::GetRecvLength()
 {
     if (!m_bufferevent)
     {
-        sys_err("Bufferevent not ready!");
+        SPDLOG_ERROR("Bufferevent not ready!");
         return 0;
     }
 
@@ -124,7 +124,7 @@ const void * CPeerBase::GetRecvBuffer(ssize_t ensure_bytes)
 {
     if (!m_bufferevent)
     {
-        sys_err("Bufferevent not ready!");
+        SPDLOG_ERROR("Bufferevent not ready!");
         return nullptr;
     }
 
@@ -136,7 +136,7 @@ size_t CPeerBase::GetSendLength()
 {
     if (!m_bufferevent)
     {
-        sys_err("Bufferevent not ready!");
+        SPDLOG_ERROR("Bufferevent not ready!");
         return 0;
     }
 

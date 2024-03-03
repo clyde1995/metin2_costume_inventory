@@ -24,12 +24,6 @@
 #include "mob_manager.h"
 
 #include <cctype>
-#undef sys_err
-#ifndef __WIN32__
-#define sys_err(fmt, args...) quest::CQuestManager::instance().QuestError(__FUNCTION__, __LINE__, fmt, ##args)
-#else
-#define sys_err(fmt, ...) quest::CQuestManager::instance().QuestError(__FUNCTION__, __LINE__, fmt, __VA_ARGS__)
-#endif
 
 extern int g_nPortalLimitTime;
 extern LPCLIENT_DESC db_clientdesc;
@@ -76,7 +70,7 @@ namespace quest
 
 		if (!lua_isnumber(L, 1)) 
 		{
-			sys_err("wrong skill index");
+			quest_err("wrong skill index");
 			return 0;
 		}
 
@@ -90,13 +84,13 @@ namespace quest
 
 		if (!lua_isnumber(L, 1)) 
 		{
-			sys_err("wrong map index");
+			quest_err("wrong map index");
 			return 0;
 		}
 
 		if (!lua_isnumber(L, 2) || !lua_isnumber(L, 3))
 		{
-			sys_err("wrong coodinate");
+			quest_err("wrong coodinate");
 			return 0;
 		}
 
@@ -110,13 +104,13 @@ namespace quest
 
 		if (!lua_isnumber(L, 1)) 
 		{
-			sys_err("wrong map index");
+			quest_err("wrong map index");
 			return 0;
 		}
 
 		if (!lua_isnumber(L, 2) || !lua_isnumber(L, 3))
 		{
-			sys_err("wrong coodinate");
+			quest_err("wrong coodinate");
 			return 0;
 		}
 
@@ -125,7 +119,7 @@ namespace quest
 
 		if (!region)
 		{
-			sys_err("invalid map index %d", lMapIndex);
+			quest_err("invalid map index %d", lMapIndex);
 			return 0;
 		}
 
@@ -134,13 +128,13 @@ namespace quest
 
 		if (x > region->ex - region->sx)
 		{
-			sys_err("x coordinate overflow max: %d input: %d", region->ex - region->sx, x);
+			quest_err("x coordinate overflow max: %d input: %d", region->ex - region->sx, x);
 			return 0;
 		}
 
 		if (y > region->ey - region->sy)
 		{
-			sys_err("y coordinate overflow max: %d input: %d", region->ey - region->sy, y);
+			quest_err("y coordinate overflow max: %d input: %d", region->ey - region->sy, y);
 			return 0;
 		}
 
@@ -195,13 +189,13 @@ namespace quest
 	{
 		if (!lua_isnumber(L, 1)) 
 		{
-			sys_err("no map index argument");
+			quest_err("no map index argument");
 			return 0;
 		}
 
 		if (!lua_isnumber(L, 2) || !lua_isnumber(L, 3))
 		{
-			sys_err("no coodinate argument");
+			quest_err("no coodinate argument");
 			return 0;
 		}
 
@@ -210,7 +204,7 @@ namespace quest
 
 		if (!region)
 		{
-			sys_err("invalid map index %d", lMapIndex);
+			quest_err("invalid map index %d", lMapIndex);
 			return 0;
 		}
 
@@ -219,13 +213,13 @@ namespace quest
 
 		if (x > region->ex - region->sx)
 		{
-			sys_err("x coordinate overflow max: %d input: %d", region->ex - region->sx, x);
+			quest_err("x coordinate overflow max: %d input: %d", region->ex - region->sx, x);
 			return 0;
 		}
 
 		if (y > region->ey - region->sy)
 		{
-			sys_err("y coordinate overflow max: %d input: %d", region->ey - region->sy, y);
+			quest_err("y coordinate overflow max: %d input: %d", region->ey - region->sy, y);
 			return 0;
 		}
 
@@ -329,7 +323,7 @@ namespace quest
 
 		if (!lua_isnumber(L, 1))
 		{
-			sys_err("QUEST : wrong argument");
+			quest_err("QUEST : wrong argument");
 			return 0;
 		}
 
@@ -337,7 +331,7 @@ namespace quest
 
 		if (iAmount <= 0)
 		{
-			sys_err("QUEST : gold amount less then zero");
+			quest_err("QUEST : gold amount less then zero");
 			return 0;
 		}
 
@@ -447,7 +441,7 @@ namespace quest
 
 		if (!lua_isstring(L, 1) || !(lua_isstring(L, 2)||lua_isnumber(L, 2)))
 		{
-			sys_err("QUEST : wrong argument");
+			quest_err("QUEST : wrong argument");
 			return 0;
 		}
 
@@ -457,7 +451,7 @@ namespace quest
 			dwVnum = (int) lua_tonumber(L, 2);
 		else if (!ITEM_MANAGER::instance().GetVnum(lua_tostring(L, 2), dwVnum))
 		{
-			sys_err("QUEST Make item call error : wrong item name : %s", lua_tostring(L,1));
+			quest_err("QUEST Make item call error : wrong item name : %s", lua_tostring(L,1));
 			return 0;
 		}
 
@@ -469,7 +463,7 @@ namespace quest
 
 			if (icount <= 0) 
 			{
-				sys_err("QUEST Make item call error : wrong item count : %g", lua_tonumber(L, 2));
+				quest_err("QUEST Make item call error : wrong item count : %g", lua_tonumber(L, 2));
 				return 0;
 			}
 		}
@@ -486,7 +480,7 @@ namespace quest
 
 		if (!lua_isstring(L, 1) && !lua_isnumber(L, 1))
 		{
-			sys_err("QUEST Make item call error : wrong argument");
+			quest_err("QUEST Make item call error : wrong argument");
 			lua_pushnumber (L, 0);
 			return 1;
 		}
@@ -499,7 +493,7 @@ namespace quest
 		}
 		else if (!ITEM_MANAGER::instance().GetVnum(lua_tostring(L, 1), dwVnum))
 		{
-			sys_err("QUEST Make item call error : wrong item name : %s", lua_tostring(L,1));
+			quest_err("QUEST Make item call error : wrong item name : %s", lua_tostring(L,1));
 			lua_pushnumber (L, 0);
 
 			return 1;
@@ -511,13 +505,13 @@ namespace quest
 			icount = (int)rint(lua_tonumber(L,2));
 			if (icount<=0) 
 			{
-				sys_err("QUEST Make item call error : wrong item count : %g", lua_tonumber(L,2));
+				quest_err("QUEST Make item call error : wrong item count : %g", lua_tonumber(L,2));
 				lua_pushnumber (L, 0);
 				return 1;
 			}
 		}
 
-		sys_log(0, "QUEST [REWARD] item %s to %s", lua_tostring(L, 1), ch->GetName());
+		SPDLOG_DEBUG("QUEST [REWARD] item {} to {}", lua_tostring(L, 1), ch->GetName());
 
 		PC* pPC = CQuestManager::instance().GetCurrentPC();
 
@@ -543,7 +537,7 @@ namespace quest
 
 		if (!lua_isstring(L, 1) && !lua_isnumber(L, 1))
 		{
-			sys_err("QUEST Make item call error : wrong argument");
+			quest_err("QUEST Make item call error : wrong argument");
 			return 0;
 		}
 
@@ -555,7 +549,7 @@ namespace quest
 		}
 		else if (!ITEM_MANAGER::instance().GetVnum(lua_tostring(L, 1), dwVnum))
 		{
-			sys_err("QUEST Make item call error : wrong item name : %s", lua_tostring(L,1));
+			quest_err("QUEST Make item call error : wrong item name : %s", lua_tostring(L,1));
 			return 0;
 		}
 
@@ -565,12 +559,12 @@ namespace quest
 			icount = (int)rint(lua_tonumber(L,2));
 			if (icount<=0) 
 			{
-				sys_err("QUEST Make item call error : wrong item count : %g", lua_tonumber(L,2));
+				quest_err("QUEST Make item call error : wrong item count : %g", lua_tonumber(L,2));
 				return 0;
 			}
 		}
 
-		sys_log(0, "QUEST [REWARD] item %s to %s", lua_tostring(L, 1), ch->GetName());
+		SPDLOG_DEBUG("QUEST [REWARD] item {} to {}", lua_tostring(L, 1), ch->GetName());
 
 		PC* pPC = CQuestManager::instance().GetCurrentPC();
 
@@ -645,7 +639,7 @@ namespace quest
 
 			if (!ITEM_MANAGER::instance().GetVnum(lua_tostring(L,1), item_vnum))
 			{
-				sys_err("QUEST count_item call error : wrong item name : %s", lua_tostring(L,1));
+				quest_err("QUEST count_item call error : wrong item name : %s", lua_tostring(L,1));
 				lua_pushnumber(L, 0);
 			}
 			else
@@ -673,17 +667,17 @@ namespace quest
 			{
 				if (!ITEM_MANAGER::instance().GetVnum(lua_tostring(L,1), item_vnum))
 				{
-					sys_err("QUEST remove_item call error : wrong item name : %s", lua_tostring(L,1));
+					quest_err("QUEST remove_item call error : wrong item name : %s", lua_tostring(L,1));
 					return 0;
 				}
 			}
 			else
 			{
-				sys_err("QUEST remove_item wrong argument");
+				quest_err("QUEST remove_item wrong argument");
 				return 0;
 			}
 
-			sys_log(0,"QUEST remove a item vnum %d of %s[%d]", item_vnum, CQuestManager::instance().GetCurrentCharacterPtr()->GetName(), CQuestManager::instance().GetCurrentCharacterPtr()->GetPlayerID());
+			SPDLOG_DEBUG("QUEST remove a item vnum {} of {}[{}]", item_vnum, CQuestManager::instance().GetCurrentCharacterPtr()->GetName(), CQuestManager::instance().GetCurrentCharacterPtr()->GetPlayerID());
 			CQuestManager::instance().GetCurrentCharacterPtr()->RemoveSpecifyItem(item_vnum);
 		}
 		else if (lua_gettop(L) == 2)
@@ -698,18 +692,18 @@ namespace quest
 			{
 				if (!ITEM_MANAGER::instance().GetVnum(lua_tostring(L,1), item_vnum))
 				{
-					sys_err("QUEST remove_item call error : wrong item name : %s", lua_tostring(L,1));
+					quest_err("QUEST remove_item call error : wrong item name : %s", lua_tostring(L,1));
 					return 0;
 				}
 			}
 			else
 			{
-				sys_err("QUEST remove_item wrong argument");
+				quest_err("QUEST remove_item wrong argument");
 				return 0;
 			}
 
 			DWORD item_count = (DWORD) lua_tonumber(L, 2);
-			sys_log(0, "QUEST remove items(vnum %d) count %d of %s[%d]",
+			SPDLOG_DEBUG("QUEST remove items(vnum {}) count {} of {}[{}]",
 					item_vnum,
 					item_count,
 					CQuestManager::instance().GetCurrentCharacterPtr()->GetName(),
@@ -795,7 +789,7 @@ namespace quest
 	{
 		if (!lua_isnumber(L, 1))
 		{
-			sys_err("invalid argument");
+			quest_err("invalid argument");
 			lua_pushboolean(L, 0);
 			return 1;
 		}
@@ -849,7 +843,7 @@ namespace quest
 	{
 		if (!lua_isnumber(L, 1))
 		{
-			sys_err("invalid argument");
+			quest_err("invalid argument");
 			return 0;
 		}
 		else
@@ -858,7 +852,7 @@ namespace quest
 			LPCHARACTER ch = CQuestManager::instance().GetCurrentCharacterPtr();
 
 
-			sys_log(0,"QUEST [LEVEL] %s jumpint to level %d", ch->GetName(), (int)rint(lua_tonumber(L,1)));
+			SPDLOG_DEBUG("QUEST [LEVEL] {} jumpint to level {}", ch->GetName(), (int)rint(lua_tonumber(L,1)));
 
 			PC* pPC = CQuestManager::instance().GetCurrentPC();
 			LogManager::instance().QuestRewardLog(pPC->GetCurrentQuestName().c_str(), ch->GetPlayerID(), ch->GetLevel(), newLevel, 0);
@@ -914,7 +908,7 @@ namespace quest
 	{		
 		if (!lua_isnumber(L, 1))
 		{
-			sys_err("QUEST wrong set flag");
+			quest_err("QUEST wrong set flag");
 			return 0;
 		}
 
@@ -967,7 +961,7 @@ namespace quest
 		LPCHARACTER ch = CQuestManager::instance().GetCurrentCharacterPtr();
 
 		if (gold + ch->GetGold() < 0)
-			sys_err("QUEST wrong ChangeGold %d (now %d)", gold, ch->GetGold());
+			quest_err("QUEST wrong ChangeGold %d (now %d)", gold, ch->GetGold());
 		else
 		{
 			DBManager::instance().SendMoneyLog(MONEY_LOG_QUEST, ch->GetPlayerID(), gold);
@@ -981,7 +975,7 @@ namespace quest
 	{
 		if (!lua_isstring(L, 1) || !lua_isstring(L, 2) || !lua_isnumber(L, 3))
 		{
-			sys_err("QUEST wrong set flag");
+			quest_err("QUEST wrong set flag");
 			return 0;
 		}
 		else
@@ -999,7 +993,7 @@ namespace quest
 	{
 		if (!lua_isstring(L,1) || !lua_isstring(L,2))
 		{
-			sys_err("QUEST wrong get flag");
+			quest_err("QUEST wrong get flag");
 			return 0;
 		}
 		else
@@ -1021,7 +1015,7 @@ namespace quest
 	{
 		if (!lua_isstring(L,-1))
 		{
-			sys_err("QUEST wrong get flag");
+			quest_err("QUEST wrong get flag");
 			return 0;
 		}
 		else
@@ -1038,7 +1032,7 @@ namespace quest
 	{
 		if (!lua_isstring(L,-1))
 		{
-			sys_err("QUEST wrong get flag");
+			quest_err("QUEST wrong get flag");
 			return 0;
 		}
 		else
@@ -1047,8 +1041,7 @@ namespace quest
 			CQuestManager& q = CQuestManager::Instance();
 			PC* pPC = q.GetCurrentPC();
 			lua_pushnumber(L,pPC->GetFlag(pPC->GetCurrentQuestName() + "."+sz));
-			if ( test_server )
-				sys_log( 0 ,"GetQF ( %s . %s )", pPC->GetCurrentQuestName().c_str(), sz );
+            SPDLOG_TRACE("GetQF ( {} . {} )", pPC->GetCurrentQuestName().c_str(), sz );
 		}
 		return 1;
 	}
@@ -1057,7 +1050,7 @@ namespace quest
 	{
 		if (!lua_isstring(L,1) || !lua_isnumber(L,2))
 		{
-			sys_err("QUEST wrong set flag");
+			quest_err("QUEST wrong set flag");
 		}
 		else
 		{
@@ -1073,7 +1066,7 @@ namespace quest
 	{
 		if (!lua_isstring(L,1) || !lua_isnumber(L,2))
 		{
-			sys_err("QUEST wrong set flag");
+			quest_err("QUEST wrong set flag");
 		}
 		else
 		{
@@ -1089,7 +1082,7 @@ namespace quest
 	{
 		if (!lua_isstring(L, 1))
 		{
-			sys_err("argument error");
+			quest_err("argument error");
 			return 0;
 		}
 
@@ -1106,7 +1099,7 @@ namespace quest
 		if (!lua_isnumber(L,1))
 			return 0;
 
-		sys_log(0,"QUEST [REWARD] %s give exp2 %d", ch->GetName(), (int)rint(lua_tonumber(L,1)));
+		SPDLOG_DEBUG("QUEST [REWARD] {} give exp2 {}", ch->GetName(), (int)rint(lua_tonumber(L,1)));
 
 		DWORD exp = (DWORD)rint(lua_tonumber(L,1));
 
@@ -1124,7 +1117,7 @@ namespace quest
 		CQuestManager& q = CQuestManager::instance();
 		LPCHARACTER ch = q.GetCurrentCharacterPtr();
 
-		sys_log(0,"QUEST [REWARD] %s give exp %s %d", ch->GetName(), lua_tostring(L,1), (int)rint(lua_tonumber(L,2)));
+		SPDLOG_DEBUG("QUEST [REWARD] {} give exp {} {}", ch->GetName(), lua_tostring(L,1), (int)rint(lua_tonumber(L,2)));
 
 		DWORD exp = (DWORD)rint(lua_tonumber(L,2));
 
@@ -1147,7 +1140,7 @@ namespace quest
 		int lev = (int)rint(lua_tonumber(L,2));
 		double proc = (lua_tonumber(L,3));
 
-		sys_log(0, "QUEST [REWARD] %s give exp %s lev %d percent %g%%", ch->GetName(), lua_tostring(L, 1), lev, proc);
+		SPDLOG_DEBUG("QUEST [REWARD] {} give exp {} lev {} percent {}%", ch->GetName(), lua_tostring(L, 1), lev, proc);
 
 		DWORD exp = (DWORD)((exp_table[std::clamp<int>(lev, 0, PLAYER_EXP_TABLE_MAX)] * proc) / 100);
 		PC * pPC = CQuestManager::instance().GetCurrentPC();
@@ -1202,7 +1195,7 @@ namespace quest
 	int pc_set_skillgroup(lua_State* L)
 	{
 		if (!lua_isnumber(L, 1))
-			sys_err("QUEST wrong skillgroup number");
+			quest_err("QUEST wrong skillgroup number");
 		else
 		{
 			CQuestManager & q = CQuestManager::Instance();
@@ -1434,14 +1427,14 @@ namespace quest
 
 		if (!lua_isnumber(L,1) || !lua_isnumber(L,2))
 		{
-			sys_err("invalid x y position");
+			quest_err("invalid x y position");
 			lua_pushboolean(L, 0);
 			return 1;
 		}
 
 		if (!lua_isnumber(L,2))
 		{
-			sys_err("invalid radius");
+			quest_err("invalid radius");
 			lua_pushboolean(L, 0);
 			return 1;
 		}
@@ -1481,7 +1474,7 @@ namespace quest
 		int cell = (int) lua_tonumber(L, 1);
 		if (cell < 0 || cell >= WEAR_MAX_NUM)
 		{
-			sys_err("invalid wear position %d", cell);
+			quest_err("invalid wear position %d", cell);
 			lua_pushnumber(L, 0);
 			return 1;
 		}
@@ -1502,7 +1495,7 @@ namespace quest
 		LPCHARACTER ch = CQuestManager::instance().GetCurrentCharacterPtr();
 		if (!lua_isnumber(L, 1) || !lua_isnumber(L, 2))
 		{
-			sys_err("invalid argument");
+			quest_err("invalid argument");
 			lua_pushboolean(L, 0);
 			return 1;
 		}
@@ -1580,7 +1573,7 @@ namespace quest
 	{
 		if (!lua_isnumber(L, 1))
 		{
-			sys_err("invalid argument");
+			quest_err("invalid argument");
 			lua_pushnumber(L, 0);
 			return 1;
 		}
@@ -1598,7 +1591,7 @@ namespace quest
 		CQuestManager& q = CQuestManager::instance();
 		LPCHARACTER ch = q.GetCurrentCharacterPtr();
 
-		sys_log(0, "TRY GIVE LOTTO TO pid %u", ch->GetPlayerID());
+		SPDLOG_DEBUG("TRY GIVE LOTTO TO pid {}", ch->GetPlayerID());
 
 		DWORD * pdw = M2_NEW DWORD[3];
 
@@ -1819,17 +1812,17 @@ namespace quest
 	int pc_clear_one_skill(lua_State* L)
 	{
 		int vnum = (int)lua_tonumber(L, 1);
-		sys_log(0, "%d skill clear", vnum);
+		SPDLOG_DEBUG("{} skill clear", vnum);
 
 		LPCHARACTER ch = CQuestManager::instance().GetCurrentCharacterPtr();
 		if ( ch == NULL )
 		{
-			sys_log(0, "skill clear fail");
+			SPDLOG_ERROR("skill clear fail");
 			lua_pushnumber(L, 0);
 			return 1;
 		}
 
-		sys_log(0, "%d skill clear", vnum);
+		SPDLOG_DEBUG("{} skill clear", vnum);
 
 		ch->ResetOneSkill(vnum);
 
@@ -1967,7 +1960,7 @@ teleport_area:
 	{
 		if ( lua_isnumber(L, 1) != true && lua_isnumber(L, 2) != true && lua_isnumber(L, 3) != true && lua_isnumber(L, 4) != true )
 		{
-			sys_err("Wrong Quest Function Arguments: pc_give_polymorph_book");
+			quest_err("Wrong Quest Function Arguments: pc_give_polymorph_book");
 			return 0;
 		}
 
@@ -1998,7 +1991,7 @@ teleport_area:
 
 		if (!lua_isnumber(L, 1)) 
 		{
-			sys_err("wrong premium index (is not number)");
+			quest_err("wrong premium index (is not number)");
 			return 0;
 		}
 
@@ -2015,7 +2008,7 @@ teleport_area:
 				break;
 
 			default:
-				sys_err("wrong premium index %d", premium_type);
+				quest_err("wrong premium index %d", premium_type);
 				return 0;
 		}
 
@@ -2696,7 +2689,7 @@ teleport_area:
 
 		if (!lua_isnumber(L, 1) || !lua_isnumber(L, 2) || !lua_isstring(L, 3) )
 		{
-			sys_err("QUEST give award call error : wrong argument");
+			quest_err("QUEST give award call error : wrong argument");
 			lua_pushnumber (L, 0);
 			return 1;
 		}
@@ -2705,7 +2698,7 @@ teleport_area:
 
 		int icount = (int) lua_tonumber(L, 2);
 
-		sys_log(0, "QUEST [award] item %d to login %s", dwVnum, ch->GetDesc()->GetAccountTable().login);
+        SPDLOG_DEBUG("QUEST [award] item {} to login {}", dwVnum, ch->GetDesc()->GetAccountTable().login);
 
 		DBManager::instance().Query("INSERT INTO item_award (login, vnum, count, given_time, why, mall)select '%s', %d, %d, now(), '%s', 1 from DUAL where not exists (select login, why from item_award where login = '%s' and why  = '%s') ;", 
 			ch->GetDesc()->GetAccountTable().login,
@@ -2724,7 +2717,7 @@ teleport_area:
 
 		if (!lua_isnumber(L, 1) || !lua_isnumber(L, 2) || !lua_isstring(L, 3) || !lua_isstring(L, 4) || !lua_isstring(L, 5) || !lua_isstring(L, 6) )
 		{
-			sys_err("QUEST give award call error : wrong argument");
+			quest_err("QUEST give award call error : wrong argument");
 			lua_pushnumber (L, 0);
 			return 1;
 		}
@@ -2733,7 +2726,7 @@ teleport_area:
 
 		int icount = (int) lua_tonumber(L, 2);
 
-		sys_log(0, "QUEST [award] item %d to login %s", dwVnum, ch->GetDesc()->GetAccountTable().login);
+        SPDLOG_DEBUG("QUEST [award] item {} to login {}", dwVnum, ch->GetDesc()->GetAccountTable().login);
 
 		DBManager::instance().Query("INSERT INTO item_award (login, vnum, count, given_time, why, mall, socket0, socket1, socket2)select '%s', %d, %d, now(), '%s', 1, %s, %s, %s from DUAL where not exists (select login, why from item_award where login = '%s' and why  = '%s') ;", 
 			ch->GetDesc()->GetAccountTable().login,
@@ -2756,7 +2749,7 @@ teleport_area:
 
 		if( pChar != NULL )
 		{
-			//sys_err("quest cmd test %s", pChar->GetItemAward_cmd() );
+			//quest_err("quest cmd test %s", pChar->GetItemAward_cmd() );
 			lua_pushstring(L, pChar->GetItemAward_cmd() );
 		}
 		else
@@ -2787,7 +2780,7 @@ teleport_area:
 		int iDeltaPercent, iRandRange;
 		if (NULL == pKillee || !ITEM_MANAGER::instance().GetDropPct(pKillee, pChar, iDeltaPercent, iRandRange))
 		{
-			sys_err("killee is null");
+			quest_err("killee is null");
 			lua_pushnumber(L, -1);
 			lua_pushnumber(L, -1);
 

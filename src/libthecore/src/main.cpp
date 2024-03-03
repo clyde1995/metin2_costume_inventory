@@ -6,45 +6,12 @@
  */
 #define __LIBTHECORE__
 #include "stdafx.h"
-#include "memory.h"
 
 LPHEART		thecore_heart = NULL;
 
 volatile int	shutdowned = false;
 volatile int	tics = 0;
 unsigned int	thecore_profiler[NUM_PF];
-
-static int pid_init(void)
-{   
-#ifdef __WIN32__
-	return true;
-#else
-	FILE*	fp;
-	if ((fp = fopen("pid", "w")))
-	{
-		fprintf(fp, "%d", getpid());
-		fclose(fp);
-		sys_err("\nStart of pid: %d\n", getpid());
-	}
-	else
-	{
-		printf("pid_init(): could not open file for writing. (filename: ./pid)");
-		sys_err("\nError writing pid file\n");
-		return false;
-	}
-	return true;
-#endif
-}
-
-static void pid_deinit(void)
-{   
-#ifdef __WIN32__
-    return;
-#else
-    remove("./pid");
-	sys_err("\nEnd of pid\n");
-#endif
-}
 
 int thecore_init(int fps, HEARTFUNC heartbeat_func)
 {
@@ -55,9 +22,6 @@ int thecore_init(int fps, HEARTFUNC heartbeat_func)
     srandomdev();
 #endif
     signal_setup();
-
-	if (!log_init() || !pid_init())
-		return false;
 
 	thecore_heart = heart_new(1000000 / fps, heartbeat_func);
 	return true;
@@ -90,8 +54,6 @@ int thecore_idle(void)
 
 void thecore_destroy(void)
 {
-	pid_deinit();
-	log_destroy();
 }
 
 int thecore_pulse(void)

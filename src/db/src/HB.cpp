@@ -68,13 +68,13 @@ bool PlayerHB::Query(DWORD id)
 
 		if (pos < 0)
 		{
-			sys_err("cannot find %s ", szFind);	
-		//	sys_err("cannot find %s in %s", szFind, m_stCreateTableQuery.c_str());
+			SPDLOG_ERROR("cannot find {} ", szFind);
+		//	SPDLOG_ERROR("cannot find {} in {}", szFind, m_stCreateTableQuery.c_str());
 			return false;
 		}
 
 		snprintf(szQuery, sizeof(szQuery), "CREATE TABLE IF NOT EXISTS %s%s", szTableName, m_stCreateTableQuery.c_str() + strlen(szFind));
-	//	sys_log(0, "%s", szQuery);
+	//	SPDLOG_DEBUG("{}", szQuery);
 		std::unique_ptr<SQLMsg> pMsg(CDBManager::instance().DirectQuery(szQuery, SQL_HOTBACKUP));
 		m_stTableName = szTableName;
 	}
