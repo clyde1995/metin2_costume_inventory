@@ -332,6 +332,7 @@ int main(int argc, char **argv)
 	ilInit(); // DevIL Initialize
 
 	WriteVersion();
+    log_init();
 	
 	SECTREE_MANAGER	sectree_manager;
 	CHARACTER_MANAGER	char_manager;
@@ -486,6 +487,7 @@ int main(int argc, char **argv)
 	trafficProfiler.Flush();
 
 	destroy();
+    log_destroy();
 
 #ifdef DEBUG_ALLOC
 	DebugAllocator::StaticTearDown();
@@ -499,7 +501,6 @@ void usage()
 	printf("Option list\n"
 			"-p <port>    : bind port number (port must be over 1024)\n"
 			"-l <level>   : sets log level\n"
-			"-v           : log to stdout\n"
 			"-r           : do not load regen tables\n"
 			"-t           : traffic proflie on\n");
 }
@@ -508,15 +509,13 @@ int start(int argc, char **argv)
 {
 	std::string st_localeServiceName;
 
-	bool bVerbose = false;
-
 	//_malloc_options = "A";
 #if defined(__FreeBSD__) && defined(DEBUG_ALLOC)
 	_malloc_message = WriteMallocMessage;
 #endif
 
     int ch;
-	while ((ch = getopt(argc, argv, "n:p:verl:tI:")) != -1)
+	while ((ch = getopt(argc, argv, "n:p:erl:tI:")) != -1)
 	{
 		char* ep = NULL;
 
@@ -556,10 +555,6 @@ int start(int argc, char **argv)
 				break;
 				// END_OF_LOCALE_SERVICE
 
-			case 'v': // verbose
-				bVerbose = true;
-				break;
-
 			case 'r':
 				g_bNoRegen = true;
 				break;
@@ -587,11 +582,6 @@ int start(int argc, char **argv)
 	// LOCALE_SERVICE
 	config_init(st_localeServiceName);
 	// END_OF_LOCALE_SERVICE
-
-#ifdef __WIN32__
-	// In Windows dev mode, "verbose" option is [on] by default.
-	bVerbose = true;
-#endif
 
 	bool is_thecore_initialized = thecore_init(25, heartbeat);
 

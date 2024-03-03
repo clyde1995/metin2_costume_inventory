@@ -41,7 +41,7 @@ EVENTFUNC(regen_mob_event)
 
 	int iMapIndex = info->dwMapIndex;
 	
-	char filename[128];
+	char filename[256];
 	std::string szFilename(GetSungziMapPath());
 
 

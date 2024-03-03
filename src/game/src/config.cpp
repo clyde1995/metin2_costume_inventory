@@ -663,10 +663,6 @@ void config_init(const string& st_localeServiceName)
 	}
 	// END_SKILL_POWER_BY_LEVEL
 
-	// LOG_KEEP_DAYS_EXTEND
-	log_set_expiration_days(2);
-	// END_OF_LOG_KEEP_DAYS_EXTEND
-
 	while (fgets(buf, 256, fp))
 	{
 		parse_token(buf, token_string, value_string);
@@ -692,11 +688,11 @@ void config_init(const string& st_localeServiceName)
 			continue;
 		}
 
-		TOKEN("log_keep_days")
+		TOKEN("log_level")
 		{
 			int i = 0;
 			str_to_number(i, value_string);
-			log_set_expiration_days(std::clamp(i, 1, 90));
+			log_set_level(std::clamp(i, SPDLOG_LEVEL_TRACE, SPDLOG_LEVEL_OFF));
 			continue;
 		}
 

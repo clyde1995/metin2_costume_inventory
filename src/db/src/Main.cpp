@@ -61,6 +61,7 @@ void emergency_sig(int sig)
 int main()
 {
 	WriteVersion();
+    log_init();
 
 #ifdef __FreeBSD__
 	_malloc_options = "A";
@@ -114,6 +115,8 @@ int main()
 		SPDLOG_DEBUG("WAITING_QUERY_COUNT {}", iCount);
 	}
 
+    log_destroy();
+
 	return 1;
 }
 
@@ -151,13 +154,11 @@ int Start()
 		return false;
 	}
 
-	log_set_expiration_days(3);
-
-	if (CConfig::instance().GetValue("LOG_KEEP_DAYS", &tmpValue))
+	if (CConfig::instance().GetValue("LOG_LEVEL", &tmpValue))
 	{
-		tmpValue = std::clamp(tmpValue, 3, 30);
-		log_set_expiration_days(tmpValue);
-		SPDLOG_INFO("Setting log keeping days to {}", tmpValue);
+        SPDLOG_INFO("Setting log level to {}", tmpValue);
+		tmpValue = std::clamp(tmpValue, SPDLOG_LEVEL_TRACE, SPDLOG_LEVEL_OFF);
+		log_set_level(tmpValue);
 	}
 
 	thecore_init(heart_beat, emptybeat);
