@@ -89,8 +89,6 @@ void CPythonNetworkStream::LoginPhase()
 
 void CPythonNetworkStream::SetLoginPhase()
 {
-	const char* key = LocaleService_GetSecurityKey();
-
 	if ("Login" != m_strPhase)
 		m_phaseLeaveFunc.Run();
 

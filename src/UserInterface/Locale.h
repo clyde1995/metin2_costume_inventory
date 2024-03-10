@@ -1,6 +1,12 @@
 #pragma once
 
-#include "Locale_inc.h"
+#define LOCALE_SERVICE_EUROPE
+
+#define ENABLE_COSTUME_SYSTEM
+#define ENABLE_ENERGY_SYSTEM
+#define ENABLE_DRAGON_SOUL_SYSTEM
+#define ENABLE_NEW_EQUIPMENT_SYSTEM	
+
 
 bool		LocaleService_IsYMIR();
 bool		LocaleService_IsJAPAN();
@@ -9,13 +15,11 @@ bool		LocaleService_IsHONGKONG();
 bool		LocaleService_IsTAIWAN();
 bool		LocaleService_IsNEWCIBN();
 bool		LocaleService_IsEUROPE();
-bool		LocaleService_IsWorldEdition();
 
 unsigned	LocaleService_GetCodePage();
 const char* LocaleService_GetName();
 const char*	LocaleService_GetLocaleName();
 const char*	LocaleService_GetLocalePath();
-const char*	LocaleService_GetSecurityKey();
 BOOL		LocaleService_IsLeadByte( const char chByte );
 int			LocaleService_StringCompareCI( LPCSTR szStringLeft, LPCSTR szStringRight, size_t sizeLength );
 

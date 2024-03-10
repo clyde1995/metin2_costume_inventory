@@ -143,7 +143,7 @@
     </ClCompile>
     <ResourceCompile>
       <PreprocessorDefinitions>NDEBUG;%(PreprocessorDefinitions)</PreprocessorDefinitions>
-      <Culture>0x0412</Culture>
+      <Culture>0x0409</Culture>
     </ResourceCompile>
     <Link>
       <ShowProgress>NotSet</ShowProgress>
@@ -196,7 +196,7 @@
     </ClCompile>
     <ResourceCompile>
       <PreprocessorDefinitions>_DEBUG;%(PreprocessorDefinitions)</PreprocessorDefinitions>
-      <Culture>0x0412</Culture>
+      <Culture>0x0409</Culture>
     </ResourceCompile>
     <Link>
       <ShowProgress>NotSet</ShowProgress>
@@ -241,7 +241,7 @@
     </ClCompile>
     <ResourceCompile>
       <PreprocessorDefinitions>NDEBUG;%(PreprocessorDefinitions)</PreprocessorDefinitions>
-      <Culture>0x0412</Culture>
+      <Culture>0x0409</Culture>
     </ResourceCompile>
     <Link>
       <ShowProgress>NotSet</ShowProgress>
@@ -292,7 +292,7 @@
     </ClCompile>
     <ResourceCompile>
       <PreprocessorDefinitions>NDEBUG;%(PreprocessorDefinitions)</PreprocessorDefinitions>
-      <Culture>0x0412</Culture>
+      <Culture>0x0409</Culture>
     </ResourceCompile>
     <Link>
       <ShowProgress>NotSet</ShowProgress>
@@ -422,20 +422,6 @@
     <ClInclude Include="InstanceBase.h" />
     <ClInclude Include="InsultChecker.h" />
     <ClInclude Include="Locale.h" />
-    <ClInclude Include="Locale_inc.h" />
-    <ClInclude Include="Locale_inc_BR.h" />
-    <ClInclude Include="Locale_inc_CA.h" />
-    <ClInclude Include="Locale_inc_dev.h" />
-    <ClInclude Include="Locale_inc_EU.h" />
-    <ClInclude Include="Locale_inc_EU2.h" />
-    <ClInclude Include="Locale_inc_GB.h" />
-    <ClInclude Include="Locale_inc_HK.h" />
-    <ClInclude Include="Locale_inc_JP.h" />
-    <ClInclude Include="Locale_inc_KO.h" />
-    <ClInclude Include="Locale_inc_KO_DEV.h" />
-    <ClInclude Include="Locale_inc_NEWCIBN.h" />
-    <ClInclude Include="Locale_inc_SG.h" />
-    <ClInclude Include="Locale_inc_VI.h" />
     <ClInclude Include="MarkImage.h" />
     <ClInclude Include="MarkManager.h" />
     <ClInclude Include="MovieMan.h" />
