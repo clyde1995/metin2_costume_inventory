@@ -1524,6 +1524,12 @@ bool CPythonNetworkStream::RecvPointChange()
 			}
 		}
 	}
+	else if (POINT_LEVEL == PointChange.Type)
+	{
+		CInstanceBase* pOtherInstance = CPythonCharacterManager::Instance().GetInstancePtr(PointChange.dwVID);
+		if (pOtherInstance)
+			pOtherInstance->UpdateTextTailLevel(PointChange.value);
+	}
 
 	return true;
 }
