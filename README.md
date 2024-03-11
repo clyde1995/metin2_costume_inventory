@@ -89,6 +89,7 @@ This is a very serious security risk and one of the reasons this project is stil
 
 ### Gameplay
 - Fixed invisibility bug on login/respawn/teleport etc.
+- Fixed player level not updating [(thread)](https://metin2.dev/topic/30612-official-level-update-fix-reversed/)
 
 ### Exploits
 - See the warning above :(
