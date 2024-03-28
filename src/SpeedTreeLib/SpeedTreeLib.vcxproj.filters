@@ -14,22 +14,16 @@
     <ClCompile Include="BoundaryShapeManager.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="SpeedGrassRT.cpp">
-      <Filter>Source Files</Filter>
-    </ClCompile>
-    <ClCompile Include="SpeedGrassWrapper.cpp">
-      <Filter>Source Files</Filter>
-    </ClCompile>
     <ClCompile Include="SpeedTreeForest.cpp">
-      <Filter>Source Files</Filter>
-    </ClCompile>
-    <ClCompile Include="SpeedTreeForestDirectX8.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
     <ClCompile Include="SpeedTreeWrapper.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
     <ClCompile Include="StdAfx.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="CSpeedTreeDirectX.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
   </ItemGroup>
@@ -40,19 +34,10 @@
     <ClInclude Include="Constants.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="SpeedGrassRT.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="SpeedGrassWrapper.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
     <ClInclude Include="SpeedTreeConfig.h">
       <Filter>Header Files</Filter>
     </ClInclude>
     <ClInclude Include="SpeedTreeForest.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="SpeedTreeForestDirectX8.h">
       <Filter>Header Files</Filter>
     </ClInclude>
     <ClInclude Include="SpeedTreeMaterial.h">
@@ -65,6 +50,9 @@
       <Filter>Header Files</Filter>
     </ClInclude>
     <ClInclude Include="VertexShaders.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="CSpeedTreeDirectX.h">
       <Filter>Header Files</Filter>
     </ClInclude>
   </ItemGroup>
