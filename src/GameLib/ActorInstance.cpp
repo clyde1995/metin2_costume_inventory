@@ -2,7 +2,7 @@
 #include "ActorInstance.h"
 #include "AreaTerrain.h"
 #include "RaceData.h"
-#include "../SpeedTreeLib/SpeedTreeForestDirectX8.h"
+#include "../SpeedTreeLib/CSpeedTreeDirectX.h"
 #include "../SpeedTreeLib/SpeedTreeWrapper.h"
 
 enum
@@ -801,8 +801,8 @@ void CActorInstance::__CreateTree(const char * c_szFileName)
 {
 	__DestroyTree();
 
-	CSpeedTreeForestDirectX8& rkForest=CSpeedTreeForestDirectX8::Instance();
-	m_pkTree=rkForest.CreateInstance(m_x, m_y, m_z, GetCaseCRC32(c_szFileName, strlen(c_szFileName)), c_szFileName);
+	CSpeedTreeForest& rkForest = CSpeedTreeForest::Instance();
+	m_pkTree = rkForest.CreateInstance(m_x, m_y, m_z, GetCaseCRC32(c_szFileName, strlen(c_szFileName)), c_szFileName);
 	m_pkTree->SetPosition(m_x, m_y, m_z);
 	m_pkTree->UpdateBoundingSphere();
 	m_pkTree->UpdateCollisionData();
@@ -813,7 +813,7 @@ void CActorInstance::__DestroyTree()
 	if (!m_pkTree)
 		return;
 
-	CSpeedTreeForestDirectX8::Instance().DeleteInstance(m_pkTree);
+	CSpeedTreeForest::Instance().DeleteInstance(m_pkTree);
 }
 
 void CActorInstance::__SetTreePosition(float fx, float fy, float fz)

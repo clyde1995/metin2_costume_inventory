@@ -106,8 +106,8 @@ class CMapManager : public CScreen, public IPhysicsWorld
 		//////////////////////////////////////////////////////////////////////////
 		// Map
 		//////////////////////////////////////////////////////////////////////////
-		CMapOutdoor *				m_pkMap;
-		CSpeedTreeForestDirectX8	m_Forest;
+		CMapOutdoor *		m_pkMap;
+		CSpeedTreeDirectX	m_Forest;
 
 	public:
 		// 2004.10.14.myevan.TEMP_CAreaLoaderThread
