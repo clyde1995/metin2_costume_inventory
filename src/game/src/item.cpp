@@ -1129,7 +1129,7 @@ bool CItem::AddSocket()
 
 void CItem::AlterToSocketItem(int iSocketCount)
 {
-	if (iSocketCount >= ITEM_SOCKET_MAX_NUM)
+	if (iSocketCount > ITEM_SOCKET_MAX_NUM)
 	{
 		SPDLOG_ERROR("Invalid Socket Count {}, set to maximum", (int) ITEM_SOCKET_MAX_NUM);
 		iSocketCount = ITEM_SOCKET_MAX_NUM;
