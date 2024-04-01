@@ -67,7 +67,7 @@ bool CConfig::GetWord(FILE *fp, char *tar)
 
 			if ((c == ' ' || c == '\t' || c == '\n'))
 			{
-				// Εά.
+				// ν….
 				tar[i] = '\0';
 				return true;
 			}
@@ -144,7 +144,7 @@ bool CConfig::LoadFile(const char* filename)
 	}
 
 
-	// ΖΔΐΟ ΄έ΄Β ΊΞΊΠ.
+	// νμΌ λ‹«λ” λ¶€λ¶„.
 	fclose(fp);
 	return true;
 }
