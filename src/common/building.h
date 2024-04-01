@@ -41,8 +41,8 @@ namespace building
 		int	lNPCX;
 		int	lNPCY;
 
-		DWORD	dwGroupVnum; // °°Àº ±×·ìÀº ÇÏ³ª¸¸ °Ç¼³°¡´É
-		DWORD	dwDependOnGroupVnum; // Áö¾îÁ® ÀÖ¾î¾ßÇÏ´Â ±×·ì
+		DWORD	dwGroupVnum; // ê°™ì€ ê·¸ë£¹ì€ í•˜ë‚˜ë§Œ ê±´ì„¤ê°€ëŠ¥
+		DWORD	dwDependOnGroupVnum; // ì§€ì–´ì ¸ ìˆì–´ì•¼í•˜ëŠ” ê·¸ë£¹
 	} TObjectProto;
 
 	typedef struct SObject
