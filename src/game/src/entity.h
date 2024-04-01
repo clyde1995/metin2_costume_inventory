@@ -28,7 +28,7 @@ class CEntity
 		void			ViewCleanup();
 		void			ViewInsert(LPENTITY entity, bool recursive = true);
 		void			ViewRemove(LPENTITY entity, bool recursive = true);
-		void			ViewReencode();	// ÁÖÀ§ Entity¿¡ ÆĞÅ¶À» ´Ù½Ã º¸³½´Ù.
+		void			ViewReencode();	// ì£¼ìœ„ Entityì— íŒ¨í‚·ì„ ë‹¤ì‹œ ë³´ë‚¸ë‹¤.
 
 		int				GetViewAge() const	{ return m_iViewAge;	}
 

@@ -49,11 +49,11 @@ class CMonarch : public singleton<CMonarch>
 	private:
 		TMonarchInfo m_MonarchInfo;	
 
-		int m_PowerUp[4]; ///< ±ºÁÖÀÇ »çÀÚÈÄ
-		int m_DefenseUp[4]; ///< ±ºÁÖÀÇ ±Ý°­±Ç
+		int m_PowerUp[4]; ///< êµ°ì£¼ì˜ ì‚¬ìží›„
+		int m_DefenseUp[4]; ///< êµ°ì£¼ì˜ ê¸ˆê°•ê¶Œ
 
-		int m_PowerUpCT[4]; ///< ±ºÁÖÀÇ »çÀÚÈÄ
-		int m_DefenseUpCT[4]; ///< ±ºÁÖÀÇ ±Ý°­±Ç
+		int m_PowerUpCT[4]; ///< êµ°ì£¼ì˜ ì‚¬ìží›„
+		int m_DefenseUpCT[4]; ///< êµ°ì£¼ì˜ ê¸ˆê°•ê¶Œ
 };
 
 bool IsMonarchWarpZone (int map_idx);
