@@ -1,5 +1,4 @@
-#include "stdafx.h" 
-#include <common/billing.h>
+#include "stdafx.h"
 #include "config.h"
 #include "desc_client.h"
 #include "desc_manager.h"
@@ -17,7 +16,6 @@
 #include "castle.h"
 #include "locale_service.h"
 #include "questmanager.h"
-#include "pcbang.h"
 #include "skill.h"
 #include "threeway_war.h"
 
@@ -370,8 +368,6 @@ void CInputP2P::LoginPing(LPDESC d, const char * c_pData)
 {
 	TPacketGGLoginPing * p = (TPacketGGLoginPing *) c_pData;
 
-	SendBillingExpire(p->szLogin, BILLING_DAY, 0, NULL);
-
 	if (!g_pkAuthMasterDesc) // If I am master, I have to broadcast
 		P2P_MANAGER::instance().Send(p, sizeof(TPacketGGLoginPing), d);
 }
@@ -395,13 +391,6 @@ void CInputP2P::BlockChat(const char * c_pData)
 }   
 // END_OF_BLOCK_CHAT
 //
-
-void CInputP2P::PCBangUpdate(const char* c_pData)
-{
-	TPacketPCBangUpdate* p = (TPacketPCBangUpdate*)c_pData;
-
-	CPCBangManager::instance().RequestUpdateIPList(p->ulPCBangID);
-}
 
 void CInputP2P::IamAwake(LPDESC d, const char * c_pData)
 {
@@ -520,10 +509,6 @@ int CInputP2P::Analyze(LPDESC d, BYTE bHeader, const char * c_pData)
 
 		case HEADER_GG_MONARCH_TRANSFER :
 			MonarchTransfer(d, c_pData);
-			break;
-
-		case HEADER_GG_PCBANG_UPDATE :
-			PCBangUpdate(c_pData);
 			break;
 
 		case HEADER_GG_CHECK_AWAKENESS:

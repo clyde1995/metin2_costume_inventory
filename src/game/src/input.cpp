@@ -435,7 +435,6 @@ int CInputHandshake::Analyze(LPDESC d, BYTE bHeader, const char * c_pData)
 					{
 						LoadStateUserCount();
 						db_clientdesc->DBPacket(HEADER_GD_RELOAD_PROTO, 0, NULL, 0);
-						DBManager::instance().LoadDBString();
 					}
 					else
 					{
@@ -449,10 +448,6 @@ int CInputHandshake::Analyze(LPDESC d, BYTE bHeader, const char * c_pData)
 
 							case 'p':
 								db_clientdesc->DBPacket(HEADER_GD_RELOAD_PROTO, 0, NULL, 0);
-								break;
-
-							case 's':
-								DBManager::instance().LoadDBString();
 								break;
 
 							case 'q':
@@ -542,20 +537,6 @@ int CInputHandshake::Analyze(LPDESC d, BYTE bHeader, const char * c_pData)
 							CPrivManager::instance().RequestGiveEmpirePriv(empire, type, value, duration);
 						}
 					}
-				}
-				else if (!stBuf.compare(0, 15, "BLOCK_EXCEPTION"))
-				{
-					// BLOCK_EXCEPTION cmd(add=1, del=2) login
-					std::istringstream is(stBuf);
-					std::string	dummy_string;
-					std::string	login_string;
-					int			cmd;
-
-					is >> dummy_string >> cmd >> login_string;
-
-					SPDLOG_DEBUG("block_exception {}:{}", login_string.c_str(), cmd);
-					DBManager::instance().RequestBlockException(login_string.c_str(), cmd);
-					stResult = "BLOCK_EXCEPTION_YES";
 				}
 			}
 		}

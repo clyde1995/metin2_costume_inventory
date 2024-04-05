@@ -893,6 +893,7 @@ const TApplyInfo aApplyInfo[MAX_APPLY_NUM] =
 	{ POINT_NORMAL_HIT_DEFEND_BONUS	},	// 74
 	// END_OF_DEFEND_BONUS_ATTRIBUTES
 
+	// TODO: check if these can be safely removed
 	// PC_BANG_ITEM_ADD
 	{ POINT_PC_BANG_EXP_BONUS	},		// 75
 	{ POINT_PC_BANG_DROP_BONUS	},		// 76

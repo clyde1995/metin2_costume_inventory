@@ -1129,7 +1129,7 @@ bool CItem::AddSocket()
 
 void CItem::AlterToSocketItem(int iSocketCount)
 {
-	if (iSocketCount >= ITEM_SOCKET_MAX_NUM)
+	if (iSocketCount > ITEM_SOCKET_MAX_NUM)
 	{
 		SPDLOG_ERROR("Invalid Socket Count {}, set to maximum", (int) ITEM_SOCKET_MAX_NUM);
 		iSocketCount = ITEM_SOCKET_MAX_NUM;
@@ -1830,18 +1830,6 @@ bool CItem::CanPutInto(LPITEM item)
 
 	return 50623 + type == GetVnum();
 }
-
-// PC_BANG_ITEM_ADD
-bool CItem::IsPCBangItem()
-{
-	for (int i = 0; i < ITEM_LIMIT_MAX_NUM; ++i)
-	{
-		if (m_pProto->aLimits[i].bType == LIMIT_PCBANG)
-			return true;
-	}
-	return false;
-}
-// END_PC_BANG_ITEM_ADD
 
 bool CItem::CheckItemUseLevel(int nLevel)
 {

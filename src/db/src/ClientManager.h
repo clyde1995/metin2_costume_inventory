@@ -310,9 +310,6 @@ class CClientManager : public singleton<CClientManager>
 
 	void		SendPartyOnSetup(CPeer * peer);
 
-	void		QUERY_HIGHSCORE_REGISTER(CPeer * peer, TPacketGDHighscore* data);
-	void		RESULT_HIGHSCORE_REGISTER(CPeer * pkPeer, SQLMsg * msg);
-
 	void		QUERY_FLUSH_CACHE(CPeer * pkPeer, const char * c_pData);
 
 	void		QUERY_PARTY_CREATE(CPeer * peer, TPacketPartyCreate* p);
@@ -327,7 +324,6 @@ class CClientManager : public singleton<CClientManager>
 	void		QUERY_CHANGE_NAME(CPeer * peer, DWORD dwHandle, TPacketGDChangeName * p);
 	void		GetPlayerFromRes(TPlayerTable * player_table, MYSQL_RES* res);
 
-	void		QUERY_SMS(CPeer * pkPeer, TPacketGDSMS * p);
 	void		QUERY_LOGIN_KEY(CPeer * pkPeer, TPacketGDLoginKey * p);
 
 	void		AddGuildPriv(TPacketGiveGuildPriv* p);
@@ -346,12 +342,6 @@ class CClientManager : public singleton<CClientManager>
 	void		LoadEventFlag();
 	void		SetEventFlag(TPacketSetEventFlag* p);
 	void		SendEventFlagsOnSetup(CPeer* peer);
-
-	void		BillingExpire(TPacketBillingExpire * p);
-	void		BillingCheck(const char * data);
-
-	void		SendAllLoginToBilling();
-	void		SendLoginToBilling(CLoginData * pkLD, bool bLogin);
 
 	// 결혼
 	void		MarriageAdd(TPacketMarriageAdd * p);
@@ -384,10 +374,6 @@ class CClientManager : public singleton<CClientManager>
 	void		CreateObject(TPacketGDCreateObject * p);
 	void		DeleteObject(DWORD dwID);
 	void		UpdateLand(DWORD * pdw);
-
-	// VCard
-	void 		VCard(TPacketGDVCard * p);
-	void		VCardProcess();
 
 	// BLOCK_CHAT
 	void		BlockChat(TPacketBlockChat * p);
@@ -440,8 +426,6 @@ class CClientManager : public singleton<CClientManager>
 	std::vector<building::TLand>		m_vec_kLandTable;
 	std::vector<building::TObjectProto>	m_vec_kObjectProto;
 	std::map<DWORD, building::TObject *>	m_map_pkObjectTable;
-
-	std::queue<TPacketGDVCard>		m_queue_vcard;
 
 	bool					m_bShutdowned;
 
@@ -545,7 +529,6 @@ class CClientManager : public singleton<CClientManager>
 	//END_MONARCH
 
 	void ChangeMonarchLord(CPeer* peer, DWORD dwHandle, TPacketChangeMonarchLord* info);
-	void BlockException(TPacketBlockException *data);
 
 	void SendSpareItemIDRange(CPeer* peer);
 
