@@ -5,14 +5,14 @@
 char g_nation_name[4][32] =
 {
 	"",
-	"신수국",
-	"천조국",
-	"진노국",
+	"\xBD\xC5\xBC\xF6\xB1\xB9",
+	"\xC3\xB5\xC1\xB6\xB1\xB9",
+	"\xC1\xF8\xB3\xEB\xB1\xB9",
 };
 
-//	LC_TEXT("신수국")
-//	LC_TEXT("천조국")
-//	LC_TEXT("진노국")
+//	LC_TEXT("\xBD\xC5\xBC\xF6\xB1\xB9")
+//	LC_TEXT("\xC3\xB5\xC1\xB6\xB1\xB9")
+//	LC_TEXT("\xC1\xF8\xB3\xEB\xB1\xB9")
 
 int g_start_map[4] =
 {

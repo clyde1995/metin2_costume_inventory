@@ -56,7 +56,7 @@ void ConvertEmpireText(DWORD dwEmpireID, char* szText, size_t len, int iPct)
 			{
 				if (g_iUseLocale)
 				{
-					static char s_cChinaTable[][3] = {"¡ò","££","£¤","¡ù","¡ð" };
+					static char s_cChinaTable[][3] = {"\xA1\xF2","\xA3\xA3","\xA3\xA4","\xA1\xF9","\xA1\xF0" };
 					int n = Random::get(0, 4);
 					pbText[0] = s_cChinaTable[n][0];
 					pbText[1] = s_cChinaTable[n][1];

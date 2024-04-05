@@ -1482,7 +1482,7 @@ void ITEM_MANAGER::CreateQuestDropItem(LPCHARACTER pkChr, LPCHARACTER pkKiller, 
 	//À°°¢º¸ÇÕ
 	if (GetDropPerKillPct(100, g_iUseLocale ? 2000 : 800, iDeltaPercent, "2006_drop") >= Random::get(1, iRandRange))
 	{
-        SPDLOG_DEBUG("À°°¢º¸ÇÕ DROP EVENT ");
+        SPDLOG_DEBUG("\xC0\xB0\xB0\xA2\xBA\xB8\xC7\xD5 DROP EVENT ");
 
 		const static DWORD dwVnum = 50037;
 
@@ -1494,7 +1494,7 @@ void ITEM_MANAGER::CreateQuestDropItem(LPCHARACTER pkChr, LPCHARACTER pkKiller, 
 	//À°°¢º¸ÇÕ+
 	if (GetDropPerKillPct(100, g_iUseLocale ? 2000 : 800, iDeltaPercent, "2007_drop") >= Random::get(1, iRandRange))
 	{
-        SPDLOG_DEBUG("À°°¢º¸ÇÕ DROP EVENT ");
+        SPDLOG_DEBUG("\xC0\xB0\xB0\xA2\xBA\xB8\xC7\xD5 DROP EVENT ");
 
 		const static DWORD dwVnum = 50043;
 
