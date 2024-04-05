@@ -318,11 +318,11 @@ bool COXEventManager::CheckAnswer(bool answer)
 				int len = snprintf(chatbuf, sizeof(chatbuf), 
 						"%s %u %u", Random::get(0, 1) == 1 ? "cheer1" : "cheer2", (DWORD)pkChar->GetVID(), 0);
 
-				// ¸®ÅÏ°ªÀÌ sizeof(chatbuf) ÀÌ»óÀÏ °æ¿ì truncateµÇ¾ú´Ù´Â ¶æ..
+				// ë¦¬í„´ê°’ì´ sizeof(chatbuf) ì´ìƒì¼ ê²½ìš° truncateë˜ì—ˆë‹¤ëŠ” ëœ»..
 				if (len < 0 || len >= (int) sizeof(chatbuf))
 					len = sizeof(chatbuf) - 1;
 
-				// \0 ¹®ÀÚ Æ÷ÇÔ
+				// \0 ë¬¸ì í¬í•¨
 				++len;
 
 				TPacketGCChat pack_chat;

@@ -31,7 +31,7 @@ int Gamble(std::vector<float>& vec_probs)
 	return -1;
 }
 
-// °¡ÁßÄ¡ Å×ÀÌºí(prob_lst)À» ¹Ş¾Æ random_set.size()°³ÀÇ index¸¦ ¼±ÅÃÇÏ¿© random_setÀ» return
+// ê°€ì¤‘ì¹˜ í…Œì´ë¸”(prob_lst)ì„ ë°›ì•„ random_set.size()ê°œì˜ indexë¥¼ ì„ íƒí•˜ì—¬ random_setì„ return
 bool MakeDistinctRandomNumberSet(std::list <float> prob_lst, OUT std::vector<int>& random_set)
 {
 	int size = prob_lst.size();
@@ -67,11 +67,11 @@ bool MakeDistinctRandomNumberSet(std::list <float> prob_lst, OUT std::vector<int
 	return true;
 }
 
-/* ¿ëÈ¥¼® Vnum¿¡ ´ëÇÑ comment	
- * ITEM VNUMÀ» 10¸¸ ÀÚ¸®ºÎÅÍ, FEDCBA¶ó°í ÇÑ´Ù¸é
- * FE : ¿ëÈ¥¼® Á¾·ù.	D : µî±Ş
- * C : ´Ü°è			B : °­È­		
- * A : ¿©¹úÀÇ ¹øÈ£µé... 	
+/* ìš©í˜¼ì„ Vnumì— ëŒ€í•œ comment	
+ * ITEM VNUMì„ 10ë§Œ ìë¦¬ë¶€í„°, FEDCBAë¼ê³  í•œë‹¤ë©´
+ * FE : ìš©í˜¼ì„ ì¢…ë¥˜.	D : ë“±ê¸‰
+ * C : ë‹¨ê³„			B : ê°•í™”		
+ * A : ì—¬ë²Œì˜ ë²ˆí˜¸ë“¤... 	
  */
 
 BYTE GetType(DWORD dwVnum)
@@ -169,7 +169,7 @@ bool DSManager::RefreshItemAttributes(LPITEM pDS)
 		return false;
 	}
 
-	// add_min°ú add_max´Â ´õ¹Ì·Î ÀĞÀ½.
+	// add_minê³¼ add_maxëŠ” ë”ë¯¸ë¡œ ì½ìŒ.
 	int basic_apply_num, add_min, add_max;
 	if (!m_pTable->GetApplyNumSettings(ds_type, grade_idx, basic_apply_num, add_min, add_max))
 	{
@@ -315,7 +315,7 @@ int DSManager::GetDuration(const LPITEM pItem) const
 	return pItem->GetDuration();
 }
 
-// ¿ëÈ¥¼®À» ¹Ş¾Æ¼­ ¿ë½ÉÀ» ÃßÃâÇÏ´Â ÇÔ¼ö
+// ìš©í˜¼ì„ì„ ë°›ì•„ì„œ ìš©ì‹¬ì„ ì¶”ì¶œí•˜ëŠ” í•¨ìˆ˜
 bool DSManager::ExtractDragonHeart(LPCHARACTER ch, LPITEM pItem, LPITEM pExtractor)
 {
 	if (NULL == ch || NULL == pItem)
@@ -397,7 +397,7 @@ bool DSManager::ExtractDragonHeart(LPCHARACTER ch, LPITEM pItem, LPITEM pExtract
 	}
 }
 
-// Æ¯Á¤ ¿ëÈ¥¼®À» ÀåºñÃ¢¿¡¼­ Á¦°ÅÇÒ ¶§¿¡ ¼º°ø ¿©ºÎ¸¦ °áÁ¤ÇÏ°í, ½ÇÆĞ½Ã ºÎ»ê¹°À» ÁÖ´Â ÇÔ¼ö.
+// íŠ¹ì • ìš©í˜¼ì„ì„ ì¥ë¹„ì°½ì—ì„œ ì œê±°í•  ë•Œì— ì„±ê³µ ì—¬ë¶€ë¥¼ ê²°ì •í•˜ê³ , ì‹¤íŒ¨ì‹œ ë¶€ì‚°ë¬¼ì„ ì£¼ëŠ” í•¨ìˆ˜.
 bool DSManager::PullOut(LPCHARACTER ch, TItemPos DestCell, LPITEM& pItem, LPITEM pExtractor)
 {
 	if (NULL == ch || NULL == pItem)
@@ -406,7 +406,7 @@ bool DSManager::PullOut(LPCHARACTER ch, TItemPos DestCell, LPITEM& pItem, LPITEM
 		return false;
 	}
 
-	// ¸ñÇ¥ À§Ä¡°¡ validÇÑÁö °Ë»ç ÈÄ, validÇÏÁö ¾Ê´Ù¸é ÀÓÀÇÀÇ ºó °ø°£À» Ã£´Â´Ù.
+	// ëª©í‘œ ìœ„ì¹˜ê°€ validí•œì§€ ê²€ì‚¬ í›„, validí•˜ì§€ ì•Šë‹¤ë©´ ì„ì˜ì˜ ë¹ˆ ê³µê°„ì„ ì°¾ëŠ”ë‹¤.
 	if (!IsValidCellForThisItem(pItem, DestCell))
 	{
 		int iEmptyCell = ch->GetEmptyDragonSoulInventory(pItem);
@@ -430,14 +430,14 @@ bool DSManager::PullOut(LPCHARACTER ch, TItemPos DestCell, LPITEM& pItem, LPITEM
 	int iBonus = 0;
 	float fProb;
 	float fDice;
-	// ¿ëÈ¥¼® ÃßÃâ ¼º°ø ¿©ºÎ °áÁ¤.
+	// ìš©í˜¼ì„ ì¶”ì¶œ ì„±ê³µ ì—¬ë¶€ ê²°ì •.
 	{
 		DWORD dwVnum = pItem->GetVnum(); 
 
 		BYTE ds_type, grade_idx, step_idx, strength_idx;
 		GetDragonSoulInfo(pItem->GetVnum(), ds_type, grade_idx, step_idx, strength_idx);
 
-		// ÃßÃâ Á¤º¸°¡ ¾ø´Ù¸é ÀÏ´Ü ¹«Á¶°Ç ¼º°øÇÏ´Â °ÍÀÌ¶ó »ı°¢ÇÏÀÚ.
+		// ì¶”ì¶œ ì •ë³´ê°€ ì—†ë‹¤ë©´ ì¼ë‹¨ ë¬´ì¡°ê±´ ì„±ê³µí•˜ëŠ” ê²ƒì´ë¼ ìƒê°í•˜ì.
 		if (!m_pTable->GetDragonSoulExtValues(ds_type, grade_idx, fProb, dwByProduct))
 		{
 			pItem->AddToCharacter(ch, DestCell);
@@ -454,7 +454,7 @@ bool DSManager::PullOut(LPCHARACTER ch, TItemPos DestCell, LPITEM& pItem, LPITEM
 		bSuccess = fDice <= (fProb * (100 + iBonus) / 100.f);
 	}
 
-	// Ä³¸¯ÅÍÀÇ ¿ëÈ¥¼® ÃßÃâ ¹× Ãß°¡ È¤Àº Á¦°Å. ºÎ»ê¹° Á¦°ø.
+	// ìºë¦­í„°ì˜ ìš©í˜¼ì„ ì¶”ì¶œ ë° ì¶”ê°€ í˜¹ì€ ì œê±°. ë¶€ì‚°ë¬¼ ì œê³µ.
 	{
 		char buf[128];
 
@@ -519,8 +519,8 @@ bool DSManager::DoRefineGrade(LPCHARACTER ch, TItemPos (&aItemPoses)[DRAGON_SOUL
 		return false;
 	}
 
-	// È¤½Ã³ª ¸ğ¸¦ Áßº¹µÇ´Â item pointer ¾ø¾Ö±â À§ÇØ¼­ set »ç¿ë
-	// ÀÌ»óÇÑ ÆĞÅ¶À» º¸³¾ °æ¿ì, Áßº¹µÈ TItemPos°¡ ÀÖÀ» ¼öµµ ÀÖ°í, Àß¸øµÈ TItemPos°¡ ÀÖÀ» ¼öµµ ÀÖ´Ù.
+	// í˜¹ì‹œë‚˜ ëª¨ë¥¼ ì¤‘ë³µë˜ëŠ” item pointer ì—†ì• ê¸° ìœ„í•´ì„œ set ì‚¬ìš©
+	// ì´ìƒí•œ íŒ¨í‚·ì„ ë³´ë‚¼ ê²½ìš°, ì¤‘ë³µëœ TItemPosê°€ ìˆì„ ìˆ˜ë„ ìˆê³ , ì˜ëª»ëœ TItemPosê°€ ìˆì„ ìˆ˜ë„ ìˆë‹¤.
 	std::set <LPITEM> set_items;
 	for (int i = 0; i < DRAGON_SOUL_REFINE_GRID_SIZE; i++)
 	{
@@ -529,7 +529,7 @@ bool DSManager::DoRefineGrade(LPCHARACTER ch, TItemPos (&aItemPoses)[DRAGON_SOUL
 		LPITEM pItem = ch->GetItem(aItemPoses[i]);
 		if (NULL != pItem)
 		{
-			// ¿ëÈ¥¼®ÀÌ ¾Æ´Ñ ¾ÆÀÌÅÛÀÌ °³·®Ã¢¿¡ ÀÖÀ» ¼ö ¾ø´Ù.
+			// ìš©í˜¼ì„ì´ ì•„ë‹Œ ì•„ì´í…œì´ ê°œëŸ‰ì°½ì— ìˆì„ ìˆ˜ ì—†ë‹¤.
 			if (!pItem->IsDragonSoul())
 			{
 				ch->ChatPacket(CHAT_TYPE_INFO, LC_TEXT("\xB5\xEE\xB1\xDE \xB0\xB3\xB7\xAE\xBF\xA1 \xC7\xCA\xBF\xE4\xC7\xD1 \xC0\xE7\xB7\xE1\xB0\xA1 \xBE\xC6\xB4\xD5\xB4\xCF\xB4\xD9."));
@@ -557,7 +557,7 @@ bool DSManager::DoRefineGrade(LPCHARACTER ch, TItemPos (&aItemPoses)[DRAGON_SOUL
 	BYTE ds_type, grade_idx, step_idx, strength_idx;
 	int result_grade;
 
-	// °¡Àå Ã³À½ °ÍÀ» °­È­ÀÇ ±âÁØÀ¸·Î »ï´Â´Ù.
+	// ê°€ì¥ ì²˜ìŒ ê²ƒì„ ê°•í™”ì˜ ê¸°ì¤€ìœ¼ë¡œ ì‚¼ëŠ”ë‹¤.
 	std::set <LPITEM>::iterator it = set_items.begin();
 	{
 		LPITEM pItem = *it;
@@ -576,8 +576,8 @@ bool DSManager::DoRefineGrade(LPCHARACTER ch, TItemPos (&aItemPoses)[DRAGON_SOUL
 	{
 		LPITEM pItem = *it;
 
-		// Å¬¶ó ui¿¡¼­ ÀåÂøÇÑ ¾ÆÀÌÅÛÀº °³·®Ã¢¿¡ ¿Ã¸± ¼ö ¾øµµ·Ï ¸·¾Ò±â ¶§¹®¿¡,
-		// º°µµÀÇ ¾Ë¸² Ã³¸®´Â ¾ÈÇÔ.
+		// í´ë¼ uiì—ì„œ ì¥ì°©í•œ ì•„ì´í…œì€ ê°œëŸ‰ì°½ì— ì˜¬ë¦´ ìˆ˜ ì—†ë„ë¡ ë§‰ì•˜ê¸° ë•Œë¬¸ì—,
+		// ë³„ë„ì˜ ì•Œë¦¼ ì²˜ë¦¬ëŠ” ì•ˆí•¨.
 		if (pItem->IsEquipped())
 		{
 			return false;
@@ -592,7 +592,7 @@ bool DSManager::DoRefineGrade(LPCHARACTER ch, TItemPos (&aItemPoses)[DRAGON_SOUL
 		}
 	}
 
-	// Å¬¶ó¿¡¼­ ÇÑ¹ø °¹¼ö Ã¼Å©¸¦ ÇÏ±â ¶§¹®¿¡ count != need_count¶ó¸é invalid Å¬¶óÀÏ °¡´É¼ºÀÌ Å©´Ù.
+	// í´ë¼ì—ì„œ í•œë²ˆ ê°¯ìˆ˜ ì²´í¬ë¥¼ í•˜ê¸° ë•Œë¬¸ì— count != need_countë¼ë©´ invalid í´ë¼ì¼ ê°€ëŠ¥ì„±ì´ í¬ë‹¤.
 	if (count != need_count)
 	{
 		SPDLOG_ERROR("Possiblity of invalid client. Name {}", ch->GetName());
@@ -679,15 +679,15 @@ bool DSManager::DoRefineStep(LPCHARACTER ch, TItemPos (&aItemPoses)[DRAGON_SOUL_
 		return false;
 	}
 
-	// È¤½Ã³ª ¸ğ¸¦ Áßº¹µÇ´Â item pointer ¾ø¾Ö±â À§ÇØ¼­ set »ç¿ë
-	// ÀÌ»óÇÑ ÆĞÅ¶À» º¸³¾ °æ¿ì, Áßº¹µÈ TItemPos°¡ ÀÖÀ» ¼öµµ ÀÖ°í, Àß¸øµÈ TItemPos°¡ ÀÖÀ» ¼öµµ ÀÖ´Ù.
+	// í˜¹ì‹œë‚˜ ëª¨ë¥¼ ì¤‘ë³µë˜ëŠ” item pointer ì—†ì• ê¸° ìœ„í•´ì„œ set ì‚¬ìš©
+	// ì´ìƒí•œ íŒ¨í‚·ì„ ë³´ë‚¼ ê²½ìš°, ì¤‘ë³µëœ TItemPosê°€ ìˆì„ ìˆ˜ë„ ìˆê³ , ì˜ëª»ëœ TItemPosê°€ ìˆì„ ìˆ˜ë„ ìˆë‹¤.
 	std::set <LPITEM> set_items;
 	for (int i = 0; i < DRAGON_SOUL_REFINE_GRID_SIZE; i++)
 	{
 		LPITEM pItem = ch->GetItem(aItemPoses[i]);
 		if (NULL != pItem)
 		{
-			// ¿ëÈ¥¼®ÀÌ ¾Æ´Ñ ¾ÆÀÌÅÛÀÌ °³·®Ã¢¿¡ ÀÖÀ» ¼ö ¾ø´Ù.
+			// ìš©í˜¼ì„ì´ ì•„ë‹Œ ì•„ì´í…œì´ ê°œëŸ‰ì°½ì— ìˆì„ ìˆ˜ ì—†ë‹¤.
 			if (!pItem->IsDragonSoul())
 			{
 				ch->ChatPacket(CHAT_TYPE_INFO, LC_TEXT("\xB4\xDC\xB0\xE8 \xB0\xB3\xB7\xAE\xBF\xA1 \xC7\xCA\xBF\xE4\xC7\xD1 \xC0\xE7\xB7\xE1\xB0\xA1 \xBE\xC6\xB4\xD5\xB4\xCF\xB4\xD9."));
@@ -713,7 +713,7 @@ bool DSManager::DoRefineStep(LPCHARACTER ch, TItemPos (&aItemPoses)[DRAGON_SOUL_
 	BYTE ds_type, grade_idx, step_idx, strength_idx;
 	int result_step;
 
-	// °¡Àå Ã³À½ °ÍÀ» °­È­ÀÇ ±âÁØÀ¸·Î »ï´Â´Ù.
+	// ê°€ì¥ ì²˜ìŒ ê²ƒì„ ê°•í™”ì˜ ê¸°ì¤€ìœ¼ë¡œ ì‚¼ëŠ”ë‹¤.
 	std::set <LPITEM>::iterator it = set_items.begin(); 
 	{
 		LPITEM pItem = *it;
@@ -730,8 +730,8 @@ bool DSManager::DoRefineStep(LPCHARACTER ch, TItemPos (&aItemPoses)[DRAGON_SOUL_
 	while(++it != set_items.end())
 	{
 		LPITEM pItem = *it;
-		// Å¬¶ó ui¿¡¼­ ÀåÂøÇÑ ¾ÆÀÌÅÛÀº °³·®Ã¢¿¡ ¿Ã¸± ¼ö ¾øµµ·Ï ¸·¾Ò±â ¶§¹®¿¡,
-		// º°µµÀÇ ¾Ë¸² Ã³¸®´Â ¾ÈÇÔ.
+		// í´ë¼ uiì—ì„œ ì¥ì°©í•œ ì•„ì´í…œì€ ê°œëŸ‰ì°½ì— ì˜¬ë¦´ ìˆ˜ ì—†ë„ë¡ ë§‰ì•˜ê¸° ë•Œë¬¸ì—,
+		// ë³„ë„ì˜ ì•Œë¦¼ ì²˜ë¦¬ëŠ” ì•ˆí•¨.
 		if (pItem->IsEquipped())
 		{
 			return false;
@@ -744,7 +744,7 @@ bool DSManager::DoRefineStep(LPCHARACTER ch, TItemPos (&aItemPoses)[DRAGON_SOUL_
 		}
 	}
 
-	// Å¬¶ó¿¡¼­ ÇÑ¹ø °¹¼ö Ã¼Å©¸¦ ÇÏ±â ¶§¹®¿¡ count != need_count¶ó¸é invalid Å¬¶óÀÏ °¡´É¼ºÀÌ Å©´Ù.
+	// í´ë¼ì—ì„œ í•œë²ˆ ê°¯ìˆ˜ ì²´í¬ë¥¼ í•˜ê¸° ë•Œë¬¸ì— count != need_countë¼ë©´ invalid í´ë¼ì¼ ê°€ëŠ¥ì„±ì´ í¬ë‹¤.
 	if (count != need_count)
 	{
 		SPDLOG_ERROR("Possiblity of invalid client. Name {}", ch->GetName());
@@ -840,8 +840,8 @@ bool DSManager::DoRefineStrength(LPCHARACTER ch, TItemPos (&aItemPoses)[DRAGON_S
 		return false;
 	}
 
-	// È¤½Ã³ª ¸ğ¸¦ Áßº¹µÇ´Â item pointer ¾ø¾Ö±â À§ÇØ¼­ set »ç¿ë
-	// ÀÌ»óÇÑ ÆĞÅ¶À» º¸³¾ °æ¿ì, Áßº¹µÈ TItemPos°¡ ÀÖÀ» ¼öµµ ÀÖ°í, Àß¸øµÈ TItemPos°¡ ÀÖÀ» ¼öµµ ÀÖ´Ù.
+	// í˜¹ì‹œë‚˜ ëª¨ë¥¼ ì¤‘ë³µë˜ëŠ” item pointer ì—†ì• ê¸° ìœ„í•´ì„œ set ì‚¬ìš©
+	// ì´ìƒí•œ íŒ¨í‚·ì„ ë³´ë‚¼ ê²½ìš°, ì¤‘ë³µëœ TItemPosê°€ ìˆì„ ìˆ˜ë„ ìˆê³ , ì˜ëª»ëœ TItemPosê°€ ìˆì„ ìˆ˜ë„ ìˆë‹¤.
 	std::set <LPITEM> set_items;
 	for (int i = 0; i < DRAGON_SOUL_REFINE_GRID_SIZE; i++)
 	{
@@ -863,15 +863,15 @@ bool DSManager::DoRefineStrength(LPCHARACTER ch, TItemPos (&aItemPoses)[DRAGON_S
 	for (std::set <LPITEM>::iterator it = set_items.begin(); it != set_items.end(); it++)
 	{
 		LPITEM pItem = *it;
-		// Å¬¶ó ui¿¡¼­ ÀåÂøÇÑ ¾ÆÀÌÅÛÀº °³·®Ã¢¿¡ ¿Ã¸± ¼ö ¾øµµ·Ï ¸·¾Ò±â ¶§¹®¿¡,
-		// º°µµÀÇ ¾Ë¸² Ã³¸®´Â ¾ÈÇÔ.
+		// í´ë¼ uiì—ì„œ ì¥ì°©í•œ ì•„ì´í…œì€ ê°œëŸ‰ì°½ì— ì˜¬ë¦´ ìˆ˜ ì—†ë„ë¡ ë§‰ì•˜ê¸° ë•Œë¬¸ì—,
+		// ë³„ë„ì˜ ì•Œë¦¼ ì²˜ë¦¬ëŠ” ì•ˆí•¨.
 		if (pItem->IsEquipped())
 		{
 			return false;
 		}
 
-		// ¿ëÈ¥¼®°ú °­È­¼®¸¸ÀÌ °³·®Ã¢¿¡ ÀÖÀ» ¼ö ÀÖ´Ù.
-		// ±×¸®°í ÇÏ³ª¾¿¸¸ ÀÖ¾î¾ßÇÑ´Ù.
+		// ìš©í˜¼ì„ê³¼ ê°•í™”ì„ë§Œì´ ê°œëŸ‰ì°½ì— ìˆì„ ìˆ˜ ìˆë‹¤.
+		// ê·¸ë¦¬ê³  í•˜ë‚˜ì”©ë§Œ ìˆì–´ì•¼í•œë‹¤.
 		if (pItem->IsDragonSoul())
 		{
 			if (pDragonSoul != NULL)
@@ -912,14 +912,14 @@ bool DSManager::DoRefineStrength(LPCHARACTER ch, TItemPos (&aItemPoses)[DRAGON_S
 		GetDragonSoulInfo(pDragonSoul->GetVnum(), bType, bGrade, bStep, bStrength);
 
 		float fWeight = 0.f;
-		// °¡ÁßÄ¡ °ªÀÌ ¾ø´Ù¸é °­È­ÇÒ ¼ö ¾ø´Â ¿ëÈ¥¼®
+		// ê°€ì¤‘ì¹˜ ê°’ì´ ì—†ë‹¤ë©´ ê°•í™”í•  ìˆ˜ ì—†ëŠ” ìš©í˜¼ì„
 		if (!m_pTable->GetWeight(bType, bGrade, bStep, bStrength + 1, fWeight))
 		{
 			ch->ChatPacket(CHAT_TYPE_INFO, LC_TEXT("\xB0\xAD\xC8\xAD\xC7\xD2 \xBC\xF6 \xBE\xF8\xB4\xC2 \xBF\xEB\xC8\xA5\xBC\xAE\xC0\xD4\xB4\xCF\xB4\xD9."));
 			SendRefineResultPacket(ch, DS_SUB_HEADER_REFINE_FAIL_MAX_REFINE, TItemPos(pDragonSoul->GetWindow(), pDragonSoul->GetCell()));
 			return false;
 		}
-		// °­È­ÇßÀ» ¶§ °¡ÁßÄ¡°¡ 0ÀÌ¶ó¸é ´õ ÀÌ»ó °­È­µÇ¼­´Â ¾ÈµÈ´Ù.
+		// ê°•í™”í–ˆì„ ë•Œ ê°€ì¤‘ì¹˜ê°€ 0ì´ë¼ë©´ ë” ì´ìƒ ê°•í™”ë˜ì„œëŠ” ì•ˆëœë‹¤.
 		if (fWeight < FLT_EPSILON)
 		{
 			ch->ChatPacket(CHAT_TYPE_INFO, LC_TEXT("\xB0\xAD\xC8\xAD\xC7\xD2 \xBC\xF6 \xBE\xF8\xB4\xC2 \xBF\xEB\xC8\xA5\xBC\xAE\xC0\xD4\xB4\xCF\xB4\xD9."));
@@ -988,7 +988,7 @@ bool DSManager::DoRefineStrength(LPCHARACTER ch, TItemPos (&aItemPoses)[DRAGON_S
 
 		char buf[128];
 		sprintf(buf, "STRENGTH : %d -> %d", bStrength, bStrength - 1);
-		// strength°­È­´Â ½ÇÆĞ½Ã ±úÁú ¼öµµ ÀÖ¾î, ¿øº» ¾ÆÀÌÅÛÀ» ¹ÙÅÁÀ¸·Î ·Î±×¸¦ ³²±è.
+		// strengthê°•í™”ëŠ” ì‹¤íŒ¨ì‹œ ê¹¨ì§ˆ ìˆ˜ë„ ìˆì–´, ì›ë³¸ ì•„ì´í…œì„ ë°”íƒ•ìœ¼ë¡œ ë¡œê·¸ë¥¼ ë‚¨ê¹€.
 		LogManager::instance().ItemLog(ch, pDragonSoul, "DS_STRENGTH_REFINE_FAIL", buf);
 
 		ch->ChatPacket(CHAT_TYPE_INFO, LC_TEXT("\xB0\xAD\xC8\xAD\xBF\xA1 \xBD\xC7\xC6\xD0\xC7\xDF\xBD\xC0\xB4\xCF\xB4\xD9."));
@@ -1029,12 +1029,12 @@ int DSManager::LeftTime(LPITEM pItem) const
 	if (pItem == NULL)
 		return false;
 
-	// ÀÏ´ÜÀº timer based on wearÀÎ ¿ëÈ¥¼®¸¸ ½Ã°£ ´Ù µÇ¾îµµ ¾È ¾ø¾îÁø´Ù.
+	// ì¼ë‹¨ì€ timer based on wearì¸ ìš©í˜¼ì„ë§Œ ì‹œê°„ ë‹¤ ë˜ì–´ë„ ì•ˆ ì—†ì–´ì§„ë‹¤.
 	if (pItem->GetProto()->cLimitTimerBasedOnWearIndex >= 0)
 	{
 		return pItem->GetSocket(ITEM_SOCKET_REMAIN_SEC);
 	}
-	// ´Ù¸¥ limit typeÀÎ ¿ëÈ¥¼®µéÀº ½Ã°£ µÇ¸é ¸ğµÎ »ç¶óÁö±â ¶§¹®¿¡ ¿©±â µé¾î¿Â ¾ÆÀÌÅÛÀº ÀÏ´Ü ½Ã°£ÀÌ ³²¾Ò´Ù°í ÆÇ´Ü.
+	// ë‹¤ë¥¸ limit typeì¸ ìš©í˜¼ì„ë“¤ì€ ì‹œê°„ ë˜ë©´ ëª¨ë‘ ì‚¬ë¼ì§€ê¸° ë•Œë¬¸ì— ì—¬ê¸° ë“¤ì–´ì˜¨ ì•„ì´í…œì€ ì¼ë‹¨ ì‹œê°„ì´ ë‚¨ì•˜ë‹¤ê³  íŒë‹¨.
 	else
 	{
 		return INT_MAX;
@@ -1046,12 +1046,12 @@ bool DSManager::IsTimeLeftDragonSoul(LPITEM pItem) const
 	if (pItem == NULL)
 		return false;
 
-	// ÀÏ´ÜÀº timer based on wearÀÎ ¿ëÈ¥¼®¸¸ ½Ã°£ ´Ù µÇ¾îµµ ¾È ¾ø¾îÁø´Ù.
+	// ì¼ë‹¨ì€ timer based on wearì¸ ìš©í˜¼ì„ë§Œ ì‹œê°„ ë‹¤ ë˜ì–´ë„ ì•ˆ ì—†ì–´ì§„ë‹¤.
 	if (pItem->GetProto()->cLimitTimerBasedOnWearIndex >= 0)
 	{
 		return pItem->GetSocket(ITEM_SOCKET_REMAIN_SEC) > 0;
 	}
-	// ´Ù¸¥ limit typeÀÎ ¿ëÈ¥¼®µéÀº ½Ã°£ µÇ¸é ¸ğµÎ »ç¶óÁö±â ¶§¹®¿¡ ¿©±â µé¾î¿Â ¾ÆÀÌÅÛÀº ÀÏ´Ü ½Ã°£ÀÌ ³²¾Ò´Ù°í ÆÇ´Ü.
+	// ë‹¤ë¥¸ limit typeì¸ ìš©í˜¼ì„ë“¤ì€ ì‹œê°„ ë˜ë©´ ëª¨ë‘ ì‚¬ë¼ì§€ê¸° ë•Œë¬¸ì— ì—¬ê¸° ë“¤ì–´ì˜¨ ì•„ì´í…œì€ ì¼ë‹¨ ì‹œê°„ì´ ë‚¨ì•˜ë‹¤ê³  íŒë‹¨.
 	else
 	{
 		return true;

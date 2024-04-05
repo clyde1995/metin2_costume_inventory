@@ -86,10 +86,10 @@ void WriteMallocMessage(const char* p1, const char* p2, const char* p3, const ch
 #endif
 
 // TRAFFIC_PROFILER
-static const DWORD	TRAFFIC_PROFILE_FLUSH_CYCLE = 3600;	///< TrafficProfiler ÀÇ Flush cycle. 1½Ã°£ °£°İ
+static const DWORD	TRAFFIC_PROFILE_FLUSH_CYCLE = 3600;	///< TrafficProfiler ì˜ Flush cycle. 1ì‹œê°„ ê°„ê²©
 // END_OF_TRAFFIC_PROFILER
 
-// °ÔÀÓ°ú ¿¬°áµÇ´Â ¼ÒÄÏ
+// ê²Œì„ê³¼ ì—°ê²°ë˜ëŠ” ì†Œì¼“
 volatile int	num_events_called = 0;
 int             max_bytes_written = 0;
 int             current_bytes_written = 0;
@@ -227,7 +227,7 @@ void heartbeat(LPHEART ht, int pulse)
 
 	t = get_dword_time();
 
-	// 1ÃÊ¸¶´Ù
+	// 1ì´ˆë§ˆë‹¤
 	if (!(pulse % ht->passes_per_sec))
 	{
 		if (!g_bAuthServer)
@@ -279,14 +279,14 @@ void heartbeat(LPHEART ht, int pulse)
 	}
 
 	//
-	// 25 PPS(Pulse per second) ¶ó°í °¡Á¤ÇÒ ¶§
+	// 25 PPS(Pulse per second) ë¼ê³  ê°€ì •í•  ë•Œ
 	//
 
-	// ¾à 1.16ÃÊ¸¶´Ù
+	// ì•½ 1.16ì´ˆë§ˆë‹¤
 	if (!(pulse % (passes_per_sec + 4)))
 		CHARACTER_MANAGER::instance().ProcessDelayedSave();
 
-	// ¾à 5.08ÃÊ¸¶´Ù
+	// ì•½ 5.08ì´ˆë§ˆë‹¤
 	if (!(pulse % (passes_per_sec * 5 + 2)))
 	{
 		ITEM_MANAGER::instance().Update();
@@ -849,7 +849,7 @@ int io_loop(event_base * base)
 	LPDESC	d;
 	int		num_events, event_idx;
 
-	DESC_MANAGER::instance().DestroyClosed(); // PHASE_CLOSEÀÎ Á¢¼ÓµéÀ» ²÷¾îÁØ´Ù.
+	DESC_MANAGER::instance().DestroyClosed(); // PHASE_CLOSEì¸ ì ‘ì†ë“¤ì„ ëŠì–´ì¤€ë‹¤.
 	DESC_MANAGER::instance().TryConnect();
 
     // Process network events

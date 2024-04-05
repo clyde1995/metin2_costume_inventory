@@ -205,7 +205,7 @@ void Initialize()
 	{
 		SendLog("error! cannot open fishing.txt");
 
-		// ¹é¾÷¿¡ ÀÌ¸§ÀÌ ÀÖÀ¸¸é ¸®½ºÅä¾î ÇÑ´Ù.
+		// ë°±ì—…ì— ì´ë¦„ì´ ìˆìœ¼ë©´ ë¦¬ìŠ¤í† ì–´ í•œë‹¤.
 		if (*fish_info_bak[0].name)
 		{
 			memcpy(fish_info, fish_info_bak, sizeof(fish_info));
@@ -313,7 +313,7 @@ void Initialize()
 				fish_info[i].length_range[2]);
 	}
 
-	// È®·ü °è»ê
+	// í™•ë¥  ê³„ì‚°
 	for (int j = 0; j < MAX_PROB; ++j)
 	{
 		g_prob_accumulate[j][0] = fish_info[0].prob[j];
@@ -366,7 +366,7 @@ int DetermineFish(LPCHARACTER ch)
 
 	// ADD_PREMIUM
 	if (ch->GetPremiumRemainSeconds(PREMIUM_FISH_MIND) > 0 ||
-			ch->IsEquipUniqueGroup(UNIQUE_GROUP_FISH_MIND)) // ¿ù°£¾î½É Âø¿ë½Ã °í±Ş ¹°°í±â È®·ü »ó½Â
+			ch->IsEquipUniqueGroup(UNIQUE_GROUP_FISH_MIND)) // ì›”ê°„ì–´ì‹¬ ì°©ìš©ì‹œ ê³ ê¸‰ ë¬¼ê³ ê¸° í™•ë¥  ìƒìŠ¹
 	{
 		if (quest::CQuestManager::instance().GetEventFlag("manwoo") != 0)
 			prob_idx = 3;
@@ -394,7 +394,7 @@ int DetermineFish(LPCHARACTER ch)
 			return 0;
 	}
 
-	if (g_iUseLocale) // Áß±¹¿¡¼­´Â ±İµ¢¾î¸®, ±İ¿­¼è, Àº¿­¼è ³ª¿ÀÁö ¾Ê°Ô ÇÔ
+	if (g_iUseLocale) // ì¤‘êµ­ì—ì„œëŠ” ê¸ˆë©ì–´ë¦¬, ê¸ˆì—´ì‡ , ì€ì—´ì‡  ë‚˜ì˜¤ì§€ ì•Šê²Œ í•¨
 	{
 		DWORD vnum = fish_info[fish_idx].vnum;
 
@@ -437,7 +437,7 @@ void FishingPractice(LPCHARACTER ch)
 	LPITEM rod = ch->GetWear(WEAR_WEAPON);
 	if (rod && rod->GetType() == ITEM_ROD)
 	{
-		// ÃÖ´ë ¼ö·Ãµµ°¡ ¾Æ´Ñ °æ¿ì ³¬½Ã´ë ¼ö·Ã
+		// ìµœëŒ€ ìˆ˜ë ¨ë„ê°€ ì•„ë‹Œ ê²½ìš° ë‚šì‹œëŒ€ ìˆ˜ë ¨
 		if ( rod->GetRefinedVnum()>0 && rod->GetSocket(0) < rod->GetValue(2) && Random::get(1,rod->GetValue(1))==1 )
 		{
 			rod->SetSocket(0, rod->GetSocket(0) + 1);
@@ -449,14 +449,14 @@ void FishingPractice(LPCHARACTER ch)
 			}
 		}
 	}
-	// ¹Ì³¢¸¦ »«´Ù
+	// ë¯¸ë¼ë¥¼ ëº€ë‹¤
 	rod->SetSocket(2, 0);
 }
 
 bool PredictFish(LPCHARACTER ch)
 {
 	// ADD_PREMIUM
-	// ¾î½ÉÈ¯
+	// ì–´ì‹¬í™˜
 	if (ch->FindAffect(AFFECT_FISH_MIND_PILL) || 
 			ch->GetPremiumRemainSeconds(PREMIUM_FISH_MIND) > 0 ||
 			ch->IsEquipUniqueGroup(UNIQUE_GROUP_FISH_MIND))
@@ -491,7 +491,7 @@ EVENTFUNC(fishing_event)
 
 	switch (info->step)
 	{
-		case 0:	// Èçµé¸®±â ¶Ç´Â ¶±¹ä¸¸ ³¯¾Æ°¨
+		case 0:	// í”ë“¤ë¦¬ê¸° ë˜ëŠ” ë–¡ë°¥ë§Œ ë‚ ì•„ê°
 			++info->step;
 
 			//info->ch->Motion(MOTION_FISHING_SIGN);
@@ -600,7 +600,7 @@ int GetFishLength(int fish_id)
 
 void Take(fishing_event_info* info, LPCHARACTER ch)
 {
-	if (info->step == 1)	// °í±â°¡ °É¸° »óÅÂ¸é..
+	if (info->step == 1)	// ê³ ê¸°ê°€ ê±¸ë¦° ìƒíƒœë©´..
 	{
 		int ms = (int) ((get_dword_time() - info->hang_time));
 		DWORD item_vnum = 0;
@@ -611,9 +611,9 @@ void Take(fishing_event_info* info, LPCHARACTER ch)
 
 		switch (ret)
 		{
-			case -2: // ÀâÈ÷Áö ¾ÊÀº °æ¿ì
-			case -3: // ³­ÀÌµµ ¶§¹®¿¡ ½ÇÆĞ
-			case -1: // ½Ã°£ È®·ü ¶§¹®¿¡ ½ÇÆĞ
+			case -2: // ì¡íˆì§€ ì•Šì€ ê²½ìš°
+			case -3: // ë‚œì´ë„ ë•Œë¬¸ì— ì‹¤íŒ¨
+			case -1: // ì‹œê°„ í™•ë¥  ë•Œë¬¸ì— ì‹¤íŒ¨
 				//ch->ChatPacket(CHAT_TYPE_INFO, LC_TEXT("\xB0\xED\xB1\xE2\xB0\xA1 \xB9\xCC\xB3\xA2\xB8\xB8 \xBB\xA9\xB8\xD4\xB0\xED \xC0\xEC\xBD\xCE\xB0\xD4 \xB5\xB5\xB8\xC1\xC4\xA8\xB4\xCF\xB4\xD9."));
 				{
 					int map_idx = ch->GetMapIndex();
@@ -652,7 +652,7 @@ void Take(fishing_event_info* info, LPCHARACTER ch)
 
 						if (quest::CQuestManager::instance().GetEventFlag("fishevent") > 0 && (info->fish_id == 5 || info->fish_id == 6))
 						{
-							// ÀÌº¥Æ® ÁßÀÌ¹Ç·Î ±â·ÏÇÑ´Ù.
+							// ì´ë²¤íŠ¸ ì¤‘ì´ë¯€ë¡œ ê¸°ë¡í•œë‹¤.
 
 							TPacketGDHighscore p;
 							p.dwPID = ch->GetPlayerID();
@@ -758,7 +758,7 @@ void UseFish(LPCHARACTER ch, LPITEM item)
 {
 	int idx = item->GetVnum() - fish_info[2].vnum+2;
 
-	// ÇÇ¶ó¹Ì »ç¿ëºÒ°¡, »ì¾ÆÀÖ´Â°Ô ¾Æ´Ñ°Ç »ç¿ëºÒ°¡
+	// í”¼ë¼ë¯¸ ì‚¬ìš©ë¶ˆê°€, ì‚´ì•„ìˆëŠ”ê²Œ ì•„ë‹Œê±´ ì‚¬ìš©ë¶ˆê°€
 
 	if (idx<=1 || idx >= MAX_FISH)
 		return;
@@ -769,12 +769,12 @@ void UseFish(LPCHARACTER ch, LPITEM item)
 
 	if (r >= 4001)
 	{
-		// Á×Àº ¹°°í±â
+		// ì£½ì€ ë¬¼ê³ ê¸°
 		ch->AutoGiveItem(fish_info[idx].dead_vnum);
 	}
 	else if (r >= 2001)
 	{
-		// »ı¼±»À
+		// ìƒì„ ë¼ˆ
 		ch->AutoGiveItem(FISH_BONE_VNUM);
 	}
 	else
@@ -878,14 +878,14 @@ int RealRefineRod(LPCHARACTER ch, LPITEM item)
 		if (pkNewItem)
 		{
 			BYTE bCell = rod->GetCell();
-			// ³¬½Ã´ë °³·® ¼º°ø
+			// ë‚šì‹œëŒ€ ê°œëŸ‰ ì„±ê³µ
 			ITEM_MANAGER::instance().RemoveItem(rod, "REMOVE (REFINE FISH_ROD)");
 			pkNewItem->AddToCharacter(ch, TItemPos (INVENTORY, bCell)); 
 			LogManager::instance().ItemLog(ch, pkNewItem, "REFINE FISH_ROD SUCCESS", pkNewItem->GetName());
 			return 1;
 		}
 
-		// ³¬½Ã´ë °³·® ½ÇÆĞ
+		// ë‚šì‹œëŒ€ ê°œëŸ‰ ì‹¤íŒ¨
 		return 2;
 	}
 	else
@@ -896,14 +896,14 @@ int RealRefineRod(LPCHARACTER ch, LPITEM item)
 		if (pkNewItem)
 		{
 			BYTE bCell = rod->GetCell();
-			// ³¬½Ã´ë °³·®¿¡ ¼º°ø
+			// ë‚šì‹œëŒ€ ê°œëŸ‰ì— ì„±ê³µ
 			ITEM_MANAGER::instance().RemoveItem(rod, "REMOVE (REFINE FISH_ROD)");
 			pkNewItem->AddToCharacter(ch, TItemPos(INVENTORY, bCell)); 
 			LogManager::instance().ItemLog(ch, pkNewItem, "REFINE FISH_ROD FAIL", pkNewItem->GetName());
 			return 0;
 		}
 
-		// ³¬½Ã´ë °³·® ½ÇÆĞ
+		// ë‚šì‹œëŒ€ ê°œëŸ‰ ì‹¤íŒ¨
 		return 2;
 	}
 }

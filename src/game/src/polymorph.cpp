@@ -64,7 +64,7 @@ bool CPolymorphUtils::PolymorphCharacter(LPCHARACTER pChar, LPITEM pItem, const 
 
 	// dwDuration *= 60;
 
-	// º¯½Å È®·ü = Ä³¸¯ÅÍ ·¹º§ - ¸÷ ·¹º§ + µÐ°©¼­ ·¹º§ + 29 + µÐ°© ½ºÅ³ ·¹º§
+	// ë³€ì‹  í™•ë¥  = ìºë¦­í„° ë ˆë²¨ - ëª¹ ë ˆë²¨ + ë‘”ê°‘ì„œ ë ˆë²¨ + 29 + ë‘”ê°‘ ìŠ¤í‚¬ ë ˆë²¨
 	iPolyPercent = pChar->GetLevel() - pMob->m_table.bLevel + pItem->GetSocket(2) + (29 + bySkillLevel);
 
 	if (iPolyPercent <= 0)
@@ -83,7 +83,7 @@ bool CPolymorphUtils::PolymorphCharacter(LPCHARACTER pChar, LPITEM pItem, const 
 
 	pChar->AddAffect(AFFECT_POLYMORPH, POINT_POLYMORPH, pMob->m_table.dwVnum, AFF_POLYMORPH, dwDuration, 0, true);
 
-	// º¯½Å º¸³Ê½º = µÐ°© ½ºÅ³ ·¹º§ + µÐ°©¼­ ·¹º§
+	// ë³€ì‹  ë³´ë„ˆìŠ¤ = ë‘”ê°‘ ìŠ¤í‚¬ ë ˆë²¨ + ë‘”ê°‘ì„œ ë ˆë²¨
 	dwBonusPercent = bySkillLevel + pItem->GetSocket(2);
 
 	switch (GetBonusType(pMob->m_table.dwVnum))
@@ -123,8 +123,8 @@ bool CPolymorphUtils::UpdateBookPracticeGrade(LPCHARACTER pChar, LPITEM pItem)
 
 bool CPolymorphUtils::GiveBook(LPCHARACTER pChar, DWORD dwMobVnum, DWORD dwPracticeCount, BYTE BookLevel, BYTE LevelLimit)
 {
-	// ¼ÒÄÏ0                ¼ÒÄÏ1       ¼ÒÄÏ2
-	// µÐ°©ÇÒ ¸ó½ºÅÍ ¹øÈ£   ¼ö·ÃÁ¤µµ    µÐ°©¼­ ·¹º§
+	// ì†Œì¼“0                ì†Œì¼“1       ì†Œì¼“2
+	// ë‘”ê°‘í•  ëª¬ìŠ¤í„° ë²ˆí˜¸   ìˆ˜ë ¨ì •ë„    ë‘”ê°‘ì„œ ë ˆë²¨
 	if (pChar == NULL)
 		return false;
 
@@ -140,9 +140,9 @@ bool CPolymorphUtils::GiveBook(LPCHARACTER pChar, DWORD dwMobVnum, DWORD dwPract
 		return false;
 	}
 
-	pItem->SetSocket(0, dwMobVnum);			// µÐ°©ÇÒ ¸ó½ºÅÍ ¹øÈ£
-	pItem->SetSocket(1, dwPracticeCount);		// ¼ö·ÃÇØ¾ßÇÒ È½¼ö
-	pItem->SetSocket(2, BookLevel);			// ¼ö·Ã·¹º§
+	pItem->SetSocket(0, dwMobVnum);			// ë‘”ê°‘í•  ëª¬ìŠ¤í„° ë²ˆí˜¸
+	pItem->SetSocket(1, dwPracticeCount);		// ìˆ˜ë ¨í•´ì•¼í•  íšŸìˆ˜
+	pItem->SetSocket(2, BookLevel);			// ìˆ˜ë ¨ë ˆë²¨
 	return true;
 }
 

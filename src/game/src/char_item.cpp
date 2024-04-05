@@ -77,7 +77,7 @@ struct FFindStone
 };
 
 
-//±ÍÈ¯ºÎ, ±ÍÈ¯±â¾ïºÎ, °áÈ¥¹İÁö
+//ê·€í™˜ë¶€, ê·€í™˜ê¸°ì–µë¶€, ê²°í˜¼ë°˜ì§€
 static bool IS_SUMMON_ITEM(int vnum)
 {
 	switch (vnum)
@@ -110,38 +110,38 @@ static bool IS_MONKEY_DUNGEON(int map_index)
 
 bool IS_SUMMONABLE_ZONE(int map_index)
 {
-	// ¸ùÅ°´øÀü
+	// ëª½í‚¤ë˜ì „
 	if (IS_MONKEY_DUNGEON(map_index))
 		return false;
-	// ¼º
+	// ì„±
 	if (IS_CASTLE_MAP(map_index))
 		return false;
 
 	switch (map_index)
 	{
-		case 66 : // »ç±ÍÅ¸¿ö
-		case 71 : // °Å¹Ì ´øÀü 2Ãş
-		case 72 : // ÃµÀÇ µ¿±¼
-		case 73 : // ÃµÀÇ µ¿±¼ 2Ãş
-		case 193 : // °Å¹Ì ´øÀü 2-1Ãş
+		case 66 : // ì‚¬ê·€íƒ€ì›Œ
+		case 71 : // ê±°ë¯¸ ë˜ì „ 2ì¸µ
+		case 72 : // ì²œì˜ ë™êµ´
+		case 73 : // ì²œì˜ ë™êµ´ 2ì¸µ
+		case 193 : // ê±°ë¯¸ ë˜ì „ 2-1ì¸µ
 #if 0
-		case 184 : // ÃµÀÇ µ¿±¼(½Å¼ö)
-		case 185 : // ÃµÀÇ µ¿±¼ 2Ãş(½Å¼ö)
-		case 186 : // ÃµÀÇ µ¿±¼(ÃµÁ¶)
-		case 187 : // ÃµÀÇ µ¿±¼ 2Ãş(ÃµÁ¶)
-		case 188 : // ÃµÀÇ µ¿±¼(Áø³ë)
-		case 189 : // ÃµÀÇ µ¿±¼ 2Ãş(Áø³ë)
+		case 184 : // ì²œì˜ ë™êµ´(ì‹ ìˆ˜)
+		case 185 : // ì²œì˜ ë™êµ´ 2ì¸µ(ì‹ ìˆ˜)
+		case 186 : // ì²œì˜ ë™êµ´(ì²œì¡°)
+		case 187 : // ì²œì˜ ë™êµ´ 2ì¸µ(ì²œì¡°)
+		case 188 : // ì²œì˜ ë™êµ´(ì§„ë…¸)
+		case 189 : // ì²œì˜ ë™êµ´ 2ì¸µ(ì§„ë…¸)
 #endif
-//		case 206 : // ¾Æ±Íµ¿±¼
-		case 216 : // ¾Æ±Íµ¿±¼
-		case 217 : // °Å¹Ì ´øÀü 3Ãş
-		case 208 : // ÃµÀÇ µ¿±¼ (¿ë¹æ)
+//		case 206 : // ì•„ê·€ë™êµ´
+		case 216 : // ì•„ê·€ë™êµ´
+		case 217 : // ê±°ë¯¸ ë˜ì „ 3ì¸µ
+		case 208 : // ì²œì˜ ë™êµ´ (ìš©ë°©)
 			return false;
 	}
 
 	if (CBattleArena::IsBattleArenaMap(map_index)) return false;
 
-	// ¸ğµç private ¸ÊÀ¸·Ğ ¿öÇÁ ºÒ°¡´É
+	// ëª¨ë“  private ë§µìœ¼ë¡  ì›Œí”„ ë¶ˆê°€ëŠ¥
 	if (map_index > 10000) return false;
 
 	return true;
@@ -165,7 +165,7 @@ bool IS_BOTARYABLE_ZONE(int nMapIndex)
 	return false;
 }
 
-// item socket ÀÌ ÇÁ·ÎÅäÅ¸ÀÔ°ú °°ÀºÁö Ã¼Å© -- by mhh
+// item socket ì´ í”„ë¡œí† íƒ€ì…ê³¼ ê°™ì€ì§€ ì²´í¬ -- by mhh
 static bool FN_check_item_socket(LPITEM item)
 {
 	for (int i = 0; i < ITEM_SOCKET_MAX_NUM; ++i)
@@ -177,7 +177,7 @@ static bool FN_check_item_socket(LPITEM item)
 	return true;
 }
 
-// item socket º¹»ç -- by mhh
+// item socket ë³µì‚¬ -- by mhh
 static void FN_copy_item_socket(LPITEM dest, LPITEM src)
 {
 	for (int i = 0; i < ITEM_SOCKET_MAX_NUM; ++i)
@@ -187,13 +187,13 @@ static void FN_copy_item_socket(LPITEM dest, LPITEM src)
 }
 static bool FN_check_item_sex(LPCHARACTER ch, LPITEM item)
 {
-	// ³²ÀÚ ±İÁö
+	// ë‚¨ì ê¸ˆì§€
 	if (IS_SET(item->GetAntiFlag(), ITEM_ANTIFLAG_MALE))
 	{
 		if (SEX_MALE==GET_SEX(ch))
 			return false;
 	}
-	// ¿©ÀÚ±İÁö
+	// ì—¬ìê¸ˆì§€
 	if (IS_SET(item->GetAntiFlag(), ITEM_ANTIFLAG_FEMALE)) 
 	{
 		if (SEX_FEMALE==GET_SEX(ch))
@@ -279,7 +279,7 @@ void CHARACTER::SetItem(TItemPos Cell, LPITEM pItem)
 		assert(!"GetOwner exist");
 		return;
 	}
-	// ±âº» ÀÎº¥Åä¸®
+	// ê¸°ë³¸ ì¸ë²¤í† ë¦¬
 	switch(window_type)
 	{
 	case INVENTORY:
@@ -325,8 +325,8 @@ void CHARACTER::SetItem(TItemPos Cell, LPITEM pItem)
 						if (p >= INVENTORY_MAX_NUM)
 							continue;
 
-						// wCell + 1 ·Î ÇÏ´Â °ÍÀº ºó°÷À» Ã¼Å©ÇÒ ¶§ °°Àº
-						// ¾ÆÀÌÅÛÀº ¿¹¿ÜÃ³¸®ÇÏ±â À§ÇÔ
+						// wCell + 1 ë¡œ í•˜ëŠ” ê²ƒì€ ë¹ˆê³³ì„ ì²´í¬í•  ë•Œ ê°™ì€
+						// ì•„ì´í…œì€ ì˜ˆì™¸ì²˜ë¦¬í•˜ê¸° ìœ„í•¨
 						m_pointsInstant.bItemGrid[p] = wCell + 1;
 					}
 				}
@@ -337,7 +337,7 @@ void CHARACTER::SetItem(TItemPos Cell, LPITEM pItem)
 			m_pointsInstant.pItems[wCell] = pItem;
 		}
 		break;
-	// ¿ëÈ¥¼® ÀÎº¥Åä¸®
+	// ìš©í˜¼ì„ ì¸ë²¤í† ë¦¬
 	case DRAGON_SOUL_INVENTORY:
 		{
 			LPITEM pOld = m_pointsInstant.pDSItems[wCell];
@@ -380,8 +380,8 @@ void CHARACTER::SetItem(TItemPos Cell, LPITEM pItem)
 						if (p >= DRAGON_SOUL_INVENTORY_MAX_NUM)
 							continue;
 
-						// wCell + 1 ·Î ÇÏ´Â °ÍÀº ºó°÷À» Ã¼Å©ÇÒ ¶§ °°Àº
-						// ¾ÆÀÌÅÛÀº ¿¹¿ÜÃ³¸®ÇÏ±â À§ÇÔ
+						// wCell + 1 ë¡œ í•˜ëŠ” ê²ƒì€ ë¹ˆê³³ì„ ì²´í¬í•  ë•Œ ê°™ì€
+						// ì•„ì´í…œì€ ì˜ˆì™¸ì²˜ë¦¬í•˜ê¸° ìœ„í•¨
 						m_pointsInstant.wDSItemGrid[p] = wCell + 1;
 					}
 				}
@@ -399,7 +399,7 @@ void CHARACTER::SetItem(TItemPos Cell, LPITEM pItem)
 
 	if (GetDesc())
 	{
-		// È®Àå ¾ÆÀÌÅÛ: ¼­¹ö¿¡¼­ ¾ÆÀÌÅÛ ÇÃ·¡±× Á¤º¸¸¦ º¸³½´Ù
+		// í™•ì¥ ì•„ì´í…œ: ì„œë²„ì—ì„œ ì•„ì´í…œ í”Œë˜ê·¸ ì •ë³´ë¥¼ ë³´ë‚¸ë‹¤
 		if (pItem)
 		{
 			TPacketGCItemSet pack;
@@ -453,7 +453,7 @@ void CHARACTER::SetItem(TItemPos Cell, LPITEM pItem)
 
 LPITEM CHARACTER::GetWear(BYTE bCell) const
 {
-	// > WEAR_MAX_NUM : ¿ëÈ¥¼® ½½·Ôµé.
+	// > WEAR_MAX_NUM : ìš©í˜¼ì„ ìŠ¬ë¡¯ë“¤.
 	if (bCell >= WEAR_MAX_NUM + DRAGON_SOUL_DECK_MAX_NUM * DS_SLOT_MAX)
 	{
 		SPDLOG_ERROR("CHARACTER::GetWear: invalid wear cell {}", bCell);
@@ -465,7 +465,7 @@ LPITEM CHARACTER::GetWear(BYTE bCell) const
 
 void CHARACTER::SetWear(BYTE bCell, LPITEM item)
 {
-	// > WEAR_MAX_NUM : ¿ëÈ¥¼® ½½·Ôµé.
+	// > WEAR_MAX_NUM : ìš©í˜¼ì„ ìŠ¬ë¡¯ë“¤.
 	if (bCell >= WEAR_MAX_NUM + DRAGON_SOUL_DECK_MAX_NUM * DS_SLOT_MAX)
 	{
 		SPDLOG_ERROR("CHARACTER::SetItem: invalid item cell {}", bCell);
@@ -476,7 +476,7 @@ void CHARACTER::SetWear(BYTE bCell, LPITEM item)
 
 	if (!item && bCell == WEAR_WEAPON)
 	{
-		// ±Í°Ë »ç¿ë ½Ã ¹ş´Â °ÍÀÌ¶ó¸é È¿°ú¸¦ ¾ø¾Ö¾ß ÇÑ´Ù.
+		// ê·€ê²€ ì‚¬ìš© ì‹œ ë²—ëŠ” ê²ƒì´ë¼ë©´ íš¨ê³¼ë¥¼ ì—†ì• ì•¼ í•œë‹¤.
 		if (IsAffectFlag(AFF_GWIGUM))
 			RemoveAffect(SKILL_GWIGEOM);
 
@@ -524,8 +524,8 @@ bool CHARACTER::IsEmptyItemGrid(TItemPos Cell, BYTE bSize, int iExceptionCell) c
 		{
 			BYTE bCell = Cell.cell;
 
-			// bItemCellÀº 0ÀÌ falseÀÓÀ» ³ªÅ¸³»±â À§ÇØ + 1 ÇØ¼­ Ã³¸®ÇÑ´Ù.
-			// µû¶ó¼­ iExceptionCell¿¡ 1À» ´õÇØ ºñ±³ÇÑ´Ù.
+			// bItemCellì€ 0ì´ falseì„ì„ ë‚˜íƒ€ë‚´ê¸° ìœ„í•´ + 1 í•´ì„œ ì²˜ë¦¬í•œë‹¤.
+			// ë”°ë¼ì„œ iExceptionCellì— 1ì„ ë”í•´ ë¹„êµí•œë‹¤.
 			++iExceptionCell;
 
 			if (Cell.IsBeltInventoryPosition())
@@ -585,7 +585,7 @@ bool CHARACTER::IsEmptyItemGrid(TItemPos Cell, BYTE bSize, int iExceptionCell) c
 					return false;
 			}
 
-			// Å©±â°¡ 1ÀÌ¸é ÇÑÄ­À» Â÷ÁöÇÏ´Â °ÍÀÌ¹Ç·Î ±×³É ¸®ÅÏ
+			// í¬ê¸°ê°€ 1ì´ë©´ í•œì¹¸ì„ ì°¨ì§€í•˜ëŠ” ê²ƒì´ë¯€ë¡œ ê·¸ëƒ¥ ë¦¬í„´
 			if (1 == bSize)
 				return true;
 			else
@@ -619,8 +619,8 @@ bool CHARACTER::IsEmptyItemGrid(TItemPos Cell, BYTE bSize, int iExceptionCell) c
 			if (wCell >= DRAGON_SOUL_INVENTORY_MAX_NUM)
 				return false;
 
-			// bItemCellÀº 0ÀÌ falseÀÓÀ» ³ªÅ¸³»±â À§ÇØ + 1 ÇØ¼­ Ã³¸®ÇÑ´Ù.
-			// µû¶ó¼­ iExceptionCell¿¡ 1À» ´õÇØ ºñ±³ÇÑ´Ù.
+			// bItemCellì€ 0ì´ falseì„ì„ ë‚˜íƒ€ë‚´ê¸° ìœ„í•´ + 1 í•´ì„œ ì²˜ë¦¬í•œë‹¤.
+			// ë”°ë¼ì„œ iExceptionCellì— 1ì„ ë”í•´ ë¹„êµí•œë‹¤.
 			iExceptionCell++;
 
 			if (m_pointsInstant.wDSItemGrid[wCell])
@@ -651,7 +651,7 @@ bool CHARACTER::IsEmptyItemGrid(TItemPos Cell, BYTE bSize, int iExceptionCell) c
 					return false;
 			}
 
-			// Å©±â°¡ 1ÀÌ¸é ÇÑÄ­À» Â÷ÁöÇÏ´Â °ÍÀÌ¹Ç·Î ±×³É ¸®ÅÏ
+			// í¬ê¸°ê°€ 1ì´ë©´ í•œì¹¸ì„ ì°¨ì§€í•˜ëŠ” ê²ƒì´ë¯€ë¡œ ê·¸ëƒ¥ ë¦¬í„´
 			if (1 == bSize)
 				return true;
 			else
@@ -681,8 +681,8 @@ bool CHARACTER::IsEmptyItemGrid(TItemPos Cell, BYTE bSize, int iExceptionCell) c
 
 int CHARACTER::GetEmptyInventory(BYTE size) const
 {
-	// NOTE: ÇöÀç ÀÌ ÇÔ¼ö´Â ¾ÆÀÌÅÛ Áö±Ş, È¹µæ µîÀÇ ÇàÀ§¸¦ ÇÒ ¶§ ÀÎº¥Åä¸®ÀÇ ºó Ä­À» Ã£±â À§ÇØ »ç¿ëµÇ°í ÀÖ´Âµ¥,
-	//		º§Æ® ÀÎº¥Åä¸®´Â Æ¯¼ö ÀÎº¥Åä¸®ÀÌ¹Ç·Î °Ë»çÇÏÁö ¾Êµµ·Ï ÇÑ´Ù. (±âº» ÀÎº¥Åä¸®: INVENTORY_MAX_NUM ±îÁö¸¸ °Ë»ç)
+	// NOTE: í˜„ì¬ ì´ í•¨ìˆ˜ëŠ” ì•„ì´í…œ ì§€ê¸‰, íšë“ ë“±ì˜ í–‰ìœ„ë¥¼ í•  ë•Œ ì¸ë²¤í† ë¦¬ì˜ ë¹ˆ ì¹¸ì„ ì°¾ê¸° ìœ„í•´ ì‚¬ìš©ë˜ê³  ìˆëŠ”ë°,
+	//		ë²¨íŠ¸ ì¸ë²¤í† ë¦¬ëŠ” íŠ¹ìˆ˜ ì¸ë²¤í† ë¦¬ì´ë¯€ë¡œ ê²€ì‚¬í•˜ì§€ ì•Šë„ë¡ í•œë‹¤. (ê¸°ë³¸ ì¸ë²¤í† ë¦¬: INVENTORY_MAX_NUM ê¹Œì§€ë§Œ ê²€ì‚¬)
 	for ( int i = 0; i < INVENTORY_MAX_NUM; ++i)
 		if (IsEmptyItemGrid(TItemPos (INVENTORY, i), size))
 			return i;
@@ -742,7 +742,7 @@ void TransformRefineItem(LPITEM pkOldItem, LPITEM pkNewItem)
 	// END_OF_ACCESSORY_REFINE
 	else
 	{
-		// ¿©±â¼­ ±úÁø¼®ÀÌ ÀÚµ¿ÀûÀ¸·Î Ã»¼Ò µÊ
+		// ì—¬ê¸°ì„œ ê¹¨ì§„ì„ì´ ìë™ì ìœ¼ë¡œ ì²­ì†Œ ë¨
 		for (int i = 0; i < ITEM_SOCKET_MAX_NUM; ++i)
 		{
 			if (!pkOldItem->GetSocket(i))
@@ -751,7 +751,7 @@ void TransformRefineItem(LPITEM pkOldItem, LPITEM pkNewItem)
 				pkNewItem->SetSocket(i, 1);
 		}
 
-		// ¼ÒÄÏ ¼³Á¤
+		// ì†Œì¼“ ì„¤ì •
 		int slot = 0;
 
 		for (int i = 0; i < ITEM_SOCKET_MAX_NUM; ++i)
@@ -764,7 +764,7 @@ void TransformRefineItem(LPITEM pkOldItem, LPITEM pkNewItem)
 
 	}
 
-	// ¸ÅÁ÷ ¾ÆÀÌÅÛ ¼³Á¤
+	// ë§¤ì§ ì•„ì´í…œ ì„¤ì •
 	pkOldItem->CopyAttributeTo(pkNewItem);
 }
 
@@ -808,8 +808,8 @@ bool CHARACTER::DoRefine(LPITEM item, bool bMoneyOnly)
 		return false;
 	}
 	
-	//°³·® ½Ã°£Á¦ÇÑ : upgrade_refine_scroll.quest ¿¡¼­ °³·®ÈÄ 5ºĞÀÌ³»¿¡ ÀÏ¹İ °³·®À» 
-	//ÁøÇàÇÒ¼ö ¾øÀ½
+	//ê°œëŸ‰ ì‹œê°„ì œí•œ : upgrade_refine_scroll.quest ì—ì„œ ê°œëŸ‰í›„ 5ë¶„ì´ë‚´ì— ì¼ë°˜ ê°œëŸ‰ì„ 
+	//ì§„í–‰í• ìˆ˜ ì—†ìŒ
 	if (quest::CQuestManager::instance().GetEventFlag("update_refine_time") != 0)
 	{
 		if (get_global_time() < quest::CQuestManager::instance().GetEventFlag("update_refine_time") + (60 * 5))
@@ -917,7 +917,7 @@ bool CHARACTER::DoRefine(LPITEM item, bool bMoneyOnly)
 
 	if (prob <= prt->prob)
 	{
-		// ¼º°ø! ¸ğµç ¾ÆÀÌÅÛÀÌ »ç¶óÁö°í, °°Àº ¼Ó¼ºÀÇ ´Ù¸¥ ¾ÆÀÌÅÛ È¹µæ
+		// ì„±ê³µ! ëª¨ë“  ì•„ì´í…œì´ ì‚¬ë¼ì§€ê³ , ê°™ì€ ì†ì„±ì˜ ë‹¤ë¥¸ ì•„ì´í…œ íšë“
 		LPITEM pkNewItem = ITEM_MANAGER::instance().CreateItem(result_vnum, 1, 0, false);
 
 		if (pkNewItem)
@@ -946,7 +946,7 @@ bool CHARACTER::DoRefine(LPITEM item, bool bMoneyOnly)
 		else
 		{
 			// DETAIL_REFINE_LOG
-			// ¾ÆÀÌÅÛ »ı¼º¿¡ ½ÇÆĞ -> °³·® ½ÇÆĞ·Î °£ÁÖ
+			// ì•„ì´í…œ ìƒì„±ì— ì‹¤íŒ¨ -> ê°œëŸ‰ ì‹¤íŒ¨ë¡œ ê°„ì£¼
 			SPDLOG_ERROR("cannot create item {}", result_vnum);
 			NotifyRefineFail(this, item, IsRefineThroughGuild() ? "GUILD" : "POWER");
 			// END_OF_DETAIL_REFINE_LOG
@@ -954,7 +954,7 @@ bool CHARACTER::DoRefine(LPITEM item, bool bMoneyOnly)
 	}
 	else
 	{
-		// ½ÇÆĞ! ¸ğµç ¾ÆÀÌÅÛÀÌ »ç¶óÁü.
+		// ì‹¤íŒ¨! ëª¨ë“  ì•„ì´í…œì´ ì‚¬ë¼ì§.
 		DBManager::instance().SendMoneyLog(MONEY_LOG_REFINE, item->GetVnum(), -cost);
 		NotifyRefineFail(this, item, IsRefineThroughGuild() ? "GUILD" : "POWER");
 		item->AttrLog();
@@ -970,7 +970,7 @@ bool CHARACTER::DoRefine(LPITEM item, bool bMoneyOnly)
 enum enum_RefineScrolls
 {
 	CHUKBOK_SCROLL = 0,
-	HYUNIRON_CHN   = 1, // Áß±¹¿¡¼­¸¸ »ç¿ë
+	HYUNIRON_CHN   = 1, // ì¤‘êµ­ì—ì„œë§Œ ì‚¬ìš©
 	YONGSIN_SCROLL = 2,
 	MUSIN_SCROLL   = 3,
 	YAGONG_SCROLL  = 4,
@@ -988,8 +988,8 @@ bool CHARACTER::DoRefineWithScroll(LPITEM item)
 
 	ClearRefineMode();
 
-	//°³·® ½Ã°£Á¦ÇÑ : upgrade_refine_scroll.quest ¿¡¼­ °³·®ÈÄ 5ºĞÀÌ³»¿¡ ÀÏ¹İ °³·®À» 
-	//ÁøÇàÇÒ¼ö ¾øÀ½
+	//ê°œëŸ‰ ì‹œê°„ì œí•œ : upgrade_refine_scroll.quest ì—ì„œ ê°œëŸ‰í›„ 5ë¶„ì´ë‚´ì— ì¼ë°˜ ê°œëŸ‰ì„ 
+	//ì§„í–‰í• ìˆ˜ ì—†ìŒ
 	if (quest::CQuestManager::instance().GetEventFlag("update_refine_time") != 0)
 	{
 		if (get_global_time() < quest::CQuestManager::instance().GetEventFlag("update_refine_time") + (60 * 5))
@@ -1006,7 +1006,7 @@ bool CHARACTER::DoRefineWithScroll(LPITEM item)
 
 	LPITEM pkItemScroll;
 
-	// °³·®¼­ Ã¼Å©
+	// ê°œëŸ‰ì„œ ì²´í¬
 	if (m_iRefineAdditionalCell < 0)
 		return false;
 
@@ -1117,7 +1117,7 @@ bool CHARACTER::DoRefineWithScroll(LPITEM item)
 
 	if (pkItemScroll->GetValue(0) == HYUNIRON_CHN || 
 		pkItemScroll->GetValue(0) == YONGSIN_SCROLL || 
-		pkItemScroll->GetValue(0) == YAGONG_SCROLL) // ÇöÃ¶, ¿ë½ÅÀÇ Ãàº¹¼­, ¾ß°øÀÇ ºñÀü¼­  Ã³¸®
+		pkItemScroll->GetValue(0) == YAGONG_SCROLL) // í˜„ì² , ìš©ì‹ ì˜ ì¶•ë³µì„œ, ì•¼ê³µì˜ ë¹„ì „ì„œ  ì²˜ë¦¬
 	{
 		const char hyuniron_prob[9] = { 100, 75, 65, 55, 45, 40, 35, 25, 20 };
 		const char hyuniron_prob_euckr[9] = { 100, 75, 65, 55, 45, 40, 35, 30, 25 };
@@ -1148,7 +1148,7 @@ bool CHARACTER::DoRefineWithScroll(LPITEM item)
 		{
 			ChatPacket(CHAT_TYPE_INFO, "[Only Test] Success_Prob %d, RefineLevel %d ", success_prob, item->GetRefineLevel());
 		}
-		if (pkItemScroll->GetValue(0) == HYUNIRON_CHN) // ÇöÃ¶Àº ¾ÆÀÌÅÛÀÌ ºÎ¼­Á®¾ß ÇÑ´Ù.
+		if (pkItemScroll->GetValue(0) == HYUNIRON_CHN) // í˜„ì² ì€ ì•„ì´í…œì´ ë¶€ì„œì ¸ì•¼ í•œë‹¤.
 			bDestroyWhenFail = true;
 
 		// DETAIL_REFINE_LOG
@@ -1168,7 +1168,7 @@ bool CHARACTER::DoRefineWithScroll(LPITEM item)
 	}
 
 	// DETAIL_REFINE_LOG
-	if (pkItemScroll->GetValue(0) == MUSIN_SCROLL) // ¹«½ÅÀÇ Ãàº¹¼­´Â 100% ¼º°ø (+4±îÁö¸¸)
+	if (pkItemScroll->GetValue(0) == MUSIN_SCROLL) // ë¬´ì‹ ì˜ ì¶•ë³µì„œëŠ” 100% ì„±ê³µ (+4ê¹Œì§€ë§Œ)
 	{
 		success_prob = 100;
 
@@ -1190,7 +1190,7 @@ bool CHARACTER::DoRefineWithScroll(LPITEM item)
 
 	if (prob <= success_prob)
 	{
-		// ¼º°ø! ¸ğµç ¾ÆÀÌÅÛÀÌ »ç¶óÁö°í, °°Àº ¼Ó¼ºÀÇ ´Ù¸¥ ¾ÆÀÌÅÛ È¹µæ
+		// ì„±ê³µ! ëª¨ë“  ì•„ì´í…œì´ ì‚¬ë¼ì§€ê³ , ê°™ì€ ì†ì„±ì˜ ë‹¤ë¥¸ ì•„ì´í…œ íšë“
 		LPITEM pkNewItem = ITEM_MANAGER::instance().CreateItem(result_vnum, 1, 0, false);
 
 		if (pkNewItem)
@@ -1212,14 +1212,14 @@ bool CHARACTER::DoRefineWithScroll(LPITEM item)
 		}
 		else
 		{
-			// ¾ÆÀÌÅÛ »ı¼º¿¡ ½ÇÆĞ -> °³·® ½ÇÆĞ·Î °£ÁÖ
+			// ì•„ì´í…œ ìƒì„±ì— ì‹¤íŒ¨ -> ê°œëŸ‰ ì‹¤íŒ¨ë¡œ ê°„ì£¼
 			SPDLOG_ERROR("cannot create item {}", result_vnum);
 			NotifyRefineFail(this, item, szRefineType);
 		}
 	}
 	else if (!bDestroyWhenFail && result_fail_vnum)
 	{
-		// ½ÇÆĞ! ¸ğµç ¾ÆÀÌÅÛÀÌ »ç¶óÁö°í, °°Àº ¼Ó¼ºÀÇ ³·Àº µî±ŞÀÇ ¾ÆÀÌÅÛ È¹µæ
+		// ì‹¤íŒ¨! ëª¨ë“  ì•„ì´í…œì´ ì‚¬ë¼ì§€ê³ , ê°™ì€ ì†ì„±ì˜ ë‚®ì€ ë“±ê¸‰ì˜ ì•„ì´í…œ íšë“
 		LPITEM pkNewItem = ITEM_MANAGER::instance().CreateItem(result_fail_vnum, 1, 0, false);
 
 		if (pkNewItem)
@@ -1243,14 +1243,14 @@ bool CHARACTER::DoRefineWithScroll(LPITEM item)
 		}
 		else
 		{
-			// ¾ÆÀÌÅÛ »ı¼º¿¡ ½ÇÆĞ -> °³·® ½ÇÆĞ·Î °£ÁÖ
+			// ì•„ì´í…œ ìƒì„±ì— ì‹¤íŒ¨ -> ê°œëŸ‰ ì‹¤íŒ¨ë¡œ ê°„ì£¼
 			SPDLOG_ERROR("cannot create item {}", result_fail_vnum);
 			NotifyRefineFail(this, item, szRefineType);
 		}
 	}
 	else
 	{
-		NotifyRefineFail(this, item, szRefineType); // °³·®½Ã ¾ÆÀÌÅÛ »ç¶óÁöÁö ¾ÊÀ½
+		NotifyRefineFail(this, item, szRefineType); // ê°œëŸ‰ì‹œ ì•„ì´í…œ ì‚¬ë¼ì§€ì§€ ì•ŠìŒ
 		
 		PayRefineFee(prt->cost);
 	}
@@ -1326,7 +1326,7 @@ bool CHARACTER::RefineInformation(BYTE bCell, BYTE bType, int iAdditionalCell)
 	//MAIN_QUEST_LV7
 	if (GetQuestFlag("main_quest_lv7.refine_chance") > 0)
 	{
-		// ÀÏº»Àº Á¦¿Ü
+		// ì¼ë³¸ì€ ì œì™¸
 		if (!item->CheckItemUseLevel(20) || item->GetType() != ITEM_WEAPON)
 		{
 			ChatPacket(CHAT_TYPE_INFO, LC_TEXT("\xB9\xAB\xB7\xE1 \xB0\xB3\xB7\xAE \xB1\xE2\xC8\xB8\xB4\xC2 20 \xC0\xCC\xC7\xCF\xC0\xC7 \xB9\xAB\xB1\xE2\xB8\xB8 \xB0\xA1\xB4\xC9\xC7\xD5\xB4\xCF\xB4\xD9"));
@@ -1364,8 +1364,8 @@ bool CHARACTER::RefineItem(LPITEM pkItem, LPITEM pkTarget)
 
 	if (pkItem->GetSubType() == USE_TUNING)
 	{
-		// XXX ¼º´É, ¼ÒÄÏ °³·®¼­´Â »ç¶óÁ³½À´Ï´Ù...
-		// XXX ¼º´É°³·®¼­´Â Ãàº¹ÀÇ ¼­°¡ µÇ¾ú´Ù!
+		// XXX ì„±ëŠ¥, ì†Œì¼“ ê°œëŸ‰ì„œëŠ” ì‚¬ë¼ì¡ŒìŠµë‹ˆë‹¤...
+		// XXX ì„±ëŠ¥ê°œëŸ‰ì„œëŠ” ì¶•ë³µì˜ ì„œê°€ ë˜ì—ˆë‹¤!
 		// MUSIN_SCROLL
 		if (pkItem->GetValue(0) == MUSIN_SCROLL)
 			RefineInformation(pkTarget->GetCell(), REFINE_TYPE_MUSIN, pkItem->GetCell());
@@ -1409,7 +1409,7 @@ bool CHARACTER::RefineItem(LPITEM pkItem, LPITEM pkTarget)
 					AutoGiveItem(socket);
 					//TItemTable* pTable = ITEM_MANAGER::instance().GetTable(pkTarget->GetSocket(i));
 					//pkTarget->SetSocket(i, pTable->alValues[2]);
-					// ±úÁøµ¹·Î ´ëÃ¼ÇØÁØ´Ù
+					// ê¹¨ì§„ëŒë¡œ ëŒ€ì²´í•´ì¤€ë‹¤
 					pkTarget->SetSocket(i, ITEM_BROKEN_METIN_VNUM);
 				}
 			}
@@ -1476,12 +1476,12 @@ bool CHARACTER::GiveRecallItem(LPITEM item)
 
 	int pos;
 
-	if (item->GetCount() == 1)	// ¾ÆÀÌÅÛÀÌ ÇÏ³ª¶ó¸é ±×³É ¼ÂÆÃ.
+	if (item->GetCount() == 1)	// ì•„ì´í…œì´ í•˜ë‚˜ë¼ë©´ ê·¸ëƒ¥ ì…‹íŒ….
 	{
 		item->SetSocket(0, GetX());
 		item->SetSocket(1, GetY());
 	}
-	else if ((pos = GetEmptyInventory(item->GetSize())) != -1) // ±×·¸Áö ¾Ê´Ù¸é ´Ù¸¥ ÀÎº¥Åä¸® ½½·ÔÀ» Ã£´Â´Ù.
+	else if ((pos = GetEmptyInventory(item->GetSize())) != -1) // ê·¸ë ‡ì§€ ì•Šë‹¤ë©´ ë‹¤ë¥¸ ì¸ë²¤í† ë¦¬ ìŠ¬ë¡¯ì„ ì°¾ëŠ”ë‹¤.
 	{
 		LPITEM item2 = ITEM_MANAGER::instance().CreateItem(item->GetVnum(), 1);
 
@@ -1527,7 +1527,7 @@ void CHARACTER::ProcessRecallItem(LPITEM item)
 		case 216:
 			iEmpireByMapIndex = -1;
 			break;
-		// ¾Ç·æ±ºµµ ÀÏ¶§
+		// ì•…ë£¡êµ°ë„ ì¼ë•Œ
 		case 301:
 		case 302:
 		case 303:
@@ -1581,14 +1581,14 @@ void CHARACTER::SendMyShopPriceListCmd(DWORD dwItemVnum, DWORD dwItemPrice)
 }
 
 //
-// DB Ä³½Ã·Î ºÎÅÍ ¹ŞÀº ¸®½ºÆ®¸¦ User ¿¡°Ô Àü¼ÛÇÏ°í »óÁ¡À» ¿­¶ó´Â Ä¿¸Çµå¸¦ º¸³½´Ù.
+// DB ìºì‹œë¡œ ë¶€í„° ë°›ì€ ë¦¬ìŠ¤íŠ¸ë¥¼ User ì—ê²Œ ì „ì†¡í•˜ê³  ìƒì ì„ ì—´ë¼ëŠ” ì»¤ë§¨ë“œë¥¼ ë³´ë‚¸ë‹¤.
 //
 void CHARACTER::UseSilkBotaryReal(const TPacketMyshopPricelistHeader* p)
 {
 	const TItemPriceInfo* pInfo = (const TItemPriceInfo*)(p + 1);
 
 	if (!p->byCount)
-		// °¡°İ ¸®½ºÆ®°¡ ¾ø´Ù. dummy µ¥ÀÌÅÍ¸¦ ³ÖÀº Ä¿¸Çµå¸¦ º¸³»ÁØ´Ù.
+		// ê°€ê²© ë¦¬ìŠ¤íŠ¸ê°€ ì—†ë‹¤. dummy ë°ì´í„°ë¥¼ ë„£ì€ ì»¤ë§¨ë“œë¥¼ ë³´ë‚´ì¤€ë‹¤.
 		SendMyShopPriceListCmd(1, 0);
 	else {
 		for (int idx = 0; idx < p->byCount; idx++)
@@ -1599,8 +1599,8 @@ void CHARACTER::UseSilkBotaryReal(const TPacketMyshopPricelistHeader* p)
 }
 
 //
-// ÀÌ¹ø Á¢¼Ó ÈÄ Ã³À½ »óÁ¡À» Open ÇÏ´Â °æ¿ì ¸®½ºÆ®¸¦ Load ÇÏ±â À§ÇØ DB Ä³½Ã¿¡ °¡°İÁ¤º¸ ¸®½ºÆ® ¿äÃ» ÆĞÅ¶À» º¸³½´Ù.
-// ÀÌÈÄºÎÅÍ´Â ¹Ù·Î »óÁ¡À» ¿­¶ó´Â ÀÀ´äÀ» º¸³½´Ù.
+// ì´ë²ˆ ì ‘ì† í›„ ì²˜ìŒ ìƒì ì„ Open í•˜ëŠ” ê²½ìš° ë¦¬ìŠ¤íŠ¸ë¥¼ Load í•˜ê¸° ìœ„í•´ DB ìºì‹œì— ê°€ê²©ì •ë³´ ë¦¬ìŠ¤íŠ¸ ìš”ì²­ íŒ¨í‚·ì„ ë³´ë‚¸ë‹¤.
+// ì´í›„ë¶€í„°ëŠ” ë°”ë¡œ ìƒì ì„ ì—´ë¼ëŠ” ì‘ë‹µì„ ë³´ë‚¸ë‹¤.
 //
 void CHARACTER::UseSilkBotary(void)
 {
@@ -1635,7 +1635,7 @@ int CalculateConsume(LPCHARACTER ch)
 		consumeLife = needLife;
 
 
-		// CheckMinLifeForWarp: µ¶¿¡ ÀÇÇØ¼­ Á×À¸¸é ¾ÈµÇ¹Ç·Î »ı¸í·Â ÃÖ¼Ò·®´Â ³²°ÜÁØ´Ù
+		// CheckMinLifeForWarp: ë…ì— ì˜í•´ì„œ ì£½ìœ¼ë©´ ì•ˆë˜ë¯€ë¡œ ìƒëª…ë ¥ ìµœì†ŒëŸ‰ëŠ” ë‚¨ê²¨ì¤€ë‹¤
 		const int minPercent	= WARP_MIN_LIFE_PERCENT;
 		const int minLife	= ch->GetMaxHP() * minPercent / 100;
 		if (curLife - needLife < minLife)
@@ -1703,13 +1703,13 @@ bool CHARACTER::UseItemEx(LPITEM item, TItemPos DestCell)
 		return false;
 	}
 
-	// ¾ÆÀÌÅÛ ÃÖÃÊ »ç¿ë ÀÌÈÄºÎÅÍ´Â »ç¿ëÇÏÁö ¾Ê¾Æµµ ½Ã°£ÀÌ Â÷°¨µÇ´Â ¹æ½Ä Ã³¸®. 
+	// ì•„ì´í…œ ìµœì´ˆ ì‚¬ìš© ì´í›„ë¶€í„°ëŠ” ì‚¬ìš©í•˜ì§€ ì•Šì•„ë„ ì‹œê°„ì´ ì°¨ê°ë˜ëŠ” ë°©ì‹ ì²˜ë¦¬. 
 	if (-1 != iLimitRealtimeStartFirstUseFlagIndex)
 	{
-		// ÇÑ ¹øÀÌ¶óµµ »ç¿ëÇÑ ¾ÆÀÌÅÛÀÎÁö ¿©ºÎ´Â Socket1À» º¸°í ÆÇ´ÜÇÑ´Ù. (Socket1¿¡ »ç¿ëÈ½¼ö ±â·Ï)
+		// í•œ ë²ˆì´ë¼ë„ ì‚¬ìš©í•œ ì•„ì´í…œì¸ì§€ ì—¬ë¶€ëŠ” Socket1ì„ ë³´ê³  íŒë‹¨í•œë‹¤. (Socket1ì— ì‚¬ìš©íšŸìˆ˜ ê¸°ë¡)
 		if (0 == item->GetSocket(1))
 		{
-			// »ç¿ë°¡´É½Ã°£Àº Default °ªÀ¸·Î Limit Value °ªÀ» »ç¿ëÇÏµÇ, Socket0¿¡ °ªÀÌ ÀÖÀ¸¸é ±× °ªÀ» »ç¿ëÇÏµµ·Ï ÇÑ´Ù. (´ÜÀ§´Â ÃÊ)
+			// ì‚¬ìš©ê°€ëŠ¥ì‹œê°„ì€ Default ê°’ìœ¼ë¡œ Limit Value ê°’ì„ ì‚¬ìš©í•˜ë˜, Socket0ì— ê°’ì´ ìˆìœ¼ë©´ ê·¸ ê°’ì„ ì‚¬ìš©í•˜ë„ë¡ í•œë‹¤. (ë‹¨ìœ„ëŠ” ì´ˆ)
 			int duration = (0 != item->GetSocket(0)) ? item->GetSocket(0) : item->GetProto()->aLimits[iLimitRealtimeStartFirstUseFlagIndex].lValue;
 
 			if (0 == duration)
@@ -1854,7 +1854,7 @@ bool CHARACTER::UseItemEx(LPITEM item, TItemPos DestCell)
 
 								switch (item->GetVnum())
 								{
-									case 71049: // ºñ´Üº¸µû¸®
+									case 71049: // ë¹„ë‹¨ë³´ë”°ë¦¬
 										if (LC_IsYMIR() == true || LC_IsKorea() == true)
 										{
 											if (IS_BOTARYABLE_ZONE(GetMapIndex()) == true)
@@ -1890,8 +1890,8 @@ bool CHARACTER::UseItemEx(LPITEM item, TItemPos DestCell)
 		case ITEM_WEAPON:
 		case ITEM_ARMOR:
 		case ITEM_ROD:
-		case ITEM_RING:		// ½Å±Ô ¹İÁö ¾ÆÀÌÅÛ
-		case ITEM_BELT:		// ½Å±Ô º§Æ® ¾ÆÀÌÅÛ
+		case ITEM_RING:		// ì‹ ê·œ ë°˜ì§€ ì•„ì´í…œ
+		case ITEM_BELT:		// ì‹ ê·œ ë²¨íŠ¸ ì•„ì´í…œ
 			// MINING
 		case ITEM_PICK:
 			// END_OF_MINING
@@ -1900,10 +1900,10 @@ bool CHARACTER::UseItemEx(LPITEM item, TItemPos DestCell)
 			else
 				UnequipItem(item);
 			break;
-			// Âø¿ëÇÏÁö ¾ÊÀº ¿ëÈ¥¼®Àº »ç¿ëÇÒ ¼ö ¾ø´Ù.
-			// Á¤»óÀûÀÎ Å¬¶ó¶ó¸é, ¿ëÈ¥¼®¿¡ °üÇÏ¿© item use ÆĞÅ¶À» º¸³¾ ¼ö ¾ø´Ù.
-			// ¿ëÈ¥¼® Âø¿ëÀº item move ÆĞÅ¶À¸·Î ÇÑ´Ù.
-			// Âø¿ëÇÑ ¿ëÈ¥¼®Àº ÃßÃâÇÑ´Ù.
+			// ì°©ìš©í•˜ì§€ ì•Šì€ ìš©í˜¼ì„ì€ ì‚¬ìš©í•  ìˆ˜ ì—†ë‹¤.
+			// ì •ìƒì ì¸ í´ë¼ë¼ë©´, ìš©í˜¼ì„ì— ê´€í•˜ì—¬ item use íŒ¨í‚·ì„ ë³´ë‚¼ ìˆ˜ ì—†ë‹¤.
+			// ìš©í˜¼ì„ ì°©ìš©ì€ item move íŒ¨í‚·ìœ¼ë¡œ í•œë‹¤.
+			// ì°©ìš©í•œ ìš©í˜¼ì„ì€ ì¶”ì¶œí•œë‹¤.
 		case ITEM_DS:
 			{
 				if (!item->IsEquipped())
@@ -2027,7 +2027,7 @@ bool CHARACTER::UseItemEx(LPITEM item, TItemPos DestCell)
 				std::vector <LPITEM> item_gets;
 				int count = 0;
 
-				if (dwBoxVnum == 50033 && LC_IsYMIR()) // ¾Ë¼ö¾ø´Â »óÀÚ
+				if (dwBoxVnum == 50033 && LC_IsYMIR()) // ì•Œìˆ˜ì—†ëŠ” ìƒì
 				{
 					if (GetLevel() < 15)
 					{
@@ -2036,7 +2036,7 @@ bool CHARACTER::UseItemEx(LPITEM item, TItemPos DestCell)
 					}
 				}
 
-				if( (dwBoxVnum > 51500 && dwBoxVnum < 52000) || (dwBoxVnum >= 50255 && dwBoxVnum <= 50260) )	// ¿ëÈ¥¿ø¼®µé
+				if( (dwBoxVnum > 51500 && dwBoxVnum < 52000) || (dwBoxVnum >= 50255 && dwBoxVnum <= 50260) )	// ìš©í˜¼ì›ì„ë“¤
 				{
 					if( !(this->DragonSoul_IsQualified()) )
 					{
@@ -2129,7 +2129,7 @@ bool CHARACTER::UseItemEx(LPITEM item, TItemPos DestCell)
 				}
 				else
 				{
-					// »õ·Î¿î ¼ö·Ã¼­´Â value 0 ¿¡ ½ºÅ³ ¹øÈ£°¡ ÀÖÀ¸¹Ç·Î ±×°ÍÀ» »ç¿ë.
+					// ìƒˆë¡œìš´ ìˆ˜ë ¨ì„œëŠ” value 0 ì— ìŠ¤í‚¬ ë²ˆí˜¸ê°€ ìˆìœ¼ë¯€ë¡œ ê·¸ê²ƒì„ ì‚¬ìš©.
 					dwVnum = item->GetValue(0);
 				}
 
@@ -2149,7 +2149,7 @@ bool CHARACTER::UseItemEx(LPITEM item, TItemPos DestCell)
 					if (distribution_test_server)
 						iReadDelay /= 3;
 
-					//ÇÑ±¹ º»¼·ÀÇ °æ¿ì¿¡´Â ½Ã°£À» 24½Ã°£ °íÁ¤
+					//í•œêµ­ ë³¸ì„­ì˜ ê²½ìš°ì—ëŠ” ì‹œê°„ì„ 24ì‹œê°„ ê³ ì •
 					if (LC_IsKorea())
 						iReadDelay = 86400;
 
@@ -2222,10 +2222,10 @@ bool CHARACTER::UseItemEx(LPITEM item, TItemPos DestCell)
 								// PC_BANG_ITEM_ADD
 								if (item->IsPCBangItem() == true)
 								{
-									// PC¹æÀÎÁö Ã¼Å©ÇØ¼­ Ã³¸®
+									// PCë°©ì¸ì§€ ì²´í¬í•´ì„œ ì²˜ë¦¬
 									if (CPCBangManager::instance().IsPCBangIP(GetDesc()->GetHostName()) == false)
 									{
-										// PC¹æÀÌ ¾Æ´Ô!
+										// PCë°©ì´ ì•„ë‹˜!
 										ChatPacket(CHAT_TYPE_INFO, LC_TEXT("\xC0\xCC \xBE\xC6\xC0\xCC\xC5\xDB\xC0\xBA PC\xB9\xE6\xBF\xA1\xBC\xAD\xB8\xB8 \xBB\xE7\xBF\xEB\xC7\xD2 \xBC\xF6 \xC0\xD6\xBD\xC0\xB4\xCF\xB4\xD9."));
 										return false;
 									}
@@ -2273,7 +2273,7 @@ bool CHARACTER::UseItemEx(LPITEM item, TItemPos DestCell)
 
 							bool used = false;
 
-							if (item->GetValue(0) != 0) // HP Àı´ë°ª È¸º¹
+							if (item->GetValue(0) != 0) // HP ì ˆëŒ€ê°’ íšŒë³µ
 							{
 								if (GetHP() < GetMaxHP())
 								{
@@ -2283,7 +2283,7 @@ bool CHARACTER::UseItemEx(LPITEM item, TItemPos DestCell)
 								}
 							}
 
-							if (item->GetValue(1) != 0)	// SP Àı´ë°ª È¸º¹
+							if (item->GetValue(1) != 0)	// SP ì ˆëŒ€ê°’ íšŒë³µ
 							{
 								if (GetSP() < GetMaxSP())
 								{
@@ -2293,7 +2293,7 @@ bool CHARACTER::UseItemEx(LPITEM item, TItemPos DestCell)
 								}
 							}
 
-							if (item->GetValue(3) != 0) // HP % È¸º¹
+							if (item->GetValue(3) != 0) // HP % íšŒë³µ
 							{
 								if (GetHP() < GetMaxHP())
 								{
@@ -2303,7 +2303,7 @@ bool CHARACTER::UseItemEx(LPITEM item, TItemPos DestCell)
 								}
 							}
 
-							if (item->GetValue(4) != 0) // SP % È¸º¹
+							if (item->GetValue(4) != 0) // SP % íšŒë³µ
 							{
 								if (GetSP() < GetMaxSP())
 								{
@@ -2361,7 +2361,7 @@ bool CHARACTER::UseItemEx(LPITEM item, TItemPos DestCell)
 							{
 								return false;
 							}
-							// ¿ì¼± ¿ëÈ¥¼®¿¡ °üÇØ¼­¸¸ ÇÏµµ·Ï ÇÑ´Ù.
+							// ìš°ì„  ìš©í˜¼ì„ì— ê´€í•´ì„œë§Œ í•˜ë„ë¡ í•œë‹¤.
 							if (pDestItem->IsDragonSoul())
 							{
 								int ret;
@@ -2417,7 +2417,7 @@ bool CHARACTER::UseItemEx(LPITEM item, TItemPos DestCell)
 							{
 								return false;
 							}
-							// ¿ì¼± ¿ëÈ¥¼®¿¡ °üÇØ¼­¸¸ ÇÏµµ·Ï ÇÑ´Ù.
+							// ìš°ì„  ìš©í˜¼ì„ì— ê´€í•´ì„œë§Œ í•˜ë„ë¡ í•œë‹¤.
 							if (pDestItem->IsDragonSoul())
 							{
 								int ret = pDestItem->GiveMoreTime_Fix(item->GetValue(ITEM_VALUE_CHARGING_AMOUNT_IDX));
@@ -2446,15 +2446,15 @@ bool CHARACTER::UseItemEx(LPITEM item, TItemPos DestCell)
 						
 						switch (item->GetVnum())
 						{
-							//Å©¸®½º¸¶½º ¶õÁÖ
+							//í¬ë¦¬ìŠ¤ë§ˆìŠ¤ ë€ì£¼
 							case ITEM_NOG_POCKET:
 								{
 									/*
-									¶õÁÖ´É·ÂÄ¡ : item_proto value ÀÇ¹Ì
-										ÀÌµ¿¼Óµµ  value 1
-										°ø°İ·Â	  value 2
-										°æÇèÄ¡    value 3
-										Áö¼Ó½Ã°£  value 0 (´ÜÀ§ ÃÊ)
+									ë€ì£¼ëŠ¥ë ¥ì¹˜ : item_proto value ì˜ë¯¸
+										ì´ë™ì†ë„  value 1
+										ê³µê²©ë ¥	  value 2
+										ê²½í—˜ì¹˜    value 3
+										ì§€ì†ì‹œê°„  value 0 (ë‹¨ìœ„ ì´ˆ)
 
 									*/
 									if (FindAffect(AFFECT_NOG_ABILITY))
@@ -2473,15 +2473,15 @@ bool CHARACTER::UseItemEx(LPITEM item, TItemPos DestCell)
 								}
 								break;
 								
-							//¶ó¸¶´Ü¿ë »çÅÁ
+							//ë¼ë§ˆë‹¨ìš© ì‚¬íƒ•
 							case ITEM_RAMADAN_CANDY:
 								{
 									/*
-									»çÅÁ´É·ÂÄ¡ : item_proto value ÀÇ¹Ì
-										ÀÌµ¿¼Óµµ  value 1
-										°ø°İ·Â	  value 2
-										°æÇèÄ¡    value 3
-										Áö¼Ó½Ã°£  value 0 (´ÜÀ§ ÃÊ)
+									ì‚¬íƒ•ëŠ¥ë ¥ì¹˜ : item_proto value ì˜ë¯¸
+										ì´ë™ì†ë„  value 1
+										ê³µê²©ë ¥	  value 2
+										ê²½í—˜ì¹˜    value 3
+										ì§€ì†ì‹œê°„  value 0 (ë‹¨ìœ„ ì´ˆ)
 
 									*/
 									int time = item->GetValue(0);
@@ -2531,9 +2531,9 @@ bool CHARACTER::UseItemEx(LPITEM item, TItemPos DestCell)
 								}
 								break;
 
-								//±âÁ¸ ¿ë±âÀÇ ¸ÁÅä
+								//ê¸°ì¡´ ìš©ê¸°ì˜ ë§í† 
 							case UNIQUE_ITEM_CAPE_OF_COURAGE:
-								//¶ó¸¶´Ü º¸»ó¿ë ¿ë±âÀÇ ¸ÁÅä
+								//ë¼ë§ˆë‹¨ ë³´ìƒìš© ìš©ê¸°ì˜ ë§í† 
 							case 70057:
 							case REWARD_BOX_UNIQUE_ITEM_CAPE_OF_COURAGE:
 								AggregateMonster();
@@ -2552,7 +2552,7 @@ bool CHARACTER::UseItemEx(LPITEM item, TItemPos DestCell)
 							case 30094:
 							case 30095:
 							case 30096:
-								// º¹ÁÖ¸Ó´Ï
+								// ë³µì£¼ë¨¸ë‹ˆ
 								{
 									const int MAX_BAG_INFO = 26;
 									static struct LuckyBagInfo
@@ -2640,7 +2640,7 @@ bool CHARACTER::UseItemEx(LPITEM item, TItemPos DestCell)
 
 									if (bi[i].vnum == 50300)
 									{
-										// ½ºÅ³¼ö·Ã¼­´Â Æ¯¼öÇÏ°Ô ÁØ´Ù.
+										// ìŠ¤í‚¬ìˆ˜ë ¨ì„œëŠ” íŠ¹ìˆ˜í•˜ê²Œ ì¤€ë‹¤.
 										GiveRandomSkillBook();
 									}
 									else if (bi[i].vnum == 1)
@@ -2655,7 +2655,7 @@ bool CHARACTER::UseItemEx(LPITEM item, TItemPos DestCell)
 								}
 								break;
 
-							case 50004: // ÀÌº¥Æ®¿ë °¨Áö±â
+							case 50004: // ì´ë²¤íŠ¸ìš© ê°ì§€ê¸°
 								{
 									if (item->GetSocket(0))
 									{
@@ -2663,7 +2663,7 @@ bool CHARACTER::UseItemEx(LPITEM item, TItemPos DestCell)
 									}
 									else
 									{
-										// Ã³À½ »ç¿ë½Ã
+										// ì²˜ìŒ ì‚¬ìš©ì‹œ
 										int iMapIndex = GetMapIndex();
 
 										PIXEL_POSITION pos;
@@ -2686,10 +2686,10 @@ bool CHARACTER::UseItemEx(LPITEM item, TItemPos DestCell)
 
 									if (distance < 1000.0f)
 									{
-										// ¹ß°ß!
+										// ë°œê²¬!
 										ChatPacket(CHAT_TYPE_INFO, LC_TEXT("\xC0\xCC\xBA\xA5\xC6\xAE\xBF\xEB \xB0\xA8\xC1\xF6\xB1\xE2\xB0\xA1 \xBD\xC5\xBA\xF1\xB7\xCE\xBF\xEE \xBA\xFB\xC0\xBB \xB3\xBB\xB8\xE7 \xBB\xE7\xB6\xF3\xC1\xFD\xB4\xCF\xB4\xD9."));
 
-										// »ç¿ëÈ½¼ö¿¡ µû¶ó ÁÖ´Â ¾ÆÀÌÅÛÀ» ´Ù¸£°Ô ÇÑ´Ù.
+										// ì‚¬ìš©íšŸìˆ˜ì— ë”°ë¼ ì£¼ëŠ” ì•„ì´í…œì„ ë‹¤ë¥´ê²Œ í•œë‹¤.
 										struct TEventStoneInfo
 										{
 											DWORD dwVnum;
@@ -2788,7 +2788,7 @@ bool CHARACTER::UseItemEx(LPITEM item, TItemPos DestCell)
 														pdw[0] = info[i].dwVnum;
 														pdw[1] = info[i].count;
 
-														// ÃßÃ·¼­´Â ¼ÒÄÏÀ» ¼³Á¤ÇÑ´Ù
+														// ì¶”ì²¨ì„œëŠ” ì†Œì¼“ì„ ì„¤ì •í•œë‹¤
 														DBManager::instance().ReturnQuery(QID_LOTTO, GetPlayerID(), pdw,
 																"INSERT INTO lotto_list VALUES(0, 'server%s', %u, NOW())", 
 																get_table_postfix(), GetPlayerID());
@@ -2808,7 +2808,7 @@ bool CHARACTER::UseItemEx(LPITEM item, TItemPos DestCell)
 										if (len < 0 || len >= (int) sizeof(chatbuf))
 											len = sizeof(chatbuf) - 1;
 
-										++len;  // \0 ¹®ÀÚ±îÁö º¸³»±â
+										++len;  // \0 ë¬¸ìê¹Œì§€ ë³´ë‚´ê¸°
 
 										TPacketGCChat pack_chat;
 										pack_chat.header	= HEADER_GC_CHAT;
@@ -2834,7 +2834,7 @@ bool CHARACTER::UseItemEx(LPITEM item, TItemPos DestCell)
 									else
 										dist = 3;
 
-									// ¸¹ÀÌ »ç¿ëÇßÀ¸¸é »ç¶óÁø´Ù.
+									// ë§ì´ ì‚¬ìš©í–ˆìœ¼ë©´ ì‚¬ë¼ì§„ë‹¤.
 									const int STONE_DETECT_MAX_TRY = 10;
 									if (item->GetSocket(0) >= STONE_DETECT_MAX_TRY)
 									{
@@ -2854,7 +2854,7 @@ bool CHARACTER::UseItemEx(LPITEM item, TItemPos DestCell)
 										if (len < 0 || len >= (int) sizeof(chatbuf))
 											len = sizeof(chatbuf) - 1;
 
-										++len;  // \0 ¹®ÀÚ±îÁö º¸³»±â
+										++len;  // \0 ë¬¸ìê¹Œì§€ ë³´ë‚´ê¸°
 
 										TPacketGCChat pack_chat;
 										pack_chat.header	= HEADER_GC_CHAT;
@@ -2874,8 +2874,8 @@ bool CHARACTER::UseItemEx(LPITEM item, TItemPos DestCell)
 								}
 								break;
 
-							case 27989: // ¿µ¼®°¨Áö±â
-							case 76006: // ¼±¹°¿ë ¿µ¼®°¨Áö±â
+							case 27989: // ì˜ì„ê°ì§€ê¸°
+							case 76006: // ì„ ë¬¼ìš© ì˜ì„ê°ì§€ê¸°
 								{
 									LPSECTREE_MAP pMap = SECTREE_MANAGER::instance().GetMap(GetMapIndex());
 
@@ -2937,13 +2937,13 @@ bool CHARACTER::UseItemEx(LPITEM item, TItemPos DestCell)
 								}
 								break;
 
-							case 27996: // µ¶º´
+							case 27996: // ë…ë³‘
 								item->SetCount(item->GetCount() - 1);
 								/*if (GetSkillLevel(SKILL_CREATE_POISON))
 								  AddAffect(AFFECT_ATT_GRADE, POINT_ATT_GRADE, 3, AFF_DRINK_POISON, 15*60, 0, true);
 								  else
 								  {
-								// µ¶´Ù·ç±â°¡ ¾øÀ¸¸é 50% Áï»ç 50% °ø°İ·Â +2
+								// ë…ë‹¤ë£¨ê¸°ê°€ ì—†ìœ¼ë©´ 50% ì¦‰ì‚¬ 50% ê³µê²©ë ¥ +2
 								if (Random::get(0, 1))
 								{
 								if (GetHP() > 100)
@@ -2956,12 +2956,12 @@ bool CHARACTER::UseItemEx(LPITEM item, TItemPos DestCell)
 								}*/
 								break;
 
-							case 27987: // Á¶°³
-								// 50  µ¹Á¶°¢ 47990
-								// 30  ²Î
-								// 10  ¹éÁøÁÖ 47992
-								// 7   Ã»ÁøÁÖ 47993
-								// 3   ÇÇÁøÁÖ 47994
+							case 27987: // ì¡°ê°œ
+								// 50  ëŒì¡°ê° 47990
+								// 30  ê½
+								// 10  ë°±ì§„ì£¼ 47992
+								// 7   ì²­ì§„ì£¼ 47993
+								// 3   í”¼ì§„ì£¼ 47994
 								{
 									item->SetCount(item->GetCount() - 1);
 
@@ -3009,12 +3009,12 @@ bool CHARACTER::UseItemEx(LPITEM item, TItemPos DestCell)
 								}
 								break;
 
-							case 71013: // ÃàÁ¦¿ëÆøÁ×
+							case 71013: // ì¶•ì œìš©í­ì£½
 								CreateFly(Random::get<int>(FLY_FIREWORK1, FLY_FIREWORK6), this);
 								item->SetCount(item->GetCount() - 1);
 								break;
 
-							case 50100: // ÆøÁ×
+							case 50100: // í­ì£½
 							case 50101:
 							case 50102:
 							case 50103:
@@ -3025,7 +3025,7 @@ bool CHARACTER::UseItemEx(LPITEM item, TItemPos DestCell)
 								item->SetCount(item->GetCount() - 1);
 								break;
 
-							case 50200: // º¸µû¸®
+							case 50200: // ë³´ë”°ë¦¬
 								if (LC_IsYMIR() == true || LC_IsKorea() == true)
 								{
 									if (IS_BOTARYABLE_ZONE(GetMapIndex()) == true)
@@ -3048,7 +3048,7 @@ bool CHARACTER::UseItemEx(LPITEM item, TItemPos DestCell)
 								item->SetCount(item->GetCount() - 1);
 								break;
 
-							case 50301: // Åë¼Ö·Â ¼ö·Ã¼­
+							case 50301: // í†µì†”ë ¥ ìˆ˜ë ¨ì„œ
 							case 50302:
 							case 50303:
 								{
@@ -3084,7 +3084,7 @@ bool CHARACTER::UseItemEx(LPITEM item, TItemPos DestCell)
 								}
 								break;
 
-							case 50304: // ¿¬°è±â ¼ö·Ã¼­
+							case 50304: // ì—°ê³„ê¸° ìˆ˜ë ¨ì„œ
 							case 50305:
 							case 50306:
 								{
@@ -3125,7 +3125,7 @@ bool CHARACTER::UseItemEx(LPITEM item, TItemPos DestCell)
 									}
 								}
 								break;
-							case 50311: // ¾ğ¾î ¼ö·Ã¼­
+							case 50311: // ì–¸ì–´ ìˆ˜ë ¨ì„œ
 							case 50312:
 							case 50313:
 								{
@@ -3155,7 +3155,7 @@ bool CHARACTER::UseItemEx(LPITEM item, TItemPos DestCell)
 								}
 								break;
 
-							case 50061 : // ÀÏº» ¸» ¼ÒÈ¯ ½ºÅ³ ¼ö·Ã¼­
+							case 50061 : // ì¼ë³¸ ë§ ì†Œí™˜ ìŠ¤í‚¬ ìˆ˜ë ¨ì„œ
 								{
 									if (IsPolymorphed())
 									{
@@ -3184,9 +3184,9 @@ bool CHARACTER::UseItemEx(LPITEM item, TItemPos DestCell)
 								}
 								break;
 
-							case 50314: case 50315: case 50316: // º¯½Å ¼ö·Ã¼­
-							case 50323: case 50324: // ÁõÇ÷ ¼ö·Ã¼­
-							case 50325: case 50326: // Ã¶Åë ¼ö·Ã¼­
+							case 50314: case 50315: case 50316: // ë³€ì‹  ìˆ˜ë ¨ì„œ
+							case 50323: case 50324: // ì¦í˜ˆ ìˆ˜ë ¨ì„œ
+							case 50325: case 50326: // ì² í†µ ìˆ˜ë ¨ì„œ
 								{
 									if (IsPolymorphed() == true)
 									{
@@ -3352,7 +3352,7 @@ bool CHARACTER::UseItemEx(LPITEM item, TItemPos DestCell)
 									{
 										if (FindAffect(AFFECT_SKILL_NO_BOOK_DELAY))
 										{
-											// ÁÖ¾È¼ú¼­ »ç¿ëÁß¿¡´Â ½Ã°£ Á¦ÇÑ ¹«½Ã
+											// ì£¼ì•ˆìˆ ì„œ ì‚¬ìš©ì¤‘ì—ëŠ” ì‹œê°„ ì œí•œ ë¬´ì‹œ
 											RemoveAffect(AFFECT_SKILL_NO_BOOK_DELAY);
 											ChatPacket(CHAT_TYPE_INFO, LC_TEXT("\xC1\xD6\xBE\xC8\xBC\xFA\xBC\xAD\xB8\xA6 \xC5\xEB\xC7\xD8 \xC1\xD6\xC8\xAD\xC0\xD4\xB8\xB6\xBF\xA1\xBC\xAD \xBA\xFC\xC1\xAE\xB3\xAA\xBF\xD4\xBD\xC0\xB4\xCF\xB4\xD9."));
 										}
@@ -3392,8 +3392,8 @@ bool CHARACTER::UseItemEx(LPITEM item, TItemPos DestCell)
 								}
 								break;
 
-							case 70102: // ¼±µÎ
-							case 70103: // ¼±µÎ
+							case 70102: // ì„ ë‘
+							case 70103: // ì„ ë‘
 								{
 									if (GetAlignment() >= 0)
 										return false;
@@ -3413,7 +3413,7 @@ bool CHARACTER::UseItemEx(LPITEM item, TItemPos DestCell)
 								}
 								break;
 
-							case 71107: // Ãµµµº¹¼ş¾Æ
+							case 71107: // ì²œë„ë³µìˆ­ì•„
 								{
 									int val = item->GetValue(0);
 									int interval = item->GetValue(1);
@@ -3460,7 +3460,7 @@ bool CHARACTER::UseItemEx(LPITEM item, TItemPos DestCell)
 								}
 								break;
 
-							case 71109: // Å»¼®¼­
+							case 71109: // íƒˆì„ì„œ
 							case 72719:
 								{
 									LPITEM item2;
@@ -3531,12 +3531,12 @@ bool CHARACTER::UseItemEx(LPITEM item, TItemPos DestCell)
 								}
 								break;
 
-							case 70201:   // Å»»öÁ¦
-							case 70202:   // ¿°»ö¾à(Èò»ö)
-							case 70203:   // ¿°»ö¾à(±İ»ö)
-							case 70204:   // ¿°»ö¾à(»¡°£»ö)
-							case 70205:   // ¿°»ö¾à(°¥»ö)
-							case 70206:   // ¿°»ö¾à(°ËÀº»ö)
+							case 70201:   // íƒˆìƒ‰ì œ
+							case 70202:   // ì—¼ìƒ‰ì•½(í°ìƒ‰)
+							case 70203:   // ì—¼ìƒ‰ì•½(ê¸ˆìƒ‰)
+							case 70204:   // ì—¼ìƒ‰ì•½(ë¹¨ê°„ìƒ‰)
+							case 70205:   // ì—¼ìƒ‰ì•½(ê°ˆìƒ‰)
+							case 70206:   // ì—¼ìƒ‰ì•½(ê²€ì€ìƒ‰)
 								{
 									// NEW_HAIR_STYLE_ADD
 									if (GetPart(PART_HAIR) >= 1001)
@@ -3610,7 +3610,7 @@ bool CHARACTER::UseItemEx(LPITEM item, TItemPos DestCell)
 									if (item->GetVnum() == ITEM_VALENTINE_ROSE && SEX_MALE==GET_SEX(this) ||
 										item->GetVnum() == ITEM_VALENTINE_CHOCOLATE && SEX_FEMALE==GET_SEX(this))
 									{
-										// ¼ºº°ÀÌ ¸ÂÁö¾Ê¾Æ ¾µ ¼ö ¾ø´Ù.
+										// ì„±ë³„ì´ ë§ì§€ì•Šì•„ ì“¸ ìˆ˜ ì—†ë‹¤.
 										ChatPacket(CHAT_TYPE_INFO, LC_TEXT("\xBC\xBA\xBA\xB0\xC0\xCC \xB8\xC2\xC1\xF6\xBE\xCA\xBE\xC6 \xC0\xCC \xBE\xC6\xC0\xCC\xC5\xDB\xC0\xBB \xBF\xAD \xBC\xF6 \xBE\xF8\xBD\xC0\xB4\xCF\xB4\xD9."));
 										return false;
 									}
@@ -3634,7 +3634,7 @@ bool CHARACTER::UseItemEx(LPITEM item, TItemPos DestCell)
 									if (item->GetVnum() == ITEM_WHITEDAY_CANDY && SEX_MALE==GET_SEX(this) ||
 										item->GetVnum() == ITEM_WHITEDAY_ROSE && SEX_FEMALE==GET_SEX(this))
 									{
-										// ¼ºº°ÀÌ ¸ÂÁö¾Ê¾Æ ¾µ ¼ö ¾ø´Ù.
+										// ì„±ë³„ì´ ë§ì§€ì•Šì•„ ì“¸ ìˆ˜ ì—†ë‹¤.
 										ChatPacket(CHAT_TYPE_INFO, LC_TEXT("\xBC\xBA\xBA\xB0\xC0\xCC \xB8\xC2\xC1\xF6\xBE\xCA\xBE\xC6 \xC0\xCC \xBE\xC6\xC0\xCC\xC5\xDB\xC0\xBB \xBF\xAD \xBC\xF6 \xBE\xF8\xBD\xC0\xB4\xCF\xB4\xD9."));
 										return false;
 									}
@@ -3645,7 +3645,7 @@ bool CHARACTER::UseItemEx(LPITEM item, TItemPos DestCell)
 								}
 								break;
 
-							case 50011: // ¿ù±¤º¸ÇÕ
+							case 50011: // ì›”ê´‘ë³´í•©
 								{
 									DWORD dwBoxVnum = 50011;
 									std::vector <DWORD> dwVnums;
@@ -3726,7 +3726,7 @@ bool CHARACTER::UseItemEx(LPITEM item, TItemPos DestCell)
 							case 50107:
 								{
 									EffectPacket(SE_CHINA_FIREWORK);
-									// ½ºÅÏ °ø°İÀ» ¿Ã·ÁÁØ´Ù
+									// ìŠ¤í„´ ê³µê²©ì„ ì˜¬ë ¤ì¤€ë‹¤
 									AddAffect(AFFECT_CHINA_FIREWORK, POINT_STUN_PCT, 30, AFF_CHINA_FIREWORK, 5*60, 0, true);
 									item->SetCount(item->GetCount()-1);
 								}
@@ -3741,7 +3741,7 @@ bool CHARACTER::UseItemEx(LPITEM item, TItemPos DestCell)
 									}
 
 									EffectPacket(SE_SPIN_TOP);
-									// ½ºÅÏ °ø°İÀ» ¿Ã·ÁÁØ´Ù
+									// ìŠ¤í„´ ê³µê²©ì„ ì˜¬ë ¤ì¤€ë‹¤
 									AddAffect(AFFECT_CHINA_FIREWORK, POINT_STUN_PCT, 30, AFF_CHINA_FIREWORK, 5*60, 0, true);
 									item->SetCount(item->GetCount()-1);
 								}
@@ -3767,7 +3767,7 @@ bool CHARACTER::UseItemEx(LPITEM item, TItemPos DestCell)
 								VCardUse(this, this, item);
 								break;
 
-							case ITEM_ELK_VNUM: // µ·²Ù·¯¹Ì
+							case ITEM_ELK_VNUM: // ëˆê¾¸ëŸ¬ë¯¸
 								{
 									int iGold = item->GetSocket(0);
 									ITEM_MANAGER::instance().RemoveItem(item);
@@ -3776,7 +3776,7 @@ bool CHARACTER::UseItemEx(LPITEM item, TItemPos DestCell)
 								}
 								break;
 
-								//±ºÁÖÀÇ ÁõÇ¥ 
+								//êµ°ì£¼ì˜ ì¦í‘œ 
 							case 70021:
 								{
 									int HealPrice = quest::CQuestManager::instance().GetEventFlag("MonarchHealGold");
@@ -3799,7 +3799,7 @@ bool CHARACTER::UseItemEx(LPITEM item, TItemPos DestCell)
 								}
 								break;
 
-							case 71092 : // º¯½Å ÇØÃ¼ºÎ ÀÓ½Ã
+							case 71092 : // ë³€ì‹  í•´ì²´ë¶€ ì„ì‹œ
 								{
 									if (m_pkChrTarget != NULL)
 									{
@@ -3820,9 +3820,9 @@ bool CHARACTER::UseItemEx(LPITEM item, TItemPos DestCell)
 								}
 								break;
 
-							case 71051 : // ÁøÀç°¡
+							case 71051 : // ì§„ì¬ê°€
 								{
-									// À¯·´, ½Ì°¡Æú, º£Æ®³² ÁøÀç°¡ »ç¿ë±İÁö
+									// ìœ ëŸ½, ì‹±ê°€í´, ë² íŠ¸ë‚¨ ì§„ì¬ê°€ ì‚¬ìš©ê¸ˆì§€
 									if (LC_IsEurope() || LC_IsSingapore() || LC_IsVietnam())
 										return false;
 
@@ -3867,9 +3867,9 @@ bool CHARACTER::UseItemEx(LPITEM item, TItemPos DestCell)
 								}
 								break;
 
-							case 71052 : // ÁøÀç°æ
+							case 71052 : // ì§„ì¬ê²½
 								{
-									// À¯·´, ½Ì°¡Æú, º£Æ®³² ÁøÀç°¡ »ç¿ë±İÁö
+									// ìœ ëŸ½, ì‹±ê°€í´, ë² íŠ¸ë‚¨ ì§„ì¬ê°€ ì‚¬ìš©ê¸ˆì§€
 									if (LC_IsEurope() || LC_IsSingapore() || LC_IsVietnam())
 										return false;
 
@@ -3910,8 +3910,8 @@ bool CHARACTER::UseItemEx(LPITEM item, TItemPos DestCell)
 							case ITEM_AUTO_SP_RECOVERY_M:
 							case ITEM_AUTO_SP_RECOVERY_L:
 							case ITEM_AUTO_SP_RECOVERY_X:
-							// ¹«½Ã¹«½ÃÇÏÁö¸¸ ÀÌÀü¿¡ ÇÏ´ø °É °íÄ¡±â´Â ¹«¼·°í...
-							// ±×·¡¼­ ±×³É ÇÏµå ÄÚµù. ¼±¹° »óÀÚ¿ë ÀÚµ¿¹°¾à ¾ÆÀÌÅÛµé.
+							// ë¬´ì‹œë¬´ì‹œí•˜ì§€ë§Œ ì´ì „ì— í•˜ë˜ ê±¸ ê³ ì¹˜ê¸°ëŠ” ë¬´ì„­ê³ ...
+							// ê·¸ë˜ì„œ ê·¸ëƒ¥ í•˜ë“œ ì½”ë”©. ì„ ë¬¼ ìƒììš© ìë™ë¬¼ì•½ ì•„ì´í…œë“¤.
 							case REWARD_BOX_ITEM_AUTO_SP_RECOVERY_XS: 
 							case REWARD_BOX_ITEM_AUTO_SP_RECOVERY_S: 
 							case REWARD_BOX_ITEM_AUTO_HP_RECOVERY_XS: 
@@ -4121,7 +4121,7 @@ bool CHARACTER::UseItemEx(LPITEM item, TItemPos DestCell)
 
 							bool used = false;
 
-							if (item->GetValue(0) != 0) // HP Àı´ë°ª È¸º¹
+							if (item->GetValue(0) != 0) // HP ì ˆëŒ€ê°’ íšŒë³µ
 							{
 								if (GetHP() < GetMaxHP())
 								{
@@ -4131,7 +4131,7 @@ bool CHARACTER::UseItemEx(LPITEM item, TItemPos DestCell)
 								}
 							}
 
-							if (item->GetValue(1) != 0)	// SP Àı´ë°ª È¸º¹
+							if (item->GetValue(1) != 0)	// SP ì ˆëŒ€ê°’ íšŒë³µ
 							{
 								if (GetSP() < GetMaxSP())
 								{
@@ -4141,7 +4141,7 @@ bool CHARACTER::UseItemEx(LPITEM item, TItemPos DestCell)
 								}
 							}
 
-							if (item->GetValue(3) != 0) // HP % È¸º¹
+							if (item->GetValue(3) != 0) // HP % íšŒë³µ
 							{
 								if (GetHP() < GetMaxHP())
 								{
@@ -4151,7 +4151,7 @@ bool CHARACTER::UseItemEx(LPITEM item, TItemPos DestCell)
 								}
 							}
 
-							if (item->GetValue(4) != 0) // SP % È¸º¹
+							if (item->GetValue(4) != 0) // SP % íšŒë³µ
 							{
 								if (GetSP() < GetMaxSP())
 								{
@@ -4333,7 +4333,7 @@ bool CHARACTER::UseItemEx(LPITEM item, TItemPos DestCell)
 							const int MEMORY_PORTAL = 2;
 
 
-							// gm_guild_build, oxevent ¸Ê¿¡¼­ ±ÍÈ¯ºÎ ±ÍÈ¯±â¾ïºÎ ¸¦ »ç¿ë¸øÇÏ°Ô ¸·À½
+							// gm_guild_build, oxevent ë§µì—ì„œ ê·€í™˜ë¶€ ê·€í™˜ê¸°ì–µë¶€ ë¥¼ ì‚¬ìš©ëª»í•˜ê²Œ ë§‰ìŒ
 							if (GetMapIndex() == 200 || GetMapIndex() == 113)
 							{
 								ChatPacket(CHAT_TYPE_INFO, LC_TEXT("\xC7\xF6\xC0\xE7 \xC0\xA7\xC4\xA1\xBF\xA1\xBC\xAD \xBB\xE7\xBF\xEB\xC7\xD2 \xBC\xF6 \xBE\xF8\xBD\xC0\xB4\xCF\xB4\xD9."));
@@ -4359,7 +4359,7 @@ bool CHARACTER::UseItemEx(LPITEM item, TItemPos DestCell)
 								return false;
 							// END_OF_CONSUME_LIFE_WHEN_USE_WARP_ITEM
 
-							if (item->GetValue(0) == TOWN_PORTAL) // ±ÍÈ¯ºÎ
+							if (item->GetValue(0) == TOWN_PORTAL) // ê·€í™˜ë¶€
 							{
 								if (item->GetSocket(0) == 0)
 								{
@@ -4390,7 +4390,7 @@ bool CHARACTER::UseItemEx(LPITEM item, TItemPos DestCell)
 									ProcessRecallItem(item);
 								}
 							}
-							else if (item->GetValue(0) == MEMORY_PORTAL) // ±ÍÈ¯±â¾ïºÎ
+							else if (item->GetValue(0) == MEMORY_PORTAL) // ê·€í™˜ê¸°ì–µë¶€
 							{
 								if (item->GetSocket(0) == 0)
 								{
@@ -4427,15 +4427,15 @@ bool CHARACTER::UseItemEx(LPITEM item, TItemPos DestCell)
 							if (item2->IsExchanging())
 								return false;
 	
-							if (item2->GetVnum() >= 28330 && item2->GetVnum() <= 28343) // ¿µ¼®+3
+							if (item2->GetVnum() >= 28330 && item2->GetVnum() <= 28343) // ì˜ì„+3
 							{
 								ChatPacket(CHAT_TYPE_INFO, LC_TEXT("+3 \xBF\xB5\xBC\xAE\xC0\xBA \xC0\xCC \xBE\xC6\xC0\xCC\xC5\xDB\xC0\xB8\xB7\xCE \xB0\xB3\xB7\xAE\xC7\xD2 \xBC\xF6 \xBE\xF8\xBD\xC0\xB4\xCF\xB4\xD9"));
 								return false;
 							}
 							
-							if (item2->GetVnum() >= 28430 && item2->GetVnum() <= 28443)  // ¿µ¼®+4
+							if (item2->GetVnum() >= 28430 && item2->GetVnum() <= 28443)  // ì˜ì„+4
 							{
-								if (item->GetVnum() == 71056) // Ã»·æÀÇ¼û°á
+								if (item->GetVnum() == 71056) // ì²­ë£¡ì˜ìˆ¨ê²°
 								{
 									RefineItem(item, item2);
 								}
@@ -4471,9 +4471,9 @@ bool CHARACTER::UseItemEx(LPITEM item, TItemPos DestCell)
 								BuffOnAttr_RemoveBuffsFromItem(item2);
 							}
 
-							// [NOTE] ÄÚ½ºÆ¬ ¾ÆÀÌÅÛ¿¡´Â ¾ÆÀÌÅÛ ÃÖÃÊ »ı¼º½Ã ·£´ı ¼Ó¼ºÀ» ºÎ¿©ÇÏµÇ, Àç°æÀç°¡ µîµîÀº ¸·¾Æ´Ş¶ó´Â ¿äÃ»ÀÌ ÀÖ¾úÀ½.
-							// ¿ø·¡ ANTI_CHANGE_ATTRIBUTE °°Àº ¾ÆÀÌÅÛ Flag¸¦ Ãß°¡ÇÏ¿© ±âÈ¹ ·¹º§¿¡¼­ À¯¿¬ÇÏ°Ô ÄÁÆ®·Ñ ÇÒ ¼ö ÀÖµµ·Ï ÇÒ ¿¹Á¤ÀÌ¾úÀ¸³ª
-							// ±×µı°Å ÇÊ¿ä¾øÀ¸´Ï ´ÚÄ¡°í »¡¸® ÇØ´Ş·¡¼­ ±×³É ¿©±â¼­ ¸·À½... -_-
+							// [NOTE] ì½”ìŠ¤íŠ¬ ì•„ì´í…œì—ëŠ” ì•„ì´í…œ ìµœì´ˆ ìƒì„±ì‹œ ëœë¤ ì†ì„±ì„ ë¶€ì—¬í•˜ë˜, ì¬ê²½ì¬ê°€ ë“±ë“±ì€ ë§‰ì•„ë‹¬ë¼ëŠ” ìš”ì²­ì´ ìˆì—ˆìŒ.
+							// ì›ë˜ ANTI_CHANGE_ATTRIBUTE ê°™ì€ ì•„ì´í…œ Flagë¥¼ ì¶”ê°€í•˜ì—¬ ê¸°íš ë ˆë²¨ì—ì„œ ìœ ì—°í•˜ê²Œ ì»¨íŠ¸ë¡¤ í•  ìˆ˜ ìˆë„ë¡ í•  ì˜ˆì •ì´ì—ˆìœ¼ë‚˜
+							// ê·¸ë”´ê±° í•„ìš”ì—†ìœ¼ë‹ˆ ë‹¥ì¹˜ê³  ë¹¨ë¦¬ í•´ë‹¬ë˜ì„œ ê·¸ëƒ¥ ì—¬ê¸°ì„œ ë§‰ìŒ... -_-
 							if (ITEM_COSTUME == item2->GetType())
 							{
 								ChatPacket(CHAT_TYPE_INFO, LC_TEXT("\xBC\xD3\xBC\xBA\xC0\xBB \xBA\xAF\xB0\xE6\xC7\xD2 \xBC\xF6 \xBE\xF8\xB4\xC2 \xBE\xC6\xC0\xCC\xC5\xDB\xC0\xD4\xB4\xCF\xB4\xD9."));
@@ -4541,8 +4541,8 @@ bool CHARACTER::UseItemEx(LPITEM item, TItemPos DestCell)
 									if (GM_PLAYER == GetGMLevel() && false == test_server)
 									{
 										//
-										// Event Flag ¸¦ ÅëÇØ ÀÌÀü¿¡ ¾ÆÀÌÅÛ ¼Ó¼º º¯°æÀ» ÇÑ ½Ã°£À¸·Î ºÎÅÍ ÃæºĞÇÑ ½Ã°£ÀÌ Èê·¶´ÂÁö °Ë»çÇÏ°í
-										// ½Ã°£ÀÌ ÃæºĞÈ÷ Èê·¶´Ù¸é ÇöÀç ¼Ó¼ºº¯°æ¿¡ ´ëÇÑ ½Ã°£À» ¼³Á¤ÇØ ÁØ´Ù.
+										// Event Flag ë¥¼ í†µí•´ ì´ì „ì— ì•„ì´í…œ ì†ì„± ë³€ê²½ì„ í•œ ì‹œê°„ìœ¼ë¡œ ë¶€í„° ì¶©ë¶„í•œ ì‹œê°„ì´ í˜ë €ëŠ”ì§€ ê²€ì‚¬í•˜ê³ 
+										// ì‹œê°„ì´ ì¶©ë¶„íˆ í˜ë €ë‹¤ë©´ í˜„ì¬ ì†ì„±ë³€ê²½ì— ëŒ€í•œ ì‹œê°„ì„ ì„¤ì •í•´ ì¤€ë‹¤.
 										//
 
 										DWORD dwChangeItemAttrCycle = quest::CQuestManager::instance().GetEventFlag(msc_szChangeItemAttrCycleFlag);
@@ -4589,8 +4589,8 @@ bool CHARACTER::UseItemEx(LPITEM item, TItemPos DestCell)
 
 									else
 									{
-										// ¿¬Àç°æ Æ¯¼öÃ³¸®
-										// Àı´ë·Î ¿¬Àç°¡ Ãß°¡ ¾ÈµÉ°Å¶ó ÇÏ¿© ÇÏµå ÄÚµùÇÔ.
+										// ì—°ì¬ê²½ íŠ¹ìˆ˜ì²˜ë¦¬
+										// ì ˆëŒ€ë¡œ ì—°ì¬ê°€ ì¶”ê°€ ì•ˆë ê±°ë¼ í•˜ì—¬ í•˜ë“œ ì½”ë”©í•¨.
 										if (item->GetVnum() == 71151 || item->GetVnum() == 76023)
 										{
 											if ((item2->GetType() == ITEM_WEAPON)
@@ -4639,8 +4639,8 @@ bool CHARACTER::UseItemEx(LPITEM item, TItemPos DestCell)
 
 									if (item2->GetAttributeCount() < 4)
 									{
-										// ¿¬Àç°¡ Æ¯¼öÃ³¸®
-										// Àı´ë·Î ¿¬Àç°¡ Ãß°¡ ¾ÈµÉ°Å¶ó ÇÏ¿© ÇÏµå ÄÚµùÇÔ.
+										// ì—°ì¬ê°€ íŠ¹ìˆ˜ì²˜ë¦¬
+										// ì ˆëŒ€ë¡œ ì—°ì¬ê°€ ì¶”ê°€ ì•ˆë ê±°ë¼ í•˜ì—¬ í•˜ë“œ ì½”ë”©í•¨.
 										if (item->GetVnum() == 71152 || item->GetVnum() == 76024)
 										{
 											if ((item2->GetType() == ITEM_WEAPON)
@@ -4701,15 +4701,15 @@ bool CHARACTER::UseItemEx(LPITEM item, TItemPos DestCell)
 									break;
 
 								case USE_ADD_ATTRIBUTE2 :
-									// Ãàº¹ÀÇ ±¸½½ 
-									// Àç°¡ºñ¼­¸¦ ÅëÇØ ¼Ó¼ºÀ» 4°³ Ãß°¡ ½ÃÅ² ¾ÆÀÌÅÛ¿¡ ´ëÇØ¼­ ÇÏ³ªÀÇ ¼Ó¼ºÀ» ´õ ºÙ¿©ÁØ´Ù.
+									// ì¶•ë³µì˜ êµ¬ìŠ¬ 
+									// ì¬ê°€ë¹„ì„œë¥¼ í†µí•´ ì†ì„±ì„ 4ê°œ ì¶”ê°€ ì‹œí‚¨ ì•„ì´í…œì— ëŒ€í•´ì„œ í•˜ë‚˜ì˜ ì†ì„±ì„ ë” ë¶™ì—¬ì¤€ë‹¤.
 									if (item2->GetAttributeSetIndex() == -1)
 									{
 										ChatPacket(CHAT_TYPE_INFO, LC_TEXT("\xBC\xD3\xBC\xBA\xC0\xBB \xBA\xAF\xB0\xE6\xC7\xD2 \xBC\xF6 \xBE\xF8\xB4\xC2 \xBE\xC6\xC0\xCC\xC5\xDB\xC0\xD4\xB4\xCF\xB4\xD9."));
 										return false;
 									}
 
-									// ¼Ó¼ºÀÌ ÀÌ¹Ì 4°³ Ãß°¡ µÇ¾úÀ» ¶§¸¸ ¼Ó¼ºÀ» Ãß°¡ °¡´ÉÇÏ´Ù.
+									// ì†ì„±ì´ ì´ë¯¸ 4ê°œ ì¶”ê°€ ë˜ì—ˆì„ ë•Œë§Œ ì†ì„±ì„ ì¶”ê°€ ê°€ëŠ¥í•˜ë‹¤.
 									if (item2->GetAttributeCount() == 4)
 									{
 										char buf[21];
@@ -4883,10 +4883,10 @@ bool CHARACTER::UseItemEx(LPITEM item, TItemPos DestCell)
 								// PC_BANG_ITEM_ADD
 								if (item->IsPCBangItem() == true)
 								{
-									// PC¹æÀÎÁö Ã¼Å©ÇØ¼­ Ã³¸®
+									// PCë°©ì¸ì§€ ì²´í¬í•´ì„œ ì²˜ë¦¬
 									if (CPCBangManager::instance().IsPCBangIP(GetDesc()->GetHostName()) == false)
 									{
-										// PC¹æÀÌ ¾Æ´Ô!
+										// PCë°©ì´ ì•„ë‹˜!
 										ChatPacket(CHAT_TYPE_INFO, LC_TEXT("\xC0\xCC \xBE\xC6\xC0\xCC\xC5\xDB\xC0\xBA PC\xB9\xE6\xBF\xA1\xBC\xAD\xB8\xB8 \xBB\xE7\xBF\xEB\xC7\xD2 \xBC\xF6 \xC0\xD6\xBD\xC0\xB4\xCF\xB4\xD9."));
 										return false;
 									}
@@ -4904,7 +4904,7 @@ bool CHARACTER::UseItemEx(LPITEM item, TItemPos DestCell)
 						item->SetCount(item->GetCount() - 1);
 						break;
 
-					// ¹°¾à Á¦Á¶ ½ºÅ³¿ë ·¹½ÃÇÇ Ã³¸®	
+					// ë¬¼ì•½ ì œì¡° ìŠ¤í‚¬ìš© ë ˆì‹œí”¼ ì²˜ë¦¬	
 					case USE_RECIPE :
 						{
 							LPITEM pSource1 = FindSpecifyItem(item->GetValue(1));
@@ -5035,7 +5035,7 @@ bool CHARACTER::UseItemEx(LPITEM item, TItemPos DestCell)
 				for (i = 0; i < ITEM_SOCKET_MAX_NUM; ++i)
 					if (item2->GetSocket(i) >= 1 && item2->GetSocket(i) <= 2 && item2->GetSocket(i) >= item->GetValue(2))
 					{
-						// ¼® È®·ü
+						// ì„ í™•ë¥ 
 						if (Random::get(1, 100) <= 30)
 						{
 							ChatPacket(CHAT_TYPE_INFO, LC_TEXT("\xB8\xDE\xC6\xBE\xBC\xAE \xBA\xCE\xC2\xF8\xBF\xA1 \xBC\xBA\xB0\xF8\xC7\xCF\xBF\xB4\xBD\xC0\xB4\xCF\xB4\xD9."));
@@ -5072,7 +5072,7 @@ bool CHARACTER::UseItemEx(LPITEM item, TItemPos DestCell)
 			break;
 
 		case ITEM_BLEND:
-			// »õ·Î¿î ¾àÃÊµé
+			// ìƒˆë¡œìš´ ì•½ì´ˆë“¤
 			SPDLOG_DEBUG("ITEM_BLEND!!");
 			if (Blend_Item_find(item->GetVnum()))
 			{
@@ -5188,9 +5188,9 @@ bool CHARACTER::UseItem(TItemPos Cell, TItemPos DestCell)
 			return false;
 		}
 
-		// °æÈ¥¹İÁö »ç¿ëÁö »ó´ë¹æÀÌ SUMMONABLE_ZONE¿¡ ÀÖ´Â°¡´Â WarpToPC()¿¡¼­ Ã¼Å©
+		// ê²½í˜¼ë°˜ì§€ ì‚¬ìš©ì§€ ìƒëŒ€ë°©ì´ SUMMONABLE_ZONEì— ìˆëŠ”ê°€ëŠ” WarpToPC()ì—ì„œ ì²´í¬
 		
-		//»ï°Å¸® °ü·Á ¸Ê¿¡¼­´Â ±ÍÈ¯ºÎ¸¦ ¸·¾Æ¹ö¸°´Ù.
+		//ì‚¼ê±°ë¦¬ ê´€ë ¤ ë§µì—ì„œëŠ” ê·€í™˜ë¶€ë¥¼ ë§‰ì•„ë²„ë¦°ë‹¤.
 		if (CThreeWayWar::instance().IsThreeWayWarMapIndex(GetMapIndex()))
 		{
 			ChatPacket(CHAT_TYPE_INFO, LC_TEXT("\xBB\xEF\xB0\xC5\xB8\xAE \xC0\xFC\xC5\xF5 \xC2\xFC\xB0\xA1\xC1\xDF\xBF\xA1\xB4\xC2 \xB1\xCD\xC8\xAF\xBA\xCE,\xB1\xCD\xC8\xAF\xB1\xE2\xBE\xEF\xBA\xCE\xB8\xA6 \xBB\xE7\xBF\xEB\xC7\xD2\xBC\xF6 \xBE\xF8\xBD\xC0\xB4\xCF\xB4\xD9."));
@@ -5198,7 +5198,7 @@ bool CHARACTER::UseItem(TItemPos Cell, TItemPos DestCell)
 		}
 		int iPulse = thecore_pulse();
 
-		//Ã¢°í ¿¬ÈÄ Ã¼Å©
+		//ì°½ê³  ì—°í›„ ì²´í¬
 		if (iPulse - GetSafeboxLoadTime() < PASSES_PER_SEC(g_nPortalLimitTime))
 		{
 			ChatPacket(CHAT_TYPE_INFO, LC_TEXT("\xC3\xA2\xB0\xED\xB8\xA6 \xBF\xAC\xC8\xC4 %d\xC3\xCA \xC0\xCC\xB3\xBB\xBF\xA1\xB4\xC2 \xB1\xCD\xC8\xAF\xBA\xCE,\xB1\xCD\xC8\xAF\xB1\xE2\xBE\xEF\xBA\xCE\xB8\xA6 \xBB\xE7\xBF\xEB\xC7\xD2 \xBC\xF6 \xBE\xF8\xBD\xC0\xB4\xCF\xB4\xD9."), g_nPortalLimitTime);
@@ -5208,7 +5208,7 @@ bool CHARACTER::UseItem(TItemPos Cell, TItemPos DestCell)
 			return false; 
 		}
 
-		//°Å·¡°ü·Ã Ã¢ Ã¼Å©
+		//ê±°ë˜ê´€ë ¨ ì°½ ì²´í¬
 		if (GetExchange() || GetMyShop() || GetShopOwner() || IsOpenSafebox() || IsCubeOpen())
 		{
 			ChatPacket(CHAT_TYPE_INFO, LC_TEXT("\xB0\xC5\xB7\xA1\xC3\xA2,\xC3\xA2\xB0\xED \xB5\xEE\xC0\xBB \xBF\xAC \xBB\xF3\xC5\xC2\xBF\xA1\xBC\xAD\xB4\xC2 \xB1\xCD\xC8\xAF\xBA\xCE,\xB1\xCD\xC8\xAF\xB1\xE2\xBE\xEF\xBA\xCE \xB8\xA6 \xBB\xE7\xBF\xEB\xC7\xD2\xBC\xF6 \xBE\xF8\xBD\xC0\xB4\xCF\xB4\xD9."));
@@ -5216,7 +5216,7 @@ bool CHARACTER::UseItem(TItemPos Cell, TItemPos DestCell)
 		}
 
 		//PREVENT_REFINE_HACK
-		//°³·®ÈÄ ½Ã°£Ã¼Å© 
+		//ê°œëŸ‰í›„ ì‹œê°„ì²´í¬ 
 		{
 			if (iPulse - GetRefineTime() < PASSES_PER_SEC(g_nPortalLimitTime))
 			{
@@ -5239,7 +5239,7 @@ bool CHARACTER::UseItem(TItemPos Cell, TItemPos DestCell)
 		//END_PREVENT_ITEM_COPY
 		
 
-		//±ÍÈ¯ºÎ °Å¸®Ã¼Å©
+		//ê·€í™˜ë¶€ ê±°ë¦¬ì²´í¬
 		if (item->GetVnum() != 70302)
 		{
 			PIXEL_POSITION posWarp;
@@ -5249,13 +5249,13 @@ bool CHARACTER::UseItem(TItemPos Cell, TItemPos DestCell)
 
 			double nDist = 0;
 			const double nDistant = 5000.0;
-			//±ÍÈ¯±â¾ïºÎ 
+			//ê·€í™˜ê¸°ì–µë¶€ 
 			if (item->GetVnum() == 22010)
 			{
 				x = item->GetSocket(0) - GetX();
 				y = item->GetSocket(1) - GetY();
 			}
-			//±ÍÈ¯ºÎ
+			//ê·€í™˜ë¶€
 			else if (item->GetVnum() == 22000) 
 			{
 				SECTREE_MANAGER::instance().GetRecallPositionByEmpire(GetMapIndex(), GetEmpire(), posWarp);
@@ -5284,7 +5284,7 @@ bool CHARACTER::UseItem(TItemPos Cell, TItemPos DestCell)
 		}
 
 		//PREVENT_PORTAL_AFTER_EXCHANGE
-		//±³È¯ ÈÄ ½Ã°£Ã¼Å©
+		//êµí™˜ í›„ ì‹œê°„ì²´í¬
 		if (iPulse - GetExchangeTime()  < PASSES_PER_SEC(g_nPortalLimitTime))
 		{
 			ChatPacket(CHAT_TYPE_INFO, LC_TEXT("\xB0\xC5\xB7\xA1 \xC8\xC4 %d\xC3\xCA \xC0\xCC\xB3\xBB\xBF\xA1\xB4\xC2 \xB1\xCD\xC8\xAF\xBA\xCE,\xB1\xCD\xC8\xAF\xB1\xE2\xBE\xEF\xBA\xCE\xB5\xEE\xC0\xBB \xBB\xE7\xBF\xEB\xC7\xD2 \xBC\xF6 \xBE\xF8\xBD\xC0\xB4\xCF\xB4\xD9."), g_nPortalLimitTime);
@@ -5294,7 +5294,7 @@ bool CHARACTER::UseItem(TItemPos Cell, TItemPos DestCell)
 
 	}
 
-	//º¸µû¸® ºñ´Ü »ç¿ë½Ã °Å·¡Ã¢ Á¦ÇÑ Ã¼Å© 
+	//ë³´ë”°ë¦¬ ë¹„ë‹¨ ì‚¬ìš©ì‹œ ê±°ë˜ì°½ ì œí•œ ì²´í¬ 
 	if (item->GetVnum() == 50200 | item->GetVnum() == 71049)
 	{
 		if (GetExchange() || GetMyShop() || GetShopOwner() || IsOpenSafebox() || IsCubeOpen())
@@ -5306,7 +5306,7 @@ bool CHARACTER::UseItem(TItemPos Cell, TItemPos DestCell)
 	}
 	//END_PREVENT_TRADE_WINDOW
 
-	if (IS_SET(item->GetFlag(), ITEM_FLAG_LOG)) // »ç¿ë ·Î±×¸¦ ³²±â´Â ¾ÆÀÌÅÛ Ã³¸®
+	if (IS_SET(item->GetFlag(), ITEM_FLAG_LOG)) // ì‚¬ìš© ë¡œê·¸ë¥¼ ë‚¨ê¸°ëŠ” ì•„ì´í…œ ì²˜ë¦¬
 	{
 		DWORD vid = item->GetVID();
 		DWORD oldCount = item->GetCount();
@@ -5320,7 +5320,7 @@ bool CHARACTER::UseItem(TItemPos Cell, TItemPos DestCell)
 
 		bool ret = UseItemEx(item, DestCell);
 
-		if (NULL == ITEM_MANAGER::instance().FindByVID(vid)) // UseItemEx¿¡¼­ ¾ÆÀÌÅÛÀÌ »èÁ¦ µÇ¾ú´Ù. »èÁ¦ ·Î±×¸¦ ³²±è
+		if (NULL == ITEM_MANAGER::instance().FindByVID(vid)) // UseItemExì—ì„œ ì•„ì´í…œì´ ì‚­ì œ ë˜ì—ˆë‹¤. ì‚­ì œ ë¡œê·¸ë¥¼ ë‚¨ê¹€
 		{
 			LogManager::instance().ItemLog(this, vid, vnum, "REMOVE", hint);
 		}
@@ -5370,7 +5370,7 @@ bool CHARACTER::DropItem(TItemPos Cell, BYTE bCount)
 	if (bCount == 0 || bCount > item->GetCount())
 		bCount = item->GetCount();
 
-	SyncQuickslot(QUICKSLOT_TYPE_ITEM, Cell.cell, 255);	// Quickslot ¿¡¼­ Áö¿ò
+	SyncQuickslot(QUICKSLOT_TYPE_ITEM, Cell.cell, 255);	// Quickslot ì—ì„œ ì§€ì›€
 
 	LPITEM pkItemToDrop;
 
@@ -5409,8 +5409,8 @@ bool CHARACTER::DropItem(TItemPos Cell, BYTE bCount)
 
 	if (pkItemToDrop->AddToGround(GetMapIndex(), pxPos))
 	{
-		// ÇÑ±¹¿¡´Â ¾ÆÀÌÅÛÀ» ¹ö¸®°í º¹±¸ÇØ´Ş¶ó´Â Áø»óÀ¯ÀúµéÀÌ ¸¹¾Æ¼­
-		// ¾ÆÀÌÅÛÀ» ¹Ù´Ú¿¡ ¹ö¸± ½Ã ¼Ó¼º·Î±×¸¦ ³²±ä´Ù.
+		// í•œêµ­ì—ëŠ” ì•„ì´í…œì„ ë²„ë¦¬ê³  ë³µêµ¬í•´ë‹¬ë¼ëŠ” ì§„ìƒìœ ì €ë“¤ì´ ë§ì•„ì„œ
+		// ì•„ì´í…œì„ ë°”ë‹¥ì— ë²„ë¦´ ì‹œ ì†ì„±ë¡œê·¸ë¥¼ ë‚¨ê¸´ë‹¤.
 		if (LC_IsYMIR())
 			item->AttrLog();
 
@@ -5458,11 +5458,11 @@ bool CHARACTER::DropGold(int gold)
 			//Motion(MOTION_PICKUP);
 			PointChange(POINT_GOLD, -gold, true);
 
-			// ºê¶óÁú¿¡ µ·ÀÌ ¾ø¾îÁø´Ù´Â ¹ö±×°¡ ÀÖ´Âµ¥,
-			// °¡´ÉÇÑ ½Ã³ª¸®¿À Áß¿¡ ÇÏ³ª´Â,
-			// ¸ŞÅ©·Î³ª, ÇÙÀ» ½á¼­ 1000¿ø ÀÌÇÏÀÇ µ·À» °è¼Ó ¹ö·Á °ñµå¸¦ 0À¸·Î ¸¸µé°í, 
-			// µ·ÀÌ ¾ø¾îÁ³´Ù°í º¹±¸ ½ÅÃ»ÇÏ´Â °ÍÀÏ ¼öµµ ÀÖ´Ù.
-			// µû¶ó¼­ ±×·± °æ¿ì¸¦ Àâ±â À§ÇØ ³·Àº ¼öÄ¡ÀÇ °ñµå¿¡ ´ëÇØ¼­µµ ·Î±×¸¦ ³²±è.
+			// ë¸Œë¼ì§ˆì— ëˆì´ ì—†ì–´ì§„ë‹¤ëŠ” ë²„ê·¸ê°€ ìˆëŠ”ë°,
+			// ê°€ëŠ¥í•œ ì‹œë‚˜ë¦¬ì˜¤ ì¤‘ì— í•˜ë‚˜ëŠ”,
+			// ë©”í¬ë¡œë‚˜, í•µì„ ì¨ì„œ 1000ì› ì´í•˜ì˜ ëˆì„ ê³„ì† ë²„ë ¤ ê³¨ë“œë¥¼ 0ìœ¼ë¡œ ë§Œë“¤ê³ , 
+			// ëˆì´ ì—†ì–´ì¡Œë‹¤ê³  ë³µêµ¬ ì‹ ì²­í•˜ëŠ” ê²ƒì¼ ìˆ˜ë„ ìˆë‹¤.
+			// ë”°ë¼ì„œ ê·¸ëŸ° ê²½ìš°ë¥¼ ì¡ê¸° ìœ„í•´ ë‚®ì€ ìˆ˜ì¹˜ì˜ ê³¨ë“œì— ëŒ€í•´ì„œë„ ë¡œê·¸ë¥¼ ë‚¨ê¹€.
 			if (LC_IsBrazil() == true)
 			{
 				if (gold >= 213)
@@ -5470,7 +5470,7 @@ bool CHARACTER::DropGold(int gold)
 			}
 			else
 			{
-				if (gold > 1000) // Ãµ¿ø ÀÌ»ó¸¸ ±â·ÏÇÑ´Ù.
+				if (gold > 1000) // ì²œì› ì´ìƒë§Œ ê¸°ë¡í•œë‹¤.
 					LogManager::instance().CharLog(this, gold, "DROP_GOLD", "");
 			}
 
@@ -5527,20 +5527,20 @@ bool CHARACTER::MoveItem(TItemPos Cell, TItemPos DestCell, BYTE count)
 		return false;
 	}
 
-	// ±âÈ¹ÀÚÀÇ ¿äÃ»À¸·Î º§Æ® ÀÎº¥Åä¸®¿¡´Â Æ¯Á¤ Å¸ÀÔÀÇ ¾ÆÀÌÅÛ¸¸ ³ÖÀ» ¼ö ÀÖ´Ù.
+	// ê¸°íšìì˜ ìš”ì²­ìœ¼ë¡œ ë²¨íŠ¸ ì¸ë²¤í† ë¦¬ì—ëŠ” íŠ¹ì • íƒ€ì…ì˜ ì•„ì´í…œë§Œ ë„£ì„ ìˆ˜ ìˆë‹¤.
 	if (DestCell.IsBeltInventoryPosition() && false == CBeltInventoryHelper::CanMoveIntoBeltInventory(item))
 	{
 		ChatPacket(CHAT_TYPE_INFO, LC_TEXT("\xC0\xCC \xBE\xC6\xC0\xCC\xC5\xDB\xC0\xBA \xBA\xA7\xC6\xAE \xC0\xCE\xBA\xA5\xC5\xE4\xB8\xAE\xB7\xCE \xBF\xC5\xB1\xE6 \xBC\xF6 \xBE\xF8\xBD\xC0\xB4\xCF\xB4\xD9."));			
 		return false;
 	}
 
-	// ÀÌ¹Ì Âø¿ëÁßÀÎ ¾ÆÀÌÅÛÀ» ´Ù¸¥ °÷À¸·Î ¿Å±â´Â °æ¿ì, 'ÀåÃ¥ ÇØÁ¦' °¡´ÉÇÑ Áö È®ÀÎÇÏ°í ¿Å±è
+	// ì´ë¯¸ ì°©ìš©ì¤‘ì¸ ì•„ì´í…œì„ ë‹¤ë¥¸ ê³³ìœ¼ë¡œ ì˜®ê¸°ëŠ” ê²½ìš°, 'ì¥ì±… í•´ì œ' ê°€ëŠ¥í•œ ì§€ í™•ì¸í•˜ê³  ì˜®ê¹€
 	if (Cell.IsEquipPosition() && !CanUnequipNow(item))
 		return false;
 
 	if (DestCell.IsEquipPosition())
 	{
-		if (GetItem(DestCell))	// ÀåºñÀÏ °æ¿ì ÇÑ °÷¸¸ °Ë»çÇØµµ µÈ´Ù.
+		if (GetItem(DestCell))	// ì¥ë¹„ì¼ ê²½ìš° í•œ ê³³ë§Œ ê²€ì‚¬í•´ë„ ëœë‹¤.
 		{
 			ChatPacket(CHAT_TYPE_INFO, LC_TEXT("\xC0\xCC\xB9\xCC \xC0\xE5\xBA\xF1\xB8\xA6 \xC2\xF8\xBF\xEB\xC7\xCF\xB0\xED \xC0\xD6\xBD\xC0\xB4\xCF\xB4\xD9."));
 			
@@ -5568,7 +5568,7 @@ bool CHARACTER::MoveItem(TItemPos Cell, TItemPos DestCell, BYTE count)
 					return false;
 			}
 		}
-		// ¿ëÈ¥¼®ÀÌ ¾Æ´Ñ ¾ÆÀÌÅÛÀº ¿ëÈ¥¼® ÀÎº¥¿¡ µé¾î°¥ ¼ö ¾ø´Ù.
+		// ìš©í˜¼ì„ì´ ì•„ë‹Œ ì•„ì´í…œì€ ìš©í˜¼ì„ ì¸ë²¤ì— ë“¤ì–´ê°ˆ ìˆ˜ ì—†ë‹¤.
 		else if (DRAGON_SOUL_INVENTORY == DestCell.window_type)
 			return false;
 
@@ -5576,7 +5576,7 @@ bool CHARACTER::MoveItem(TItemPos Cell, TItemPos DestCell, BYTE count)
 
 		if ((item2 = GetItem(DestCell)) && item != item2 && item2->IsStackable() &&
 				!IS_SET(item2->GetAntiFlag(), ITEM_ANTIFLAG_STACK) &&
-				item2->GetVnum() == item->GetVnum()) // ÇÕÄ¥ ¼ö ÀÖ´Â ¾ÆÀÌÅÛÀÇ °æ¿ì
+				item2->GetVnum() == item->GetVnum()) // í•©ì¹  ìˆ˜ ìˆëŠ” ì•„ì´í…œì˜ ê²½ìš°
 		{
 			for (int i = 0; i < ITEM_SOCKET_MAX_NUM; ++i)
 				if (item2->GetSocket(i) != item->GetSocket(i))
@@ -5695,7 +5695,7 @@ namespace NPartyPickupDistribute
 				{
 					ch->PointChange(POINT_GOLD, iMoney, true);
 
-					if (iMoney > 1000) // Ãµ¿ø ÀÌ»ó¸¸ ±â·ÏÇÑ´Ù.
+					if (iMoney > 1000) // ì²œì› ì´ìƒë§Œ ê¸°ë¡í•œë‹¤.
 						LogManager::instance().CharLog(ch, iMoney, "GET_GOLD", "");
 				}
 		}
@@ -5713,7 +5713,7 @@ void CHARACTER::GiveGold(int iAmount)
 	{
 		LPPARTY pParty = GetParty();
 
-		// ÆÄÆ¼°¡ ÀÖ´Â °æ¿ì ³ª´©¾î °¡Áø´Ù.
+		// íŒŒí‹°ê°€ ìˆëŠ” ê²½ìš° ë‚˜ëˆ„ì–´ ê°€ì§„ë‹¤.
 		DWORD dwTotal = iAmount;
 		DWORD dwMyAmount = dwTotal;
 
@@ -5732,18 +5732,18 @@ void CHARACTER::GiveGold(int iAmount)
 
 		PointChange(POINT_GOLD, dwMyAmount, true);
 
-		if (dwMyAmount > 1000) // Ãµ¿ø ÀÌ»ó¸¸ ±â·ÏÇÑ´Ù.
+		if (dwMyAmount > 1000) // ì²œì› ì´ìƒë§Œ ê¸°ë¡í•œë‹¤.
 			LogManager::instance().CharLog(this, dwMyAmount, "GET_GOLD", "");
 	}
 	else
 	{
 		PointChange(POINT_GOLD, iAmount, true);
 
-		// ºê¶óÁú¿¡ µ·ÀÌ ¾ø¾îÁø´Ù´Â ¹ö±×°¡ ÀÖ´Âµ¥,
-		// °¡´ÉÇÑ ½Ã³ª¸®¿À Áß¿¡ ÇÏ³ª´Â,
-		// ¸ŞÅ©·Î³ª, ÇÙÀ» ½á¼­ 1000¿ø ÀÌÇÏÀÇ µ·À» °è¼Ó ¹ö·Á °ñµå¸¦ 0À¸·Î ¸¸µé°í, 
-		// µ·ÀÌ ¾ø¾îÁ³´Ù°í º¹±¸ ½ÅÃ»ÇÏ´Â °ÍÀÏ ¼öµµ ÀÖ´Ù.
-		// µû¶ó¼­ ±×·± °æ¿ì¸¦ Àâ±â À§ÇØ ³·Àº ¼öÄ¡ÀÇ °ñµå¿¡ ´ëÇØ¼­µµ ·Î±×¸¦ ³²±è.
+		// ë¸Œë¼ì§ˆì— ëˆì´ ì—†ì–´ì§„ë‹¤ëŠ” ë²„ê·¸ê°€ ìˆëŠ”ë°,
+		// ê°€ëŠ¥í•œ ì‹œë‚˜ë¦¬ì˜¤ ì¤‘ì— í•˜ë‚˜ëŠ”,
+		// ë©”í¬ë¡œë‚˜, í•µì„ ì¨ì„œ 1000ì› ì´í•˜ì˜ ëˆì„ ê³„ì† ë²„ë ¤ ê³¨ë“œë¥¼ 0ìœ¼ë¡œ ë§Œë“¤ê³ , 
+		// ëˆì´ ì—†ì–´ì¡Œë‹¤ê³  ë³µêµ¬ ì‹ ì²­í•˜ëŠ” ê²ƒì¼ ìˆ˜ë„ ìˆë‹¤.
+		// ë”°ë¼ì„œ ê·¸ëŸ° ê²½ìš°ë¥¼ ì¡ê¸° ìœ„í•´ ë‚®ì€ ìˆ˜ì¹˜ì˜ ê³¨ë“œì— ëŒ€í•´ì„œë„ ë¡œê·¸ë¥¼ ë‚¨ê¹€.
 		if (LC_IsBrazil() == true)
 		{
 			if (iAmount >= 213)
@@ -5751,7 +5751,7 @@ void CHARACTER::GiveGold(int iAmount)
 		}
 		else
 		{
-			if (iAmount > 1000) // Ãµ¿ø ÀÌ»ó¸¸ ±â·ÏÇÑ´Ù.
+			if (iAmount > 1000) // ì²œì› ì´ìƒë§Œ ê¸°ë¡í•œë‹¤.
 				LogManager::instance().CharLog(this, iAmount, "GET_GOLD", "");
 		}
 	}
@@ -5771,7 +5771,7 @@ bool CHARACTER::PickupItem(DWORD dwVID)
 	{
 		if (item->IsOwnership(this))
 		{
-			// ¸¸¾à ÁÖÀ¸·Á ÇÏ´Â ¾ÆÀÌÅÛÀÌ ¿¤Å©¶ó¸é
+			// ë§Œì•½ ì£¼ìœ¼ë ¤ í•˜ëŠ” ì•„ì´í…œì´ ì—˜í¬ë¼ë©´
 			if (item->GetType() == ITEM_ELK)
 			{
 				GiveGold(item->GetCount());
@@ -5781,7 +5781,7 @@ bool CHARACTER::PickupItem(DWORD dwVID)
 
 				Save();
 			}
-			// Æò¹üÇÑ ¾ÆÀÌÅÛÀÌ¶ó¸é
+			// í‰ë²”í•œ ì•„ì´í…œì´ë¼ë©´
 			else
 			{
 				if (item->IsStackable() && !IS_SET(item->GetAntiFlag(), ITEM_ANTIFLAG_STACK))
@@ -5866,7 +5866,7 @@ bool CHARACTER::PickupItem(DWORD dwVID)
 		}
 		else if (!IS_SET(item->GetAntiFlag(), ITEM_ANTIFLAG_GIVE | ITEM_ANTIFLAG_DROP) && GetParty())
 		{
-			// ´Ù¸¥ ÆÄÆ¼¿ø ¼ÒÀ¯±Ç ¾ÆÀÌÅÛÀ» ÁÖÀ¸·Á°í ÇÑ´Ù¸é
+			// ë‹¤ë¥¸ íŒŒí‹°ì› ì†Œìœ ê¶Œ ì•„ì´í…œì„ ì£¼ìœ¼ë ¤ê³  í•œë‹¤ë©´
 			NPartyPickupDistribute::FFindOwnership funcFindOwnership(item);
 
 			GetParty()->ForEachOnlineMember(funcFindOwnership);
@@ -5938,23 +5938,23 @@ bool CHARACTER::SwapItem(BYTE bCell, BYTE bDestCell)
 
 	TItemPos srcCell(INVENTORY, bCell), destCell(INVENTORY, bDestCell);
 
-	// ¿Ã¹Ù¸¥ Cell ÀÎÁö °Ë»ç
-	// ¿ëÈ¥¼®Àº SwapÇÒ ¼ö ¾øÀ¸¹Ç·Î, ¿©±â¼­ °É¸².
+	// ì˜¬ë°”ë¥¸ Cell ì¸ì§€ ê²€ì‚¬
+	// ìš©í˜¼ì„ì€ Swapí•  ìˆ˜ ì—†ìœ¼ë¯€ë¡œ, ì—¬ê¸°ì„œ ê±¸ë¦¼.
 	//if (bCell >= INVENTORY_MAX_NUM + WEAR_MAX_NUM || bDestCell >= INVENTORY_MAX_NUM + WEAR_MAX_NUM)
 	if (srcCell.IsDragonSoulEquipPosition() || destCell.IsDragonSoulEquipPosition())
 		return false;
 
-	// °°Àº CELL ÀÎÁö °Ë»ç
+	// ê°™ì€ CELL ì¸ì§€ ê²€ì‚¬
 	if (bCell == bDestCell)
 		return false;
 
-	// µÑ ´Ù ÀåºñÃ¢ À§Ä¡¸é Swap ÇÒ ¼ö ¾ø´Ù.
+	// ë‘˜ ë‹¤ ì¥ë¹„ì°½ ìœ„ì¹˜ë©´ Swap í•  ìˆ˜ ì—†ë‹¤.
 	if (srcCell.IsEquipPosition() && destCell.IsEquipPosition())
 		return false;
 
 	LPITEM item1, item2;
 
-	// item2°¡ ÀåºñÃ¢¿¡ ÀÖ´Â °ÍÀÌ µÇµµ·Ï.
+	// item2ê°€ ì¥ë¹„ì°½ì— ìˆëŠ” ê²ƒì´ ë˜ë„ë¡.
 	if (srcCell.IsEquipPosition())
 	{
 		item1 = GetInventoryItem(bDestCell);
@@ -5975,21 +5975,21 @@ bool CHARACTER::SwapItem(BYTE bCell, BYTE bDestCell)
 	    return false;
 	}
 
-	// item2°¡ bCellÀ§Ä¡¿¡ µé¾î°¥ ¼ö ÀÖ´ÂÁö È®ÀÎÇÑ´Ù.
+	// item2ê°€ bCellìœ„ì¹˜ì— ë“¤ì–´ê°ˆ ìˆ˜ ìˆëŠ”ì§€ í™•ì¸í•œë‹¤.
 	if (!IsEmptyItemGrid(TItemPos (INVENTORY, item1->GetCell()), item2->GetSize(), item1->GetCell()))
 		return false;
 
-	// ¹Ù²Ü ¾ÆÀÌÅÛÀÌ ÀåºñÃ¢¿¡ ÀÖÀ¸¸é
+	// ë°”ê¿€ ì•„ì´í…œì´ ì¥ë¹„ì°½ì— ìˆìœ¼ë©´
 	if (TItemPos(EQUIPMENT, item2->GetCell()).IsEquipPosition())
 	{
 		BYTE bEquipCell = item2->GetCell() - INVENTORY_MAX_NUM;
 		BYTE bInvenCell = item1->GetCell();
 
-		// Âø¿ëÁßÀÎ ¾ÆÀÌÅÛÀ» ¹şÀ» ¼ö ÀÖ°í, Âø¿ë ¿¹Á¤ ¾ÆÀÌÅÛÀÌ Âø¿ë °¡´ÉÇÑ »óÅÂ¿©¾ß¸¸ ÁøÇà
+		// ì°©ìš©ì¤‘ì¸ ì•„ì´í…œì„ ë²—ì„ ìˆ˜ ìˆê³ , ì°©ìš© ì˜ˆì • ì•„ì´í…œì´ ì°©ìš© ê°€ëŠ¥í•œ ìƒíƒœì—¬ì•¼ë§Œ ì§„í–‰
 		if (false == CanUnequipNow(item2) || false == CanEquipNow(item1))
 			return false;
 
-		if (bEquipCell != item1->FindEquipCell(this)) // °°Àº À§Ä¡ÀÏ¶§¸¸ Çã¿ë
+		if (bEquipCell != item1->FindEquipCell(this)) // ê°™ì€ ìœ„ì¹˜ì¼ë•Œë§Œ í—ˆìš©
 			return false;
 
 		item2->RemoveFromCharacter();
@@ -6044,7 +6044,7 @@ bool CHARACTER::UnequipItem(LPITEM item)
 }
 
 //
-// @version	05/07/05 Bang2ni - Skill »ç¿ëÈÄ 1.5 ÃÊ ÀÌ³»¿¡ Àåºñ Âø¿ë ±İÁö
+// @version	05/07/05 Bang2ni - Skill ì‚¬ìš©í›„ 1.5 ì´ˆ ì´ë‚´ì— ì¥ë¹„ ì°©ìš© ê¸ˆì§€
 //
 bool CHARACTER::EquipItem(LPITEM item, int iCandidateCell)
 {
@@ -6062,7 +6062,7 @@ bool CHARACTER::EquipItem(LPITEM item, int iCandidateCell)
 	if (iWearCell < 0)
 		return false;
 
-	// ¹«¾ğ°¡¸¦ Åº »óÅÂ¿¡¼­ ÅÎ½Ãµµ ÀÔ±â ±İÁö
+	// ë¬´ì–¸ê°€ë¥¼ íƒ„ ìƒíƒœì—ì„œ í„±ì‹œë„ ì…ê¸° ê¸ˆì§€
 	if (iWearCell == WEAR_BODY && IsRiding() && (item->GetVnum() >= 11901 && item->GetVnum() <= 11904))
 	{
 		ChatPacket(CHAT_TYPE_INFO, LC_TEXT("\xB8\xBB\xC0\xBB \xC5\xBA \xBB\xF3\xC5\xC2\xBF\xA1\xBC\xAD \xBF\xB9\xBA\xB9\xC0\xBB \xC0\xD4\xC0\xBB \xBC\xF6 \xBE\xF8\xBD\xC0\xB4\xCF\xB4\xD9."));
@@ -6081,14 +6081,14 @@ bool CHARACTER::EquipItem(LPITEM item, int iCandidateCell)
 		return false;
 	}
 
-	//½Å±Ô Å»°Í »ç¿ë½Ã ±âÁ¸ ¸» »ç¿ë¿©ºÎ Ã¼Å©
+	//ì‹ ê·œ íƒˆê²ƒ ì‚¬ìš©ì‹œ ê¸°ì¡´ ë§ ì‚¬ìš©ì—¬ë¶€ ì²´í¬
 	if(item->IsRideItem() && IsRiding())
 	{
 		ChatPacket(CHAT_TYPE_INFO, LC_TEXT("\xC0\xCC\xB9\xCC \xC5\xBB\xB0\xCD\xC0\xBB \xC0\xCC\xBF\xEB\xC1\xDF\xC0\xD4\xB4\xCF\xB4\xD9."));
 		return false;
 	}
 
-	// È­»ì ÀÌ¿Ü¿¡´Â ¸¶Áö¸· °ø°İ ½Ã°£ ¶Ç´Â ½ºÅ³ »ç¿ë 1.5 ÈÄ¿¡ Àåºñ ±³Ã¼°¡ °¡´É
+	// í™”ì‚´ ì´ì™¸ì—ëŠ” ë§ˆì§€ë§‰ ê³µê²© ì‹œê°„ ë˜ëŠ” ìŠ¤í‚¬ ì‚¬ìš© 1.5 í›„ì— ì¥ë¹„ êµì²´ê°€ ê°€ëŠ¥
 	DWORD dwCurTime = get_dword_time();
 
 	if (iWearCell != WEAR_ARROW 
@@ -6098,11 +6098,11 @@ bool CHARACTER::EquipItem(LPITEM item, int iCandidateCell)
 		return false;
 	}
 
-	// ¿ëÈ¥¼® Æ¯¼ö Ã³¸®
+	// ìš©í˜¼ì„ íŠ¹ìˆ˜ ì²˜ë¦¬
 	if (item->IsDragonSoul())
 	{
-		// °°Àº Å¸ÀÔÀÇ ¿ëÈ¥¼®ÀÌ ÀÌ¹Ì µé¾î°¡ ÀÖ´Ù¸é Âø¿ëÇÒ ¼ö ¾ø´Ù.
-		// ¿ëÈ¥¼®Àº swapÀ» Áö¿øÇÏ¸é ¾ÈµÊ.
+		// ê°™ì€ íƒ€ì…ì˜ ìš©í˜¼ì„ì´ ì´ë¯¸ ë“¤ì–´ê°€ ìˆë‹¤ë©´ ì°©ìš©í•  ìˆ˜ ì—†ë‹¤.
+		// ìš©í˜¼ì„ì€ swapì„ ì§€ì›í•˜ë©´ ì•ˆë¨.
 		if(GetInventoryItem(INVENTORY_MAX_NUM + iWearCell))
 		{
 			ChatPacket(CHAT_TYPE_INFO, "\xC0\xCC\xB9\xCC \xB0\xB0\xC0\xBA \xC1\xBE\xB7\xF9\xC0\xC7 \xBF\xEB\xC8\xA5\xBC\xAE\xC0\xBB \xC2\xF8\xBF\xEB\xC7\xCF\xB0\xED \xC0\xD6\xBD\xC0\xB4\xCF\xB4\xD9.");
@@ -6114,13 +6114,13 @@ bool CHARACTER::EquipItem(LPITEM item, int iCandidateCell)
 			return false;
 		}
 	}
-	// ¿ëÈ¥¼®ÀÌ ¾Æ´Ô.
+	// ìš©í˜¼ì„ì´ ì•„ë‹˜.
 	else
 	{
-		// Âø¿ëÇÒ °÷¿¡ ¾ÆÀÌÅÛÀÌ ÀÖ´Ù¸é,
+		// ì°©ìš©í•  ê³³ì— ì•„ì´í…œì´ ìˆë‹¤ë©´,
 		if (GetWear(iWearCell) && !IS_SET(GetWear(iWearCell)->GetFlag(), ITEM_FLAG_IRREMOVABLE))
 		{
-			// ÀÌ ¾ÆÀÌÅÛÀº ÇÑ¹ø ¹ÚÈ÷¸é º¯°æ ºÒ°¡. swap ¿ª½Ã ¿ÏÀü ºÒ°¡
+			// ì´ ì•„ì´í…œì€ í•œë²ˆ ë°•íˆë©´ ë³€ê²½ ë¶ˆê°€. swap ì—­ì‹œ ì™„ì „ ë¶ˆê°€
 			if (item->GetWearFlag() == WEARABLE_ABILITY) 
 				return false;
 
@@ -6142,13 +6142,13 @@ bool CHARACTER::EquipItem(LPITEM item, int iCandidateCell)
 
 	if (true == item->IsEquipped())
 	{
-		// ¾ÆÀÌÅÛ ÃÖÃÊ »ç¿ë ÀÌÈÄºÎÅÍ´Â »ç¿ëÇÏÁö ¾Ê¾Æµµ ½Ã°£ÀÌ Â÷°¨µÇ´Â ¹æ½Ä Ã³¸®. 
+		// ì•„ì´í…œ ìµœì´ˆ ì‚¬ìš© ì´í›„ë¶€í„°ëŠ” ì‚¬ìš©í•˜ì§€ ì•Šì•„ë„ ì‹œê°„ì´ ì°¨ê°ë˜ëŠ” ë°©ì‹ ì²˜ë¦¬. 
 		if (-1 != item->GetProto()->cLimitRealTimeFirstUseIndex)
 		{
-			// ÇÑ ¹øÀÌ¶óµµ »ç¿ëÇÑ ¾ÆÀÌÅÛÀÎÁö ¿©ºÎ´Â Socket1À» º¸°í ÆÇ´ÜÇÑ´Ù. (Socket1¿¡ »ç¿ëÈ½¼ö ±â·Ï)
+			// í•œ ë²ˆì´ë¼ë„ ì‚¬ìš©í•œ ì•„ì´í…œì¸ì§€ ì—¬ë¶€ëŠ” Socket1ì„ ë³´ê³  íŒë‹¨í•œë‹¤. (Socket1ì— ì‚¬ìš©íšŸìˆ˜ ê¸°ë¡)
 			if (0 == item->GetSocket(1))
 			{
-				// »ç¿ë°¡´É½Ã°£Àº Default °ªÀ¸·Î Limit Value °ªÀ» »ç¿ëÇÏµÇ, Socket0¿¡ °ªÀÌ ÀÖÀ¸¸é ±× °ªÀ» »ç¿ëÇÏµµ·Ï ÇÑ´Ù. (´ÜÀ§´Â ÃÊ)
+				// ì‚¬ìš©ê°€ëŠ¥ì‹œê°„ì€ Default ê°’ìœ¼ë¡œ Limit Value ê°’ì„ ì‚¬ìš©í•˜ë˜, Socket0ì— ê°’ì´ ìˆìœ¼ë©´ ê·¸ ê°’ì„ ì‚¬ìš©í•˜ë„ë¡ í•œë‹¤. (ë‹¨ìœ„ëŠ” ì´ˆ)
 				int duration = (0 != item->GetSocket(0)) ? item->GetSocket(0) : item->GetProto()->aLimits[item->GetProto()->cLimitRealTimeFirstUseIndex].lValue;
 
 				if (0 == duration)
@@ -6166,27 +6166,27 @@ bool CHARACTER::EquipItem(LPITEM item, int iCandidateCell)
 
 		const DWORD& dwVnum = item->GetVnum();
 
-		// ¶ó¸¶´Ü ÀÌº¥Æ® ÃÊ½Â´ŞÀÇ ¹İÁö(71135) Âø¿ë½Ã ÀÌÆåÆ® ¹ßµ¿
+		// ë¼ë§ˆë‹¨ ì´ë²¤íŠ¸ ì´ˆìŠ¹ë‹¬ì˜ ë°˜ì§€(71135) ì°©ìš©ì‹œ ì´í™íŠ¸ ë°œë™
 		if (true == CItemVnumHelper::IsRamadanMoonRing(dwVnum))
 		{
 			this->EffectPacket(SE_EQUIP_RAMADAN_RING);
 		}
-		// ÇÒ·ÎÀ© »çÅÁ(71136) Âø¿ë½Ã ÀÌÆåÆ® ¹ßµ¿
+		// í• ë¡œìœˆ ì‚¬íƒ•(71136) ì°©ìš©ì‹œ ì´í™íŠ¸ ë°œë™
 		else if (true == CItemVnumHelper::IsHalloweenCandy(dwVnum))
 		{
 			this->EffectPacket(SE_EQUIP_HALLOWEEN_CANDY);
 		}
-		// Çàº¹ÀÇ ¹İÁö(71143) Âø¿ë½Ã ÀÌÆåÆ® ¹ßµ¿
+		// í–‰ë³µì˜ ë°˜ì§€(71143) ì°©ìš©ì‹œ ì´í™íŠ¸ ë°œë™
 		else if (true == CItemVnumHelper::IsHappinessRing(dwVnum))
 		{
 			this->EffectPacket(SE_EQUIP_HAPPINESS_RING);
 		}
-		// »ç¶ûÀÇ ÆÒ´øÆ®(71145) Âø¿ë½Ã ÀÌÆåÆ® ¹ßµ¿
+		// ì‚¬ë‘ì˜ íŒ¬ë˜íŠ¸(71145) ì°©ìš©ì‹œ ì´í™íŠ¸ ë°œë™
 		else if (true == CItemVnumHelper::IsLovePendant(dwVnum))
 		{
 			this->EffectPacket(SE_EQUIP_LOVE_PENDANT);
 		}
-		// ITEM_UNIQUEÀÇ °æ¿ì, SpecialItemGroup¿¡ Á¤ÀÇµÇ¾î ÀÖ°í, (item->GetSIGVnum() != NULL)
+		// ITEM_UNIQUEì˜ ê²½ìš°, SpecialItemGroupì— ì •ì˜ë˜ì–´ ìˆê³ , (item->GetSIGVnum() != NULL)
 		// 
 		else if (ITEM_UNIQUE == item->GetType() && 0 != item->GetSIGVnum())
 		{
@@ -6336,7 +6336,7 @@ int CHARACTER::CountSpecifyItem(DWORD vnum) const
 		item = GetInventoryItem(i);
 		if (NULL != item && item->GetVnum() == vnum)
 		{
-			// °³ÀÎ »óÁ¡¿¡ µî·ÏµÈ ¹°°ÇÀÌ¸é ³Ñ¾î°£´Ù.
+			// ê°œì¸ ìƒì ì— ë“±ë¡ëœ ë¬¼ê±´ì´ë©´ ë„˜ì–´ê°„ë‹¤.
 			if (m_pkMyShop && m_pkMyShop->IsSellingItem(item->GetID()))
 			{
 				continue;
@@ -6364,7 +6364,7 @@ void CHARACTER::RemoveSpecifyItem(DWORD vnum, DWORD count)
 		if (GetInventoryItem(i)->GetVnum() != vnum)
 			continue;
 
-		//°³ÀÎ »óÁ¡¿¡ µî·ÏµÈ ¹°°ÇÀÌ¸é ³Ñ¾î°£´Ù. (°³ÀÎ »óÁ¡¿¡¼­ ÆÇ¸ÅµÉ¶§ ÀÌ ºÎºĞÀ¸·Î µé¾î¿Ã °æ¿ì ¹®Á¦!)
+		//ê°œì¸ ìƒì ì— ë“±ë¡ëœ ë¬¼ê±´ì´ë©´ ë„˜ì–´ê°„ë‹¤. (ê°œì¸ ìƒì ì—ì„œ íŒë§¤ë ë•Œ ì´ ë¶€ë¶„ìœ¼ë¡œ ë“¤ì–´ì˜¬ ê²½ìš° ë¬¸ì œ!)
 		if(m_pkMyShop)
 		{
 			bool isItemSelling = m_pkMyShop->IsSellingItem(GetInventoryItem(i)->GetID());
@@ -6390,7 +6390,7 @@ void CHARACTER::RemoveSpecifyItem(DWORD vnum, DWORD count)
 		}
 	}
 
-	// ¿¹¿ÜÃ³¸®°¡ ¾àÇÏ´Ù.
+	// ì˜ˆì™¸ì²˜ë¦¬ê°€ ì•½í•˜ë‹¤.
 	if (count)
 		SPDLOG_WARN("CHARACTER::RemoveSpecifyItem cannot remove enough item vnum {}, still remain {}", vnum, count);
 }
@@ -6424,7 +6424,7 @@ void CHARACTER::RemoveSpecifyTypeItem(BYTE type, DWORD count)
 		if (GetInventoryItem(i)->GetType() != type)
 			continue;
 
-		//°³ÀÎ »óÁ¡¿¡ µî·ÏµÈ ¹°°ÇÀÌ¸é ³Ñ¾î°£´Ù. (°³ÀÎ »óÁ¡¿¡¼­ ÆÇ¸ÅµÉ¶§ ÀÌ ºÎºĞÀ¸·Î µé¾î¿Ã °æ¿ì ¹®Á¦!)
+		//ê°œì¸ ìƒì ì— ë“±ë¡ëœ ë¬¼ê±´ì´ë©´ ë„˜ì–´ê°„ë‹¤. (ê°œì¸ ìƒì ì—ì„œ íŒë§¤ë ë•Œ ì´ ë¶€ë¶„ìœ¼ë¡œ ë“¤ì–´ì˜¬ ê²½ìš° ë¬¸ì œ!)
 		if(m_pkMyShop)
 		{
 			bool isItemSelling = m_pkMyShop->IsSellingItem(GetInventoryItem(i)->GetID());
@@ -6617,9 +6617,9 @@ LPITEM CHARACTER::AutoGiveItem(DWORD dwItemVnum, BYTE bCount, int iRarePct, bool
 	{
 		item->AddToGround(GetMapIndex(), GetXYZ());
 		item->StartDestroyEvent();
-		// ¾ÈÆ¼ µå¶ø flag°¡ °É·ÁÀÖ´Â ¾ÆÀÌÅÛÀÇ °æ¿ì, 
-		// ÀÎº¥¿¡ ºó °ø°£ÀÌ ¾ø¾î¼­ ¾îÂ¿ ¼ö ¾øÀÌ ¶³¾îÆ®¸®°Ô µÇ¸é,
-		// ownershipÀ» ¾ÆÀÌÅÛÀÌ »ç¶óÁú ¶§±îÁö(300ÃÊ) À¯ÁöÇÑ´Ù.
+		// ì•ˆí‹° ë“œë flagê°€ ê±¸ë ¤ìˆëŠ” ì•„ì´í…œì˜ ê²½ìš°, 
+		// ì¸ë²¤ì— ë¹ˆ ê³µê°„ì´ ì—†ì–´ì„œ ì–´ì©” ìˆ˜ ì—†ì´ ë–¨ì–´íŠ¸ë¦¬ê²Œ ë˜ë©´,
+		// ownershipì„ ì•„ì´í…œì´ ì‚¬ë¼ì§ˆ ë•Œê¹Œì§€(300ì´ˆ) ìœ ì§€í•œë‹¤.
 		if (IS_SET(item->GetAntiFlag(), ITEM_ANTIFLAG_DROP))
 			item->SetOwnership(this, 300);
 		else
@@ -6731,7 +6731,7 @@ bool CHARACTER::CanReceiveItem(LPCHARACTER from, LPITEM item) const
 		case 20101:
 		case 20102:
 		case 20103:
-			// ÃÊ±Ş ¸»
+			// ì´ˆê¸‰ ë§
 			if (item->GetVnum() == ITEM_REVIVE_HORSE_1)
 			{
 				if (!IsDead())
@@ -6758,7 +6758,7 @@ bool CHARACTER::CanReceiveItem(LPCHARACTER from, LPITEM item) const
 		case 20104:
 		case 20105:
 		case 20106:
-			// Áß±Ş ¸»
+			// ì¤‘ê¸‰ ë§
 			if (item->GetVnum() == ITEM_REVIVE_HORSE_2)
 			{
 				if (!IsDead())
@@ -6785,7 +6785,7 @@ bool CHARACTER::CanReceiveItem(LPCHARACTER from, LPITEM item) const
 		case 20107:
 		case 20108:
 		case 20109:
-			// °í±Ş ¸»
+			// ê³ ê¸‰ ë§
 			if (item->GetVnum() == ITEM_REVIVE_HORSE_3)
 			{
 				if (!IsDead())
@@ -6922,7 +6922,7 @@ bool CHARACTER::IsEquipUniqueItem(DWORD dwItemVnum) const
 			return true;
 	}
 
-	// ¾ğ¾î¹İÁöÀÎ °æ¿ì ¾ğ¾î¹İÁö(°ßº») ÀÎÁöµµ Ã¼Å©ÇÑ´Ù.
+	// ì–¸ì–´ë°˜ì§€ì¸ ê²½ìš° ì–¸ì–´ë°˜ì§€(ê²¬ë³¸) ì¸ì§€ë„ ì²´í¬í•œë‹¤.
 	if (dwItemVnum == UNIQUE_ITEM_RING_OF_LANGUAGE)
 		return IsEquipUniqueItem(UNIQUE_ITEM_RING_OF_LANGUAGE_SAMPLE);
 
@@ -7083,7 +7083,7 @@ bool CHARACTER::ItemProcess_Hair(LPITEM item, int iDestCell)
 {
 	if (item->CheckItemUseLevel(GetLevel()) == false)
 	{
-		// ·¹º§ Á¦ÇÑ¿¡ °É¸²
+		// ë ˆë²¨ ì œí•œì— ê±¸ë¦¼
 		ChatPacket(CHAT_TYPE_INFO, LC_TEXT("\xBE\xC6\xC1\xF7 \xC0\xCC \xB8\xD3\xB8\xAE\xB8\xA6 \xBB\xE7\xBF\xEB\xC7\xD2 \xBC\xF6 \xBE\xF8\xB4\xC2 \xB7\xB9\xBA\xA7\xC0\xD4\xB4\xCF\xB4\xD9."));
 		return false;
 	}
@@ -7093,7 +7093,7 @@ bool CHARACTER::ItemProcess_Hair(LPITEM item, int iDestCell)
 	switch (GetJob())
 	{
 		case JOB_WARRIOR :
-			hair -= 72000; // 73001 - 72000 = 1001 ºÎÅÍ Çì¾î ¹øÈ£ ½ÃÀÛ
+			hair -= 72000; // 73001 - 72000 = 1001 ë¶€í„° í—¤ì–´ ë²ˆí˜¸ ì‹œì‘
 			break;
 
 		case JOB_ASSASSIN :
@@ -7168,10 +7168,10 @@ bool CHARACTER::ItemProcess_Polymorph(LPITEM item)
 		case 70107 :
 		case 71093 :
 			{
-				// µĞ°©±¸ Ã³¸®
+				// ë‘”ê°‘êµ¬ ì²˜ë¦¬
 				SPDLOG_DEBUG("USE_POLYMORPH_BALL PID({}) vnum({})", GetPlayerID(), dwVnum);
 
-				// ·¹º§ Á¦ÇÑ Ã¼Å©
+				// ë ˆë²¨ ì œí•œ ì²´í¬
 				int iPolymorphLevelLimit = std::max(0, 20 - GetLevel() * 3 / 10);
 				if (pMob->m_table.bLevel >= GetLevel() + iPolymorphLevelLimit)
 				{
@@ -7202,11 +7202,11 @@ bool CHARACTER::ItemProcess_Polymorph(LPITEM item)
 
 		case 50322:
 			{
-				// º¸·ù
+				// ë³´ë¥˜
 
-				// µĞ°©¼­ Ã³¸®
-				// ¼ÒÄÏ0                ¼ÒÄÏ1           ¼ÒÄÏ2   
-				// µĞ°©ÇÒ ¸ó½ºÅÍ ¹øÈ£   ¼ö·ÃÁ¤µµ        µĞ°©¼­ ·¹º§
+				// ë‘”ê°‘ì„œ ì²˜ë¦¬
+				// ì†Œì¼“0                ì†Œì¼“1           ì†Œì¼“2   
+				// ë‘”ê°‘í•  ëª¬ìŠ¤í„° ë²ˆí˜¸   ìˆ˜ë ¨ì •ë„        ë‘”ê°‘ì„œ ë ˆë²¨
 				SPDLOG_DEBUG("USE_POLYMORPH_BOOK: {}({}) vnum({})", GetName(), GetPlayerID(), dwVnum);
 
 				if (CPolymorphUtils::instance().PolymorphCharacter(this, item, pMob) == true)
@@ -7324,8 +7324,8 @@ void CHARACTER::AutoRecoveryItemProcess(const EAffectTypes type)
 						const int pct_of_will_used = (amount_of_used + amount) * 100 / amount_of_full;
 
 						bool bLog = false;
-						// »ç¿ë·®ÀÇ 10% ´ÜÀ§·Î ·Î±×¸¦ ³²±è
-						// (»ç¿ë·®ÀÇ %¿¡¼­, ½ÊÀÇ ÀÚ¸®°¡ ¹Ù²ğ ¶§¸¶´Ù ·Î±×¸¦ ³²±è.)
+						// ì‚¬ìš©ëŸ‰ì˜ 10% ë‹¨ìœ„ë¡œ ë¡œê·¸ë¥¼ ë‚¨ê¹€
+						// (ì‚¬ìš©ëŸ‰ì˜ %ì—ì„œ, ì‹­ì˜ ìë¦¬ê°€ ë°”ë€” ë•Œë§ˆë‹¤ ë¡œê·¸ë¥¼ ë‚¨ê¹€.)
 						if ((pct_of_will_used / 10) - (pct_of_used / 10) >= 1)
 							bLog = true;
 						pItem->SetSocket(idx_of_amount_of_used, amount_of_used + amount, bLog);
@@ -7397,7 +7397,7 @@ bool CHARACTER::IsValidItemPosition(TItemPos Pos) const
 }
 
 
-// ±ÍÂú¾Æ¼­ ¸¸µç ¸ÅÅ©·Î.. exp°¡ true¸é msg¸¦ Ãâ·ÂÇÏ°í return false ÇÏ´Â ¸ÅÅ©·Î (ÀÏ¹İÀûÀÎ verify ¿ëµµ¶ûÀº return ¶§¹®¿¡ ¾à°£ ¹İ´ë¶ó ÀÌ¸§¶§¹®¿¡ Çò°¥¸± ¼öµµ ÀÖ°Ú´Ù..)
+// ê·€ì°®ì•„ì„œ ë§Œë“  ë§¤í¬ë¡œ.. expê°€ trueë©´ msgë¥¼ ì¶œë ¥í•˜ê³  return false í•˜ëŠ” ë§¤í¬ë¡œ (ì¼ë°˜ì ì¸ verify ìš©ë„ë‘ì€ return ë•Œë¬¸ì— ì•½ê°„ ë°˜ëŒ€ë¼ ì´ë¦„ë•Œë¬¸ì— í—·ê°ˆë¦´ ìˆ˜ë„ ìˆê² ë‹¤..)
 #define VERIFY_MSG(exp, msg)  \
 	if (true == (exp)) { \
 			ChatPacket(CHAT_TYPE_INFO, LC_TEXT(msg)); \
@@ -7405,7 +7405,7 @@ bool CHARACTER::IsValidItemPosition(TItemPos Pos) const
 	}
 
 		
-/// ÇöÀç Ä³¸¯ÅÍÀÇ »óÅÂ¸¦ ¹ÙÅÁÀ¸·Î ÁÖ¾îÁø itemÀ» Âø¿ëÇÒ ¼ö ÀÖ´Â Áö È®ÀÎÇÏ°í, ºÒ°¡´É ÇÏ´Ù¸é Ä³¸¯ÅÍ¿¡°Ô ÀÌÀ¯¸¦ ¾Ë·ÁÁÖ´Â ÇÔ¼ö
+/// í˜„ì¬ ìºë¦­í„°ì˜ ìƒíƒœë¥¼ ë°”íƒ•ìœ¼ë¡œ ì£¼ì–´ì§„ itemì„ ì°©ìš©í•  ìˆ˜ ìˆëŠ” ì§€ í™•ì¸í•˜ê³ , ë¶ˆê°€ëŠ¥ í•˜ë‹¤ë©´ ìºë¦­í„°ì—ê²Œ ì´ìœ ë¥¼ ì•Œë ¤ì£¼ëŠ” í•¨ìˆ˜
 bool CHARACTER::CanEquipNow(const LPITEM item, const TItemPos& srcCell, const TItemPos& destCell) /*const*/
 {
 	const TItemTable* itemTable = item->GetProto();
@@ -7503,18 +7503,18 @@ bool CHARACTER::CanEquipNow(const LPITEM item, const TItemPos& srcCell, const TI
 	return true;
 }
 
-/// ÇöÀç Ä³¸¯ÅÍÀÇ »óÅÂ¸¦ ¹ÙÅÁÀ¸·Î Âø¿ë ÁßÀÎ itemÀ» ¹şÀ» ¼ö ÀÖ´Â Áö È®ÀÎÇÏ°í, ºÒ°¡´É ÇÏ´Ù¸é Ä³¸¯ÅÍ¿¡°Ô ÀÌÀ¯¸¦ ¾Ë·ÁÁÖ´Â ÇÔ¼ö
+/// í˜„ì¬ ìºë¦­í„°ì˜ ìƒíƒœë¥¼ ë°”íƒ•ìœ¼ë¡œ ì°©ìš© ì¤‘ì¸ itemì„ ë²—ì„ ìˆ˜ ìˆëŠ” ì§€ í™•ì¸í•˜ê³ , ë¶ˆê°€ëŠ¥ í•˜ë‹¤ë©´ ìºë¦­í„°ì—ê²Œ ì´ìœ ë¥¼ ì•Œë ¤ì£¼ëŠ” í•¨ìˆ˜
 bool CHARACTER::CanUnequipNow(const LPITEM item, const TItemPos& srcCell, const TItemPos& destCell) /*const*/
 {	
 
 	if (ITEM_BELT == item->GetType())
 		VERIFY_MSG(CBeltInventoryHelper::IsExistItemInBeltInventory(this), "\xBA\xA7\xC6\xAE \xC0\xCE\xBA\xA5\xC5\xE4\xB8\xAE\xBF\xA1 \xBE\xC6\xC0\xCC\xC5\xDB\xC0\xCC \xC1\xB8\xC0\xE7\xC7\xCF\xB8\xE9 \xC7\xD8\xC1\xA6\xC7\xD2 \xBC\xF6 \xBE\xF8\xBD\xC0\xB4\xCF\xB4\xD9.");
 
-	// ¿µ¿øÈ÷ ÇØÁ¦ÇÒ ¼ö ¾ø´Â ¾ÆÀÌÅÛ
+	// ì˜ì›íˆ í•´ì œí•  ìˆ˜ ì—†ëŠ” ì•„ì´í…œ
 	if (IS_SET(item->GetFlag(), ITEM_FLAG_IRREMOVABLE))
 		return false;
 
-	// ¾ÆÀÌÅÛ unequip½Ã ÀÎº¥Åä¸®·Î ¿Å±æ ¶§ ºó ÀÚ¸®°¡ ÀÖ´Â Áö È®ÀÎ
+	// ì•„ì´í…œ unequipì‹œ ì¸ë²¤í† ë¦¬ë¡œ ì˜®ê¸¸ ë•Œ ë¹ˆ ìë¦¬ê°€ ìˆëŠ” ì§€ í™•ì¸
 	{
 		int pos = -1;
 

@@ -237,7 +237,7 @@ void CDragonLairManager::OnDragonDead(LPCHARACTER pDragon, DWORD KillerGuildID)
 
 	iter->second->OnDragonDead( pDragon );
 
-	// ¾Öµé ´Ù ÁýÀ¸·Î º¸³»°í ¸Ê ¾ø¾Ö±â
+	// ì• ë“¤ ë‹¤ ì§‘ìœ¼ë¡œ ë³´ë‚´ê³  ë§µ ì—†ì• ê¸°
 
 	tag_DragonLair_Collapse_EventInfo* info;
 	info = AllocEventInfo<tag_DragonLair_Collapse_EventInfo>();

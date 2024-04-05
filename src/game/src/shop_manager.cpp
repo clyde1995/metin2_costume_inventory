@@ -97,10 +97,10 @@ LPSHOP CShopManager::GetByNPCVnum(DWORD dwVnum)
 }
 
 /*
- * ÀÎÅÍÆäÀÌ½º ÇÔ¼öµé
+ * ì¸í„°í˜ì´ìŠ¤ í•¨ìˆ˜ë“¤
  */
 
-// »óÁ¡ °Å·¡¸¦ ½ÃÀÛ
+// ìƒì  ê±°ë˜ë¥¼ ì‹œì‘
 bool CShopManager::StartShopping(LPCHARACTER pkChr, LPCHARACTER pkChrShopKeeper, int iShopVnum)
 {
 	if (pkChr->GetShopOwner() == pkChrShopKeeper)
@@ -187,7 +187,7 @@ void CShopManager::DestroyPCShop(LPCHARACTER ch)
 	M2_DELETE(pkShop);
 }
 
-// »óÁ¡ °Å·¡¸¦ Á¾·á
+// ìƒì  ê±°ë˜ë¥¼ ì¢…ë£Œ
 void CShopManager::StopShopping(LPCHARACTER ch)
 {
 	LPSHOP shop;
@@ -203,7 +203,7 @@ void CShopManager::StopShopping(LPCHARACTER ch)
 	SPDLOG_DEBUG("SHOP: END: {}", ch->GetName());
 }
 
-// ¾ÆÀÌÅÛ ±¸ÀÔ
+// ì•„ì´í…œ êµ¬ì…
 void CShopManager::Buy(LPCHARACTER ch, BYTE pos)
 {
 	if (!ch->GetShop())
@@ -243,7 +243,7 @@ void CShopManager::Buy(LPCHARACTER ch, BYTE pos)
 
 	int ret = pkShop->Buy(ch, pos);
 
-	if (SHOP_SUBHEADER_GC_OK != ret) // ¹®Á¦°¡ ÀÖ¾úÀ¸¸é º¸³½´Ù.
+	if (SHOP_SUBHEADER_GC_OK != ret) // ë¬¸ì œê°€ ìˆì—ˆìœ¼ë©´ ë³´ë‚¸ë‹¤.
 	{
 		TPacketGCShop pack;
 
@@ -313,7 +313,7 @@ void CShopManager::Sell(LPCHARACTER ch, BYTE bCell, BYTE bCount)
 
 	dwPrice /= 5;
 	
-	//¼¼±İ °è»ê
+	//ì„¸ê¸ˆ ê³„ì‚°
 	DWORD dwTax = 0;
 	int iVal = 3;
 	
@@ -339,7 +339,7 @@ void CShopManager::Sell(LPCHARACTER ch, BYTE bCell, BYTE bCount)
 		return;
 	}
 
-	// 20050802.myevan.»óÁ¡ ÆÇ¸Å ·Î±×¿¡ ¾ÆÀÌÅÛ ID Ãß°¡
+	// 20050802.myevan.ìƒì  íŒë§¤ ë¡œê·¸ì— ì•„ì´í…œ ID ì¶”ê°€
 	SPDLOG_DEBUG("SHOP: SELL: {} item name: {}(x{}):{} price: {}", ch->GetName(), item->GetName(), bCount, item->GetID(), dwPrice);
 
 	if (iVal > 0)
@@ -349,8 +349,8 @@ void CShopManager::Sell(LPCHARACTER ch, BYTE bCell, BYTE bCount)
 
 	if (bCount == item->GetCount())
 	{
-		// ÇÑ±¹¿¡´Â ¾ÆÀÌÅÛÀ» ¹ö¸®°í º¹±¸ÇØ´Ş¶ó´Â Áø»óÀ¯ÀúµéÀÌ ¸¹¾Æ¼­
-		// »óÁ¡ ÆÇ¸Å½Ã ¼Ó¼º·Î±×¸¦ ³²±ä´Ù.
+		// í•œêµ­ì—ëŠ” ì•„ì´í…œì„ ë²„ë¦¬ê³  ë³µêµ¬í•´ë‹¬ë¼ëŠ” ì§„ìƒìœ ì €ë“¤ì´ ë§ì•„ì„œ
+		// ìƒì  íŒë§¤ì‹œ ì†ì„±ë¡œê·¸ë¥¼ ë‚¨ê¸´ë‹¤.
 		if (LC_IsYMIR())
 			item->AttrLog();
 
@@ -359,7 +359,7 @@ void CShopManager::Sell(LPCHARACTER ch, BYTE bCell, BYTE bCount)
 	else
 		item->SetCount(item->GetCount() - bCount);
 
-	//±ºÁÖ ½Ã½ºÅÛ : ¼¼±İ Â¡¼ö
+	//êµ°ì£¼ ì‹œìŠ¤í…œ : ì„¸ê¸ˆ ì§•ìˆ˜
 	CMonarch::instance().SendtoDBAddMoney(dwTax, ch->GetEmpire(), ch);
 
 	ch->PointChange(POINT_GOLD, dwPrice, false);
@@ -490,8 +490,8 @@ bool ConvertToShopItemTable(IN CGroupNode* pNode, OUT TShopTableEx& shopTable)
 
 bool CShopManager::ReadShopTableEx(const char* stFileName)
 {
-	// file À¯¹« Ã¼Å©.
-	// ¾ø´Â °æ¿ì´Â ¿¡·¯·Î Ã³¸®ÇÏÁö ¾Ê´Â´Ù.
+	// file ìœ ë¬´ ì²´í¬.
+	// ì—†ëŠ” ê²½ìš°ëŠ” ì—ëŸ¬ë¡œ ì²˜ë¦¬í•˜ì§€ ì•ŠëŠ”ë‹¤.
 	FILE* fp = fopen(stFileName, "rb");
 	if (NULL == fp)
 		return true;

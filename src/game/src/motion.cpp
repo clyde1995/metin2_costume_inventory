@@ -476,7 +476,7 @@ bool CMotion::LoadMobSkillFromFile(const char * c_pszFileName, CMob* pMob, int i
 						continue;
 
 					case MOTION_EVENT_TYPE_SPECIAL_ATTACKING:
-						// ╠╦ ╣╔юлем╢б гоЁ╙ ╤С╟М ╟║а╓
+						// Й╣╛ К█╟Л²╢М└╟К┼■ М∙≤К┌≤ К²╪ЙЁ═ Й╟─Л═∙
 						if (!rkTextFileLoader.SetChildNode("spheredata", 0))
 						{
 							SPDLOG_ERROR("Motion: no sphere data {}", c_pszFileName);

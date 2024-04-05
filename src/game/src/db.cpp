@@ -399,7 +399,7 @@ void DBManager::FlushBilling(bool bForce)
 void DBManager::CheckBilling()
 {
 	std::vector<DWORD> vec;
-	vec.push_back(0); // Ä«¿îÆ®¸¦ À§ÇØ ¹Ì¸® ºñ¿öµÐ´Ù.
+	vec.push_back(0); // ì¹´ìš´íŠ¸ë¥¼ ìœ„í•´ ë¯¸ë¦¬ ë¹„ì›Œë‘”ë‹¤.
 
 	itertype(m_map_pkLoginData) it = m_map_pkLoginData.begin();
 
@@ -414,7 +414,7 @@ void DBManager::CheckBilling()
 		}
 	}
 
-	vec[0] = vec.size() - 1; // ºñ¿öµÐ °÷¿¡ »çÀÌÁî¸¦ ³Ö´Â´Ù, »çÀÌÁî ÀÚ½ÅÀº Á¦¿ÜÇØ¾ß ÇÏ¹Ç·Î -1
+	vec[0] = vec.size() - 1; // ë¹„ì›Œë‘” ê³³ì— ì‚¬ì´ì¦ˆë¥¼ ë„£ëŠ”ë‹¤, ì‚¬ì´ì¦ˆ ìžì‹ ì€ ì œì™¸í•´ì•¼ í•˜ë¯€ë¡œ -1
 	db_clientdesc->DBPacket(HEADER_GD_BILLING_CHECK, 0, &vec[0], sizeof(DWORD) * vec.size());
 }
 
@@ -632,7 +632,7 @@ void DBManager::AnalyzeReturnQuery(SQLMsg * pMsg)
 					M2_DELETE(pinfo);
 					break;
 				}
-				//À§Ä¡ º¯°æ - By SeMinZ
+				//ìœ„ì¹˜ ë³€ê²½ - By SeMinZ
 				d->SetLogin(pinfo->login);
 
 				SPDLOG_DEBUG("QID_AUTH_LOGIN: START {} {}", qi->dwIdent, (void*) get_pointer(d));
@@ -758,7 +758,7 @@ void DBManager::AnalyzeReturnQuery(SQLMsg * pMsg)
 
 					if (true == LC_IsBrazil())
 					{
-						nPasswordDiff = 0; // ºê¶óÁú ¹öÀü¿¡¼­´Â ºñ¹Ð¹øÈ£ Ã¼Å©¸¦ ÇÏÁö ¾Ê´Â´Ù.
+						nPasswordDiff = 0; // ë¸Œë¼ì§ˆ ë²„ì „ì—ì„œëŠ” ë¹„ë°€ë²ˆí˜¸ ì²´í¬ë¥¼ í•˜ì§€ ì•ŠëŠ”ë‹¤.
 					}
 
 					if (nPasswordDiff)
@@ -789,7 +789,7 @@ void DBManager::AnalyzeReturnQuery(SQLMsg * pMsg)
 					{
 						if (LC_IsEurope())
 						{
-							//stBlockData >= 0 == ³¯Â¥°¡ BlockDate º¸´Ù ¹Ì·¡ 
+							//stBlockData >= 0 == ë‚ ì§œê°€ BlockDate ë³´ë‹¤ ë¯¸ëž˜ 
 							if (strncmp(szCreateDate, g_stBlockDate.c_str(), 8) >= 0)
 							{
 								LoginFailure(d, "BLKLOGIN");
@@ -1315,7 +1315,7 @@ enum EAccountQID
 	QID_SPAM_DB,
 };
 
-// 10ºÐ¸¶´Ù ¸®·Îµå
+// 10ë¶„ë§ˆë‹¤ ë¦¬ë¡œë“œ
 static LPEVENT s_pkReloadSpamEvent = NULL;
 
 EVENTINFO(reload_spam_event_info)

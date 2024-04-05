@@ -46,7 +46,7 @@ ACMD(do_user_horse_ride)
 
 	if (ch->IsHorseRiding() == false)
 	{
-		// ¸»ÀÌ ¾Æ´Ñ ´Ù¸¥Å»°ÍÀ» Å¸°íÀÖ´Ù.
+		// ë§ì´ ì•„ë‹Œ ë‹¤ë¥¸íƒˆê²ƒì„ íƒ€ê³ ìˆë‹¤.
 		if (ch->GetMountVnum())
 		{
 			ch->ChatPacket(CHAT_TYPE_INFO, LC_TEXT("\xC0\xCC\xB9\xCC \xC5\xBB\xB0\xCD\xC0\xBB \xC0\xCC\xBF\xEB\xC1\xDF\xC0\xD4\xB4\xCF\xB4\xD9."));
@@ -86,7 +86,7 @@ ACMD(do_user_horse_back)
 
 ACMD(do_user_horse_feed)
 {
-	// °³ÀÎ»óÁ¡À» ¿¬ »óÅÂ¿¡¼­´Â ¸» ¸ÔÀÌ¸¦ ÁÙ ¼ö ¾ø´Ù.
+	// ê°œì¸ìƒì ì„ ì—° ìƒíƒœì—ì„œëŠ” ë§ ë¨¹ì´ë¥¼ ì¤„ ìˆ˜ ì—†ë‹¤.
 	if (ch->GetMyShop())
 		return;
 
@@ -397,7 +397,7 @@ ACMD(do_mount)
 	   char			arg1[256];
 	   struct action_mount_param	param;
 
-	// ÀÌ¹Ì Å¸°í ÀÖÀ¸¸é
+	// ì´ë¯¸ íƒ€ê³  ìˆìœ¼ë©´
 	if (ch->GetMountingChr())
 	{
 	char arg2[256];
@@ -488,7 +488,7 @@ ACMD(do_restart)
 		{
 			if (ch->IsHack())
 			{
-				//¼ºÁö ¸ÊÀÏ°æ¿ì¿¡´Â Ã¼Å© ÇÏÁö ¾Ê´Â´Ù.
+				//ì„±ì§€ ë§µì¼ê²½ìš°ì—ëŠ” ì²´í¬ í•˜ì§€ ì•ŠëŠ”ë‹¤.
 				if (false == CThreeWayWar::instance().IsSungZiMapIndex(ch->GetMapIndex()))
 				{
 					ch->ChatPacket(CHAT_TYPE_INFO, LC_TEXT("\xBE\xC6\xC1\xF7 \xC0\xE7\xBD\xC3\xC0\xDB \xC7\xD2 \xBC\xF6 \xBE\xF8\xBD\xC0\xB4\xCF\xB4\xD9. (%d\xC3\xCA \xB3\xB2\xC0\xBD)"), iTimeToDead - (180 - g_nPortalLimitTime));
@@ -505,13 +505,13 @@ ACMD(do_restart)
 	}
 
 	//PREVENT_HACK
-	//DESC : Ã¢°í, ±³È¯ Ã¢ ÈÄ Æ÷Å»À» »ç¿ëÇÏ´Â ¹ö±×¿¡ ÀÌ¿ëµÉ¼ö ÀÖ¾î¼­
-	//		ÄğÅ¸ÀÓÀ» Ãß°¡ 
+	//DESC : ì°½ê³ , êµí™˜ ì°½ í›„ í¬íƒˆì„ ì‚¬ìš©í•˜ëŠ” ë²„ê·¸ì— ì´ìš©ë ìˆ˜ ìˆì–´ì„œ
+	//		ì¿¨íƒ€ì„ì„ ì¶”ê°€ 
 	if (subcmd == SCMD_RESTART_TOWN)
 	{
 		if (ch->IsHack())
 		{
-			//±æµå¸Ê, ¼ºÁö¸Ê¿¡¼­´Â Ã¼Å© ÇÏÁö ¾Ê´Â´Ù.
+			//ê¸¸ë“œë§µ, ì„±ì§€ë§µì—ì„œëŠ” ì²´í¬ í•˜ì§€ ì•ŠëŠ”ë‹¤.
 			if ((!ch->GetWarMap() || ch->GetWarMap()->GetType() == GUILD_WAR_TYPE_FLAG) ||
 			   	false == CThreeWayWar::instance().IsSungZiMapIndex(ch->GetMapIndex()))
 			{
@@ -535,7 +535,7 @@ ACMD(do_restart)
 	ch->StartRecoveryEvent();
 
 	//FORKED_LOAD
-	//DESC: »ï°Å¸® ÀüÅõ½Ã ºÎÈ°À» ÇÒ°æ¿ì ¸ÊÀÇ ÀÔ±¸°¡ ¾Æ´Ñ »ï°Å¸® ÀüÅõÀÇ ½ÃÀÛÁöÁ¡À¸·Î ÀÌµ¿ÇÏ°Ô µÈ´Ù.
+	//DESC: ì‚¼ê±°ë¦¬ ì „íˆ¬ì‹œ ë¶€í™œì„ í• ê²½ìš° ë§µì˜ ì…êµ¬ê°€ ì•„ë‹Œ ì‚¼ê±°ë¦¬ ì „íˆ¬ì˜ ì‹œì‘ì§€ì ìœ¼ë¡œ ì´ë™í•˜ê²Œ ëœë‹¤.
 	if (1 == quest::CQuestManager::instance().GetEventFlag("threeway_war"))
 	{
 		if (subcmd == SCMD_RESTART_TOWN || subcmd == SCMD_RESTART_HERE)
@@ -552,7 +552,7 @@ ACMD(do_restart)
 				return;
 			}
 
-			//¼ºÁö 
+			//ì„±ì§€ 
 			if (true == CThreeWayWar::instance().IsSungZiMapIndex(ch->GetMapIndex()))
 			{
 				if (CThreeWayWar::instance().GetReviveTokenForPlayer(ch->GetPlayerID()) <= 0)
@@ -867,7 +867,7 @@ ACMD(do_skillup)
 }
 
 //
-// @version	05/06/20 Bang2ni - Ä¿¸Çµå Ã³¸® Delegate to CHARACTER class
+// @version	05/06/20 Bang2ni - ì»¤ë§¨ë“œ ì²˜ë¦¬ Delegate to CHARACTER class
 //
 ACMD(do_safebox_close)
 {
@@ -875,7 +875,7 @@ ACMD(do_safebox_close)
 }
 
 //
-// @version	05/06/20 Bang2ni - Ä¿¸Çµå Ã³¸® Delegate to CHARACTER class
+// @version	05/06/20 Bang2ni - ì»¤ë§¨ë“œ ì²˜ë¦¬ Delegate to CHARACTER class
 //
 ACMD(do_safebox_password)
 {
@@ -946,7 +946,7 @@ ACMD(do_mall_password)
 		return;
 	}
 
-	if (iPulse - ch->GetMallLoadTime() < passes_per_sec * 10) // 10ÃÊ¿¡ ÇÑ¹ø¸¸ ¿äÃ» °¡´É
+	if (iPulse - ch->GetMallLoadTime() < passes_per_sec * 10) // 10ì´ˆì— í•œë²ˆë§Œ ìš”ì²­ ê°€ëŠ¥
 	{
 		ch->ChatPacket(CHAT_TYPE_INFO, LC_TEXT("<\xC3\xA2\xB0\xED> \xC3\xA2\xB0\xED\xB8\xA6 \xB4\xDD\xC0\xBA\xC1\xF6 10\xC3\xCA \xBE\xC8\xBF\xA1\xB4\xC2 \xBF\xAD \xBC\xF6 \xBE\xF8\xBD\xC0\xB4\xCF\xB4\xD9."));
 		return;
@@ -1028,20 +1028,20 @@ ACMD(do_set_run_mode)
 
 ACMD(do_war)
 {
-	//³» ±æµå Á¤º¸¸¦ ¾ò¾î¿À°í
+	//ë‚´ ê¸¸ë“œ ì •ë³´ë¥¼ ì–»ì–´ì˜¤ê³ 
 	CGuild * g = ch->GetGuild();
 
 	if (!g)
 		return;
 
-	//ÀüÀïÁßÀÎÁö Ã¼Å©ÇÑ¹ø!
+	//ì „ìŸì¤‘ì¸ì§€ ì²´í¬í•œë²ˆ!
 	if (g->UnderAnyWar())
 	{
 		ch->ChatPacket(CHAT_TYPE_INFO, LC_TEXT("<\xB1\xE6\xB5\xE5> \xC0\xCC\xB9\xCC \xB4\xD9\xB8\xA5 \xC0\xFC\xC0\xEF\xBF\xA1 \xC2\xFC\xC0\xFC \xC1\xDF \xC0\xD4\xB4\xCF\xB4\xD9."));
 		return;
 	}
 
-	//ÆÄ¶ó¸ŞÅÍ¸¦ µÎ¹è·Î ³ª´©°í
+	//íŒŒë¼ë©”í„°ë¥¼ ë‘ë°°ë¡œ ë‚˜ëˆ„ê³ 
 	char arg1[256], arg2[256];
 	int type = GUILD_WAR_TYPE_FIELD;
 	two_arguments(argument, arg1, sizeof(arg1), arg2, sizeof(arg2));
@@ -1057,17 +1057,17 @@ ACMD(do_war)
 			type = GUILD_WAR_TYPE_FIELD;
 	}
 
-	//±æµåÀÇ ¸¶½ºÅÍ ¾ÆÀÌµğ¸¦ ¾ò¾î¿ÂµÚ
+	//ê¸¸ë“œì˜ ë§ˆìŠ¤í„° ì•„ì´ë””ë¥¼ ì–»ì–´ì˜¨ë’¤
 	DWORD gm_pid = g->GetMasterPID();
 
-	//¸¶½ºÅÍÀÎÁö Ã¼Å©(±æÀüÀº ±æµåÀå¸¸ÀÌ °¡´É)
+	//ë§ˆìŠ¤í„°ì¸ì§€ ì²´í¬(ê¸¸ì „ì€ ê¸¸ë“œì¥ë§Œì´ ê°€ëŠ¥)
 	if (gm_pid != ch->GetPlayerID())
 	{
 		ch->ChatPacket(CHAT_TYPE_INFO, LC_TEXT("<\xB1\xE6\xB5\xE5> \xB1\xE6\xB5\xE5\xC0\xFC\xBF\xA1 \xB4\xEB\xC7\xD1 \xB1\xC7\xC7\xD1\xC0\xCC \xBE\xF8\xBD\xC0\xB4\xCF\xB4\xD9."));
 		return;
 	}
 
-	//»ó´ë ±æµå¸¦ ¾ò¾î¿À°í
+	//ìƒëŒ€ ê¸¸ë“œë¥¼ ì–»ì–´ì˜¤ê³ 
 	CGuild * opp_g = CGuildManager::instance().FindGuildByName(arg1);
 
 	if (!opp_g)
@@ -1076,7 +1076,7 @@ ACMD(do_war)
 		return;
 	}
 
-	//»ó´ë±æµå¿ÍÀÇ »óÅÂ Ã¼Å©
+	//ìƒëŒ€ê¸¸ë“œì™€ì˜ ìƒíƒœ ì²´í¬
 	switch (g->GetGuildWarState(opp_g->GetID()))
 	{
 		case GUILD_WAR_NONE:
@@ -1139,7 +1139,7 @@ ACMD(do_war)
 
 	if (!g->CanStartWar(type))
 	{
-		// ±æµåÀüÀ» ÇÒ ¼ö ÀÖ´Â Á¶°ÇÀ» ¸¸Á·ÇÏÁö¾Ê´Â´Ù.
+		// ê¸¸ë“œì „ì„ í•  ìˆ˜ ìˆëŠ” ì¡°ê±´ì„ ë§Œì¡±í•˜ì§€ì•ŠëŠ”ë‹¤.
 		if (g->GetLadderPoint() == 0)
 		{
 			ch->ChatPacket(CHAT_TYPE_INFO, LC_TEXT("<\xB1\xE6\xB5\xE5> \xB7\xB9\xB4\xF5 \xC1\xA1\xBC\xF6\xB0\xA1 \xB8\xF0\xC0\xDA\xB6\xF3\xBC\xAD \xB1\xE6\xB5\xE5\xC0\xFC\xC0\xBB \xC7\xD2 \xBC\xF6 \xBE\xF8\xBD\xC0\xB4\xCF\xB4\xD9."));
@@ -1157,7 +1157,7 @@ ACMD(do_war)
 		return;
 	}
 
-	// ÇÊµåÀü Ã¼Å©¸¸ ÇÏ°í ¼¼¼¼ÇÑ Ã¼Å©´Â »ó´ë¹æÀÌ ½Â³«ÇÒ¶§ ÇÑ´Ù.
+	// í•„ë“œì „ ì²´í¬ë§Œ í•˜ê³  ì„¸ì„¸í•œ ì²´í¬ëŠ” ìƒëŒ€ë°©ì´ ìŠ¹ë‚™í• ë•Œ í•œë‹¤.
 	if (!opp_g->CanStartWar(GUILD_WAR_TYPE_FIELD))
 	{
 		if (opp_g->GetLadderPoint() == 0)
@@ -1452,17 +1452,17 @@ ACMD(do_monarch_warpto)
 		return;
 	}
 	
-	//±ºÁÖ ÄğÅ¸ÀÓ °Ë»ç
+	//êµ°ì£¼ ì¿¨íƒ€ì„ ê²€ì‚¬
 	if (!ch->IsMCOK(CHARACTER::MI_WARP))
 	{
 		ch->ChatPacket(CHAT_TYPE_INFO, LC_TEXT("%d \xC3\xCA\xB0\xA3 \xC4\xF0\xC5\xB8\xC0\xD3\xC0\xCC \xC0\xFB\xBF\xEB\xC1\xDF\xC0\xD4\xB4\xCF\xB4\xD9."), ch->GetMCLTime(CHARACTER::MI_WARP));
 		return;
 	}
 
-	//±ºÁÖ ¸÷ ¼ÒÈ¯ ºñ¿ë 
+	//êµ°ì£¼ ëª¹ ì†Œí™˜ ë¹„ìš© 
 	const int WarpPrice = 10000;
 	
-	//±ºÁÖ ±¹°í °Ë»ç 
+	//êµ°ì£¼ êµ­ê³  ê²€ì‚¬ 
 	if (!CMonarch::instance().IsMoneyOk(WarpPrice, ch->GetEmpire()))
 	{
 		int NationMoney = CMonarch::instance().GetMoney(ch->GetEmpire());
@@ -1516,10 +1516,10 @@ ACMD(do_monarch_warpto)
 				ch->ChatPacket(CHAT_TYPE_INFO, LC_TEXT("%s \xBF\xA1\xB0\xD4\xB7\xCE \xC0\xCC\xB5\xBF\xC7\xD5\xB4\xCF\xB4\xD9"), arg1);
 				ch->WarpSet(pos.x, pos.y);
 				
-				//±ºÁÖ µ· »è°¨	
+				//êµ°ì£¼ ëˆ ì‚­ê°	
 				CMonarch::instance().SendtoDBDecMoney(WarpPrice, ch->GetEmpire(), ch);
 
-				//ÄğÅ¸ÀÓ ÃÊ±âÈ­ 
+				//ì¿¨íƒ€ì„ ì´ˆê¸°í™” 
 				ch->SetMC(CHARACTER::MI_WARP);
 			}
 		}
@@ -1550,10 +1550,10 @@ ACMD(do_monarch_warpto)
 	ch->WarpSet(x, y);
 	ch->Stop();
 
-	//±ºÁÖ µ· »è°¨	
+	//êµ°ì£¼ ëˆ ì‚­ê°	
 	CMonarch::instance().SendtoDBDecMoney(WarpPrice, ch->GetEmpire(), ch);
 
-	//ÄğÅ¸ÀÓ ÃÊ±âÈ­ 
+	//ì¿¨íƒ€ì„ ì´ˆê¸°í™” 
 	ch->SetMC(CHARACTER::MI_WARP);
 }
 
@@ -1577,17 +1577,17 @@ ACMD(do_monarch_transfer)
 		return;
 	}
 	
-	//±ºÁÖ ÄğÅ¸ÀÓ °Ë»ç
+	//êµ°ì£¼ ì¿¨íƒ€ì„ ê²€ì‚¬
 	if (!ch->IsMCOK(CHARACTER::MI_TRANSFER))
 	{
 		ch->ChatPacket(CHAT_TYPE_INFO, LC_TEXT("%d \xC3\xCA\xB0\xA3 \xC4\xF0\xC5\xB8\xC0\xD3\xC0\xCC \xC0\xFB\xBF\xEB\xC1\xDF\xC0\xD4\xB4\xCF\xB4\xD9."), ch->GetMCLTime(CHARACTER::MI_TRANSFER));	
 		return;
 	}
 
-	//±ºÁÖ ¿öÇÁ ºñ¿ë 
+	//êµ°ì£¼ ì›Œí”„ ë¹„ìš© 
 	const int WarpPrice = 10000;
 
-	//±ºÁÖ ±¹°í °Ë»ç 
+	//êµ°ì£¼ êµ­ê³  ê²€ì‚¬ 
 	if (!CMonarch::instance().IsMoneyOk(WarpPrice, ch->GetEmpire()))
 	{
 		int NationMoney = CMonarch::instance().GetMoney(ch->GetEmpire());
@@ -1635,9 +1635,9 @@ ACMD(do_monarch_transfer)
 			P2P_MANAGER::instance().Send(&pgg, sizeof(TPacketGGTransfer));
 			ch->ChatPacket(CHAT_TYPE_INFO, LC_TEXT("%s \xB4\xD4\xC0\xBB \xBC\xD2\xC8\xAF\xC7\xCF\xBF\xB4\xBD\xC0\xB4\xCF\xB4\xD9."), arg1);
 			
-			//±ºÁÖ µ· »è°¨	
+			//êµ°ì£¼ ëˆ ì‚­ê°	
 			CMonarch::instance().SendtoDBDecMoney(WarpPrice, ch->GetEmpire(), ch);
-			//ÄğÅ¸ÀÓ ÃÊ±âÈ­ 
+			//ì¿¨íƒ€ì„ ì´ˆê¸°í™” 
 			ch->SetMC(CHARACTER::MI_TRANSFER);
 		}
 		else
@@ -1674,9 +1674,9 @@ ACMD(do_monarch_transfer)
 	//tch->Show(ch->GetMapIndex(), ch->GetX(), ch->GetY(), ch->GetZ());
 	tch->WarpSet(ch->GetX(), ch->GetY(), ch->GetMapIndex());
 	
-	//±ºÁÖ µ· »è°¨	
+	//êµ°ì£¼ ëˆ ì‚­ê°	
 	CMonarch::instance().SendtoDBDecMoney(WarpPrice, ch->GetEmpire(), ch);
-	//ÄğÅ¸ÀÓ ÃÊ±âÈ­ 
+	//ì¿¨íƒ€ì„ ì´ˆê¸°í™” 
 	ch->SetMC(CHARACTER::MI_TRANSFER);
 }
 
@@ -1766,14 +1766,14 @@ ACMD(do_monarch_tax)
 		return;
 	}
 
-	// ±ºÁÖ °Ë»ç	
+	// êµ°ì£¼ ê²€ì‚¬	
 	if (!ch->IsMonarch())
 	{
 		ch->ChatPacket(CHAT_TYPE_INFO, LC_TEXT("\xB1\xBA\xC1\xD6\xB8\xB8\xC0\xCC \xBB\xE7\xBF\xEB\xC7\xD2\xBC\xF6 \xC0\xD6\xB4\xC2 \xB1\xE2\xB4\xC9\xC0\xD4\xB4\xCF\xB4\xD9"));
 		return;
 	}
 
-	// ¼¼±İ¼³Á¤ 
+	// ì„¸ê¸ˆì„¤ì • 
 	int tax = 0;
 	str_to_number(tax,  arg1);
 
@@ -1782,10 +1782,10 @@ ACMD(do_monarch_tax)
 
 	quest::CQuestManager::instance().SetEventFlag("trade_tax", tax); 
 
-	// ±ºÁÖ¿¡°Ô ¸Ş¼¼Áö ÇÏ³ª
+	// êµ°ì£¼ì—ê²Œ ë©”ì„¸ì§€ í•˜ë‚˜
 	ch->ChatPacket(CHAT_TYPE_INFO, LC_TEXT("\xBC\xBC\xB1\xDD\xC0\xCC %d %\xB7\xCE \xBC\xB3\xC1\xA4\xB5\xC7\xBE\xFA\xBD\xC0\xB4\xCF\xB4\xD9"));
 
-	// °øÁö 
+	// ê³µì§€ 
 	char szMsg[1024];	
 
 	snprintf(szMsg, sizeof(szMsg), "\xB1\xBA\xC1\xD6\xC0\xC7 \xB8\xED\xC0\xB8\xB7\xCE \xBC\xBC\xB1\xDD\xC0\xCC %d %% \xB7\xCE \xBA\xAF\xB0\xE6\xB5\xC7\xBE\xFA\xBD\xC0\xB4\xCF\xB4\xD9", tax);
@@ -1794,32 +1794,32 @@ ACMD(do_monarch_tax)
 	snprintf(szMsg, sizeof(szMsg), "\xBE\xD5\xC0\xB8\xB7\xCE\xB4\xC2 \xB0\xC5\xB7\xA1 \xB1\xDD\xBE\xD7\xC0\xC7 %d %% \xB0\xA1 \xB1\xB9\xB0\xED\xB7\xCE \xB5\xE9\xBE\xEE\xB0\xA1\xB0\xD4\xB5\xCB\xB4\xCF\xB4\xD9.", tax);
 	BroadcastNotice(szMsg);
 
-	// ÄğÅ¸ÀÓ ÃÊ±âÈ­ 
+	// ì¿¨íƒ€ì„ ì´ˆê¸°í™” 
 	ch->SetMC(CHARACTER::MI_TAX); 
 }
 
 static const DWORD cs_dwMonarchMobVnums[] =
 {
-	191, //	»ê°ß½Å
-	192, //	Àú½Å
-	193, //	¿õ½Å
-	194, //	È£½Å
-	391, //	¹ÌÁ¤
-	392, //	ÀºÁ¤
-	393, //	¼¼¶û
-	394, //	ÁøÈñ
-	491, //	¸ÍÈ¯
-	492, //	º¸¿ì
-	493, //	±¸ÆĞ
-	494, //	ÃßÈç
-	591, //	ºñ·ù´Ü´ëÀå
-	691, //	¿õ±Í Á·Àå
-	791, //	¹Ğ±³±³ÁÖ
-	1304, // ´©··¹ü±Í
-	1901, // ±¸¹ÌÈ£
-	2091, // ¿©¿Õ°Å¹Ì
-	2191, // °Å´ë»ç¸·°ÅºÏ
-	2206, // È­¿°¿Õi
+	191, //	ì‚°ê²¬ì‹ 
+	192, //	ì €ì‹ 
+	193, //	ì›…ì‹ 
+	194, //	í˜¸ì‹ 
+	391, //	ë¯¸ì •
+	392, //	ì€ì •
+	393, //	ì„¸ë‘
+	394, //	ì§„í¬
+	491, //	ë§¹í™˜
+	492, //	ë³´ìš°
+	493, //	êµ¬íŒ¨
+	494, //	ì¶”í”
+	591, //	ë¹„ë¥˜ë‹¨ëŒ€ì¥
+	691, //	ì›…ê·€ ì¡±ì¥
+	791, //	ë°€êµêµì£¼
+	1304, // ëˆ„ë ë²”ê·€
+	1901, // êµ¬ë¯¸í˜¸
+	2091, // ì—¬ì™•ê±°ë¯¸
+	2191, // ê±°ëŒ€ì‚¬ë§‰ê±°ë¶
+	2206, // í™”ì—¼ì™•i
 	0,
 };
 
@@ -1854,17 +1854,17 @@ ACMD(do_monarch_mob)
 		}
 	}
 
-	// ±ºÁÖ ¸÷ ¼ÒÈ¯ ºñ¿ë 
+	// êµ°ì£¼ ëª¹ ì†Œí™˜ ë¹„ìš© 
 	const int SummonPrice = 5000000;
 
-	// ±ºÁÖ ÄğÅ¸ÀÓ °Ë»ç
+	// êµ°ì£¼ ì¿¨íƒ€ì„ ê²€ì‚¬
 	if (!ch->IsMCOK(CHARACTER::MI_SUMMON))
 	{
 		ch->ChatPacket(CHAT_TYPE_INFO, LC_TEXT("%d \xC3\xCA\xB0\xA3 \xC4\xF0\xC5\xB8\xC0\xD3\xC0\xCC \xC0\xFB\xBF\xEB\xC1\xDF\xC0\xD4\xB4\xCF\xB4\xD9."), ch->GetMCLTime(CHARACTER::MI_SUMMON));	
 		return;
 	}
 	
-	// ±ºÁÖ ±¹°í °Ë»ç 
+	// êµ°ì£¼ êµ­ê³  ê²€ì‚¬ 
 	if (!CMonarch::instance().IsMoneyOk(SummonPrice, ch->GetEmpire()))
 	{
 		int NationMoney = CMonarch::instance().GetMoney(ch->GetEmpire());
@@ -1892,7 +1892,7 @@ ACMD(do_monarch_mob)
 
 	DWORD count;
 
-	// ¼ÒÈ¯ °¡´É ¸÷ °Ë»ç
+	// ì†Œí™˜ ê°€ëŠ¥ ëª¹ ê²€ì‚¬
 	for (count = 0; cs_dwMonarchMobVnums[count] != 0; ++count)
 		if (cs_dwMonarchMobVnums[count] == vnum)
 			break;
@@ -1915,10 +1915,10 @@ ACMD(do_monarch_mob)
 
 	if (tch)
 	{
-		// ±ºÁÖ µ· »è°¨	
+		// êµ°ì£¼ ëˆ ì‚­ê°	
 		CMonarch::instance().SendtoDBDecMoney(SummonPrice, ch->GetEmpire(), ch);
 
-		// ÄğÅ¸ÀÓ ÃÊ±âÈ­ 
+		// ì¿¨íƒ€ì„ ì´ˆê¸°í™” 
 		ch->SetMC(CHARACTER::MI_SUMMON); 
 	}
 }
@@ -2185,11 +2185,11 @@ ACMD(do_cube)
 	const std::string& strArg1 = std::string(arg1);
 
 	// r_info (request information)
-	// /cube r_info     ==> (Client -> Server) ÇöÀç NPC°¡ ¸¸µé ¼ö ÀÖ´Â ·¹½ÃÇÇ ¿äÃ»
+	// /cube r_info     ==> (Client -> Server) í˜„ì¬ NPCê°€ ë§Œë“¤ ìˆ˜ ìˆëŠ” ë ˆì‹œí”¼ ìš”ì²­
 	//					    (Server -> Client) /cube r_list npcVNUM resultCOUNT 123,1/125,1/128,1/130,5
 	//
-	// /cube r_info 3   ==> (Client -> Server) ÇöÀç NPC°¡ ¸¸µé¼ö ÀÖ´Â ·¹½ÃÇÇ Áß 3¹øÂ° ¾ÆÀÌÅÛÀ» ¸¸µå´Â µ¥ ÇÊ¿äÇÑ Á¤º¸¸¦ ¿äÃ»
-	// /cube r_info 3 5 ==> (Client -> Server) ÇöÀç NPC°¡ ¸¸µé¼ö ÀÖ´Â ·¹½ÃÇÇ Áß 3¹øÂ° ¾ÆÀÌÅÛºÎÅÍ ÀÌÈÄ 5°³ÀÇ ¾ÆÀÌÅÛÀ» ¸¸µå´Â µ¥ ÇÊ¿äÇÑ Àç·á Á¤º¸¸¦ ¿äÃ»
+	// /cube r_info 3   ==> (Client -> Server) í˜„ì¬ NPCê°€ ë§Œë“¤ìˆ˜ ìˆëŠ” ë ˆì‹œí”¼ ì¤‘ 3ë²ˆì§¸ ì•„ì´í…œì„ ë§Œë“œëŠ” ë° í•„ìš”í•œ ì •ë³´ë¥¼ ìš”ì²­
+	// /cube r_info 3 5 ==> (Client -> Server) í˜„ì¬ NPCê°€ ë§Œë“¤ìˆ˜ ìˆëŠ” ë ˆì‹œí”¼ ì¤‘ 3ë²ˆì§¸ ì•„ì´í…œë¶€í„° ì´í›„ 5ê°œì˜ ì•„ì´í…œì„ ë§Œë“œëŠ” ë° í•„ìš”í•œ ì¬ë£Œ ì •ë³´ë¥¼ ìš”ì²­
 	//					   (Server -> Client) /cube m_info startIndex count 125,1|126,2|127,2|123,5&555,5&555,4/120000@125,1|126,2|127,2|123,5&555,5&555,4/120000
 	//
 	if (strArg1 == "r_info")
@@ -2278,7 +2278,7 @@ ACMD(do_in_game_mall)
 		return;
 	}
 
-	// ¤Ğ_¤Ğ Äèµµ¼­¹ö ¾ÆÀÌÅÛ¸ô URL ÇÏµåÄÚµù Ãß°¡
+	// ã… _ã…  ì¾Œë„ì„œë²„ ì•„ì´í…œëª° URL í•˜ë“œì½”ë”© ì¶”ê°€
 	if (true == LC_IsWE_Korea())
 	{
 		ch->ChatPacket(CHAT_TYPE_COMMAND, "mall http://metin2.co.kr/50_we_mall/mall/login.htm");
@@ -2354,7 +2354,7 @@ ACMD(do_in_game_mall)
 	}
 }
 
-// ÁÖ»çÀ§
+// ì£¼ì‚¬ìœ„
 ACMD(do_dice) 
 {
 	char arg1[256], arg2[256];
@@ -2395,7 +2395,7 @@ ACMD(do_ride)
     if (ch->IsDead() || ch->IsStun())
 	return;
 
-    // ³»¸®±â
+    // ë‚´ë¦¬ê¸°
     {
 	if (ch->IsHorseRiding())
 	{
@@ -2412,7 +2412,7 @@ ACMD(do_ride)
 	}
     }
 
-    // Å¸±â
+    // íƒ€ê¸°
     {
 	if (ch->GetHorse() != NULL)
 	{
@@ -2427,7 +2427,7 @@ ACMD(do_ride)
 	    if (NULL == item)
 		continue;
 
-	    // À¯´ÏÅ© Å»°Í ¾ÆÀÌÅÛ
+	    // ìœ ë‹ˆí¬ íƒˆê²ƒ ì•„ì´í…œ
 		if (item->IsRideItem())
 		{
 			if (NULL==ch->GetWear(WEAR_UNIQUE1) || NULL==ch->GetWear(WEAR_UNIQUE2))
@@ -2439,20 +2439,20 @@ ACMD(do_ride)
 			}
 		}
 
-	    // ÀÏ¹İ Å»°Í ¾ÆÀÌÅÛ
-	    // TODO : Å»°Í¿ë SubType Ãß°¡
+	    // ì¼ë°˜ íƒˆê²ƒ ì•„ì´í…œ
+	    // TODO : íƒˆê²ƒìš© SubType ì¶”ê°€
 	    switch (item->GetVnum())
 	    {
-		case 71114:	// Àú½ÅÀÌ¿ë±Ç
-		case 71116:	// »ê°ß½ÅÀÌ¿ë±Ç
-		case 71118:	// ÅõÁö¹üÀÌ¿ë±Ç
-		case 71120:	// »çÀÚ¿ÕÀÌ¿ë±Ç
+		case 71114:	// ì €ì‹ ì´ìš©ê¶Œ
+		case 71116:	// ì‚°ê²¬ì‹ ì´ìš©ê¶Œ
+		case 71118:	// íˆ¬ì§€ë²”ì´ìš©ê¶Œ
+		case 71120:	// ì‚¬ìì™•ì´ìš©ê¶Œ
 		    SPDLOG_TRACE("[DO_RIDE] USE QUEST ITEM");
 		    ch->UseItem(TItemPos (INVENTORY, i));
 		    return;
 	    }
 
-		// GF mantis #113524, 52001~52090 ¹ø Å»°Í
+		// GF mantis #113524, 52001~52090 ë²ˆ íƒˆê²ƒ
 		if( (item->GetVnum() > 52000) && (item->GetVnum() < 52091) )	{
 			SPDLOG_TRACE("[DO_RIDE] USE QUEST ITEM");
 			ch->UseItem(TItemPos (INVENTORY, i));
@@ -2462,7 +2462,7 @@ ACMD(do_ride)
     }
 
 
-    // Å¸°Å³ª ³»¸± ¼ö ¾øÀ»¶§
+    // íƒ€ê±°ë‚˜ ë‚´ë¦´ ìˆ˜ ì—†ì„ë•Œ
     ch->ChatPacket(CHAT_TYPE_INFO, LC_TEXT("\xB8\xBB\xC0\xBB \xB8\xD5\xC0\xFA \xBC\xD2\xC8\xAF\xC7\xD8\xC1\xD6\xBC\xBC\xBF\xE4."));
 }
 
@@ -2533,7 +2533,7 @@ ACMD(do_enroll_sale)
 }
 
 // temp_auction
-// packetÀ¸·Î Åë½ÅÇÏ°Ô ÇÏ°í, ÀÌ°Ç »èÁ¦ÇØ¾ßÇÑ´Ù.
+// packetìœ¼ë¡œ í†µì‹ í•˜ê²Œ í•˜ê³ , ì´ê±´ ì‚­ì œí•´ì•¼í•œë‹¤.
 ACMD(do_get_auction_list)
 {
 	char arg1[256];

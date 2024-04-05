@@ -232,7 +232,7 @@ namespace quest
 			return;
 		}
 		//PREVENT_PORTAL_AFTER_EXCHANGE
-		//±³È¯ ÈÄ ½Ã°£Ã¼Å©
+		//êµí™˜ í›„ ì‹œê°„ì²´í¬
 		if ( iPulse - pkChr->GetExchangeTime()  < PASSES_PER_SEC(60) )
 		{
 			pkChr->ChatPacket( CHAT_TYPE_INFO, LC_TEXT("\xB0\xC5\xB7\xA1 \xC8\xC4 1\xBA\xD0 \xC0\xCC\xB3\xBB\xBF\xA1\xB4\xC2 \xB4\xD9\xB8\xA5\xC1\xF6\xBF\xAA\xC0\xB8\xB7\xCE \xC0\xCC\xB5\xBF \xC7\xD2 \xBC\xF6 \xBE\xF8\xBD\xC0\xB4\xCF\xB4\xD9." ) );
@@ -447,7 +447,7 @@ namespace quest
 
 		DWORD dwVnum;
 
-		if (lua_isnumber(L,2)) // ¹øÈ£ÀÎ°æ¿ì ¹øÈ£·Î ÁØ´Ù.
+		if (lua_isnumber(L,2)) // ë²ˆí˜¸ì¸ê²½ìš° ë²ˆí˜¸ë¡œ ì¤€ë‹¤.
 			dwVnum = (int) lua_tonumber(L, 2);
 		else if (!ITEM_MANAGER::instance().GetVnum(lua_tostring(L, 2), dwVnum))
 		{
@@ -487,7 +487,7 @@ namespace quest
 
 		DWORD dwVnum;
 
-		if (lua_isnumber(L, 1)) // ¹øÈ£ÀÎ°æ¿ì ¹øÈ£·Î ÁØ´Ù.
+		if (lua_isnumber(L, 1)) // ë²ˆí˜¸ì¸ê²½ìš° ë²ˆí˜¸ë¡œ ì¤€ë‹¤.
 		{
 			dwVnum = (int) lua_tonumber(L, 1);
 		}
@@ -543,7 +543,7 @@ namespace quest
 
 		DWORD dwVnum;
 
-		if (lua_isnumber(L, 1)) // ¹øÈ£ÀÎ°æ¿ì ¹øÈ£·Î ÁØ´Ù.
+		if (lua_isnumber(L, 1)) // ë²ˆí˜¸ì¸ê²½ìš° ë²ˆí˜¸ë¡œ ì¤€ë‹¤.
 		{
 			dwVnum = (int) lua_tonumber(L, 1);
 		}
@@ -804,7 +804,7 @@ namespace quest
 
 		LPCHARACTER ch = CQuestManager::instance().GetCurrentCharacterPtr();
 
-		if (val > 0) // Áõ°¡½ÃÅ°´Â °ÍÀÌ¹Ç·Î ¹«Á¶°Ç ¼º°ø ¸®ÅÏ
+		if (val > 0) // ì¦ê°€ì‹œí‚¤ëŠ” ê²ƒì´ë¯€ë¡œ ë¬´ì¡°ê±´ ì„±ê³µ ë¦¬í„´
 			ch->PointChange(POINT_SP, val);
 		else if (val < 0)
 		{
@@ -857,18 +857,18 @@ namespace quest
 			PC* pPC = CQuestManager::instance().GetCurrentPC();
 			LogManager::instance().QuestRewardLog(pPC->GetCurrentQuestName().c_str(), ch->GetPlayerID(), ch->GetLevel(), newLevel, 0);
 			
-			//Æ÷ÀÎÆ® : ½ºÅ³, ¼­ºê½ºÅ³, ½ºÅÈ
+			//í¬ì¸íŠ¸ : ìŠ¤í‚¬, ì„œë¸ŒìŠ¤í‚¬, ìŠ¤íƒ¯
 			ch->PointChange(POINT_SKILL, newLevel - ch->GetLevel());
 			ch->PointChange(POINT_SUB_SKILL, newLevel < 10 ? 0 : newLevel - std::max(ch->GetLevel(), 9));
 			ch->PointChange(POINT_STAT, ((std::clamp(newLevel, 1, 90) - ch->GetLevel()) * 3) + ch->GetPoint(POINT_LEVEL_STEP));
-			//·¹º§
+			//ë ˆë²¨
 			ch->PointChange(POINT_LEVEL, newLevel - ch->GetLevel(), false, true);
 			//HP, SP
 			ch->SetRandomHP((newLevel - 1) * Random::get(JobInitialPoints[ch->GetJob()].hp_per_lv_begin, JobInitialPoints[ch->GetJob()].hp_per_lv_end));
 			ch->SetRandomSP((newLevel - 1) * Random::get(JobInitialPoints[ch->GetJob()].sp_per_lv_begin, JobInitialPoints[ch->GetJob()].sp_per_lv_end));
 
 
-			// È¸º¹
+			// íšŒë³µ
 			ch->PointChange(POINT_HP, ch->GetMaxHP() - ch->GetHP());
 			ch->PointChange(POINT_SP, ch->GetMaxSP() - ch->GetSP());
 			
@@ -931,8 +931,8 @@ namespace quest
 		return 1;
 	}
 
-	// 20050725.myevan.ÀºµĞÀÇ ¸ÁÅä »ç¿ëÁß È¥¼® ¼ö·Ã½Ã ¼±¾ÇÄ¡°¡ µÎ¹è ¼Ò¸ğµÇ´Â ¹ö±×°¡ ¹ß»ıÇØ
-	// ½ÇÁ¦ ¼±¾ÇÄ¡¸¦ ÀÌ¿ëÇØ °è»êÀ» ÇÏ°Ô ÇÑ´Ù.
+	// 20050725.myevan.ì€ë‘”ì˜ ë§í†  ì‚¬ìš©ì¤‘ í˜¼ì„ ìˆ˜ë ¨ì‹œ ì„ ì•…ì¹˜ê°€ ë‘ë°° ì†Œëª¨ë˜ëŠ” ë²„ê·¸ê°€ ë°œìƒí•´
+	// ì‹¤ì œ ì„ ì•…ì¹˜ë¥¼ ì´ìš©í•´ ê³„ì‚°ì„ í•˜ê²Œ í•œë‹¤.
 	int pc_get_real_alignment(lua_State* L)
 	{
 		lua_pushnumber(L, CQuestManager::instance().GetCurrentCharacterPtr()->GetRealAlignment()/10);
@@ -1257,7 +1257,7 @@ namespace quest
 		ch->RemoveAffect(AFFECT_MOUNT);
 		ch->RemoveAffect(AFFECT_MOUNT_BONUS);
 
-		// ¸»ÀÌ ¼ÒÈ¯µÇ¾î µû¶ó´Ù´Ï´Â »óÅÂ¶ó¸é ¸»ºÎÅÍ ¾ø¾Ú
+		// ë§ì´ ì†Œí™˜ë˜ì–´ ë”°ë¼ë‹¤ë‹ˆëŠ” ìƒíƒœë¼ë©´ ë§ë¶€í„° ì—†ì•°
 		if (ch->GetHorse())
 			ch->HorseSummon(false);
 
@@ -1525,7 +1525,7 @@ namespace quest
 
 		if (pct == 100 || Random::get(1, 100) <= pct)
 		{
-			// °³·® ¼º°ø
+			// ê°œëŸ‰ ì„±ê³µ
 			lua_pushboolean(L, 1);
 
 			LPITEM pkNewItem = ITEM_MANAGER::instance().CreateItem(item->GetRefinedVnum(), 1, 0, false);
@@ -1562,7 +1562,7 @@ namespace quest
 		}
 		else
 		{
-			// °³·® ½ÇÆĞ
+			// ê°œëŸ‰ ì‹¤íŒ¨
 			lua_pushboolean(L, 0);
 		}
 
@@ -1599,7 +1599,7 @@ namespace quest
 		pdw[1] = 1;
 		pdw[2] = q.GetEventFlag("lotto_round");
 
-		// ÃßÃ·¼­´Â ¼ÒÄÏÀ» ¼³Á¤ÇÑ´Ù
+		// ì¶”ì²¨ì„œëŠ” ì†Œì¼“ì„ ì„¤ì •í•œë‹¤
 		DBManager::instance().ReturnQuery(QID_LOTTO, ch->GetPlayerID(), pdw,
 				"INSERT INTO lotto_list VALUES(0, 'server%s', %u, NOW())",
 				get_table_postfix(), ch->GetPlayerID());
@@ -1848,14 +1848,14 @@ namespace quest
 		return 0;
 	}
 
-	//ÅÚ·¹Æ÷Æ® 
+	//í…”ë ˆí¬íŠ¸ 
 	int pc_teleport ( lua_State * L )
 	{
 		LPCHARACTER ch = CQuestManager::instance().GetCurrentCharacterPtr();
 		int x=0,y=0;	
 		if ( lua_isnumber(L, 1) )
 		{
-			// Áö¿ª¸í ¿öÇÁ
+			// ì§€ì—­ëª… ì›Œí”„
 			const int TOWN_NUM = 10;
 			struct warp_by_town_name
 			{
@@ -2056,13 +2056,13 @@ teleport_area:
 	
 	int pc_change_name(lua_State* L)
 	{
-		// ¸®ÅÏ°ª
-		//		0: »õÀÌ¸§À» ¼³Á¤ÇÑ µÚ ·Î±×¾Æ¿ôÀ» ¾ÈÇßÀ½
-		//		1: ½ºÅ©¸³Æ®¿¡¼­ ¹®ÀÚ¿­ÀÌ ³Ñ¾î¿ÀÁö ¾Ê¾ÒÀ½
-		//		2: check_name À» Åë°úÇÏÁö ¸øÇßÀ½
-		//		3: ÀÌ¹Ì °°Àº ÀÌ¸§ÀÌ »ç¿ëÁß
-		//		4: ¼º°ø
-		//		5: ÇØ´ç ±â´É Áö¿øÇÏÁö ¾ÊÀ½
+		// ë¦¬í„´ê°’
+		//		0: ìƒˆì´ë¦„ì„ ì„¤ì •í•œ ë’¤ ë¡œê·¸ì•„ì›ƒì„ ì•ˆí–ˆìŒ
+		//		1: ìŠ¤í¬ë¦½íŠ¸ì—ì„œ ë¬¸ìì—´ì´ ë„˜ì–´ì˜¤ì§€ ì•Šì•˜ìŒ
+		//		2: check_name ì„ í†µê³¼í•˜ì§€ ëª»í–ˆìŒ
+		//		3: ì´ë¯¸ ê°™ì€ ì´ë¦„ì´ ì‚¬ìš©ì¤‘
+		//		4: ì„±ê³µ
+		//		5: í•´ë‹¹ ê¸°ëŠ¥ ì§€ì›í•˜ì§€ ì•ŠìŒ
 		if ( LC_IsEurope() )
 		{
 			lua_pushnumber(L, 5);
@@ -2102,7 +2102,7 @@ teleport_area:
 			int	count = 0;
 			str_to_number(count, row[0]);
 
-			// ÀÌ¹Ì ÇØ´ç ÀÌ¸§À» °¡Áø Ä³¸¯ÅÍ°¡ ÀÖÀ½
+			// ì´ë¯¸ í•´ë‹¹ ì´ë¦„ì„ ê°€ì§„ ìºë¦­í„°ê°€ ìˆìŒ
 			if ( count != 0 )
 			{
 				lua_pushnumber(L, 3);
@@ -2353,8 +2353,8 @@ teleport_area:
 
 		int idx = 1;
 
-		// ¿ëÈ¥¼® ½½·ÔÀº ÇÒ ÇÊ¿ä ¾øÀ» µí.
-		// ÀÌ ÇÔ¼ö´Â Å»¼®¼­¿ë ÇÔ¼öÀÎ µí ÇÏ´Ù.
+		// ìš©í˜¼ì„ ìŠ¬ë¡¯ì€ í•  í•„ìš” ì—†ì„ ë“¯.
+		// ì´ í•¨ìˆ˜ëŠ” íƒˆì„ì„œìš© í•¨ìˆ˜ì¸ ë“¯ í•˜ë‹¤.
 		for ( int i=0; i < INVENTORY_MAX_NUM + WEAR_MAX_NUM; i++ )
 		{
 			LPITEM pItem = pChar->GetInventoryItem(i);
@@ -2743,7 +2743,7 @@ teleport_area:
 		return 1;
 	}
 
-	int pc_get_informer_type(lua_State* L)	//µ¶ÀÏ ¼±¹° ±â´É
+	int pc_get_informer_type(lua_State* L)	//ë…ì¼ ì„ ë¬¼ ê¸°ëŠ¥
 	{
 		LPCHARACTER pChar = CQuestManager::instance().GetCurrentCharacterPtr();
 
@@ -2986,17 +2986,17 @@ teleport_area:
 
 			{ "charge_cash",		pc_charge_cash		},
 			
-			{ "get_informer_type",	pc_get_informer_type	},	//µ¶ÀÏ ¼±¹° ±â´É
+			{ "get_informer_type",	pc_get_informer_type	},	//ë…ì¼ ì„ ë¬¼ ê¸°ëŠ¥
 			{ "get_informer_item",  pc_get_informer_item	},
 
-			{ "give_award",			pc_give_award			},	//ÀÏº» °èÁ¤´ç ÇÑ¹ø¾¿ ±İ±« Áö±Ş
-			{ "give_award_socket",	pc_give_award_socket	},	//¸ô ÀÎº¥Åä¸®¿¡ ¾ÆÀÌÅÛ Áö±Ş. ¼ÒÄÏ ¼³Á¤À» À§ÇÑ ÇÔ¼ö.
+			{ "give_award",			pc_give_award			},	//ì¼ë³¸ ê³„ì •ë‹¹ í•œë²ˆì”© ê¸ˆê´´ ì§€ê¸‰
+			{ "give_award_socket",	pc_give_award_socket	},	//ëª° ì¸ë²¤í† ë¦¬ì— ì•„ì´í…œ ì§€ê¸‰. ì†Œì¼“ ì„¤ì •ì„ ìœ„í•œ í•¨ìˆ˜.
 
-			{ "get_killee_drop_pct",	pc_get_killee_drop_pct	}, /* mob_vnum.kill ÀÌº¥Æ®¿¡¼­ killee¿Í pc¿ÍÀÇ level Â÷ÀÌ, pcÀÇ ÇÁ¸®¹Ì¾ö µå¶ø·ü µîµîÀ» °í·ÁÇÑ ¾ÆÀÌÅÛ µå¶ø È®·ü.
-																    * return °ªÀº (ºĞÀÚ, ºĞ¸ğ).
-																    * (¸»ÀÌ º¹ÀâÇÑµ¥, CreateDropItemÀÇ GetDropPctÀÇ iDeltaPercent, iRandRange¸¦ returnÇÑ´Ù°í º¸¸é µÊ.)
-																	* (ÀÌ ¸»ÀÌ ´õ ¾î·Á¿ï¶ó³ª ¤Ğ¤Ğ)
-																	* ÁÖÀÇ»çÇ× : kill event¿¡¼­¸¸ »ç¿ëÇÒ °Í!
+			{ "get_killee_drop_pct",	pc_get_killee_drop_pct	}, /* mob_vnum.kill ì´ë²¤íŠ¸ì—ì„œ killeeì™€ pcì™€ì˜ level ì°¨ì´, pcì˜ í”„ë¦¬ë¯¸ì—„ ë“œëë¥  ë“±ë“±ì„ ê³ ë ¤í•œ ì•„ì´í…œ ë“œë í™•ë¥ .
+																    * return ê°’ì€ (ë¶„ì, ë¶„ëª¨).
+																    * (ë§ì´ ë³µì¡í•œë°, CreateDropItemì˜ GetDropPctì˜ iDeltaPercent, iRandRangeë¥¼ returní•œë‹¤ê³  ë³´ë©´ ë¨.)
+																	* (ì´ ë§ì´ ë” ì–´ë ¤ìš¸ë¼ë‚˜ ã… ã… )
+																	* ì£¼ì˜ì‚¬í•­ : kill eventì—ì„œë§Œ ì‚¬ìš©í•  ê²ƒ!
 																	*/
 
 			{ NULL,			NULL			}

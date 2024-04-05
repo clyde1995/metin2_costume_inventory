@@ -290,7 +290,7 @@ EVENTFUNC(ready_to_start_event)
 				duelStart.header = HEADER_GC_DUEL_START;
 				duelStart.wSize = sizeof(TPacketGCDuelStart) + 4;
 
-				DWORD dwOppList[8]; // ÃÖ´ë ÆÄÆ¼¿ø 8¸í ÀÌ¹Ç·Î..
+				DWORD dwOppList[8]; // ìµœëŒ€ íŒŒí‹°ì› 8ëª… ì´ë¯€ë¡œ..
 
 				dwOppList[0] = (DWORD)chB->GetVID();
 				TEMP_BUFFER buf;
@@ -339,7 +339,7 @@ EVENTFUNC(ready_to_start_event)
 
 				TEMP_BUFFER buf;
 				TEMP_BUFFER buf2;
-				DWORD dwOppList[8]; // ÃÖ´ë ÆÄÆ¼¿ø 8¸í ÀÌ¹Ç·Î..
+				DWORD dwOppList[8]; // ìµœëŒ€ íŒŒí‹°ì› 8ëª… ì´ë¯€ë¡œ..
 				TPacketGCDuelStart duelStart;
 				duelStart.header = HEADER_GC_DUEL_START;
 				duelStart.wSize = sizeof(TPacketGCDuelStart) + 4;
@@ -678,7 +678,7 @@ bool CArenaMap::CanAttack(LPCHARACTER pCharAttacker, LPCHARACTER pCharVictim)
 
 bool CArena::CanAttack(DWORD dwPIDA, DWORD dwPIDB)
 {
-	// 1:1 Àü¿ë ´Ù´ë´Ù ÇÒ °æ¿ì ¼öÁ¤ ÇÊ¿ä
+	// 1:1 ì „ìš© ë‹¤ëŒ€ë‹¤ í•  ê²½ìš° ìˆ˜ì • í•„ìš”
 	if (m_dwPIDA == dwPIDA && m_dwPIDB == dwPIDB) return true;
 	if (m_dwPIDA == dwPIDB && m_dwPIDB == dwPIDA) return true;
 
@@ -728,7 +728,7 @@ bool CArena::OnDead(DWORD dwPIDA, DWORD dwPIDB)
 
 	if (pCharA == NULL && pCharB == NULL)
 	{
-		// µÑ´Ù Á¢¼ÓÀÌ ²÷¾îÁ³´Ù ?!
+		// ë‘˜ë‹¤ ì ‘ì†ì´ ëŠì–´ì¡Œë‹¤ ?!
 		SendChatPacketToObserver(CHAT_TYPE_NOTICE, LC_TEXT("\xB4\xEB\xB7\xC3\xC0\xDA \xB9\xAE\xC1\xA6\xB7\xCE \xC0\xCE\xC7\xCF\xBF\xA9 \xB4\xEB\xB7\xC3\xC0\xBB \xC1\xDF\xB4\xDC\xC7\xD5\xB4\xCF\xB4\xD9."));
 		restart = false;
 	}
@@ -811,7 +811,7 @@ bool CArena::OnDead(DWORD dwPIDA, DWORD dwPIDB)
 	}
 	else
 	{
-		// ¿À¸é ¾ÈµÈ´Ù ?!
+		// ì˜¤ë©´ ì•ˆëœë‹¤ ?!
 	}
 
 	if (restart == false)

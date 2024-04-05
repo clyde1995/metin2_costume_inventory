@@ -337,12 +337,12 @@ bool CHARACTER_GoToName(LPCHARACTER ch, BYTE empire, int mapIndex, const char* g
 { "Three|\xBD\xC2\xB7\xE6\xB0\xEE",		2, 64, 2704, 7399 },
 { "Three|\xBD\xC2\xB7\xE6\xB0\xEE",		3, 64, 3213, 8080 },
 
-// ¹Ğ±³»ç¿ø
+// ë°€êµì‚¬ì›
 { "Milgyo|\xB9\xD0\xB1\xB3\xBB\xE7\xBF\xF8",	1, 65, 5536, 1436 },
 { "Milgyo|\xB9\xD0\xB1\xB3\xBB\xE7\xBF\xF8",	2, 65, 5536, 1436 },
 { "Milgyo|\xB9\xD0\xB1\xB3\xBB\xE7\xBF\xF8",	3, 65, 5536, 1436 },
 
-// »ç±ÍÅ¸¿öÀÔ±¸
+// ì‚¬ê·€íƒ€ì›Œì…êµ¬
 { "\xBB\xE7\xB1\xCD\xC5\xB8\xBF\xF6\xC0\xD4\xB1\xB8",		1, 65, 5905, 1108 },
 { "\xBB\xE7\xB1\xCD\xC5\xB8\xBF\xF6\xC0\xD4\xB1\xB8",		2, 65, 5905, 1108 },
 { "\xBB\xE7\xB1\xCD\xC5\xB8\xBF\xF6\xC0\xD4\xB1\xB8",		3, 65, 5905, 1108 },
@@ -888,7 +888,7 @@ struct FuncPurge
 
 		int iDist = DISTANCE_APPROX(pkChr->GetX() - m_pkGM->GetX(), pkChr->GetY() - m_pkGM->GetY());
 
-		if (!m_bAll && iDist >= 1000)	// 10¹ÌÅÍ ÀÌ»ó¿¡ ÀÖ´Â °ÍµéÀº purge ÇÏÁö ¾Ê´Â´Ù.
+		if (!m_bAll && iDist >= 1000)	// 10ë¯¸í„° ì´ìƒì— ìˆëŠ” ê²ƒë“¤ì€ purge í•˜ì§€ ì•ŠëŠ”ë‹¤.
 			return;
 
 		SPDLOG_DEBUG("PURGE: {} {}", pkChr->GetName(), iDist);
@@ -1812,7 +1812,7 @@ LPCHARACTER chHori, chForge, chLib, chTemple, chTraining, chTree, chPortal, chBa
 
 ACMD(do_b1)
 {
-	//È£¸®º´ 478 579
+	//í˜¸ë¦¬ë³‘ 478 579
 	chHori = CHARACTER_MANAGER::instance().SpawnMobRange(14017, ch->GetMapIndex(), 304222, 742858, 304222, 742858, true, false);
 	chHori->AddAffect(AFFECT_DUNGEON_UNIQUE, POINT_NONE, 0, AFF_BUILDING_CONSTRUCTION_SMALL, 65535, 0, true);
 	chHori->AddAffect(AFFECT_DUNGEON_UNIQUE, POINT_NONE, 0, AFF_DUNGEON_UNIQUE, 65535, 0, true);
@@ -1859,25 +1859,25 @@ ACMD(do_b2)
 
 ACMD(do_b3)
 {
-	// Æ÷Áö 492 547
+	// í¬ì§€ 492 547
 	chForge = CHARACTER_MANAGER::instance().SpawnMobRange(14003, ch->GetMapIndex(), 307500, 746300, 307500, 746300, true, false);
 	chForge->AddAffect(AFFECT_DUNGEON_UNIQUE, POINT_NONE, 0, AFF_DUNGEON_UNIQUE, 65535, 0, true);
-	//³ôÀºÅ¾ 509 589 -> µµ¼­°ü
+	//ë†’ì€íƒ‘ 509 589 -> ë„ì„œê´€
 	chLib = CHARACTER_MANAGER::instance().SpawnMobRange(14007, ch->GetMapIndex(), 307900, 744500, 307900, 744500, true, false);
 	chLib->AddAffect(AFFECT_DUNGEON_UNIQUE, POINT_NONE, 0, AFF_DUNGEON_UNIQUE, 65535, 0, true);
-	//¿åÁ¶ 513 606 -> ÈûÀÇ½ÅÀü
+	//ìš•ì¡° 513 606 -> í˜ì˜ì‹ ì „
 	chTemple = CHARACTER_MANAGER::instance().SpawnMobRange(14004, ch->GetMapIndex(), 307700, 741600, 307700, 741600, true, false);
 	chTemple->AddAffect(AFFECT_DUNGEON_UNIQUE, POINT_NONE, 0, AFF_DUNGEON_UNIQUE, 65535, 0, true);
-	//±ÇÅõÀå 490 625
+	//ê¶Œíˆ¬ì¥ 490 625
 	chTraining= CHARACTER_MANAGER::instance().SpawnMobRange(14010, ch->GetMapIndex(), 307100, 739500, 307100, 739500, true, false);
 	chTraining->AddAffect(AFFECT_DUNGEON_UNIQUE, POINT_NONE, 0, AFF_DUNGEON_UNIQUE, 65535, 0, true);
-	//³ª¹« 466 614
+	//ë‚˜ë¬´ 466 614
 	chTree= CHARACTER_MANAGER::instance().SpawnMobRange(14013, ch->GetMapIndex(), 300800, 741600, 300800, 741600, true, false);
 	chTree->AddAffect(AFFECT_DUNGEON_UNIQUE, POINT_NONE, 0, AFF_DUNGEON_UNIQUE, 65535, 0, true);
-	//Æ÷Å» 439 615
+	//í¬íƒˆ 439 615
 	chPortal= CHARACTER_MANAGER::instance().SpawnMobRange(14001, ch->GetMapIndex(), 300900, 744500, 300900, 744500, true, false);
 	chPortal->AddAffect(AFFECT_DUNGEON_UNIQUE, POINT_NONE, 0, AFF_DUNGEON_UNIQUE, 65535, 0, true);
-	// ±¸½½ 436 600
+	// êµ¬ìŠ¬ 436 600
 	chBall = CHARACTER_MANAGER::instance().SpawnMobRange(14012, ch->GetMapIndex(), 302500, 746600, 302500, 746600, true, false);
 	chBall->AddAffect(AFFECT_DUNGEON_UNIQUE, POINT_NONE, 0, AFF_DUNGEON_UNIQUE, 65535, 0, true);
 }
@@ -2121,7 +2121,7 @@ ACMD(do_reload)
 				break;
 				//END_RELOAD_ADMIN
 			case 'c':	// cube
-				// ·ÎÄÃ ÇÁ·Î¼¼½º¸¸ °»»êÇÑ´Ù.
+				// ë¡œì»¬ í”„ë¡œì„¸ìŠ¤ë§Œ ê°±ì‚°í•œë‹¤.
 				Cube_init ();
 				break;
 		}
@@ -2245,7 +2245,7 @@ struct FuncWeaken
 
 		int iDist = DISTANCE_APPROX(pkChr->GetX() - m_pkGM->GetX(), pkChr->GetY() - m_pkGM->GetY());
 
-		if (!m_bAll && iDist >= 1000)	// 10¹ÌÅÍ ÀÌ»ó¿¡ ÀÖ´Â °ÍµéÀº purge ÇÏÁö ¾Ê´Â´Ù.
+		if (!m_bAll && iDist >= 1000)	// 10ë¯¸í„° ì´ìƒì— ìˆëŠ” ê²ƒë“¤ì€ purge í•˜ì§€ ì•ŠëŠ”ë‹¤.
 			return;
 
 		if (pkChr->IsNPC())
@@ -2527,7 +2527,7 @@ ACMD(do_priv_empire)
 	if (duration < 0)
 		goto USAGE;
 
-	// ½Ã°£ ´ÜÀ§·Î º¯°æ
+	// ì‹œê°„ ë‹¨ìœ„ë¡œ ë³€ê²½
 	duration = duration * (60*60);
 
 	SPDLOG_DEBUG("_give_empire_privileage(empire={}, type={}, value={}, duration={}) by command",
@@ -2631,7 +2631,7 @@ ACMD(do_xmas)
 // BLOCK_CHAT
 ACMD(do_block_chat_list)
 {
-	// GMÀÌ ¾Æ´Ï°Å³ª block_chat_privilege°¡ ¾ø´Â »ç¶÷Àº ¸í·É¾î »ç¿ë ºÒ°¡
+	// GMì´ ì•„ë‹ˆê±°ë‚˜ block_chat_privilegeê°€ ì—†ëŠ” ì‚¬ëŒì€ ëª…ë ¹ì–´ ì‚¬ìš© ë¶ˆê°€
 	if (!ch || (ch->GetGMLevel() < GM_HIGH_WIZARD && ch->GetQuestFlag("chat_privilege.block") <= 0))
 	{
 		ch->ChatPacket(CHAT_TYPE_INFO, LC_TEXT("\xB1\xD7\xB7\xB1 \xB8\xED\xB7\xC9\xBE\xEE\xB4\xC2 \xBE\xF8\xBD\xC0\xB4\xCF\xB4\xD9"));
@@ -2697,7 +2697,7 @@ ACMD(do_vote_block_chat)
 
 ACMD(do_block_chat)
 {
-	// GMÀÌ ¾Æ´Ï°Å³ª block_chat_privilege°¡ ¾ø´Â »ç¶÷Àº ¸í·É¾î »ç¿ë ºÒ°¡
+	// GMì´ ì•„ë‹ˆê±°ë‚˜ block_chat_privilegeê°€ ì—†ëŠ” ì‚¬ëŒì€ ëª…ë ¹ì–´ ì‚¬ìš© ë¶ˆê°€
 	if (ch && (ch->GetGMLevel() < GM_HIGH_WIZARD && ch->GetQuestFlag("chat_privilege.block") <= 0))
 	{
 		ch->ChatPacket(CHAT_TYPE_INFO, LC_TEXT("\xB1\xD7\xB7\xB1 \xB8\xED\xB7\xC9\xBE\xEE\xB4\xC2 \xBE\xF8\xBD\xC0\xB4\xCF\xB4\xD9"));
@@ -2776,8 +2776,8 @@ ACMD(do_build)
 
 	CLand * pkLand = CManager::instance().FindLand(ch->GetMapIndex(), ch->GetX(), ch->GetY());
 
-	// NOTE: Á¶°Ç Ã¼Å©µéÀº Å¬¶óÀÌ¾ğÆ®¿Í ¼­¹ö°¡ ÇÔ²² ÇÏ±â ¶§¹®¿¡ ¹®Á¦°¡ ÀÖÀ» ¶§´Â
-	//       ¸Ş¼¼Áö¸¦ Àü¼ÛÇÏÁö ¾Ê°í ¿¡·¯¸¦ Ãâ·ÂÇÑ´Ù.
+	// NOTE: ì¡°ê±´ ì²´í¬ë“¤ì€ í´ë¼ì´ì–¸íŠ¸ì™€ ì„œë²„ê°€ í•¨ê»˜ í•˜ê¸° ë•Œë¬¸ì— ë¬¸ì œê°€ ìˆì„ ë•ŒëŠ”
+	//       ë©”ì„¸ì§€ë¥¼ ì „ì†¡í•˜ì§€ ì•Šê³  ì—ëŸ¬ë¥¼ ì¶œë ¥í•œë‹¤.
 	if (!pkLand)
 	{
 		SPDLOG_ERROR("{} trying to build on not buildable area.", ch->GetName());
@@ -2790,17 +2790,17 @@ ACMD(do_build)
 		return;
 	}
 
-	// °Ç¼³ ±ÇÇÑ Ã¼Å©
+	// ê±´ì„¤ ê¶Œí•œ ì²´í¬
 	if (GMLevel == GM_PLAYER)
 	{
-		// ÇÃ·¹ÀÌ¾î°¡ ÁıÀ» ÁöÀ» ¶§´Â ¶¥ÀÌ ³»²«Áö È®ÀÎÇØ¾ß ÇÑ´Ù.
+		// í”Œë ˆì´ì–´ê°€ ì§‘ì„ ì§€ì„ ë•ŒëŠ” ë•…ì´ ë‚´ê»€ì§€ í™•ì¸í•´ì•¼ í•œë‹¤.
 		if ((!ch->GetGuild() || ch->GetGuild()->GetID() != pkLand->GetOwner()))
 		{
 			SPDLOG_ERROR("{} trying to build on not owned land.", ch->GetName());
 			return;
 		}
 
-		// ³»°¡ ±æ¸¶ÀÎ°¡?
+		// ë‚´ê°€ ê¸¸ë§ˆì¸ê°€?
 		if (ch->GetGuild()->GetMasterPID() != ch->GetPlayerID())
 		{
 			SPDLOG_ERROR("{} trying to build while not the guild master.", ch->GetName());
@@ -2846,13 +2846,13 @@ ACMD(do_build)
 					}
 				}
 
-				// °Ç¹° Á¾¼Ó¼º Ã¼Å© (ÀÌ °Ç¹°ÀÌ Áö¾îÁ® ÀÖ¾î¾ßÇÔ)
+				// ê±´ë¬¼ ì¢…ì†ì„± ì²´í¬ (ì´ ê±´ë¬¼ì´ ì§€ì–´ì ¸ ìˆì–´ì•¼í•¨)
 				if (t->dwDependOnGroupVnum)
 				{
 					//		const TObjectProto * dependent = CManager::instance().GetObjectProto(dwVnum);
 					//		if (dependent)
 					{
-						// Áö¾îÁ®ÀÖ´Â°¡?
+						// ì§€ì–´ì ¸ìˆëŠ”ê°€?
 						if (!pkLand->FindObjectByGroup(t->dwDependOnGroupVnum))
 						{
 							ch->ChatPacket(CHAT_TYPE_INFO, LC_TEXT("\xB0\xC7\xBC\xB3\xBF\xA1 \xC7\xCA\xBF\xE4\xC7\xD1 \xB0\xC7\xB9\xB0\xC0\xCC \xC1\xF6\xBE\xEE\xC1\xAE \xC0\xD6\xC1\xF6 \xBE\xCA\xBD\xC0\xB4\xCF\xB4\xD9."));
@@ -2863,8 +2863,8 @@ ACMD(do_build)
 
 				if (test_server || GMLevel == GM_PLAYER)
 				{
-					// GMÀÌ ¾Æ´Ò°æ¿ì¸¸ (Å×¼·¿¡¼­´Â GMµµ ¼Ò¸ğ)
-					// °Ç¼³ ºñ¿ë Ã¼Å©
+					// GMì´ ì•„ë‹ê²½ìš°ë§Œ (í…Œì„­ì—ì„œëŠ” GMë„ ì†Œëª¨)
+					// ê±´ì„¤ ë¹„ìš© ì²´í¬
 					if (t->dwPrice > BUILDING_MAX_PRICE)
 					{
 						ch->ChatPacket(CHAT_TYPE_INFO, LC_TEXT("\xB0\xC7\xB9\xB0 \xBA\xF1\xBF\xEB \xC1\xA4\xBA\xB8 \xC0\xCC\xBB\xF3\xC0\xB8\xB7\xCE \xB0\xC7\xBC\xB3 \xC0\xDB\xBE\xF7\xBF\xA1 \xBD\xC7\xC6\xD0\xC7\xDF\xBD\xC0\xB4\xCF\xB4\xD9."));
@@ -2877,7 +2877,7 @@ ACMD(do_build)
 						return;
 					}
 
-					// ¾ÆÀÌÅÛ ÀÚÀç °³¼ö Ã¼Å©
+					// ì•„ì´í…œ ìì¬ ê°œìˆ˜ ì²´í¬
 
 					int i;
 					for (i = 0; i < OBJECT_MATERIAL_MAX_NUM; ++i)
@@ -2899,7 +2899,7 @@ ACMD(do_build)
 				float x_rot = atof(arg4);
 				float y_rot = atof(arg5);
 				float z_rot = atof(arg6);
-				// 20050811.myevan.°Ç¹° È¸Àü ±â´É ºÀÀÎ ÇØÁ¦
+				// 20050811.myevan.ê±´ë¬¼ íšŒì „ ê¸°ëŠ¥ ë´‰ì¸ í•´ì œ
 				/*
 				   if (x_rot != 0.0f || y_rot != 0.0f || z_rot != 0.0f)
 				   {
@@ -2929,12 +2929,12 @@ ACMD(do_build)
 				}
 
 				if (test_server || GMLevel == GM_PLAYER)
-					// °Ç¼³ Àç·á ¼Ò¸ğÇÏ±â (Å×¼·¿¡¼­´Â GMµµ ¼Ò¸ğ)
+					// ê±´ì„¤ ì¬ë£Œ ì†Œëª¨í•˜ê¸° (í…Œì„­ì—ì„œëŠ” GMë„ ì†Œëª¨)
 				{
-					// °Ç¼³ ºñ¿ë ¼Ò¸ğ
+					// ê±´ì„¤ ë¹„ìš© ì†Œëª¨
 					ch->PointChange(POINT_GOLD, -t->dwPrice);
 
-					// ¾ÆÀÌÅÛ ÀÚÀç »ç¿ëÇÏ±â 
+					// ì•„ì´í…œ ìì¬ ì‚¬ìš©í•˜ê¸° 
 					{
 						int i;
 						for (i = 0; i < OBJECT_MATERIAL_MAX_NUM; ++i)
@@ -3013,8 +3013,8 @@ ACMD(do_build)
 			break;
 
 		case 'W' :
-			// ´ãÀå ¼¼¿ì±â
-			// build (w)all ´ãÀå¹øÈ£ ´ãÀåÅ©±â ´ë¹®µ¿ ´ë¹®¼­ ´ë¹®³² ´ë¹®ºÏ
+			// ë‹´ì¥ ì„¸ìš°ê¸°
+			// build (w)all ë‹´ì¥ë²ˆí˜¸ ë‹´ì¥í¬ê¸° ëŒ€ë¬¸ë™ ëŒ€ë¬¸ì„œ ëŒ€ë¬¸ë‚¨ ëŒ€ë¬¸ë¶
 
 			if (GMLevel >  GM_PLAYER) 
 			{
@@ -3048,8 +3048,8 @@ ACMD(do_build)
 			break;
 
 		case 'E' :
-			// ´ãÀå Áö¿ì±â
-			// build (e)rase ´ãÀå¼ÂID
+			// ë‹´ì¥ ì§€ìš°ê¸°
+			// build (e)rase ë‹´ì¥ì…‹ID
 			if (GMLevel > GM_PLAYER) 
 			{
 				one_argument(line, arg1, sizeof(arg1));
@@ -3323,7 +3323,7 @@ ACMD(do_duel)
 
 	if (!str_to_number(minute, szMinute))
 	{
-		// Ä³³ª´Ù´Â ±âº» 10ºĞ.
+		// ìºë‚˜ë‹¤ëŠ” ê¸°ë³¸ 10ë¶„.
 		if (LC_IsCanada() == true)
 		{
 			minute = 10;
@@ -3430,28 +3430,28 @@ ACMD(do_stat_plus_amount)
 	
 	switch (subcmd)
 	{
-		case POINT_HT : // Ã¼·Â
+		case POINT_HT : // ì²´ë ¥
 			if (nPoint + ch->GetPoint(POINT_HT) > 90)
 			{
 				nPoint = 90 - ch->GetPoint(POINT_HT);
 			}
 			break;
 
-		case POINT_IQ : // Áö´É
+		case POINT_IQ : // ì§€ëŠ¥
 			if (nPoint + ch->GetPoint(POINT_IQ) > 90)
 			{
 				nPoint = 90 - ch->GetPoint(POINT_IQ);
 			}
 			break;
 			
-		case POINT_ST : // ±Ù·Â
+		case POINT_ST : // ê·¼ë ¥
 			if (nPoint + ch->GetPoint(POINT_ST) > 90)
 			{
 				nPoint = 90 - ch->GetPoint(POINT_ST);
 			}
 			break;
 			
-		case POINT_DX : // ¹ÎÃ¸
+		case POINT_DX : // ë¯¼ì²©
 			if (nPoint + ch->GetPoint(POINT_DX) > 90)
 			{
 				nPoint = 90 - ch->GetPoint(POINT_DX);
@@ -4208,8 +4208,8 @@ ACMD (do_attr_full_set)
 	case JOB_SURA:
 	case JOB_SHAMAN:
 		{
-			// ¹«»ç ¸ö»§ ¼ÂÆÃ.
-			// ÀÌ°Í¸¸ ³ª¿Í ÀÖ¾î¼­ ÀÓ½Ã·Î ¸ğµç Á÷±º ´Ù ÀÌ·± ¼Ó¼º µû¸§.
+			// ë¬´ì‚¬ ëª¸ë¹µ ì…‹íŒ….
+			// ì´ê²ƒë§Œ ë‚˜ì™€ ìˆì–´ì„œ ì„ì‹œë¡œ ëª¨ë“  ì§êµ° ë‹¤ ì´ëŸ° ì†ì„± ë”°ë¦„.
 			item = ch->GetWear(WEAR_HEAD);
 			if (item != NULL)
 			{

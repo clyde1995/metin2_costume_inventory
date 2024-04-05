@@ -145,7 +145,7 @@ namespace quest
 	
 		int HealPrice = quest::CQuestManager::instance().GetEventFlag("MonarchHealGold");
 		if (HealPrice == 0)
-			HealPrice = 2000000;	// 200¸¸
+			HealPrice = 2000000;	// 200ë§Œ
 
 		if (CMonarch::instance().HealMyEmpire(ch, HealPrice))
 		{
@@ -160,7 +160,7 @@ namespace quest
 		return 1;
 	}
 
-	// ±ºÁÖÀÇ »çÀÚÈÄ Äù½ºÆ® ÇÔ¼ö 
+	// êµ°ì£¼ì˜ ì‚¬ìí›„ í€˜ìŠ¤íŠ¸ í•¨ìˆ˜ 
 	int monarch_powerup(lua_State * L)
 	{
 		LPCHARACTER ch = CQuestManager::instance().GetCurrentCharacterPtr(); 
@@ -168,7 +168,7 @@ namespace quest
 		if (!ch)
 			return 0;
 
-		//±ºÁÖ Ã¼Å© 
+		//êµ°ì£¼ ì²´í¬ 
 		if (false==ch->IsMonarch())
 		{
 			if (!ch->IsGM())
@@ -179,8 +179,8 @@ namespace quest
 			}
 		}
 
-		//±ºÁÖ ±¹°í °Ë»ç
-		int	money_need = 5000000;	// 500¸¸
+		//êµ°ì£¼ êµ­ê³  ê²€ì‚¬
+		int	money_need = 5000000;	// 500ë§Œ
 		if (!CMonarch::instance().IsMoneyOk(money_need, ch->GetEmpire()))
 		{
 			int NationMoney = CMonarch::instance().GetMoney(ch->GetEmpire());
@@ -195,10 +195,10 @@ namespace quest
 			return 0;
 		}
 
-		//±ºÁÖÀÇ »çÀÚÈÄ Àû¿ë	
+		//êµ°ì£¼ì˜ ì‚¬ìí›„ ì ìš©	
 		CMonarch::instance().PowerUp(ch->GetEmpire(), true); 
 	
-		//±ºÁÖÀÇ »çÀÚÈÄ Àû¿ë½Ã°£ 	
+		//êµ°ì£¼ì˜ ì‚¬ìí›„ ì ìš©ì‹œê°„ 	
 		int g_nMonarchPowerUpCT = 60 * 3;
 		
 		monarch_powerup_event_info* info = AllocEventInfo<monarch_powerup_event_info>();
@@ -216,7 +216,7 @@ namespace quest
 
 		return 1;		
 	}
-	// ±ºÁÖÀÇ ±İ°­±Ç Äù½ºÆ® ÇÔ¼ö 
+	// êµ°ì£¼ì˜ ê¸ˆê°•ê¶Œ í€˜ìŠ¤íŠ¸ í•¨ìˆ˜ 
 	int monarch_defenseup(lua_State * L)
 	{
 		LPCHARACTER ch = CQuestManager::instance().GetCurrentCharacterPtr(); 
@@ -225,7 +225,7 @@ namespace quest
 			return 0;
 	
 		
-		//±ºÁÖ Ã¼Å©	
+		//êµ°ì£¼ ì²´í¬	
 		
 		if (false==ch->IsMonarch())
 		{
@@ -237,7 +237,7 @@ namespace quest
 			}
 		}
 	
-		int	money_need = 5000000;	// 500¸¸
+		int	money_need = 5000000;	// 500ë§Œ
 		if (!CMonarch::instance().IsMoneyOk(money_need, ch->GetEmpire()))
 		{
 			int NationMoney = CMonarch::instance().GetMoney(ch->GetEmpire());
@@ -252,10 +252,10 @@ namespace quest
 			return 0;
 		}	
 		
-		//±ºÁÖÀÇ ±İ°­±Ç Àû¿ë	
+		//êµ°ì£¼ì˜ ê¸ˆê°•ê¶Œ ì ìš©	
 		CMonarch::instance().DefenseUp(ch->GetEmpire(), true); 
 
-		//±ºÁÖÀÇ ±İ°­±Ç Àû¿ë ½Ã°£
+		//êµ°ì£¼ì˜ ê¸ˆê°•ê¶Œ ì ìš© ì‹œê°„
 		int g_nMonarchDefenseUpCT = 60 * 3;
 		
 		monarch_defenseup_event_info* info = AllocEventInfo<monarch_defenseup_event_info>();
@@ -326,9 +326,9 @@ namespace quest
 			int x = ch->GetX();
 			int y = ch->GetY();
 #if 0
-			if (11505 == mob_vnum)	// È²±İµÎ²¨ºñ
+			if (11505 == mob_vnum)	// í™©ê¸ˆë‘êº¼ë¹„
 			{
-				//±ºÁÖ ±¹°í °Ë»ç
+				//êµ°ì£¼ êµ­ê³  ê²€ì‚¬
 				if (!CMonarch::instance().IsMoneyOk(CASTLE_FROG_PRICE, ch->GetEmpire()))
 				{
 					int NationMoney = CMonarch::instance().GetMoney(ch->GetEmpire());
@@ -340,7 +340,7 @@ namespace quest
 
 				if (mob)
 				{
-					// ±¹°í°¨¼Ò
+					// êµ­ê³ ê°ì†Œ
 					CMonarch::instance().SendtoDBDecMoney(CASTLE_FROG_PRICE, ch->GetEmpire(), ch);
 					castle_save();
 				}
@@ -417,7 +417,7 @@ namespace quest
 		{
 			int	money_need = castle_cost_of_hiring_guard(group_vnum);
 
-			//±ºÁÖ ±¹°í °Ë»ç
+			//êµ°ì£¼ êµ­ê³  ê²€ì‚¬
 			if (!CMonarch::instance().IsMoneyOk(money_need, ch->GetEmpire()))
 			{
 				int NationMoney = CMonarch::instance().GetMoney(ch->GetEmpire());
@@ -428,7 +428,7 @@ namespace quest
 
 			if (guard_leader)
 			{
-				// ±¹°í°¨¼Ò
+				// êµ­ê³ ê°ì†Œ
 				CMonarch::instance().SendtoDBDecMoney(money_need, ch->GetEmpire(), ch);
 				castle_save();
 			}
@@ -491,7 +491,7 @@ namespace quest
 			return 0;
 		}
 
-		//±ºÁÖ ÄğÅ¸ÀÓ °Ë»ç
+		//êµ°ì£¼ ì¿¨íƒ€ì„ ê²€ì‚¬
 		if (!ch->IsMCOK(CHARACTER::MI_WARP))
 		{
 			ch->ChatPacket(CHAT_TYPE_INFO, LC_TEXT("%d \xC3\xCA\xB0\xA3 \xC4\xF0\xC5\xB8\xC0\xD3\xC0\xCC \xC0\xFB\xBF\xEB\xC1\xDF\xC0\xD4\xB4\xCF\xB4\xD9."), ch->GetMCLTime(CHARACTER::MI_WARP));	
@@ -499,10 +499,10 @@ namespace quest
 		}
 
 
-		//±ºÁÖ ¸÷ ¼ÒÈ¯ ºñ¿ë 
+		//êµ°ì£¼ ëª¹ ì†Œí™˜ ë¹„ìš© 
 		const int WarpPrice = 10000;
 
-		//±ºÁÖ ±¹°í °Ë»ç 
+		//êµ°ì£¼ êµ­ê³  ê²€ì‚¬ 
 		if (!CMonarch::instance().IsMoneyOk(WarpPrice, ch->GetEmpire()))
 		{
 			int NationMoney = CMonarch::instance().GetMoney(ch->GetEmpire());
@@ -547,10 +547,10 @@ namespace quest
 					ch->ChatPacket(CHAT_TYPE_INFO, LC_TEXT("%s \xBF\xA1\xB0\xD4\xB7\xCE \xC0\xCC\xB5\xBF\xC7\xD5\xB4\xCF\xB4\xD9"), name.c_str());
 					ch->WarpSet(pos.x, pos.y);
 
-					//±ºÁÖ µ· »è°¨	
+					//êµ°ì£¼ ëˆ ì‚­ê°	
 					CMonarch::instance().SendtoDBDecMoney(WarpPrice, ch->GetEmpire(), ch);
 
-					//ÄğÅ¸ÀÓ ÃÊ±âÈ­ 
+					//ì¿¨íƒ€ì„ ì´ˆê¸°í™” 
 					ch->SetMC(CHARACTER::MI_WARP);
 				}
 
@@ -584,10 +584,10 @@ namespace quest
 		ch->WarpSet(x,y);
 		ch->Stop();
 
-		//±ºÁÖ µ· »è°¨	
+		//êµ°ì£¼ ëˆ ì‚­ê°	
 		CMonarch::instance().SendtoDBDecMoney(WarpPrice, ch->GetEmpire(), ch);
 
-		//ÄğÅ¸ÀÓ ÃÊ±âÈ­ 
+		//ì¿¨íƒ€ì„ ì´ˆê¸°í™” 
 		ch->SetMC(CHARACTER::MI_WARP); 
 
 		return 0;
@@ -646,17 +646,17 @@ namespace quest
 			return 0;
 		}
 
-		// ±ºÁÖ ÄğÅ¸ÀÓ °Ë»ç
+		// êµ°ì£¼ ì¿¨íƒ€ì„ ê²€ì‚¬
 		if (!ch->IsMCOK(CHARACTER::MI_TRANSFER))
 		{
 			ch->ChatPacket(CHAT_TYPE_INFO, LC_TEXT("%d \xC3\xCA\xB0\xA3 \xC4\xF0\xC5\xB8\xC0\xD3\xC0\xCC \xC0\xFB\xBF\xEB\xC1\xDF\xC0\xD4\xB4\xCF\xB4\xD9."), ch->GetMCLTime(CHARACTER::MI_TRANSFER));	
 			return 0;
 		}
 
-		// ±ºÁÖ ¿öÇÁ ºñ¿ë 
+		// êµ°ì£¼ ì›Œí”„ ë¹„ìš© 
 		const int WarpPrice = 10000;
 
-		// ±ºÁÖ ±¹°í °Ë»ç 
+		// êµ°ì£¼ êµ­ê³  ê²€ì‚¬ 
 		if (!CMonarch::instance().IsMoneyOk(WarpPrice, ch->GetEmpire()))
 		{
 			int NationMoney = CMonarch::instance().GetMoney(ch->GetEmpire());
@@ -705,10 +705,10 @@ namespace quest
 				P2P_MANAGER::instance().Send(&pgg, sizeof(TPacketGGTransfer));
 				ch->ChatPacket(CHAT_TYPE_INFO, LC_TEXT("%s \xB4\xD4\xC0\xBB \xBC\xD2\xC8\xAF\xC7\xCF\xBF\xB4\xBD\xC0\xB4\xCF\xB4\xD9."), name.c_str());
 
-				// ±ºÁÖ µ· »è°¨
+				// êµ°ì£¼ ëˆ ì‚­ê°
 				CMonarch::instance().SendtoDBDecMoney(WarpPrice, ch->GetEmpire(), ch);
 
-				// ÄğÅ¸ÀÓ ÃÊ±âÈ­ 
+				// ì¿¨íƒ€ì„ ì´ˆê¸°í™” 
 				ch->SetMC(CHARACTER::MI_TRANSFER);
 			}
 			else
@@ -743,9 +743,9 @@ namespace quest
 		}
 		tch->WarpSet(ch->GetX(), ch->GetY(), ch->GetMapIndex());
 
-		// ±ºÁÖ µ· »è°¨	
+		// êµ°ì£¼ ëˆ ì‚­ê°	
 		CMonarch::instance().SendtoDBDecMoney(WarpPrice, ch->GetEmpire(), ch);
-		// ÄğÅ¸ÀÓ ÃÊ±âÈ­ 
+		// ì¿¨íƒ€ì„ ì´ˆê¸°í™” 
 		ch->SetMC(CHARACTER::MI_TRANSFER);
 		return 0;
 	}

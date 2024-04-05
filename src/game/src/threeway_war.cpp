@@ -323,13 +323,13 @@ void CThreeWayWar::onDead(LPCHARACTER pChar, LPCHARACTER pkKiller)
 	if (NULL == pkKiller || true != pkKiller->IsPC())
 		return;
 
-	// °°Àº Á¦±¹Àº °è»êÇÏÁö ¾ÊÀ½
+	// ê°™ì€ ì œêµ­ì€ ê³„ì‚°í•˜ì§€ ì•ŠìŒ
 	if (pChar->GetEmpire() == pkKiller->GetEmpire())
 		return;
 
 	int nKillScore = GetKillScore(pkKiller->GetEmpire());
 
-	// Á¦±¹ Å³ ½ºÄÚ¾î°¡ -1ÀÏ°æ¿ì´Â Å»¶ô±¹°¡ÀÌ±â¶§¹®¿¡ Á¡¼ö Ã¼Å©¸¦ ÇÏ¸é ¾ÈµÈ´Ù.
+	// ì œêµ­ í‚¬ ìŠ¤ì½”ì–´ê°€ -1ì¼ê²½ìš°ëŠ” íƒˆë½êµ­ê°€ì´ê¸°ë•Œë¬¸ì— ì ìˆ˜ ì²´í¬ë¥¼ í•˜ë©´ ì•ˆëœë‹¤.
 	if (nKillScore >= 0)
 	{
 		nKillScore += GetKillValue(pChar->GetLevel());
@@ -366,7 +366,7 @@ void CThreeWayWar::onDead(LPCHARACTER pChar, LPCHARACTER pkKiller)
 			return;
 
 		//----------------------
-		//Ä«¿îÆ® ÃÊ±âÈ­ 
+		//ì¹´ìš´íŠ¸ ì´ˆê¸°í™” 
 		//----------------------
 		SetKillScore(1, 0);
 		SetKillScore(2, 0);
@@ -376,7 +376,7 @@ void CThreeWayWar::onDead(LPCHARACTER pChar, LPCHARACTER pkKiller)
 		quest::warp_all_to_map_my_empire_event_info * info;
 
 		//----------------------
-		//Å»¶ô±¹°¡ ÅğÀå ½ÃÅ°±â : ¼ºÁö¿¡¼­ 
+		//íƒˆë½êµ­ê°€ í‡´ì¥ ì‹œí‚¤ê¸° : ì„±ì§€ì—ì„œ 
 		//----------------------
 		info = AllocEventInfo<quest::warp_all_to_map_my_empire_event_info>();
 
@@ -389,7 +389,7 @@ void CThreeWayWar::onDead(LPCHARACTER pChar, LPCHARACTER pkKiller)
 		event_create(quest::warp_all_to_map_my_empire_event, info, PASSES_PER_SEC(10));
 
 		//----------------------
-		//Å»¶ô±¹°¡ ÅğÀå ½ÃÅ°±â : Åë·Î¿¡¼­ 
+		//íƒˆë½êµ­ê°€ í‡´ì¥ ì‹œí‚¤ê¸° : í†µë¡œì—ì„œ 
 		//----------------------
 		info = AllocEventInfo<quest::warp_all_to_map_my_empire_event_info>();
 
@@ -402,7 +402,7 @@ void CThreeWayWar::onDead(LPCHARACTER pChar, LPCHARACTER pkKiller)
 		event_create(quest::warp_all_to_map_my_empire_event, info, PASSES_PER_SEC(10));
 
 		//----------------------
-		//¼ºÁö¿¡ ÆÃ±â´Â ±¹°¡¿¡ ´ëÇÑ ÀÌ¾ß±â¸¦ ¸¶¿ÕÀÌ ÇÔ!
+		//ì„±ì§€ì— íŒ…ê¸°ëŠ” êµ­ê°€ì— ëŒ€í•œ ì´ì•¼ê¸°ë¥¼ ë§ˆì™•ì´ í•¨!
 		//----------------------
 		const std::string Nation(EMPIRE_NAME(bLoseEmpire));
 		const std::string Script(
@@ -415,7 +415,7 @@ void CThreeWayWar::onDead(LPCHARACTER pChar, LPCHARACTER pkKiller)
 		CHARACTER_MANAGER::instance().SendScriptToMap(pChar->GetMapIndex(), Script);
 
 		//----------------------
-		// °øÁö ÇÑ¹æ ³¯·ÁÁÜ.
+		// ê³µì§€ í•œë°© ë‚ ë ¤ì¤Œ.
 		//----------------------
 		char szNotice[512+1];
 		snprintf(szNotice, sizeof(szNotice), LC_TEXT("\xBB\xEF\xB0\xC5\xB8\xAE \xC0\xFC\xC5\xF5\xBF\xA1\xBC\xAD %s \xB1\xB9\xB0\xA1\xB0\xA1 \xB0\xA1\xC0\xE5\xB8\xD5\xC0\xFA \xC5\xBB\xB6\xF4\xC0\xBB \xC7\xCF\xBF\xB4\xBD\xC0\xB4\xCF\xB4\xD9"), Nation.c_str());
@@ -425,7 +425,7 @@ void CThreeWayWar::onDead(LPCHARACTER pChar, LPCHARACTER pkKiller)
 		LogManager::instance().CharLog(0, 0, 0, 0, "THREEWAY", szNotice, NULL);
 
 		//----------------------
-		// ¸÷À» ¸®Á¨ÇÑ´Ù.
+		// ëª¹ì„ ë¦¬ì  í•œë‹¤.
 		//----------------------
 		regen_mob_event_info* regen_info = AllocEventInfo<regen_mob_event_info>();
 
@@ -464,7 +464,7 @@ void CThreeWayWar::onDead(LPCHARACTER pChar, LPCHARACTER pkKiller)
 				quest::warp_all_to_map_my_empire_event_info * info;
 
 				//----------------------
-				//Å»¶ô±¹°¡ ÅğÀå ½ÃÅ°±â : ¼ºÁö¿¡¼­ 
+				//íƒˆë½êµ­ê°€ í‡´ì¥ ì‹œí‚¤ê¸° : ì„±ì§€ì—ì„œ 
 				//----------------------
 				info = AllocEventInfo<quest::warp_all_to_map_my_empire_event_info>();
 
@@ -477,7 +477,7 @@ void CThreeWayWar::onDead(LPCHARACTER pChar, LPCHARACTER pkKiller)
 				event_create(quest::warp_all_to_map_my_empire_event, info, PASSES_PER_SEC(5));
 
 				//----------------------
-				//Å»¶ô±¹°¡ ÅğÀå ½ÃÅ°±â : Åë·Î¿¡¼­ 
+				//íƒˆë½êµ­ê°€ í‡´ì¥ ì‹œí‚¤ê¸° : í†µë¡œì—ì„œ 
 				//----------------------
 				info = AllocEventInfo<quest::warp_all_to_map_my_empire_event_info>();
 
@@ -492,7 +492,7 @@ void CThreeWayWar::onDead(LPCHARACTER pChar, LPCHARACTER pkKiller)
 		}
 
 		//------------------------------
-		// ÃÖÁ¾ ½ºÄÚ¾î Ç¥½Ã 
+		// ìµœì¢… ìŠ¤ì½”ì–´ í‘œì‹œ 
 		//------------------------------
 		{
 			char szBuf[64 + 1];
@@ -502,7 +502,7 @@ void CThreeWayWar::onDead(LPCHARACTER pChar, LPCHARACTER pkKiller)
 			SendNoticeMap(szBuf, GetSungziMapIndex(), false);
 		}
 
-		// ¸Ş¼¼Áö¸¦ ¶ç¿öÁØ´Ù.
+		// ë©”ì„¸ì§€ë¥¼ ë„ì›Œì¤€ë‹¤.
 		LPSECTREE_MAP pSecMap = SECTREE_MANAGER::instance().GetMap(pChar->GetMapIndex());
 
 		if (NULL != pSecMap)
@@ -534,7 +534,7 @@ void CThreeWayWar::onDead(LPCHARACTER pChar, LPCHARACTER pkKiller)
 		}
 
 		//------------------------------
-		// ¸¶Áö¸· º¸»ó : Áø±¸¹ÌÈ£ ¼ÒÈ¯ 
+		// ë§ˆì§€ë§‰ ë³´ìƒ : ì§„êµ¬ë¯¸í˜¸ ì†Œí™˜ 
 		//-----------------------------	
 		for (int n = 0; n < quest::CQuestManager::instance().GetEventFlag("threeway_war_boss_count");)
 		{

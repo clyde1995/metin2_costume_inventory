@@ -790,7 +790,7 @@ namespace quest
 		return 1;
 	}
 
-	// »õ·Î¿î state¸¦ ¸¸µç´Ù.
+	// ìƒˆë¡œìš´ stateë¥¼ ë§Œë“ ë‹¤.
 	int _set_quest_state(lua_State* L)
 	{
 		if (!lua_isstring(L, 1) || !lua_isstring(L, 2))
@@ -1012,7 +1012,7 @@ namespace quest
 		return 0;
 	}
 
-	//ÁÖÀÇ: ¸÷ ¸®Á¨ÀÌ ¾ÈµÇ´Â ¸Ê¿¡¼­¸¸ »ç¿ë
+	//ì£¼ì˜: ëª¹ ë¦¬ì  ì´ ì•ˆë˜ëŠ” ë§µì—ì„œë§Œ ì‚¬ìš©
 	int _regen_in_map( lua_State * L )
 	{
 		int iMapIndex = static_cast<int>(lua_tonumber(L, 1));

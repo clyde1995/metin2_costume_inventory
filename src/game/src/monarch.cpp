@@ -86,10 +86,10 @@ int CMonarch::HealMyEmpire(LPCHARACTER ch ,DWORD price)
 	f.m_bEmpire = Empire;
 	SECTREE_MANAGER::instance().for_each(iMapIndex, f);	
 
-	// DB¿¡ µ· »è°¨ º¸³»±â 
+	// DBì— ëˆ ì‚­ê° ë³´ë‚´ê¸° 
 	SendtoDBDecMoney(price, Empire, ch);
 
-	// ÄğÅ¸ÀÓ ¼³Á¤	
+	// ì¿¨íƒ€ì„ ì„¤ì •	
 	ch->SetMC(CHARACTER::MI_HEAL);
 
 	if (test_server)
@@ -139,7 +139,7 @@ bool CMonarch::SendtoDBDecMoney(int Money, BYTE bEmpire, LPCHARACTER ch)
 	if (GetMoney(bEmpire) - Money < 0)
 		return false;
 
-	// ½ÇÁ¦ ÁÙÀÌ´Â ºÎºĞÀº ¼­¹ö¿¡ °¬´Ù ¿Â ´ÙÀ½¿¡ Ã³¸®µÈ´Ù
+	// ì‹¤ì œ ì¤„ì´ëŠ” ë¶€ë¶„ì€ ì„œë²„ì— ê°”ë‹¤ ì˜¨ ë‹¤ìŒì— ì²˜ë¦¬ëœë‹¤
 	int nEmpire = bEmpire;	
 
 	db_clientdesc->DBPacketHeader(HEADER_GD_DEC_MONARCH_MONEY, ch->GetDesc()->GetHandle(), sizeof(int) + sizeof(int));
@@ -153,7 +153,7 @@ bool CMonarch::AddMoney(int Money, BYTE bEmpire)
 	if (bEmpire >= _countof(m_MonarchInfo.money))
 		return false;
 
-	// 20¾ï ÀÌ»ó ÀÔ±İ ºÒ°¡´É
+	// 20ì–µ ì´ìƒ ì…ê¸ˆ ë¶ˆê°€ëŠ¥
 	if (GetMoney(bEmpire) + Money > 2000000000)
 		return false;
 
@@ -236,7 +236,7 @@ void CMonarch::PowerUp(BYTE Empire, bool On)
 
 	m_PowerUp[Empire] = On;
 
-	// ±ºÁÖ »çÀÚÈÄ ÄğÅ¸ÀÓ 
+	// êµ°ì£¼ ì‚¬ìí›„ ì¿¨íƒ€ì„ 
 	m_PowerUpCT[Empire] = thecore_pulse() + PASSES_PER_SEC(60 * 10);
 }
 
@@ -247,13 +247,13 @@ void CMonarch::DefenseUp(BYTE Empire, bool On)
 
 	m_DefenseUp[Empire] = On;
 
-	// ±ºÁÖ ±İ°­±Ç ÄğÅ¸ÀÓ 
+	// êµ°ì£¼ ê¸ˆê°•ê¶Œ ì¿¨íƒ€ì„ 
 	m_DefenseUpCT[Empire] = thecore_pulse() + PASSES_PER_SEC(60 * 10);
 }
 
 bool IsMonarchWarpZone (int map_idx)
 {
-	// ¾Æ±Íµ¿±¼, ÃµÀÇµ¿±¼.
+	// ì•„ê·€ë™êµ´, ì²œì˜ë™êµ´.
 	if (map_idx >= 10000)
 		map_idx /= 10000;
 
@@ -263,9 +263,9 @@ bool IsMonarchWarpZone (int map_idx)
 	case 302:
 	case 303:
 	case 304:
-		//´øÀü
-	case 351: // Àû·æ¼º
-	case 352: // ¹é·æÁö¼º
+		//ë˜ì „
+	case 351: // ì ë£¡ì„±
+	case 352: // ë°±ë£¡ì§€ì„±
 		return false;
 	}
 

@@ -240,11 +240,11 @@ void MessengerManager::RemoveAllList(keyA account)
 {
 	std::set<keyT>	company(m_Relation[account]);
 
-	/* SQL Data »èÁ¦ */
+	/* SQL Data ì‚­ì œ */
 	DBManager::instance().Query("DELETE FROM messenger_list%s WHERE account='%s' OR companion='%s'",
 			get_table_postfix(), account.c_str(), account.c_str());
 
-	/* ³»°¡ °¡Áö°íÀÖ´Â ¸®½ºÆ® »èÁ¦ */
+	/* ë‚´ê°€ ê°€ì§€ê³ ìˆëŠ” ë¦¬ìŠ¤íŠ¸ ì‚­ì œ */
 	for (std::set<keyT>::iterator iter = company.begin();
 			iter != company.end();
 			iter++ )
@@ -252,7 +252,7 @@ void MessengerManager::RemoveAllList(keyA account)
 		this->RemoveFromList(account, *iter);
 	}
 
-	/* º¹»çÇÑ µ¥ÀÌÅ¸ »èÁ¦ */
+	/* ë³µì‚¬í•œ ë°ì´íƒ€ ì‚­ì œ */
 	for (std::set<keyT>::iterator iter = company.begin();
 			iter != company.end();
 			)

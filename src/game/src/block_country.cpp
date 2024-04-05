@@ -119,7 +119,7 @@ bool is_blocked_country_ip(const char *user_ip)
 #endif
 	{
 		SPDLOG_INFO("BLOCKED_COUNTRY_IP ({}) : YES", user_ip);
-		return true;	// ¾ÆÀÌÇÇ°¡ ±«»óÇÏ´Ï ÀÏ´Ü ºí·°Ã³¸®
+		return true;	// ì•„ì´í”¼ê°€ ê´´ìƒí•˜ë‹ˆ ì¼ë‹¨ ë¸”ëŸ­ì²˜ë¦¬
 	}
 	ip_number = htonl(st_addr.s_addr);
 

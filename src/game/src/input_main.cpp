@@ -45,7 +45,7 @@ extern int g_nPortalLimitTime;
 
 static int __deposit_limit()
 {
-	return (1000*10000); // 1Ãµ¸¸
+	return (1000*10000); // 1ì²œë§Œ
 }
 
 void SendBlockChatInfo(LPCHARACTER ch, int sec)
@@ -181,7 +181,7 @@ int GetTextTag(const char * src, int maxLen, int & tagLen, std::string & extraIn
 
 	const char * cur = ++src;
 
-	if (*cur == '|') // ||´Â |·Î Ç¥½ÃÇÑ´Ù.
+	if (*cur == '|') // ||ëŠ” |ë¡œ í‘œì‹œí•œë‹¤.
 	{
 		tagLen = 2;
 		return TEXT_TAG_TAG;
@@ -191,7 +191,7 @@ int GetTextTag(const char * src, int maxLen, int & tagLen, std::string & extraIn
 		tagLen = 2;
 		return TEXT_TAG_COLOR;
 	}
-	else if (*cur == 'H') // hyperlink |Hitem:10000:0:0:0:0|h[ÀÌ¸§]|h
+	else if (*cur == 'H') // hyperlink |Hitem:10000:0:0:0:0|h[ì´ë¦„]|h
 	{
 		tagLen = 2;
 		return TEXT_TAG_HYPERLINK_START;
@@ -229,12 +229,12 @@ void GetTextTagInfo(const char * src, int src_len, int & hyperlinks, bool & colo
 
 int ProcessTextTag(LPCHARACTER ch, const char * c_pszText, size_t len)
 {
-	//2012.05.17 ±è¿ë¿í
-	//0 : Á¤»óÀûÀ¸·Î »ç¿ë
-	//1 : ±İ°­°æ ºÎÁ·
-	//2 : ±İ°­°æÀÌ ÀÖÀ¸³ª, °³ÀÎ»óÁ¡¿¡¼­ »ç¿ëÁß
-	//3 : ±³È¯Áß
-	//4 : ¿¡·¯
+	//2012.05.17 ê¹€ìš©ìš±
+	//0 : ì •ìƒì ìœ¼ë¡œ ì‚¬ìš©
+	//1 : ê¸ˆê°•ê²½ ë¶€ì¡±
+	//2 : ê¸ˆê°•ê²½ì´ ìˆìœ¼ë‚˜, ê°œì¸ìƒì ì—ì„œ ì‚¬ìš©ì¤‘
+	//3 : êµí™˜ì¤‘
+	//4 : ì—ëŸ¬
 	int hyperlinks;
 	bool colored;
 	
@@ -419,18 +419,18 @@ int CInputMain::Whisper(LPCHARACTER ch, const char * data, size_t uiBytes)
 			if (g_bEmpireWhisper)
 				if (!ch->IsEquipUniqueGroup(UNIQUE_GROUP_RING_OF_LANGUAGE))
 					if (!(pkChr && pkChr->IsEquipUniqueGroup(UNIQUE_GROUP_RING_OF_LANGUAGE)))
-						if (bOpponentEmpire != ch->GetEmpire() && ch->GetEmpire() && bOpponentEmpire // ¼­·Î Á¦±¹ÀÌ ´Ù¸£¸é¼­
-								&& ch->GetGMLevel() == GM_PLAYER && gm_get_level(pinfo->szNameTo) == GM_PLAYER) // µÑ´Ù ÀÏ¹İ ÇÃ·¹ÀÌ¾îÀÌ¸é
-							// ÀÌ¸§ ¹Û¿¡ ¸ğ¸£´Ï gm_get_level ÇÔ¼ö¸¦ »ç¿ë
+						if (bOpponentEmpire != ch->GetEmpire() && ch->GetEmpire() && bOpponentEmpire // ì„œë¡œ ì œêµ­ì´ ë‹¤ë¥´ë©´ì„œ
+								&& ch->GetGMLevel() == GM_PLAYER && gm_get_level(pinfo->szNameTo) == GM_PLAYER) // ë‘˜ë‹¤ ì¼ë°˜ í”Œë ˆì´ì–´ì´ë©´
+							// ì´ë¦„ ë°–ì— ëª¨ë¥´ë‹ˆ gm_get_level í•¨ìˆ˜ë¥¼ ì‚¬ìš©
 						{
 							if (!pkChr)
 							{
-								// ´Ù¸¥ ¼­¹ö¿¡ ÀÖÀ¸´Ï Á¦±¹ Ç¥½Ã¸¸ ÇÑ´Ù. bTypeÀÇ »óÀ§ 4ºñÆ®¸¦ Empire¹øÈ£·Î »ç¿ëÇÑ´Ù.
+								// ë‹¤ë¥¸ ì„œë²„ì— ìˆìœ¼ë‹ˆ ì œêµ­ í‘œì‹œë§Œ í•œë‹¤. bTypeì˜ ìƒìœ„ 4ë¹„íŠ¸ë¥¼ Empireë²ˆí˜¸ë¡œ ì‚¬ìš©í•œë‹¤.
 								bType = ch->GetEmpire() << 4;
 							}
 							else
 							{
-								ConvertEmpireText(ch->GetEmpire(), buf, buflen, 10 + 2 * pkChr->GetSkillPower(SKILL_LANGUAGE1 + ch->GetEmpire() - 1)/*º¯È¯È®·ü*/);
+								ConvertEmpireText(ch->GetEmpire(), buf, buflen, 10 + 2 * pkChr->GetSkillPower(SKILL_LANGUAGE1 + ch->GetEmpire() - 1)/*ë³€í™˜í™•ë¥ */);
 							}
 						}
 
@@ -445,7 +445,7 @@ int CInputMain::Whisper(LPCHARACTER ch, const char * data, size_t uiBytes)
 					{
 						char buf[128];
 						int len;
-						if (3==processReturn) //±³È¯Áß
+						if (3==processReturn) //êµí™˜ì¤‘
 							len = snprintf(buf, sizeof(buf), LC_TEXT("\xB4\xD9\xB8\xA5 \xB0\xC5\xB7\xA1\xC1\xDF(\xC3\xA2\xB0\xED,\xB1\xB3\xC8\xAF,\xBB\xF3\xC1\xA1)\xBF\xA1\xB4\xC2 \xB0\xB3\xC0\xCE\xBB\xF3\xC1\xA1\xC0\xBB \xBB\xE7\xBF\xEB\xC7\xD2 \xBC\xF6 \xBE\xF8\xBD\xC0\xB4\xCF\xB4\xD9."), pTable->szLocaleName);
 						else
 							len = snprintf(buf, sizeof(buf), LC_TEXT("%s\xC0\xCC \xC7\xCA\xBF\xE4\xC7\xD5\xB4\xCF\xB4\xD9."), pTable->szLocaleName);
@@ -454,7 +454,7 @@ int CInputMain::Whisper(LPCHARACTER ch, const char * data, size_t uiBytes)
 						if (len < 0 || len >= (int) sizeof(buf))
 							len = sizeof(buf) - 1;
 
-						++len;  // \0 ¹®ÀÚ Æ÷ÇÔ
+						++len;  // \0 ë¬¸ì í¬í•¨
 
 						TPacketGCWhisper pack;
 
@@ -470,7 +470,7 @@ int CInputMain::Whisper(LPCHARACTER ch, const char * data, size_t uiBytes)
 					}
 				}
 
-				// ¸±·¡ÀÌ »óÅÂÀÏ ¼ö ÀÖÀ¸¹Ç·Î ¸±·¡ÀÌ¸¦ Ç®¾îÁØ´Ù.
+				// ë¦´ë˜ì´ ìƒíƒœì¼ ìˆ˜ ìˆìœ¼ë¯€ë¡œ ë¦´ë˜ì´ë¥¼ í’€ì–´ì¤€ë‹¤.
 				pkDesc->SetRelay("");
 				return (iExtraLen);
 			}
@@ -487,8 +487,8 @@ int CInputMain::Whisper(LPCHARACTER ch, const char * data, size_t uiBytes)
 				pack.bType = bType;
 				strlcpy(pack.szNameFrom, ch->GetName(), sizeof(pack.szNameFrom));
 
-				// desc->BufferedPacketÀ» ÇÏÁö ¾Ê°í ¹öÆÛ¿¡ ½á¾ßÇÏ´Â ÀÌÀ¯´Â 
-				// P2P relayµÇ¾î ÆĞÅ¶ÀÌ Ä¸½¶È­ µÉ ¼ö ÀÖ±â ¶§¹®ÀÌ´Ù.
+				// desc->BufferedPacketì„ í•˜ì§€ ì•Šê³  ë²„í¼ì— ì¨ì•¼í•˜ëŠ” ì´ìœ ëŠ” 
+				// P2P relayë˜ì–´ íŒ¨í‚·ì´ ìº¡ìŠí™” ë  ìˆ˜ ìˆê¸° ë•Œë¬¸ì´ë‹¤.
 				TEMP_BUFFER tmpbuf;
 
 				tmpbuf.write(&pack, sizeof(pack));
@@ -563,7 +563,7 @@ struct FEmpireChatPacket
 		}
 		else
 		{
-			// »ç¶÷¸¶´Ù ½ºÅ³·¹º§ÀÌ ´Ù¸£´Ï ¸Å¹ø ÇØ¾ßÇÕ´Ï´Ù
+			// ì‚¬ëŒë§ˆë‹¤ ìŠ¤í‚¬ë ˆë²¨ì´ ë‹¤ë¥´ë‹ˆ ë§¤ë²ˆ í•´ì•¼í•©ë‹ˆë‹¤
 			strlcpy(converted_msg, orig_msg, sizeof(converted_msg));
 
 			ConvertEmpireText(bEmpire, converted_msg + namelen, sizeof(converted_msg) - namelen, 10 + 2 * d->GetCharacter()->GetSkillPower(SKILL_LANGUAGE1 + bEmpire - 1));
@@ -595,17 +595,17 @@ struct FYmirChatPacket
 		m_iMapIndex(iMapIndex), m_bEmpire(empire),
 		m_ring(ring)
 	{
-		m_len_orig_msg = snprintf(m_orig_msg, sizeof(m_orig_msg), "%s : %s", m_szName, m_szChat) + 1; // ³Î ¹®ÀÚ Æ÷ÇÔ
+		m_len_orig_msg = snprintf(m_orig_msg, sizeof(m_orig_msg), "%s : %s", m_szName, m_szChat) + 1; // ë„ ë¬¸ì í¬í•¨
 
 		if (m_len_orig_msg < 0 || m_len_orig_msg >= (int) sizeof(m_orig_msg))
 			m_len_orig_msg = sizeof(m_orig_msg) - 1;
 
-		m_len_conv_msg = snprintf(m_conv_msg, sizeof(m_conv_msg), "??? : %s", m_szChat) + 1; // ³Î ¹®ÀÚ ¹ÌÆ÷ÇÔ
+		m_len_conv_msg = snprintf(m_conv_msg, sizeof(m_conv_msg), "??? : %s", m_szChat) + 1; // ë„ ë¬¸ì ë¯¸í¬í•¨
 
 		if (m_len_conv_msg < 0 || m_len_conv_msg >= (int) sizeof(m_conv_msg))
 			m_len_conv_msg = sizeof(m_conv_msg) - 1;
 
-		ConvertEmpireText(m_bEmpire, m_conv_msg + 6, m_len_conv_msg - 6, 10); // 6Àº "??? : "ÀÇ ±æÀÌ
+		ConvertEmpireText(m_bEmpire, m_conv_msg + 6, m_len_conv_msg - 6, 10); // 6ì€ "??? : "ì˜ ê¸¸ì´
 	}
 
 	void operator() (LPDESC d)
@@ -673,7 +673,7 @@ int CInputMain::Chat(LPCHARACTER ch, const char * data, size_t uiBytes)
 		return iExtraLen;
 	}
 
-	// Ã¤ÆÃ ±İÁö Affect Ã³¸®
+	// ì±„íŒ… ê¸ˆì§€ Affect ì²˜ë¦¬
 	const CAffect* pAffect = ch->FindAffect(AFFECT_BLOCK_CHAT);
 
 	if (pAffect != NULL)
@@ -710,7 +710,7 @@ int CInputMain::Chat(LPCHARACTER ch, const char * data, size_t uiBytes)
 
 		if (NULL != pTable)
 		{
-			if (3==processReturn) //±³È¯Áß
+			if (3==processReturn) //êµí™˜ì¤‘
 				ch->ChatPacket(CHAT_TYPE_INFO, LC_TEXT("\xB4\xD9\xB8\xA5 \xB0\xC5\xB7\xA1\xC1\xDF(\xC3\xA2\xB0\xED,\xB1\xB3\xC8\xAF,\xBB\xF3\xC1\xA1)\xBF\xA1\xB4\xC2 \xB0\xB3\xC0\xCE\xBB\xF3\xC1\xA1\xC0\xBB \xBB\xE7\xBF\xEB\xC7\xD2 \xBC\xF6 \xBE\xF8\xBD\xC0\xB4\xCF\xB4\xD9."), pTable->szLocaleName);
 			else
 				ch->ChatPacket(CHAT_TYPE_INFO, LC_TEXT("%s\xC0\xCC \xC7\xCA\xBF\xE4\xC7\xD5\xB4\xCF\xB4\xD9."), pTable->szLocaleName);
@@ -843,7 +843,7 @@ void CInputMain::ItemDrop(LPCHARACTER ch, const char * data)
 	if (!ch)
 		return;
 
-	// ¿¤Å©°¡ 0º¸´Ù Å©¸é ¿¤Å©¸¦ ¹ö¸®´Â °Í ÀÌ´Ù.
+	// ì—˜í¬ê°€ 0ë³´ë‹¤ í¬ë©´ ì—˜í¬ë¥¼ ë²„ë¦¬ëŠ” ê²ƒ ì´ë‹¤.
 	if (pinfo->gold > 0)
 		ch->DropGold(pinfo->gold);
 	else
@@ -859,7 +859,7 @@ void CInputMain::ItemDrop2(LPCHARACTER ch, const char * data)
 
 	TPacketCGItemDrop2 * pinfo = (TPacketCGItemDrop2 *) data;
 
-	// ¿¤Å©°¡ 0º¸´Ù Å©¸é ¿¤Å©¸¦ ¹ö¸®´Â °Í ÀÌ´Ù.
+	// ì—˜í¬ê°€ 0ë³´ë‹¤ í¬ë©´ ì—˜í¬ë¥¼ ë²„ë¦¬ëŠ” ê²ƒ ì´ë‹¤.
 	
 	if (!ch)
 		return;
@@ -945,7 +945,7 @@ int CInputMain::Messenger(LPCHARACTER ch, const char* c_pData, size_t uiBytes)
 					return sizeof(TPacketCGMessengerAddByVID);
 				}
 
-				if (ch->GetDesc() == d) // ÀÚ½ÅÀº Ãß°¡ÇÒ ¼ö ¾ø´Ù.
+				if (ch->GetDesc() == d) // ìì‹ ì€ ì¶”ê°€í•  ìˆ˜ ì—†ë‹¤.
 					return sizeof(TPacketCGMessengerAddByVID);
 
 				MessengerManager::instance().RequestToAdd(ch, ch_companion);
@@ -973,7 +973,7 @@ int CInputMain::Messenger(LPCHARACTER ch, const char* c_pData, size_t uiBytes)
 					ch->ChatPacket(CHAT_TYPE_INFO, LC_TEXT("%s \xB4\xD4\xC0\xBA \xC1\xA2\xBC\xD3\xB5\xC7 \xC0\xD6\xC1\xF6 \xBE\xCA\xBD\xC0\xB4\xCF\xB4\xD9."), name);
 				else
 				{
-					if (tch == ch) // ÀÚ½ÅÀº Ãß°¡ÇÒ ¼ö ¾ø´Ù.
+					if (tch == ch) // ìì‹ ì€ ì¶”ê°€í•  ìˆ˜ ì—†ë‹¤.
 						return CHARACTER_NAME_MAX_LEN;
 
 					if (tch->IsBlockMode(BLOCK_MESSENGER_INVITE) == true)
@@ -982,7 +982,7 @@ int CInputMain::Messenger(LPCHARACTER ch, const char* c_pData, size_t uiBytes)
 					}
 					else
 					{
-						// ¸Ş½ÅÀú°¡ Ä³¸¯ÅÍ´ÜÀ§°¡ µÇ¸é¼­ º¯°æ
+						// ë©”ì‹ ì €ê°€ ìºë¦­í„°ë‹¨ìœ„ê°€ ë˜ë©´ì„œ ë³€ê²½
 						MessengerManager::instance().RequestToAdd(ch, tch);
 						//MessengerManager::instance().AddToList(ch->GetName(), tch->GetName());
 					}
@@ -1268,7 +1268,7 @@ static const int ComboSequenceBySkillLevel[3][8] =
 DWORD ClacValidComboInterval( LPCHARACTER ch, BYTE bArg )
 {
 	int nInterval = 300;
-	float fAdjustNum = 1.5f; // ÀÏ¹İ À¯Àú°¡ speed hack ¿¡ °É¸®´Â °ÍÀ» ¸·±â À§ÇØ. 2013.09.10 CYH
+	float fAdjustNum = 1.5f; // ì¼ë°˜ ìœ ì €ê°€ speed hack ì— ê±¸ë¦¬ëŠ” ê²ƒì„ ë§‰ê¸° ìœ„í•´. 2013.09.10 CYH
 
 	if( !ch )
 	{
@@ -1299,17 +1299,17 @@ DWORD ClacValidComboInterval( LPCHARACTER ch, BYTE bArg )
 
 bool CheckComboHack(LPCHARACTER ch, BYTE bArg, DWORD dwTime, bool CheckSpeedHack)
 {
-	//	Á×°Å³ª ±âÀı »óÅÂ¿¡¼­´Â °ø°İÇÒ ¼ö ¾øÀ¸¹Ç·Î, skipÇÑ´Ù.
-	//	ÀÌ·¸°Ô ÇÏÁö ¸»°í, CHRACTER::CanMove()¿¡ 
+	//	ì£½ê±°ë‚˜ ê¸°ì ˆ ìƒíƒœì—ì„œëŠ” ê³µê²©í•  ìˆ˜ ì—†ìœ¼ë¯€ë¡œ, skipí•œë‹¤.
+	//	ì´ë ‡ê²Œ í•˜ì§€ ë§ê³ , CHRACTER::CanMove()ì— 
 	//	if (IsStun() || IsDead()) return false;
-	//	¸¦ Ãß°¡ÇÏ´Â°Ô ¸Â´Ù°í »ı°¢ÇÏ³ª,
-	//	ÀÌ¹Ì ´Ù¸¥ ºÎºĞ¿¡¼­ CanMove()´Â IsStun(), IsDead()°ú
-	//	µ¶¸³ÀûÀ¸·Î Ã¼Å©ÇÏ°í ÀÖ±â ¶§¹®¿¡ ¼öÁ¤¿¡ ÀÇÇÑ ¿µÇâÀ»
-	//	ÃÖ¼ÒÈ­ÇÏ±â À§ÇØ ÀÌ·¸°Ô ¶«»§ ÄÚµå¸¦ ½á³õ´Â´Ù.
+	//	ë¥¼ ì¶”ê°€í•˜ëŠ”ê²Œ ë§ë‹¤ê³  ìƒê°í•˜ë‚˜,
+	//	ì´ë¯¸ ë‹¤ë¥¸ ë¶€ë¶„ì—ì„œ CanMove()ëŠ” IsStun(), IsDead()ê³¼
+	//	ë…ë¦½ì ìœ¼ë¡œ ì²´í¬í•˜ê³  ìˆê¸° ë•Œë¬¸ì— ìˆ˜ì •ì— ì˜í•œ ì˜í–¥ì„
+	//	ìµœì†Œí™”í•˜ê¸° ìœ„í•´ ì´ë ‡ê²Œ ë•œë¹µ ì½”ë“œë¥¼ ì¨ë†“ëŠ”ë‹¤.
 	if (ch->IsStun() || ch->IsDead())
 		return false;
 	int ComboInterval = dwTime - ch->GetLastComboTime();
-	int HackScalar = 0; // ±âº» ½ºÄ®¶ó ´ÜÀ§ 1
+	int HackScalar = 0; // ê¸°ë³¸ ìŠ¤ì¹¼ë¼ ë‹¨ìœ„ 1
 
 	// [2013 09 11 CYH] debugging log
 		/*SPDLOG_DEBUG("COMBO_TEST_LOG: {} arg:{} interval:{} valid:{} atkspd:{} riding:{}",
@@ -1324,18 +1324,18 @@ bool CheckComboHack(LPCHARACTER ch, BYTE bArg, DWORD dwTime, bool CheckSpeedHack
     SPDLOG_DEBUG("COMBO: {} arg:{} seq:{} delta:{} checkspeedhack:{}",
 			ch->GetName(), bArg, ch->GetComboSequence(), ComboInterval - ch->GetValidComboInterval(), CheckSpeedHack);
 #endif
-	// bArg 14 ~ 21¹ø ±îÁö ÃÑ 8ÄŞº¸ °¡´É
-	// 1. Ã¹ ÄŞº¸(14)´Â ÀÏÁ¤ ½Ã°£ ÀÌÈÄ¿¡ ¹İº¹ °¡´É
-	// 2. 15 ~ 21¹øÀº ¹İº¹ ºÒ°¡´É
-	// 3. Â÷·Ê´ë·Î Áõ°¡ÇÑ´Ù.
+	// bArg 14 ~ 21ë²ˆ ê¹Œì§€ ì´ 8ì½¤ë³´ ê°€ëŠ¥
+	// 1. ì²« ì½¤ë³´(14)ëŠ” ì¼ì • ì‹œê°„ ì´í›„ì— ë°˜ë³µ ê°€ëŠ¥
+	// 2. 15 ~ 21ë²ˆì€ ë°˜ë³µ ë¶ˆê°€ëŠ¥
+	// 3. ì°¨ë¡€ëŒ€ë¡œ ì¦ê°€í•œë‹¤.
 	if (bArg == 14)
 	{
 		if (CheckSpeedHack && ComboInterval > 0 && ComboInterval < ch->GetValidComboInterval() - COMBO_HACK_ALLOWABLE_MS)
 		{
-			// FIXME Ã¹¹øÂ° ÄŞº¸´Â ÀÌ»óÇÏ°Ô »¡¸® ¿Ã ¼ö°¡ ÀÖ¾î¼­ 300À¸·Î ³ª´® -_-;
-			// ´Ù¼öÀÇ ¸ó½ºÅÍ¿¡ ÀÇÇØ ´Ù¿îµÇ´Â »óÈ²¿¡¼­ °ø°İÀ» ÇÏ¸é
-			// Ã¹¹øÂ° ÄŞº¸°¡ ¸Å¿ì ÀûÀº ÀÎÅÍ¹ú·Î µé¾î¿À´Â »óÈ² ¹ß»ı.
-			// ÀÌ·Î ÀÎÇØ ÄŞº¸ÇÙÀ¸·Î Æ¨±â´Â °æ¿ì°¡ ÀÖ¾î ´ÙÀ½ ÄÚµå ºñ È°¼ºÈ­.
+			// FIXME ì²«ë²ˆì§¸ ì½¤ë³´ëŠ” ì´ìƒí•˜ê²Œ ë¹¨ë¦¬ ì˜¬ ìˆ˜ê°€ ìˆì–´ì„œ 300ìœ¼ë¡œ ë‚˜ëˆ” -_-;
+			// ë‹¤ìˆ˜ì˜ ëª¬ìŠ¤í„°ì— ì˜í•´ ë‹¤ìš´ë˜ëŠ” ìƒí™©ì—ì„œ ê³µê²©ì„ í•˜ë©´
+			// ì²«ë²ˆì§¸ ì½¤ë³´ê°€ ë§¤ìš° ì ì€ ì¸í„°ë²Œë¡œ ë“¤ì–´ì˜¤ëŠ” ìƒí™© ë°œìƒ.
+			// ì´ë¡œ ì¸í•´ ì½¤ë³´í•µìœ¼ë¡œ íŠ•ê¸°ëŠ” ê²½ìš°ê°€ ìˆì–´ ë‹¤ìŒ ì½”ë“œ ë¹„ í™œì„±í™”.
 			//HackScalar = 1 + (ch->GetValidComboInterval() - ComboInterval) / 300;
 
 			//SPDLOG_WARN("COMBO_HACK: 2 {} arg:{} interval:{} valid:{} atkspd:{} riding:{}",
@@ -1357,13 +1357,13 @@ bool CheckComboHack(LPCHARACTER ch, BYTE bArg, DWORD dwTime, bool CheckSpeedHack
 	{
 		int idx = std::min<int>(2, ch->GetComboIndex());
 
-		if (ch->GetComboSequence() > 5) // ÇöÀç 6ÄŞº¸ ÀÌ»óÀº ¾ø´Ù.
+		if (ch->GetComboSequence() > 5) // í˜„ì¬ 6ì½¤ë³´ ì´ìƒì€ ì—†ë‹¤.
 		{
 			HackScalar = 1;
 			ch->SetValidComboInterval(300);
 			SPDLOG_WARN("COMBO_HACK: 5 {} combo_seq:{}", ch->GetName(), ch->GetComboSequence());
 		}
-		// ÀÚ°´ ½Ö¼ö ÄŞº¸ ¿¹¿ÜÃ³¸®
+		// ìê° ìŒìˆ˜ ì½¤ë³´ ì˜ˆì™¸ì²˜ë¦¬
 		else if (bArg == 21 &&
 				 idx == 2 &&
 				 ch->GetComboSequence() == 5 &&
@@ -1398,7 +1398,7 @@ bool CheckComboHack(LPCHARACTER ch, BYTE bArg, DWORD dwTime, bool CheckSpeedHack
 						ch->IsRiding() ? "yes" : "no");
 			}
 
-			// ¸»À» ÅÀÀ» ¶§´Â 15¹ø ~ 16¹øÀ» ¹İº¹ÇÑ´Ù
+			// ë§ì„ íƒ”ì„ ë•ŒëŠ” 15ë²ˆ ~ 16ë²ˆì„ ë°˜ë³µí•œë‹¤
 			//if (ch->IsHorseRiding())
 			if (ch->IsRiding())
 				ch->SetComboSequence(ch->GetComboSequence() == 1 ? 2 : 1);
@@ -1411,13 +1411,13 @@ bool CheckComboHack(LPCHARACTER ch, BYTE bArg, DWORD dwTime, bool CheckSpeedHack
 			ch->SetLastComboTime(dwTime);
 		}
 	}
-	else if (bArg == 13) // ±âº» °ø°İ (µĞ°©(Polymorph)ÇßÀ» ¶§ ¿Â´Ù)
+	else if (bArg == 13) // ê¸°ë³¸ ê³µê²© (ë‘”ê°‘(Polymorph)í–ˆì„ ë•Œ ì˜¨ë‹¤)
 	{
 		if (CheckSpeedHack && ComboInterval > 0 && ComboInterval < ch->GetValidComboInterval() - COMBO_HACK_ALLOWABLE_MS)
 		{
-			// ´Ù¼öÀÇ ¸ó½ºÅÍ¿¡ ÀÇÇØ ´Ù¿îµÇ´Â »óÈ²¿¡¼­ °ø°İÀ» ÇÏ¸é
-			// Ã¹¹øÂ° ÄŞº¸°¡ ¸Å¿ì ÀûÀº ÀÎÅÍ¹ú·Î µé¾î¿À´Â »óÈ² ¹ß»ı.
-			// ÀÌ·Î ÀÎÇØ ÄŞº¸ÇÙÀ¸·Î Æ¨±â´Â °æ¿ì°¡ ÀÖ¾î ´ÙÀ½ ÄÚµå ºñ È°¼ºÈ­.
+			// ë‹¤ìˆ˜ì˜ ëª¬ìŠ¤í„°ì— ì˜í•´ ë‹¤ìš´ë˜ëŠ” ìƒí™©ì—ì„œ ê³µê²©ì„ í•˜ë©´
+			// ì²«ë²ˆì§¸ ì½¤ë³´ê°€ ë§¤ìš° ì ì€ ì¸í„°ë²Œë¡œ ë“¤ì–´ì˜¤ëŠ” ìƒí™© ë°œìƒ.
+			// ì´ë¡œ ì¸í•´ ì½¤ë³´í•µìœ¼ë¡œ íŠ•ê¸°ëŠ” ê²½ìš°ê°€ ìˆì–´ ë‹¤ìŒ ì½”ë“œ ë¹„ í™œì„±í™”.
 			//HackScalar = 1 + (ch->GetValidComboInterval() - ComboInterval) / 100;
 
             //SPDLOG_WARN("COMBO_HACK: 6 {} arg:{} interval:{} valid:{} atkspd:{}",
@@ -1440,8 +1440,8 @@ bool CheckComboHack(LPCHARACTER ch, BYTE bArg, DWORD dwTime, bool CheckSpeedHack
 				SPDLOG_ERROR("cannot find motion by race {}", ch->GetRaceNum());
 			else
 			{
-				// Á¤»óÀû °è»êÀÌ¶ó¸é 1000.f¸¦ °öÇØ¾ß ÇÏÁö¸¸ Å¬¶óÀÌ¾ğÆ®°¡ ¾Ö´Ï¸ŞÀÌ¼Ç ¼ÓµµÀÇ 90%¿¡¼­
-				// ´ÙÀ½ ¾Ö´Ï¸ŞÀÌ¼Ç ºí·»µùÀ» Çã¿ëÇÏ¹Ç·Î 900.f¸¦ °öÇÑ´Ù.
+				// ì •ìƒì  ê³„ì‚°ì´ë¼ë©´ 1000.fë¥¼ ê³±í•´ì•¼ í•˜ì§€ë§Œ í´ë¼ì´ì–¸íŠ¸ê°€ ì• ë‹ˆë©”ì´ì…˜ ì†ë„ì˜ 90%ì—ì„œ
+				// ë‹¤ìŒ ì• ë‹ˆë©”ì´ì…˜ ë¸”ë Œë”©ì„ í—ˆìš©í•˜ë¯€ë¡œ 900.fë¥¼ ê³±í•œë‹¤.
 				int k = (int) (pkMotion->GetDuration() / ((float) ch->GetPoint(POINT_ATT_SPEED) / 100.f) * 900.f);
 				ch->SetValidComboInterval(k);
 				ch->SetLastComboTime(dwTime);
@@ -1458,32 +1458,32 @@ bool CheckComboHack(LPCHARACTER ch, BYTE bArg, DWORD dwTime, bool CheckSpeedHack
 		}
 		else
 		{
-			// ¸»ÀÌ ¾ÈµÇ´Â ÄŞº¸°¡ ¿Ô´Ù ÇØÄ¿ÀÏ °¡´É¼º?
+			// ë§ì´ ì•ˆë˜ëŠ” ì½¤ë³´ê°€ ì™”ë‹¤ í•´ì»¤ì¼ ê°€ëŠ¥ì„±?
 			//if (ch->GetDesc()->DelayedDisconnect(Random::get(2, 9)))
 			//{
 			//	LogManager::instance().HackLog("Hacker", ch);
 			//	SPDLOG_WARN("HACKER: {} arg {}", ch->GetName(), bArg);
 			//}
 
-			// À§ ÄÚµå·Î ÀÎÇØ, Æú¸®¸ğÇÁ¸¦ Çª´Â Áß¿¡ °ø°İ ÇÏ¸é,
-			// °¡²û ÇÙÀ¸·Î ÀÎ½ÄÇÏ´Â °æ¿ì°¡ ÀÖ´Ù.
+			// ìœ„ ì½”ë“œë¡œ ì¸í•´, í´ë¦¬ëª¨í”„ë¥¼ í‘¸ëŠ” ì¤‘ì— ê³µê²© í•˜ë©´,
+			// ê°€ë” í•µìœ¼ë¡œ ì¸ì‹í•˜ëŠ” ê²½ìš°ê°€ ìˆë‹¤.
 
-			// ÀÚ¼¼È÷ ¸»Çô¸é,
-			// ¼­¹ö¿¡¼­ poly 0¸¦ Ã³¸®ÇßÁö¸¸,
-			// Å¬¶ó¿¡¼­ ±× ÆĞÅ¶À» ¹Ş±â Àü¿¡, ¸÷À» °ø°İ. <- Áï, ¸÷ÀÎ »óÅÂ¿¡¼­ °ø°İ.
+			// ìì„¸íˆ ë§í˜€ë©´,
+			// ì„œë²„ì—ì„œ poly 0ë¥¼ ì²˜ë¦¬í–ˆì§€ë§Œ,
+			// í´ë¼ì—ì„œ ê·¸ íŒ¨í‚·ì„ ë°›ê¸° ì „ì—, ëª¹ì„ ê³µê²©. <- ì¦‰, ëª¹ì¸ ìƒíƒœì—ì„œ ê³µê²©.
 			//
-			// ±×·¯¸é Å¬¶ó¿¡¼­´Â ¼­¹ö¿¡ ¸÷ »óÅÂ·Î °ø°İÇß´Ù´Â Ä¿¸Çµå¸¦ º¸³»°í (arg == 13)
+			// ê·¸ëŸ¬ë©´ í´ë¼ì—ì„œëŠ” ì„œë²„ì— ëª¹ ìƒíƒœë¡œ ê³µê²©í–ˆë‹¤ëŠ” ì»¤ë§¨ë“œë¥¼ ë³´ë‚´ê³  (arg == 13)
 			//
-			// ¼­¹ö¿¡¼­´Â race´Â ÀÎ°£ÀÎµ¥ °ø°İÇüÅÂ´Â ¸÷ÀÎ ³ğÀÌ´Ù! ¶ó°í ÇÏ¿© ÇÙÃ¼Å©¸¦ Çß´Ù.
+			// ì„œë²„ì—ì„œëŠ” raceëŠ” ì¸ê°„ì¸ë° ê³µê²©í˜•íƒœëŠ” ëª¹ì¸ ë†ˆì´ë‹¤! ë¼ê³  í•˜ì—¬ í•µì²´í¬ë¥¼ í–ˆë‹¤.
 
-			// »ç½Ç °ø°İ ÆĞÅÏ¿¡ ´ëÇÑ °ÍÀº Å¬¶óÀÌ¾ğÆ®¿¡¼­ ÆÇ´ÜÇØ¼­ º¸³¾ °ÍÀÌ ¾Æ´Ï¶ó,
-			// ¼­¹ö¿¡¼­ ÆÇ´ÜÇØ¾ß ÇÒ °ÍÀÎµ¥... ¿Ö ÀÌ·¸°Ô ÇØ³ùÀ»±î...
+			// ì‚¬ì‹¤ ê³µê²© íŒ¨í„´ì— ëŒ€í•œ ê²ƒì€ í´ë¼ì´ì–¸íŠ¸ì—ì„œ íŒë‹¨í•´ì„œ ë³´ë‚¼ ê²ƒì´ ì•„ë‹ˆë¼,
+			// ì„œë²„ì—ì„œ íŒë‹¨í•´ì•¼ í•  ê²ƒì¸ë°... ì™œ ì´ë ‡ê²Œ í•´ë†¨ì„ê¹Œ...
 			// by rtsummit
 		}
 	}
 	else
 	{
-		// ¸»ÀÌ ¾ÈµÇ´Â ÄŞº¸°¡ ¿Ô´Ù ÇØÄ¿ÀÏ °¡´É¼º?
+		// ë§ì´ ì•ˆë˜ëŠ” ì½¤ë³´ê°€ ì™”ë‹¤ í•´ì»¤ì¼ ê°€ëŠ¥ì„±?
 		if (ch->GetDesc()->DelayedDisconnect(Random::get(2, 9)))
 		{
 			LogManager::instance().HackLog("Hacker", ch);
@@ -1496,7 +1496,7 @@ bool CheckComboHack(LPCHARACTER ch, BYTE bArg, DWORD dwTime, bool CheckSpeedHack
 
 	if (HackScalar)
 	{
-		// ¸»¿¡ Å¸°Å³ª ³»·ÈÀ» ¶§ 1.5ÃÊ°£ °ø°İÀº ÇÙÀ¸·Î °£ÁÖÇÏÁö ¾ÊµÇ °ø°İ·ÂÀº ¾ø°Ô ÇÏ´Â Ã³¸®
+		// ë§ì— íƒ€ê±°ë‚˜ ë‚´ë ¸ì„ ë•Œ 1.5ì´ˆê°„ ê³µê²©ì€ í•µìœ¼ë¡œ ê°„ì£¼í•˜ì§€ ì•Šë˜ ê³µê²©ë ¥ì€ ì—†ê²Œ í•˜ëŠ” ì²˜ë¦¬
 		if (get_dword_time() - ch->GetLastMountTime() > 1500)
 			ch->IncreaseComboHackCount(1 + HackScalar);
 
@@ -1531,9 +1531,9 @@ void CInputMain::Move(LPCHARACTER ch, const char * data)
 	//	FUNC_SKILL = 0x80,
 	//};  
 
-	// ÅÚ·¹Æ÷Æ® ÇÙ Ã¼Å©
+	// í…”ë ˆí¬íŠ¸ í•µ ì²´í¬
 
-//	if (!test_server)	//2012.05.15 ±è¿ë¿í : Å×¼·¿¡¼­ (¹«Àû»óÅÂ·Î) ´Ù¼ö ¸ó½ºÅÍ »ó´ë·Î ´Ù¿îµÇ¸é¼­ °ø°İ½Ã ÄŞº¸ÇÙÀ¸·Î Á×´Â ¹®Á¦°¡ ÀÖ¾ú´Ù.
+//	if (!test_server)	//2012.05.15 ê¹€ìš©ìš± : í…Œì„­ì—ì„œ (ë¬´ì ìƒíƒœë¡œ) ë‹¤ìˆ˜ ëª¬ìŠ¤í„° ìƒëŒ€ë¡œ ë‹¤ìš´ë˜ë©´ì„œ ê³µê²©ì‹œ ì½¤ë³´í•µìœ¼ë¡œ ì£½ëŠ” ë¬¸ì œê°€ ìˆì—ˆë‹¤.
 	{
 		const float fDist = DISTANCE_SQRT((ch->GetX() - pinfo->lX) / 100, (ch->GetY() - pinfo->lY) / 100);
 
@@ -1544,7 +1544,7 @@ void CInputMain::Move(LPCHARACTER ch, const char * data)
 				const PIXEL_POSITION & warpPos = ch->GetWarpPosition();
 
 				if (warpPos.x == 0 && warpPos.y == 0)
-					LogManager::instance().HackLog("Teleport", ch); // ºÎÁ¤È®ÇÒ ¼ö ÀÖÀ½
+					LogManager::instance().HackLog("Teleport", ch); // ë¶€ì •í™•í•  ìˆ˜ ìˆìŒ
 			}
 
 			SPDLOG_WARN("MOVE: {} trying to move too far (dist: {:.1f}m) Riding({})", ch->GetName(), fDist, ch->IsRiding());
@@ -1555,10 +1555,10 @@ void CInputMain::Move(LPCHARACTER ch, const char * data)
 		}
 
 		//
-		// ½ºÇÇµåÇÙ(SPEEDHACK) Check
+		// ìŠ¤í”¼ë“œí•µ(SPEEDHACK) Check
 		//
 		DWORD dwCurTime = get_dword_time();
-		// ½Ã°£À» SyncÇÏ°í 7ÃÊ ÈÄ ºÎÅÍ °Ë»çÇÑ´Ù. (20090702 ÀÌÀü¿£ 5ÃÊ¿´À½)
+		// ì‹œê°„ì„ Syncí•˜ê³  7ì´ˆ í›„ ë¶€í„° ê²€ì‚¬í•œë‹¤. (20090702 ì´ì „ì—” 5ì´ˆì˜€ìŒ)
 		bool CheckSpeedHack = (false == ch->GetDesc()->IsHandshaking() && dwCurTime - ch->GetDesc()->GetClientTime() > 7000);
 
 		if (CheckSpeedHack)
@@ -1568,13 +1568,13 @@ void CInputMain::Move(LPCHARACTER ch, const char * data)
 
 			iDelta = (int) (dwCurTime - pinfo->dwTime);
 
-			// ½Ã°£ÀÌ ´Ê°Ô°£´Ù. ÀÏ´Ü ·Î±×¸¸ ÇØµĞ´Ù. ÁøÂ¥ ÀÌ·± »ç¶÷µéÀÌ ¸¹ÀºÁö Ã¼Å©ÇØ¾ßÇÔ. TODO
+			// ì‹œê°„ì´ ëŠ¦ê²Œê°„ë‹¤. ì¼ë‹¨ ë¡œê·¸ë§Œ í•´ë‘”ë‹¤. ì§„ì§œ ì´ëŸ° ì‚¬ëŒë“¤ì´ ë§ì€ì§€ ì²´í¬í•´ì•¼í•¨. TODO
 			if (iDelta >= 30000)
 			{
 				SPDLOG_WARN("SPEEDHACK: slow timer name {} delta {}", ch->GetName(), iDelta);
 				ch->GetDesc()->DelayedDisconnect(3);
 			}
-			// 1ÃÊ¿¡ 20msec »¡¸® °¡´Â°Å ±îÁö´Â ÀÌÇØÇÑ´Ù.
+			// 1ì´ˆì— 20msec ë¹¨ë¦¬ ê°€ëŠ”ê±° ê¹Œì§€ëŠ” ì´í•´í•œë‹¤.
 			else if (iDelta < -(iServerDelta / 50))
 			{
 				SPDLOG_WARN("SPEEDHACK: DETECTED! {} (delta {} {})", ch->GetName(), iDelta, iServerDelta);
@@ -1583,11 +1583,11 @@ void CInputMain::Move(LPCHARACTER ch, const char * data)
 		}
 
 		//
-		// ÄŞº¸ÇÙ ¹× ½ºÇÇµåÇÙ Ã¼Å©
+		// ì½¤ë³´í•µ ë° ìŠ¤í”¼ë“œí•µ ì²´í¬
 		//
 		if (pinfo->bFunc == FUNC_COMBO && g_bCheckMultiHack)
 		{
-			CheckComboHack(ch, pinfo->bArg, pinfo->dwTime, CheckSpeedHack); // ÄŞº¸ Ã¼Å©
+			CheckComboHack(ch, pinfo->bArg, pinfo->dwTime, CheckSpeedHack); // ì½¤ë³´ ì²´í¬
 		}
 	}
 
@@ -1596,7 +1596,7 @@ void CInputMain::Move(LPCHARACTER ch, const char * data)
 		if (ch->GetLimitPoint(POINT_MOV_SPEED) == 0)
 			return;
 
-		ch->SetRotation(pinfo->bRot * 5);	// Áßº¹ ÄÚµå
+		ch->SetRotation(pinfo->bRot * 5);	// ì¤‘ë³µ ì½”ë“œ
 		ch->ResetStopTime();				// ""
 
 		ch->Goto(pinfo->lX, pinfo->lY);
@@ -1635,7 +1635,7 @@ void CInputMain::Move(LPCHARACTER ch, const char * data)
 			ch->OnMove();
 		}
 
-		ch->SetRotation(pinfo->bRot * 5);	// Áßº¹ ÄÚµå
+		ch->SetRotation(pinfo->bRot * 5);	// ì¤‘ë³µ ì½”ë“œ
 		ch->ResetStopTime();				// ""
 
 		ch->Move(pinfo->lX, pinfo->lY);
@@ -1657,13 +1657,13 @@ void CInputMain::Move(LPCHARACTER ch, const char * data)
 
 	ch->PacketAround(&pack, sizeof(TPacketGCMove), ch);
 /*
-	if (pinfo->dwTime == 10653691) // µğ¹ö°Å ¹ß°ß
+	if (pinfo->dwTime == 10653691) // ë””ë²„ê±° ë°œê²¬
 	{
 		if (ch->GetDesc()->DelayedDisconnect(Random::get(15, 30)))
 			LogManager::instance().HackLog("Debugger", ch);
 
 	}
-	else if (pinfo->dwTime == 10653971) // Softice ¹ß°ß
+	else if (pinfo->dwTime == 10653971) // Softice ë°œê²¬
 	{
 		if (ch->GetDesc()->DelayedDisconnect(Random::get(15, 30)))
 			LogManager::instance().HackLog("Softice", ch);
@@ -1839,20 +1839,20 @@ int CInputMain::SyncPosition(LPCHARACTER ch, const char * c_pcData, size_t uiByt
 				continue;
 		}
 
-		// ¼ÒÀ¯±Ç °Ë»ç
+		// ì†Œìœ ê¶Œ ê²€ì‚¬
 		if (!victim->SetSyncOwner(ch))
 			continue;
 
 		const float fDistWithSyncOwner = DISTANCE_SQRT( (victim->GetX() - ch->GetX()) / 100, (victim->GetY() - ch->GetY()) / 100 );
 		static const float fLimitDistWithSyncOwner = 2500.f + 1000.f;
-		// victim°úÀÇ °Å¸®°¡ 2500 + a ÀÌ»óÀÌ¸é ÇÙÀ¸·Î °£ÁÖ.
-		//	°Å¸® ÂüÁ¶ : Å¬¶óÀÌ¾ğÆ®ÀÇ __GetSkillTargetRange, __GetBowRange ÇÔ¼ö
-		//	2500 : ½ºÅ³ proto¿¡¼­ °¡Àå »ç°Å¸®°¡ ±ä ½ºÅ³ÀÇ »ç°Å¸®, ¶Ç´Â È°ÀÇ »ç°Å¸®
-		//	a = POINT_BOW_DISTANCE °ª... ÀÎµ¥ ½ÇÁ¦·Î »ç¿ëÇÏ´Â °ªÀÎÁö´Â Àß ¸ğ¸£°ÚÀ½. ¾ÆÀÌÅÛÀÌ³ª Æ÷¼Ç, ½ºÅ³, Äù½ºÆ®¿¡´Â ¾ø´Âµ¥...
-		//		±×·¡µµ È¤½Ã³ª ÇÏ´Â ¸¶À½¿¡ ¹öÆÛ·Î »ç¿ëÇÒ °âÇØ¼­ 1000.f ·Î µÒ...
+		// victimê³¼ì˜ ê±°ë¦¬ê°€ 2500 + a ì´ìƒì´ë©´ í•µìœ¼ë¡œ ê°„ì£¼.
+		//	ê±°ë¦¬ ì°¸ì¡° : í´ë¼ì´ì–¸íŠ¸ì˜ __GetSkillTargetRange, __GetBowRange í•¨ìˆ˜
+		//	2500 : ìŠ¤í‚¬ protoì—ì„œ ê°€ì¥ ì‚¬ê±°ë¦¬ê°€ ê¸´ ìŠ¤í‚¬ì˜ ì‚¬ê±°ë¦¬, ë˜ëŠ” í™œì˜ ì‚¬ê±°ë¦¬
+		//	a = POINT_BOW_DISTANCE ê°’... ì¸ë° ì‹¤ì œë¡œ ì‚¬ìš©í•˜ëŠ” ê°’ì¸ì§€ëŠ” ì˜ ëª¨ë¥´ê² ìŒ. ì•„ì´í…œì´ë‚˜ í¬ì…˜, ìŠ¤í‚¬, í€˜ìŠ¤íŠ¸ì—ëŠ” ì—†ëŠ”ë°...
+		//		ê·¸ë˜ë„ í˜¹ì‹œë‚˜ í•˜ëŠ” ë§ˆìŒì— ë²„í¼ë¡œ ì‚¬ìš©í•  ê²¸í•´ì„œ 1000.f ë¡œ ë‘ ...
 		if (fDistWithSyncOwner > fLimitDistWithSyncOwner)
 		{
-			// g_iSyncHackLimitCount¹ø ±îÁö´Â ºÁÁÜ.
+			// g_iSyncHackLimitCountë²ˆ ê¹Œì§€ëŠ” ë´ì¤Œ.
 			if (ch->GetSyncHackCount() < g_iSyncHackLimitCount)
 			{
 				ch->SetSyncHackCount(ch->GetSyncHackCount() + 1);
@@ -1877,11 +1877,11 @@ int CInputMain::SyncPosition(LPCHARACTER ch, const char * c_pcData, size_t uiByt
 		const timeval &tvLastSyncTime = victim->GetLastSyncTime();
 		timeval *tvDiff = timediff(&tvCurTime, &tvLastSyncTime);
 		
-		// SyncPositionÀ» ¾Ç¿ëÇÏ¿© Å¸À¯Àú¸¦ ÀÌ»óÇÑ °÷À¸·Î º¸³»´Â ÇÙ ¹æ¾îÇÏ±â À§ÇÏ¿©,
-		// °°Àº À¯Àú¸¦ g_lValidSyncInterval ms ÀÌ³»¿¡ ´Ù½Ã SyncPositionÇÏ·Á°í ÇÏ¸é ÇÙÀ¸·Î °£ÁÖ.
+		// SyncPositionì„ ì•…ìš©í•˜ì—¬ íƒ€ìœ ì €ë¥¼ ì´ìƒí•œ ê³³ìœ¼ë¡œ ë³´ë‚´ëŠ” í•µ ë°©ì–´í•˜ê¸° ìœ„í•˜ì—¬,
+		// ê°™ì€ ìœ ì €ë¥¼ g_lValidSyncInterval ms ì´ë‚´ì— ë‹¤ì‹œ SyncPositioní•˜ë ¤ê³  í•˜ë©´ í•µìœ¼ë¡œ ê°„ì£¼.
 		if (tvDiff->tv_sec == 0 && tvDiff->tv_usec < g_lValidSyncInterval)
 		{
-			// g_iSyncHackLimitCount¹ø ±îÁö´Â ºÁÁÜ.
+			// g_iSyncHackLimitCountë²ˆ ê¹Œì§€ëŠ” ë´ì¤Œ.
 			if (ch->GetSyncHackCount() < g_iSyncHackLimitCount)
 			{
 				ch->SetSyncHackCount(ch->GetSyncHackCount() + 1);
@@ -1968,11 +1968,11 @@ void CInputMain::ScriptAnswer(LPCHARACTER ch, const void* c_pData)
 	TPacketCGScriptAnswer * p = (TPacketCGScriptAnswer *) c_pData;
     SPDLOG_DEBUG("QUEST ScriptAnswer pid {} answer {}", ch->GetPlayerID(), p->answer);
 
-	if (p->answer > 250) // ´ÙÀ½ ¹öÆ°¿¡ ´ëÇÑ ÀÀ´äÀ¸·Î ¿Â ÆĞÅ¶ÀÎ °æ¿ì
+	if (p->answer > 250) // ë‹¤ìŒ ë²„íŠ¼ì— ëŒ€í•œ ì‘ë‹µìœ¼ë¡œ ì˜¨ íŒ¨í‚·ì¸ ê²½ìš°
 	{
 		quest::CQuestManager::Instance().Resume(ch->GetPlayerID());
 	}
-	else // ¼±ÅÃ ¹öÆ°À» °ñ¶ó¼­ ¿Â ÆĞÅ¶ÀÎ °æ¿ì
+	else // ì„ íƒ ë²„íŠ¼ì„ ê³¨ë¼ì„œ ì˜¨ íŒ¨í‚·ì¸ ê²½ìš°
 	{
 		quest::CQuestManager::Instance().Select(ch->GetPlayerID(),  p->answer);
 	}
@@ -2115,9 +2115,9 @@ void CInputMain::SafeboxCheckout(LPCHARACTER ch, const char * c_pData, bool bMal
 	if (!ch->IsEmptyItemGrid(p->ItemPos, pkItem->GetSize()))
 		return;
 
-	// ¾ÆÀÌÅÛ ¸ô¿¡¼­ ÀÎº¥À¸·Î ¿Å±â´Â ºÎºĞ¿¡¼­ ¿ëÈ¥¼® Æ¯¼ö Ã³¸®
-	// (¸ô¿¡¼­ ¸¸µå´Â ¾ÆÀÌÅÛÀº item_proto¿¡ Á¤ÀÇµÈ´ë·Î ¼Ó¼ºÀÌ ºÙ±â ¶§¹®¿¡,
-	//  ¿ëÈ¥¼®ÀÇ °æ¿ì, ÀÌ Ã³¸®¸¦ ÇÏÁö ¾ÊÀ¸¸é ¼Ó¼ºÀÌ ÇÏ³ªµµ ºÙÁö ¾Ê°Ô µÈ´Ù.)
+	// ì•„ì´í…œ ëª°ì—ì„œ ì¸ë²¤ìœ¼ë¡œ ì˜®ê¸°ëŠ” ë¶€ë¶„ì—ì„œ ìš©í˜¼ì„ íŠ¹ìˆ˜ ì²˜ë¦¬
+	// (ëª°ì—ì„œ ë§Œë“œëŠ” ì•„ì´í…œì€ item_protoì— ì •ì˜ëœëŒ€ë¡œ ì†ì„±ì´ ë¶™ê¸° ë•Œë¬¸ì—,
+	//  ìš©í˜¼ì„ì˜ ê²½ìš°, ì´ ì²˜ë¦¬ë¥¼ í•˜ì§€ ì•Šìœ¼ë©´ ì†ì„±ì´ í•˜ë‚˜ë„ ë¶™ì§€ ì•Šê²Œ ëœë‹¤.)
 	if (pkItem->IsDragonSoul())
 	{
 		if (bMall)
@@ -2163,7 +2163,7 @@ void CInputMain::SafeboxCheckout(LPCHARACTER ch, const char * c_pData, bool bMal
 				SPDLOG_ERROR("pkItem->GetProto() == NULL (id : {})",pkItem->GetID());
 				return ;
 			}
-			// 100% È®·ü·Î ¼Ó¼ºÀÌ ºÙ¾î¾ß ÇÏ´Âµ¥ ¾È ºÙ¾îÀÖ´Ù¸é »õ·Î ºÙÈù´Ù. ...............
+			// 100% í™•ë¥ ë¡œ ì†ì„±ì´ ë¶™ì–´ì•¼ í•˜ëŠ”ë° ì•ˆ ë¶™ì–´ìˆë‹¤ë©´ ìƒˆë¡œ ë¶™íŒë‹¤. ...............
 			if (100 == pkItem->GetProto()->bAlterToMagicItemPct && 0 == pkItem->GetAttributeCount())
 			{
 				pkItem->AlterToMagicItem();
@@ -2232,7 +2232,7 @@ void CInputMain::PartyInviteAnswer(LPCHARACTER ch, const char * c_pData)
 
 	LPCHARACTER pInviter = CHARACTER_MANAGER::instance().Find(p->leader_vid);
 
-	// pInviter °¡ ch ¿¡°Ô ÆÄÆ¼ ¿äÃ»À» Çß¾ú´Ù.
+	// pInviter ê°€ ch ì—ê²Œ íŒŒí‹° ìš”ì²­ì„ í–ˆì—ˆë‹¤.
 
 	if (!pInviter)
 		ch->ChatPacket(CHAT_TYPE_INFO, LC_TEXT("<\xC6\xC4\xC6\xBC> \xC6\xC4\xC6\xBC\xBF\xE4\xC3\xBB\xC0\xBB \xC7\xD1 \xC4\xB3\xB8\xAF\xC5\xCD\xB8\xA6 \xC3\xA3\xC0\xBB\xBC\xF6 \xBE\xF8\xBD\xC0\xB4\xCF\xB4\xD9."));
@@ -2554,7 +2554,7 @@ int CInputMain::Guild(LPCHARACTER ch, const char * data, size_t uiBytes)
 	{
 		case GUILD_SUBHEADER_CG_DEPOSIT_MONEY:
 			{
-				// by mhh : ±æµåÀÚ±İÀº ´çºĞ°£ ³ÖÀ» ¼ö ¾ø´Ù.
+				// by mhh : ê¸¸ë“œìê¸ˆì€ ë‹¹ë¶„ê°„ ë„£ì„ ìˆ˜ ì—†ë‹¤.
 				return SubPacketLen;
 
 				const int gold = std::min(*reinterpret_cast<const int*>(c_pData), __deposit_limit());
@@ -2577,7 +2577,7 @@ int CInputMain::Guild(LPCHARACTER ch, const char * data, size_t uiBytes)
 
 		case GUILD_SUBHEADER_CG_WITHDRAW_MONEY:
 			{
-				// by mhh : ±æµåÀÚ±İÀº ´çºĞ°£ »¬ ¼ö ¾ø´Ù.
+				// by mhh : ê¸¸ë“œìê¸ˆì€ ë‹¹ë¶„ê°„ ëº„ ìˆ˜ ì—†ë‹¤.
 				return SubPacketLen;
 
 				const int gold = std::min(*reinterpret_cast<const int*>(c_pData), 500000);
@@ -2773,7 +2773,7 @@ int CInputMain::Guild(LPCHARACTER ch, const char * data, size_t uiBytes)
 
 				if (length > GUILD_COMMENT_MAX_LEN)
 				{
-					// Àß¸øµÈ ±æÀÌ.. ²÷¾îÁÖÀÚ.
+					// ì˜ëª»ëœ ê¸¸ì´.. ëŠì–´ì£¼ì.
 					SPDLOG_ERROR("POST_COMMENT: {} comment too long (length: {})", ch->GetName(), length);
 					ch->GetDesc()->SetPhase(PHASE_CLOSE);
 					return -1;

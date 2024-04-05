@@ -418,7 +418,7 @@ void CGuild::SendListPacket(LPCHARACTER ch)
 	   Count (byte)
 	   [
 	   ...
-	   name_flag 1 - ÀÌ¸§À» º¸³»´À³Ä ¾Èº¸³»´À³Ä
+	   name_flag 1 - ì´ë¦„ì„ ë³´ë‚´ëŠëƒ ì•ˆë³´ë‚´ëŠëƒ
 	   name CHARACTER_NAME_MAX_LEN+1
 	   ] * Count
 
@@ -560,7 +560,7 @@ void CGuild::LoadGuildMemberData(SQLMsg* pmsg)
 void CGuild::LoadGuildGradeData(SQLMsg* pmsg)
 {
 	/*
-    // 15°³ ¾Æ´Ò °¡´É¼º Á¸Àç
+    // 15ê°œ ì•„ë‹ ê°€ëŠ¥ì„± ì¡´ì¬
 	if (pmsg->Get()->iNumRows != 15)
 	{
 		SPDLOG_ERROR("Query failed: getting guild grade data. GuildID({})", GetID());
@@ -698,7 +698,7 @@ void CGuild::__P2PUpdateGrade(SQLMsg* pmsg)
 
 		grade--;
 
-		// µî±Ş ¸íÄªÀÌ ÇöÀç¿Í ´Ù¸£´Ù¸é ¾÷µ¥ÀÌÆ®
+		// ë“±ê¸‰ ëª…ì¹­ì´ í˜„ì¬ì™€ ë‹¤ë¥´ë‹¤ë©´ ì—…ë°ì´íŠ¸
 		if (0 != strcmp(m_data.grade_array[grade].grade_name, name))
 		{
 			strlcpy(m_data.grade_array[grade].grade_name, name, sizeof(m_data.grade_array[grade].grade_name));
@@ -1084,7 +1084,7 @@ void CGuild::RefreshCommentForce(DWORD player_id)
         d->RawPacket(szName, sizeof(szName));
 
 		if (i == pmsg->Get()->uiNumRows - 1)
-			d->Packet(szContent, sizeof(szContent)); // ¸¶Áö¸· ÁÙÀÌ¸é º¸³»±â
+			d->Packet(szContent, sizeof(szContent)); // ë§ˆì§€ë§‰ ì¤„ì´ë©´ ë³´ë‚´ê¸°
 		else
             d->RawPacket(szContent, sizeof(szContent));
 	}
@@ -1263,7 +1263,7 @@ void CGuild::UseSkill(DWORD dwVnum, LPCHARACTER ch, DWORD pid)
 
 	if ((pkSk->dwFlag & SKILL_FLAG_SELFONLY))
 	{
-		// ÀÌ¹Ì °É·Á ÀÖÀ¸¹Ç·Î »ç¿ëÇÏÁö ¾ÊÀ½.
+		// ì´ë¯¸ ê±¸ë ¤ ìˆìœ¼ë¯€ë¡œ ì‚¬ìš©í•˜ì§€ ì•ŠìŒ.
 		if (ch->FindAffect(pkSk->dwVnum))
 			return;
 
@@ -1315,7 +1315,7 @@ void CGuild::UseSkill(DWORD dwVnum, LPCHARACTER ch, DWORD pid)
 	switch (dwVnum)
 	{
 		case GUILD_SKILL_TELEPORT:
-			// ÇöÀç ¼­¹ö¿¡ ÀÖ´Â »ç¶÷À» ¸ÕÀú ½Ãµµ.
+			// í˜„ì¬ ì„œë²„ì— ìˆëŠ” ì‚¬ëŒì„ ë¨¼ì € ì‹œë„.
 			SendDBSkillUpdate(-iNeededSP);
 			if ((victim = (CHARACTER_MANAGER::instance().FindByPID(pid))))
 				ch->WarpSet(victim->GetX(), victim->GetY());
@@ -1323,10 +1323,10 @@ void CGuild::UseSkill(DWORD dwVnum, LPCHARACTER ch, DWORD pid)
 			{
 				if (m_memberP2POnline.find(pid) != m_memberP2POnline.end())
 				{
-					// ´Ù¸¥ ¼­¹ö¿¡ ·Î±×ÀÎµÈ »ç¶÷ÀÌ ÀÖÀ½ -> ¸Ş½ÃÁö º¸³» ÁÂÇ¥¸¦ ¹Ş¾Æ¿ÀÀÚ
-					// 1. A.pid, B.pid ¸¦ »Ñ¸²
-					// 2. B.pid¸¦ °¡Áø ¼­¹ö°¡ »Ñ¸°¼­¹ö¿¡°Ô A.pid, ÁÂÇ¥ ¸¦ º¸³¿
-					// 3. ¿öÇÁ
+					// ë‹¤ë¥¸ ì„œë²„ì— ë¡œê·¸ì¸ëœ ì‚¬ëŒì´ ìˆìŒ -> ë©”ì‹œì§€ ë³´ë‚´ ì¢Œí‘œë¥¼ ë°›ì•„ì˜¤ì
+					// 1. A.pid, B.pid ë¥¼ ë¿Œë¦¼
+					// 2. B.pidë¥¼ ê°€ì§„ ì„œë²„ê°€ ë¿Œë¦°ì„œë²„ì—ê²Œ A.pid, ì¢Œí‘œ ë¥¼ ë³´ëƒ„
+					// 3. ì›Œí”„
 					CCI * pcci = P2P_MANAGER::instance().FindByPID(pid);
 
 					if (pcci->bChannel != g_bChannel)
@@ -1897,11 +1897,11 @@ bool CGuild::HasLand()
 }
 
 // GUILD_JOIN_BUG_FIX
-/// ±æµå ÃÊ´ë event Á¤º¸
+/// ê¸¸ë“œ ì´ˆëŒ€ event ì •ë³´
 EVENTINFO(TInviteGuildEventInfo)
 {
-	DWORD	dwInviteePID;		///< ÃÊ´ë¹ŞÀº character ÀÇ PID
-	DWORD	dwGuildID;		///< ÃÊ´ëÇÑ Guild ÀÇ ID
+	DWORD	dwInviteePID;		///< ì´ˆëŒ€ë°›ì€ character ì˜ PID
+	DWORD	dwGuildID;		///< ì´ˆëŒ€í•œ Guild ì˜ ID
 
 	TInviteGuildEventInfo()
 	: dwInviteePID( 0 )
@@ -1911,8 +1911,8 @@ EVENTINFO(TInviteGuildEventInfo)
 };
 
 /**
- * ±æµå ÃÊ´ë event callback ÇÔ¼ö.
- * event °¡ ¹ßµ¿ÇÏ¸é ÃÊ´ë °ÅÀı·Î Ã³¸®ÇÑ´Ù.
+ * ê¸¸ë“œ ì´ˆëŒ€ event callback í•¨ìˆ˜.
+ * event ê°€ ë°œë™í•˜ë©´ ì´ˆëŒ€ ê±°ì ˆë¡œ ì²˜ë¦¬í•œë‹¤.
  */
 EVENTFUNC( GuildInviteEvent )
 {
@@ -1989,7 +1989,7 @@ void CGuild::Invite( LPCHARACTER pchInviter, LPCHARACTER pchInvitee )
 		return;
 
 	//
-	// ÀÌº¥Æ® »ı¼º
+	// ì´ë²¤íŠ¸ ìƒì„±
 	// 
 	TInviteGuildEventInfo* pInfo = AllocEventInfo<TInviteGuildEventInfo>();
 	pInfo->dwInviteePID = pchInvitee->GetPlayerID();
@@ -1998,7 +1998,7 @@ void CGuild::Invite( LPCHARACTER pchInviter, LPCHARACTER pchInvitee )
 	m_GuildInviteEventMap.insert(EventMap::value_type(pchInvitee->GetPlayerID(), event_create(GuildInviteEvent, pInfo, PASSES_PER_SEC(10))));
 
 	//
-	// ÃÊ´ë ¹Ş´Â character ¿¡°Ô ÃÊ´ë ÆĞÅ¶ Àü¼Û
+	// ì´ˆëŒ€ ë°›ëŠ” character ì—ê²Œ ì´ˆëŒ€ íŒ¨í‚· ì „ì†¡
 	// 
 
 	DWORD gid = GetID();

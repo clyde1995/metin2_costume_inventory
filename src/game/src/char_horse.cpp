@@ -27,7 +27,7 @@ bool CHARACTER::StartRiding()
 		return false;
 	}
 
-	// ÅÎ½Ãµµ ÀÔÀº »óÅÂÀÇ ¸» Å¸±â ±İÁö
+	// í„±ì‹œë„ ì…ì€ ìƒíƒœì˜ ë§ íƒ€ê¸° ê¸ˆì§€
 	LPITEM armor = GetWear(WEAR_BODY);
 
 	if (armor && (armor->GetVnum() >= 11901 && armor->GetVnum() <= 11904))
@@ -57,7 +57,7 @@ bool CHARACTER::StartRiding()
 		return false;
 	}
 
-	// ¼ÒÈ¯ÇÑ ¸» ¾ø¾Ö°í
+	// ì†Œí™˜í•œ ë§ ì—†ì• ê³ 
 	HorseSummon(false);
 
 	MountVnum(dwMountVnum);
@@ -78,7 +78,7 @@ bool CHARACTER::StopRiding()
 			DWORD dwOldVnum = GetMountVnum();
 			MountVnum(0);
 
-			// [NOTE] ¸»¿¡¼­ ³»¸± ¶© ÀÚ±â°¡ ÅÀ´ø°É ¼ÒÈ¯ÇÏµµ·Ï ¼öÁ¤
+			// [NOTE] ë§ì—ì„œ ë‚´ë¦´ ë• ìê¸°ê°€ íƒ”ë˜ê±¸ ì†Œí™˜í•˜ë„ë¡ ìˆ˜ì •
 			HorseSummon(true, false, dwOldVnum);
 		}
 		else
@@ -139,14 +139,14 @@ void CHARACTER::HorseSummon(bool bSummon, bool bFromFar, DWORD dwVnum, const cha
 {
 	if ( bSummon )
 	{
-		//NOTE : summonÇß´Âµ¥ ÀÌ¹Ì horse°¡ ÀÖÀ¸¸é ¾Æ¹«°Íµµ ¾ÈÇÑ´Ù.
+		//NOTE : summoní–ˆëŠ”ë° ì´ë¯¸ horseê°€ ìˆìœ¼ë©´ ì•„ë¬´ê²ƒë„ ì•ˆí•œë‹¤.
 		if( m_chHorse != NULL )
 			return;
 
 		if (GetHorseLevel() <= 0)
 			return;
 
-		// ¹«¾ğ°¡¸¦ Å¸°í ÀÖ´Ù¸é ½ÇÆĞ
+		// ë¬´ì–¸ê°€ë¥¼ íƒ€ê³  ìˆë‹¤ë©´ ì‹¤íŒ¨
 		if (IsRiding())
 			return;
 
@@ -183,10 +183,10 @@ void CHARACTER::HorseSummon(bool bSummon, bool bFromFar, DWORD dwVnum, const cha
 
 		if (GetHorseHealth() <= 0)
 		{
-			// Á×Àº°ÅÃ³·³ ÀÖ°Ô ÇÏ´Â Ã³¸®
+			// ì£½ì€ê±°ì²˜ëŸ¼ ìˆê²Œ í•˜ëŠ” ì²˜ë¦¬
 			m_chHorse->SetPosition(POS_DEAD);
 
-			// ÀÏÁ¤½Ã°£ÀÖ´Ù »ç¶óÁö°Ô ÇÏÀÚ.
+			// ì¼ì •ì‹œê°„ìˆë‹¤ ì‚¬ë¼ì§€ê²Œ í•˜ì.
 			char_event_info* info = AllocEventInfo<char_event_info>();
 			info->ch = this;
 			m_chHorse->m_pkDeadEvent = event_create(horse_dead_event, info, PASSES_PER_SEC(60));
@@ -239,7 +239,7 @@ void CHARACTER::HorseSummon(bool bSummon, bool bFromFar, DWORD dwVnum, const cha
 		}
 		else
 		{
-			// ¸Ö¾îÁö¸é¼­ »ç¶óÁö´Â Ã³¸® ÇÏ±â
+			// ë©€ì–´ì§€ë©´ì„œ ì‚¬ë¼ì§€ëŠ” ì²˜ë¦¬ í•˜ê¸°
 			chHorse->SetNowWalking(false);
 			float fx, fy;
 			chHorse->SetRotation(GetDegreeFromPositionXY(chHorse->GetX(), chHorse->GetY(), GetX(), GetY())+180);
@@ -310,7 +310,7 @@ void CHARACTER::SendHorseInfo()
 3: 70% < ~ <= 100%
 2: 30% < ~ <= 70%
 1:  0% < ~ <= 30%
-0: »ç¸Á
+0: ì‚¬ë§
 
 STM
 
@@ -343,8 +343,8 @@ STM
 		{
 			ChatPacket(CHAT_TYPE_COMMAND, "horse_state %d %d %d", GetHorseLevel(), iHealthGrade, iStaminaGrade);
 
-			// FIX : Å¬¶óÀÌ¾ğÆ®¿¡ "\xB8\xBB \xBB\xF3\xC5\xC2 \xB9\xF6\xC7\xC1" ¾ÆÀÌÄÜÀ» Ç¥½ÃÇÏÁö ¾ÊÀ» ¸ñÀûÀ¸·Î ÇÔ¼ö ÃÊÀÔ¿¡ returnÇÔÀ¸·Î½á ¾Æ·¡ ÄÚµå¸¦ ¹«½ÃÇÑ´Ù¸é
-			// ¸»À» ¹«ÇÑ´ë·Î ¼ÒÈ¯ÇÏ´Â ¹«½Ã¹«½ÃÇÑ ¹ö±×°¡ »ı±è.. Á¤È®ÇÑ ¿øÀÎÀº ÆÄ¾Ç ¾ÈÇØºÁ¼­ ¸ğ¸§.
+			// FIX : í´ë¼ì´ì–¸íŠ¸ì— "\xB8\xBB \xBB\xF3\xC5\xC2 \xB9\xF6\xC7\xC1" ì•„ì´ì½˜ì„ í‘œì‹œí•˜ì§€ ì•Šì„ ëª©ì ìœ¼ë¡œ í•¨ìˆ˜ ì´ˆì…ì— returní•¨ìœ¼ë¡œì¨ ì•„ë˜ ì½”ë“œë¥¼ ë¬´ì‹œí•œë‹¤ë©´
+			// ë§ì„ ë¬´í•œëŒ€ë¡œ ì†Œí™˜í•˜ëŠ” ë¬´ì‹œë¬´ì‹œí•œ ë²„ê·¸ê°€ ìƒê¹€.. ì •í™•í•œ ì›ì¸ì€ íŒŒì•… ì•ˆí•´ë´ì„œ ëª¨ë¦„.
 			m_bSendHorseLevel = GetHorseLevel();
 			m_bSendHorseHealthGrade = iHealthGrade;
 			m_bSendHorseStaminaGrade = iStaminaGrade;
@@ -366,7 +366,7 @@ bool CHARACTER::CanUseHorseSkill()
 			if (GetMountVnum() >= 20209 && GetMountVnum() <= 20212)
 				return true;
 
-			//¶ó¸¶´Ü Èæ¸¶
+			//ë¼ë§ˆë‹¨ í‘ë§ˆ
 			if (CMobVnumHelper::IsRamadanBlackHorse(GetMountVnum()))
 				return true;
 		}

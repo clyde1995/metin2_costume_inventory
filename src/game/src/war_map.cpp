@@ -304,7 +304,7 @@ void CWarMap::STeamData::AppendMember(LPCHARACTER ch)
 
 void CWarMap::STeamData::RemoveMember(LPCHARACTER ch)
 {
-	// set_pidJoiner ´Â ´©Àû ÀÎ¿øÀ» °è»êÇÏ±â ¶§¹®¿¡ Á¦°ÅÇÏÁö ¾Ê´Â´Ù
+	// set_pidJoiner ëŠ” ëˆ„ì  ì¸ì›ì„ ê³„ì‚°í•˜ê¸° ë•Œë¬¸ì— ì œê±°í•˜ì§€ ì•ŠëŠ”ë‹¤
 	--iMemberCount;
 }
 
@@ -688,11 +688,11 @@ bool CWarMap::CheckScore()
 	if (m_bEnded)
 		return true;
 
-	// 30ÃÊ ÀÌÈÄ ºÎÅÍ È®ÀÎÇÑ´Ù.
+	// 30ì´ˆ ì´í›„ ë¶€í„° í™•ì¸í•œë‹¤.
 	if (get_dword_time() - m_dwStartTime < 30000)
 		return false;
 
-	// Á¡¼ö°¡ °°À¸¸é Ã¼Å©ÇÏÁö ¾Ê´Â´Ù.
+	// ì ìˆ˜ê°€ ê°™ìœ¼ë©´ ì²´í¬í•˜ì§€ ì•ŠëŠ”ë‹¤.
 	if (m_TeamData[0].iScore == m_TeamData[1].iScore)
 		return false;
 
