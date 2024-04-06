@@ -1,8 +1,8 @@
 /*
  *    Filename: main.c
- * Description: ¶óÀÌºê·¯¸® ÃÊ±âÈ­/»èÁ¦ µî
+ * Description: ë¼ì´ë¸ŒëŸ¬ë¦¬ ì´ˆê¸°í™”/ì‚­ì œ ë“±
  *
- *      Author: ºñ¿± aka. Cronan
+ *      Author: ë¹„ì—½ aka. Cronan
  */
 #define __LIBTHECORE__
 #include "stdafx.h"

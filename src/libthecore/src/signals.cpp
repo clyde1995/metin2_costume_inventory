@@ -1,8 +1,8 @@
 /*
  *    Filename: signal.c
- * Description: ½Ã±×³Î °ü·Ã ÇÔ¼ö.
+ * Description: ì‹œê·¸ë„ ê´€ë ¨ í•¨ìˆ˜.
  *
- *      Author: ºñ¿± aka. Cronan
+ *      Author: ë¹„ì—½ aka. Cronan
  */
 #define __LIBTHECORE__
 #include "stdafx.h"

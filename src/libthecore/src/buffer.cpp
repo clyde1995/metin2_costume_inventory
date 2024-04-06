@@ -1,8 +1,8 @@
 /*
  *    Filename: buffer.c
- * Description: Buffer Ã³¸® ¸ðµâ
+ * Description: Buffer ì²˜ë¦¬ ëª¨ë“ˆ
  *
- *      Author: ±èÇÑÁÖ (aka. ºñ¿±, Cronan)
+ *      Author: ê¹€í•œì£¼ (aka. ë¹„ì—½, Cronan)
  */
 #define __LIBTHECORE__
 #include "stdafx.h"
@@ -32,7 +32,7 @@ static int buffer_get_exac_pool_index(int size) {
 	}
 	return -1; // too big... not pooled
 }
-// ¸ðµç buffer pool ÇØÁ¦.
+// ëª¨ë“  buffer pool í•´ì œ.
 static void buffer_pool_free ()
 {
 	for (int i = 31; i >= 0; i--)
@@ -50,7 +50,7 @@ static void buffer_pool_free ()
 		}
 	}
 }
-// nº¸´Ù Å« buffer pool ÇÏ³ª¸¦ ÇØÁ¦.
+// në³´ë‹¤ í° buffer pool í•˜ë‚˜ë¥¼ í•´ì œ.
 static bool buffer_larger_pool_free (int n)
 {
 	for (int i = 31; i > n; i--)
@@ -102,13 +102,13 @@ LPBUFFER buffer_new(int size)
 	{
 		CREATE(buffer, BUFFER, 1);
 		buffer->mem_size = size;
-		// buffer_new¿¡¼­ calloc failed°¡ ÀÚÁÖ ¹ß»ýÇÏ¿©(ÅÍÅ°ÀÇ ºó¾àÇÑ ¸Ó½Å¿¡¼­ ÁÖ·Î ¹ß»ý),
-		// callocÀÌ ½ÇÆÐÇÏ¸é, buffer poolÀ» ºñ¿ì°í ´Ù½Ã ½ÃµµÇÑ´Ù.
+		// buffer_newì—ì„œ calloc failedê°€ ìžì£¼ ë°œìƒí•˜ì—¬(í„°í‚¤ì˜ ë¹ˆì•½í•œ ë¨¸ì‹ ì—ì„œ ì£¼ë¡œ ë°œìƒ),
+		// callocì´ ì‹¤íŒ¨í•˜ë©´, buffer poolì„ ë¹„ìš°ê³  ë‹¤ì‹œ ì‹œë„í•œë‹¤.
 		if (!safe_create(&buffer->mem_data, size))
 		{
-			// ÇÊ¿äÇÑ bufferº¸´Ù Å« buffer pool¿¡¼­ ÇÏ³ª¸¦ ÇØÁ¦.
+			// í•„ìš”í•œ bufferë³´ë‹¤ í° buffer poolì—ì„œ í•˜ë‚˜ë¥¼ í•´ì œ.
 			if (!buffer_larger_pool_free(pool_index))
-				// ½ÇÆÐÇÏ¸é ÃÖÈÄÀÇ ¼ö´ÜÀ¸·Î, ¸ðµç poolÀ» ÇØÁ¦ÇÑ´Ù.
+				// ì‹¤íŒ¨í•˜ë©´ ìµœí›„ì˜ ìˆ˜ë‹¨ìœ¼ë¡œ, ëª¨ë“  poolì„ í•´ì œí•œë‹¤.
 				buffer_pool_free();
 			CREATE(buffer->mem_data, char, size);
 			SPDLOG_ERROR("buffer pool free success.");
@@ -213,10 +213,10 @@ void buffer_read_proceed(LPBUFFER buffer, int length)
 		length = buffer->length;
 	}
 
-	// Ã³¸®ÇÒ ±æÀÌ°¡ ¹öÆÛ ±æÀÌº¸´Ù ÀÛ´Ù¸é, ¹öÆÛ¸¦ ³²°ÜµÎ¾î¾ß ÇÑ´Ù.
+	// ì²˜ë¦¬í•  ê¸¸ì´ê°€ ë²„í¼ ê¸¸ì´ë³´ë‹¤ ìž‘ë‹¤ë©´, ë²„í¼ë¥¼ ë‚¨ê²¨ë‘ì–´ì•¼ í•œë‹¤.
 	if (length < buffer->length)
 	{
-		// write_point ¿Í pos ´Â ±×´ë·Î µÎ°í read_point ¸¸ Áõ°¡ ½ÃÅ²´Ù.
+		// write_point ì™€ pos ëŠ” ê·¸ëŒ€ë¡œ ë‘ê³  read_point ë§Œ ì¦ê°€ ì‹œí‚¨ë‹¤.
 		if (buffer->read_point + length - buffer->mem_data > buffer->mem_size)
 		{
             SPDLOG_ERROR("buffer_read_proceed: buffer overflow! length {} read_point {}", length, buffer->read_point - buffer->mem_data);
@@ -268,8 +268,8 @@ void buffer_realloc(LPBUFFER& buffer, int length)
 	if (buffer->mem_size >= length)
 		return;
 
-	// i ´Â »õ·Î ÇÒ´çµÈ Å©±â¿Í ÀÌÀüÅ©±âÀÇ Â÷, ½ÇÁ¦·Î »õ·Î »ý±ä
-	// ¸Þ¸ð¸®ÀÇ Å©±â¸¦ ¶æÇÑ´Ù.
+	// i ëŠ” ìƒˆë¡œ í• ë‹¹ëœ í¬ê¸°ì™€ ì´ì „í¬ê¸°ì˜ ì°¨, ì‹¤ì œë¡œ ìƒˆë¡œ ìƒê¸´
+	// ë©”ëª¨ë¦¬ì˜ í¬ê¸°ë¥¼ ëœ»í•œë‹¤.
 	i = length - buffer->mem_size;
 
 	if (i <= 0)
@@ -281,7 +281,7 @@ void buffer_realloc(LPBUFFER& buffer, int length)
 
 	read_point_pos = buffer->read_point - buffer->mem_data;
 
-	// write_point ¿Í read_point ¸¦ Àç ¿¬°á ½ÃÅ²´Ù.
+	// write_point ì™€ read_point ë¥¼ ìž¬ ì—°ê²° ì‹œí‚¨ë‹¤.
 	temp->write_point = temp->mem_data + buffer->write_point_pos;
 	temp->write_point_pos = buffer->write_point_pos;
 	temp->read_point = temp->mem_data + read_point_pos;
