@@ -203,7 +203,7 @@ bool CClientManager::InitializeMobTable()
 	cCsvTable nameData;
 	if(!nameData.Load("mob_names.txt",'\t'))
 	{
-		SPDLOG_ERROR("mob_names.txt 파일을 읽어오지 못했습니다");
+		SPDLOG_ERROR("mob_names.txt Failed to read the file");
 		isNameFile = false;
 	} else {
 		nameData.Next();	//설명row 생략.
@@ -224,7 +224,7 @@ bool CClientManager::InitializeMobTable()
 	cCsvTable test_data;
 	if(!test_data.Load("mob_proto_test.txt",'\t'))
 	{
-		SPDLOG_ERROR("테스트 파일이 없습니다. 그대로 진행합니다.");
+		SPDLOG_ERROR("No test file exists, proceed as is.");
 		isTestFile = false;
 	}
 	//2. (c)[test_map_mobTableByVnum](vnum:TMobTable) 맵 생성.
@@ -243,7 +243,7 @@ bool CClientManager::InitializeMobTable()
 
 			if (!Set_Proto_Mob_Table(test_mob_table, test_data, localMap))
 			{
-				SPDLOG_ERROR("몹 프로토 테이블 셋팅 실패.");
+				SPDLOG_ERROR("Mob proto table setup failed.");
 			}
 
 			test_map_mobTableByVnum.insert(std::map<DWORD, TMobTable *>::value_type(test_mob_table->dwVnum, test_mob_table));
@@ -264,7 +264,7 @@ bool CClientManager::InitializeMobTable()
 	//1. 파일 읽기.
 	cCsvTable data;
 	if(!data.Load("mob_proto.txt",'\t')) {
-		SPDLOG_ERROR("mob_proto.txt 파일을 읽어오지 못했습니다");
+		SPDLOG_ERROR("mob_proto.txt Failed to read the file");
 		return false;
 	}
 	data.Next();					//설명 row 넘어가기
@@ -283,7 +283,7 @@ bool CClientManager::InitializeMobTable()
 	data.Destroy();
 	if(!data.Load("mob_proto.txt",'\t'))
 	{
-		SPDLOG_ERROR("mob_proto.txt 파일을 읽어오지 못했습니다");
+		SPDLOG_ERROR("mob_proto.txt Failed to read the file");
 		return false;
 	}
 	data.Next(); //맨 윗줄 제외 (아이템 칼럼을 설명하는 부분)
@@ -378,7 +378,7 @@ bool CClientManager::InitializeMobTable()
 
 			if (!Set_Proto_Mob_Table(mob_table, data, localMap))
 			{
-				SPDLOG_ERROR("몹 프로토 테이블 셋팅 실패.");
+				SPDLOG_ERROR("Mob proto table setup failed.");
 			}
 
 						
@@ -402,7 +402,7 @@ bool CClientManager::InitializeMobTable()
 	test_data;
 	if(!test_data.Load("mob_proto_test.txt",'\t'))
 	{
-		SPDLOG_ERROR("테스트 파일이 없습니다. 그대로 진행합니다.");
+		SPDLOG_ERROR("No test file exists, proceed as is.");
 		isTestFile = false;
 	}
 	if(isTestFile) {
@@ -419,7 +419,7 @@ bool CClientManager::InitializeMobTable()
 
 			if (!Set_Proto_Mob_Table(mob_table, test_data, localMap))
 			{
-				SPDLOG_ERROR("몹 프로토 테이블 셋팅 실패.");
+				SPDLOG_ERROR("Mob proto table setup failed.");
 			}
 
 			SPDLOG_DEBUG("MOB #{:<5} {:24} {:24} level: {:<3} rank: {} empire: {}", mob_table->dwVnum, mob_table->szName, mob_table->szLocaleName, mob_table->bLevel, mob_table->bRank, mob_table->bEmpire);
@@ -603,7 +603,7 @@ bool CClientManager::InitializeItemTable()
 	cCsvTable nameData;
 	if(!nameData.Load("item_names.txt",'\t'))
 	{
-		SPDLOG_ERROR("item_names.txt 파일을 읽어오지 못했습니다");
+		SPDLOG_ERROR("item_names.txt Failed to read the file");
 		isNameFile = false;
 	} else {
 		nameData.Next();
@@ -622,7 +622,7 @@ bool CClientManager::InitializeItemTable()
 	cCsvTable test_data;
 	if(!test_data.Load("item_proto_test.txt",'\t'))
 	{
-		SPDLOG_ERROR("item_proto_test.txt 파일을 읽어오지 못했습니다");
+		SPDLOG_ERROR("item_proto_test.txt Failed to read the file");
 		//return false;
 	} else {
 		test_data.Next();	//설명 로우 넘어가기.
@@ -639,7 +639,7 @@ bool CClientManager::InitializeItemTable()
 
 			if (!Set_Proto_Item_Table(test_item_table, test_data, localMap))
 			{
-				SPDLOG_ERROR("아이템 프로토 테이블 셋팅 실패.");
+				SPDLOG_ERROR("Item proto table setup failed.");
 			}
 
 			test_map_itemTableByVnum.insert(std::map<DWORD, TItemTable *>::value_type(test_item_table->dwVnum, test_item_table));
@@ -666,7 +666,7 @@ bool CClientManager::InitializeItemTable()
 	cCsvTable data;
 	if(!data.Load("item_proto.txt",'\t'))
 	{
-		SPDLOG_ERROR("item_proto.txt 파일을 읽어오지 못했습니다");
+		SPDLOG_ERROR("item_proto.txt Failed to read the file");
 		return false;
 	}
 	data.Next(); //맨 윗줄 제외 (아이템 칼럼을 설명하는 부분)
@@ -693,7 +693,7 @@ bool CClientManager::InitializeItemTable()
 	data.Destroy();
 	if(!data.Load("item_proto.txt",'\t'))
 	{
-		SPDLOG_ERROR("item_proto.txt 파일을 읽어오지 못했습니다");
+		SPDLOG_ERROR("item_proto.txt Failed to read the file");
 		return false;
 	}
 	data.Next(); //맨 윗줄 제외 (아이템 칼럼을 설명하는 부분)
@@ -715,7 +715,7 @@ bool CClientManager::InitializeItemTable()
 			
 			if (!Set_Proto_Item_Table(item_table, data, localMap))
 			{
-				SPDLOG_ERROR("아이템 프로토 테이블 셋팅 실패.");
+				SPDLOG_ERROR("Item proto table setup failed.");
 			}
 
 
@@ -782,7 +782,7 @@ bool CClientManager::InitializeItemTable()
 	test_data.Destroy();
 	if(!test_data.Load("item_proto_test.txt",'\t'))
 	{
-		SPDLOG_ERROR("item_proto_test.txt 파일을 읽어오지 못했습니다");
+		SPDLOG_ERROR("item_proto_test.txt Failed to read the file");
 		//return false;
 	} else {
 		test_data.Next();	//설명 로우 넘어가기.
@@ -798,7 +798,7 @@ bool CClientManager::InitializeItemTable()
 			
 			if (!Set_Proto_Item_Table(item_table, test_data, localMap))
 			{
-				SPDLOG_ERROR("아이템 프로토 테이블 셋팅 실패.");
+				SPDLOG_ERROR("Item proto table setup failed.");
 			}
 
 
