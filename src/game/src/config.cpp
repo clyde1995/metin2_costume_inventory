@@ -38,7 +38,7 @@ WORD	teen_port	= 0;
 
 BYTE	g_bChannel = 0;
 int		passes_per_sec = 25;
-int		save_event_second_cycle = passes_per_sec * 120;	// 3��
+int		save_event_second_cycle = passes_per_sec * 120;	// 3분
 int		ping_event_second_cycle = passes_per_sec * 60;
 bool	g_bNoMoreClient = false;
 bool	g_bNoRegen = false;
