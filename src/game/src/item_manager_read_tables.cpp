@@ -373,6 +373,7 @@ bool ITEM_MANAGER::ConvSpecialDropItemFile()
 				if (!GetVnumByOriginalName(name.c_str(), dwVnum))
 				{
 					if (	name == "\xB0\xE6\xC7\xE8\xC4\xA1" ||
+						name == "exp" ||
 						name == "mob" ||
 						name == "slow" ||
 						name == "drain_hp" ||
