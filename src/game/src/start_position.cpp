@@ -5,14 +5,14 @@
 char g_nation_name[4][32] =
 {
 	"",
-	"\xBD\xC5\xBC\xF6\xB1\xB9",
-	"\xC3\xB5\xC1\xB6\xB1\xB9",
-	"\xC1\xF8\xB3\xEB\xB1\xB9",
+	"Shinsoo Kingdom",
+	"Chunjo Kingdom",
+	"Jinno Kingdom",
 };
 
-//	LC_TEXT("\xBD\xC5\xBC\xF6\xB1\xB9")
-//	LC_TEXT("\xC3\xB5\xC1\xB6\xB1\xB9")
-//	LC_TEXT("\xC1\xF8\xB3\xEB\xB1\xB9")
+//	LC_TEXT("Shinsoo Kingdom")
+//	LC_TEXT("Chunjo Kingdom")
+//	LC_TEXT("Jinno Kingdom")
 
 int g_start_map[4] =
 {
