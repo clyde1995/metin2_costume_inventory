@@ -359,7 +359,7 @@ ACMD(do_cmd)
 
 	int nExitLimitTime = 10;
 
-	if (ch->IsHack(false, true, nExitLimitTime) &&
+	if (ch->IsHack(true, true, nExitLimitTime) &&
 		false == CThreeWayWar::instance().IsSungZiMapIndex(ch->GetMapIndex()) &&
 	   	(!ch->GetWarMap() || ch->GetWarMap()->GetType() == GUILD_WAR_TYPE_FLAG))
 	{
