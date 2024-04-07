@@ -228,11 +228,7 @@ CCI * P2P_MANAGER::FindByPID(DWORD pid)
 
 CCI * P2P_MANAGER::Find(const char * c_pszName)
 {
-	TCCIMap::const_iterator it;
-
-	{
-		it = m_map_pkCCI.find(c_pszName);
-	}
+	TCCIMap::const_iterator it = m_map_pkCCI.find(c_pszName);
 
 	if (it == m_map_pkCCI.end())
 		return NULL;

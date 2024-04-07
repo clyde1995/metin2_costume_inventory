@@ -355,26 +355,24 @@ void DBManager::AnalyzeReturnQuery(SQLMsg * pMsg)
 
 					char szCreateDate[256] = "00000000";
 
-					{
-						str_to_number(aiPremiumTimes[PREMIUM_EXP], row[col++]);
-						str_to_number(aiPremiumTimes[PREMIUM_ITEM], row[col++]);
-						str_to_number(aiPremiumTimes[PREMIUM_SAFEBOX], row[col++]);
-						str_to_number(aiPremiumTimes[PREMIUM_AUTOLOOT], row[col++]);
-						str_to_number(aiPremiumTimes[PREMIUM_FISH_MIND], row[col++]);
-						str_to_number(aiPremiumTimes[PREMIUM_MARRIAGE_FAST], row[col++]);
-						str_to_number(aiPremiumTimes[PREMIUM_GOLD], row[col++]);
+					str_to_number(aiPremiumTimes[PREMIUM_EXP], row[col++]);
+					str_to_number(aiPremiumTimes[PREMIUM_ITEM], row[col++]);
+					str_to_number(aiPremiumTimes[PREMIUM_SAFEBOX], row[col++]);
+					str_to_number(aiPremiumTimes[PREMIUM_AUTOLOOT], row[col++]);
+					str_to_number(aiPremiumTimes[PREMIUM_FISH_MIND], row[col++]);
+					str_to_number(aiPremiumTimes[PREMIUM_MARRIAGE_FAST], row[col++]);
+					str_to_number(aiPremiumTimes[PREMIUM_GOLD], row[col++]);
 
-						int retValue = 0;
-						str_to_number(retValue, row[col]);
+					int retValue = 0;
+					str_to_number(retValue, row[col]);
 
-						time_t create_time = retValue;
-						struct tm * tm1;
-						tm1 = localtime(&create_time);
-						strftime(szCreateDate, 255, "%Y%m%d", tm1);
+					time_t create_time = retValue;
+					struct tm * tm1;
+					tm1 = localtime(&create_time);
+					strftime(szCreateDate, 255, "%Y%m%d", tm1);
 
-						SPDLOG_DEBUG("Create_Time {} {}", retValue, szCreateDate);
-						SPDLOG_DEBUG("Block Time {} ", strncmp(szCreateDate, g_stBlockDate.c_str(), 8));
-					}
+					SPDLOG_DEBUG("Create_Time {} {}", retValue, szCreateDate);
+					SPDLOG_DEBUG("Block Time {} ", strncmp(szCreateDate, g_stBlockDate.c_str(), 8));
 
 					int nPasswordDiff = strcmp(szEncrytPassword, szPassword);
 

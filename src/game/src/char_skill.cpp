@@ -473,70 +473,68 @@ bool CHARACTER::LearnSkillByBook(DWORD dwSkillVnum, BYTE bProb)
 
 		SPDLOG_DEBUG("LearnSkillByBook {} table idx {} value {}", GetName(), idx, aiSkillBookCountForLevelUp[idx]);
 
+		int need_bookcount = GetSkillLevel(dwSkillVnum) - 20;
+
+		PointChange(POINT_EXP, -need_exp);
+
+		quest::CQuestManager& q = quest::CQuestManager::instance();
+		quest::PC* pPC = q.GetPC(GetPlayerID());
+
+		if (pPC)
 		{
-			int need_bookcount = GetSkillLevel(dwSkillVnum) - 20;
+			char flag[128+1];
+			memset(flag, 0, sizeof(flag));
+			snprintf(flag, sizeof(flag), "traning_master_skill.%u.read_count", dwSkillVnum);
 
-			PointChange(POINT_EXP, -need_exp);
+			int read_count = pPC->GetFlag(flag);
+			int percent = 65;
 
-			quest::CQuestManager& q = quest::CQuestManager::instance();
-			quest::PC* pPC = q.GetPC(GetPlayerID());
-
-			if (pPC)
+			if (FindAffect(AFFECT_SKILL_BOOK_BONUS))
 			{
-				char flag[128+1];
-				memset(flag, 0, sizeof(flag));
-				snprintf(flag, sizeof(flag), "traning_master_skill.%u.read_count", dwSkillVnum);
+				percent = 0;
+				RemoveAffect(AFFECT_SKILL_BOOK_BONUS);
+			}
 
-				int read_count = pPC->GetFlag(flag);
-				int percent = 65;
-
-				if (FindAffect(AFFECT_SKILL_BOOK_BONUS))
+			if (Random::get(1, 100) > percent)
+			{
+				// 책읽기에 성공
+				if (read_count >= need_bookcount)
 				{
-					percent = 0;
-					RemoveAffect(AFFECT_SKILL_BOOK_BONUS);
+					SkillLevelUp(dwSkillVnum, SKILL_UP_BY_BOOK);
+					pPC->SetFlag(flag, 0);
+
+					ChatPacket(CHAT_TYPE_INFO, LC_TEXT("You have successfully finished your training with the Book."));
+					LogManager::instance().CharLog(this, dwSkillVnum, "READ_SUCCESS", "");
+					return true;
 				}
-
-				if (Random::get(1, 100) > percent)
+				else
 				{
-					// 책읽기에 성공
-					if (read_count >= need_bookcount)
+					pPC->SetFlag(flag, read_count + 1);
+
+					switch (Random::get(1, 3))
 					{
-						SkillLevelUp(dwSkillVnum, SKILL_UP_BY_BOOK);
-						pPC->SetFlag(flag, 0);
+						case 1:
+							ChatPacket(CHAT_TYPE_TALKING, LC_TEXT("I'm making progress, but I still haven't understood everything."));
+							break;
+										
+						case 2:
+							ChatPacket(CHAT_TYPE_TALKING, LC_TEXT("These instructions are difficult to understand. I have to carry on studying."));
+							break;
 
-						ChatPacket(CHAT_TYPE_INFO, LC_TEXT("You have successfully finished your training with the Book."));
-						LogManager::instance().CharLog(this, dwSkillVnum, "READ_SUCCESS", "");
-						return true;
+						case 3:
+						default:
+							ChatPacket(CHAT_TYPE_TALKING, LC_TEXT("I understand this chapter. But I've got to carry on working hard."));
+							break;
 					}
-					else
-					{
-						pPC->SetFlag(flag, read_count + 1);
 
-						switch (Random::get(1, 3))
-						{
-							case 1:
-								ChatPacket(CHAT_TYPE_TALKING, LC_TEXT("I'm making progress, but I still haven't understood everything."));
-								break;
-											
-							case 2:
-								ChatPacket(CHAT_TYPE_TALKING, LC_TEXT("These instructions are difficult to understand. I have to carry on studying."));
-								break;
-
-							case 3:
-							default:
-								ChatPacket(CHAT_TYPE_TALKING, LC_TEXT("I understand this chapter. But I've got to carry on working hard."));
-								break;
-						}
-
-						ChatPacket(CHAT_TYPE_INFO, LC_TEXT("You have to read %d more skill books to improve this skill."), need_bookcount - read_count);
-						return true;
-					}
+					ChatPacket(CHAT_TYPE_INFO, LC_TEXT("You have to read %d more skill books to improve this skill."), need_bookcount - read_count);
+					return true;
 				}
 			}
-			else
-			{
-				// 사용자의 퀘스트 정보 로드 실패
-			}
+		}
+		else
+		{
+			// 사용자의 퀘스트 정보 로드 실패
 		}
 	}
 

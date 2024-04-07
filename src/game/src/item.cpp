@@ -1085,10 +1085,8 @@ void CItem::SetOwnership(LPCHARACTER ch, int iSec)
 	if (m_pkOwnershipEvent)
 		return;
 
-	{
-		if (iSec <= 10)
-			iSec = 30;
-	}
+	if (iSec <= 10)
+		iSec = 30;
 
 	m_dwOwnershipPID = ch->GetPlayerID();
 

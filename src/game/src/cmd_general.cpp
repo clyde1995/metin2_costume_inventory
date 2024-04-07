@@ -271,22 +271,20 @@ EVENTFUNC(timed_event)
 	{
 		ch->m_pkTimedEvent = NULL;
 
+		switch (info->subcmd)
 		{
-			switch (info->subcmd)
-			{
-				case SCMD_LOGOUT:
-				case SCMD_QUIT:
-				case SCMD_PHASE_SELECT:
-					{
-						TPacketNeedLoginLogInfo acc_info;
-						acc_info.dwPlayerID = ch->GetDesc()->GetAccountTable().id;
+			case SCMD_LOGOUT:
+			case SCMD_QUIT:
+			case SCMD_PHASE_SELECT:
+				{
+					TPacketNeedLoginLogInfo acc_info;
+					acc_info.dwPlayerID = ch->GetDesc()->GetAccountTable().id;
 
-						db_clientdesc->DBPacket( HEADER_GD_VALID_LOGOUT, 0, &acc_info, sizeof(acc_info) );
+					db_clientdesc->DBPacket( HEADER_GD_VALID_LOGOUT, 0, &acc_info, sizeof(acc_info) );
 
-						LogManager::instance().DetailLoginLog( false, ch );
-					}
-					break;
-			}
+					LogManager::instance().DetailLoginLog( false, ch );
+				}
+				break;
 		}
 
 		switch (info->subcmd)
@@ -2233,17 +2231,15 @@ ACMD(do_cube)
 
 ACMD(do_in_game_mall)
 {
-	{
-		char country_code[3];
-		country_code[0] = 'd'; country_code[1] = 'e'; country_code[2] = '\0';
+	char country_code[3];
+	country_code[0] = 'd'; country_code[1] = 'e'; country_code[2] = '\0';
 
-		char buf[512+1];
+	char buf[512+1];
 
-		snprintf(buf, sizeof(buf), "mall http://%s/ishop?pid=%u&c=%s&sid=%d",
-				g_strWebMallURL.c_str(), ch->GetPlayerID(), country_code, g_server_id);
+	snprintf(buf, sizeof(buf), "mall http://%s/ishop?pid=%u&c=%s&sid=%d",
+			g_strWebMallURL.c_str(), ch->GetPlayerID(), country_code, g_server_id);
 
-		ch->ChatPacket(CHAT_TYPE_COMMAND, buf);
-	}
+	ch->ChatPacket(CHAT_TYPE_COMMAND, buf);
 }
 
 // 주사위
