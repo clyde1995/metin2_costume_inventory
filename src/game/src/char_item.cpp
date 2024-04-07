@@ -146,11 +146,6 @@ bool IS_SUMMONABLE_ZONE(int map_index)
 	return true;
 }
 
-bool IS_BOTARYABLE_ZONE(int nMapIndex)
-{
-	return true;
-}
-
 // item socket 이 프로토타입과 같은지 체크 -- by mhh
 static bool FN_check_item_socket(LPITEM item)
 {
