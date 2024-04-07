@@ -31,9 +31,6 @@ WORD	p2p_port = 50900;
 
 char	db_addr[ADDRESS_MAX_LEN + 1];
 WORD	db_port = 0;
-
-char	teen_addr[ADDRESS_MAX_LEN + 1] = {0};
-WORD	teen_port	= 0;
 // End of networking
 
 BYTE	g_bChannel = 0;
@@ -933,24 +930,6 @@ void config_init(const string& st_localeServiceName)
 			}
 		}
 
-		TOKEN("teen_addr")
-		{
-			strlcpy(teen_addr, value_string, sizeof(teen_addr));
-
-			for (int n =0; n < ADDRESS_MAX_LEN; ++n)
-			{
-				if (teen_addr[n] == ' ')
-					teen_addr[n] = '\0';
-			}
-
-			continue;
-		}
-
-		TOKEN("teen_port")
-		{
-			str_to_number(teen_port, value_string);
-		}
-
 		TOKEN("synchack_limit_count")
 		{
 			str_to_number(g_iSyncHackLimitCount, value_string);
@@ -1179,14 +1158,7 @@ bool LoadClientVersion()
 
 void CheckClientVersion()
 {
-	if (LC_IsEurope())
-	{
-		g_bCheckClientVersion = true;
-	}
-	else
-	{
-		g_bCheckClientVersion = false;
-	}
+	g_bCheckClientVersion = true;
 
 	const DESC_MANAGER::DESC_SET & set = DESC_MANAGER::instance().GetClientSet();
 	DESC_MANAGER::DESC_SET::const_iterator it = set.begin();
@@ -1218,8 +1190,7 @@ void LoadStateUserCount()
 	if (!fp)
 		return;
 
-	if (!LC_IsHongKong())
-		fscanf(fp, " %d %d ", &g_iFullUserCount, &g_iBusyUserCount);
+	fscanf(fp, " %d %d ", &g_iFullUserCount, &g_iBusyUserCount);
 
 	fclose(fp);
 }

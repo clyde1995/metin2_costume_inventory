@@ -3267,17 +3267,8 @@ ACMD(do_duel)
 	if (set > 5) set = 5;
 
 	if (!str_to_number(minute, szMinute))
-	{
-		// 캐나다는 기본 10분.
-		if (LC_IsCanada() == true)
-		{
-			minute = 10;
-		}
-		else
-		{
-			minute = 5;
-		}
-	}
+		minute = 5;
+
 	if (minute < 5)
 		minute = 5;
 

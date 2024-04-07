@@ -331,28 +331,6 @@ bool CHARACTER::LearnGrandMasterSkill(DWORD dwSkillVnum)
 
 	int iBookCount = aiGrandMasterSkillBookCountForLevelUp[idx];
 
-	if ( LC_IsYMIR() == true || LC_IsKorea() == true )
-	{
-		const int aiGrandMasterSkillBookCountForLevelUp_euckr[10] =
-		{
-			3, 3, 4, 5, 6, 7, 8, 9, 10, 15, 
-		};
-
-		const int aiGrandMasterSkillBookMinCount_euckr[10] = 
-		{
-			1, 1, 1, 2, 2, 2, 3, 3, 4, 5
-		};
-
-		const int aiGrandMasterSkillBookMaxCount_euckr[10] = 
-		{
-			5, 7, 9, 11, 13, 15, 18, 23, 25, 30
-		};
-
-		iMinReadCount = aiGrandMasterSkillBookMinCount_euckr[idx];
-		iMaxReadCount = aiGrandMasterSkillBookMaxCount_euckr[idx];
-		iBookCount = aiGrandMasterSkillBookCountForLevelUp_euckr[idx];
-	}
-
 	if (FindAffect(AFFECT_SKILL_BOOK_BONUS))
 	{
 		if (iBookCount&1)
@@ -402,13 +380,7 @@ bool CHARACTER::LearnGrandMasterSkill(DWORD dwSkillVnum)
 
 static bool FN_should_check_exp(LPCHARACTER ch)
 {
-	if (LC_IsCanada())
-		return ch->GetLevel() < gPlayerMaxLevel;
-
-	if (!LC_IsYMIR())
-		return true;
-
-	return false;
+	return true;
 }
 
 
@@ -501,7 +473,6 @@ bool CHARACTER::LearnSkillByBook(DWORD dwSkillVnum, BYTE bProb)
 
 		SPDLOG_DEBUG("LearnSkillByBook {} table idx {} value {}", GetName(), idx, aiSkillBookCountForLevelUp[idx]);
 
-		if (!LC_IsYMIR()) 
 		{
 			int need_bookcount = GetSkillLevel(dwSkillVnum) - 20;
 
@@ -567,37 +538,6 @@ bool CHARACTER::LearnSkillByBook(DWORD dwSkillVnum, BYTE bProb)
 				// 사용자의 퀘스트 정보 로드 실패
 			}
 		}
-		// INTERNATIONAL_VERSION
-		else
-		{
-			int iBookCount = 99;
-
-			if (LC_IsYMIR() == true)
-			{
-				const int aiSkillBookCountForLevelUp_euckr[10] =
-				{
-					2, 2, 3, 3, 3, 3, 3, 3, 4, 5
-				};
-
-				iBookCount = aiSkillBookCountForLevelUp_euckr[idx];
-			}
-			else
-				iBookCount = aiSkillBookCountForLevelUp[idx];
-
-			if (FindAffect(AFFECT_SKILL_BOOK_BONUS))
-			{
-				if (iBookCount & 1) // iBookCount % 2
-					iBookCount = iBookCount / 2 + 1;
-				else
-					iBookCount = iBookCount / 2;
-
-				RemoveAffect(AFFECT_SKILL_BOOK_BONUS);
-			}
-
-			if (Random::get(1, iBookCount) == 2)
-				SkillLevelUp(dwSkillVnum, SKILL_UP_BY_BOOK);
-		}
-		// END_OF_INTERNATIONAL_VERSION
 	}
 
 	if (bLastLevel != GetSkillLevel(dwSkillVnum))
@@ -1197,10 +1137,6 @@ struct FuncSplashDamage
 
 				if (m_pkChr->GetWear(WEAR_WEAPON) && m_pkChr->GetWear(WEAR_WEAPON)->GetSubType() == WEAPON_DAGGER)
 				{
-					//if (!g_iUseLocale)
-					if ( LC_IsYMIR() )
-						adjust += 1.0f;
-					else
 						adjust += 0.5f;
 				}
 			}
@@ -1208,14 +1144,11 @@ struct FuncSplashDamage
 			{
 				adjust = 1.0f;
 
-				if ( !LC_IsYMIR() )
-				{
-					if (bUnderEunhyung)
-						adjust += 0.5f;
+				if (bUnderEunhyung)
+					adjust += 0.5f;
 
-					if (m_pkChr->GetWear(WEAR_WEAPON) && m_pkChr->GetWear(WEAR_WEAPON)->GetSubType() == WEAPON_DAGGER)
-						adjust += 0.5f;
-				}
+				if (m_pkChr->GetWear(WEAR_WEAPON) && m_pkChr->GetWear(WEAR_WEAPON)->GetSubType() == WEAPON_DAGGER)
+					adjust += 0.5f;
 			}
 
 			iAmount = (int) (iAmount * adjust);
@@ -1226,11 +1159,7 @@ struct FuncSplashDamage
 
 			if (m_pkChr->GetWear(WEAR_WEAPON) && m_pkChr->GetWear(WEAR_WEAPON)->GetSubType() == WEAPON_DAGGER)
 			{
-				//if (!g_iUseLocale)
-				if ( LC_IsYMIR() )
-					adjust = 1.4f;
-				else
-					adjust = 1.35f;
+				adjust = 1.35f;
 			}
 
 			iAmount = (int) (iAmount * adjust);
@@ -1480,11 +1409,7 @@ struct FuncSplashDamage
 
 				if (m_pkChr->IsPC() && m_pkChr->m_SkillUseInfo[m_pkSk->dwVnum].GetMainTargetVID() == (DWORD) pkChrVictim->GetVID())
 				{
-					//if (!g_iUseLocale)
-					if (LC_IsYMIR())
-						SkillAttackAffect(pkChrVictim, 1000, IMMUNE_STUN, m_pkSk->dwVnum, POINT_NONE, 0, AFF_STUN, 3, m_pkSk->szName);
-					else
-						SkillAttackAffect(pkChrVictim, 1000, IMMUNE_STUN, m_pkSk->dwVnum, POINT_NONE, 0, AFF_STUN, 4, m_pkSk->szName);
+					SkillAttackAffect(pkChrVictim, 1000, IMMUNE_STUN, m_pkSk->dwVnum, POINT_NONE, 0, AFF_STUN, 4, m_pkSk->szName);
 				}
 				else
 				{
@@ -2277,15 +2202,8 @@ int CHARACTER::ComputeSkill(DWORD dwVnum, LPCHARACTER pkVictim, BYTE bSkillLevel
 				DWORD affact_flag = pkSk->dwAffectFlag;
 
 				// ADD_GRANDMASTER_SKILL
-				//if (g_iUseLocale)
-				if ( !LC_IsYMIR() )
 				{
 					if ((pkSk->dwVnum == SKILL_CHUNKEON && GetUsedSkillMasterType(pkSk->dwVnum) < SKILL_GRAND_MASTER))
-						affact_flag = AFF_CHEONGEUN_WITH_FALL;
-				}
-				else 
-				{
-					if ((pkSk->dwVnum == SKILL_CHUNKEON && GetUsedSkillMasterType(pkSk->dwVnum) < SKILL_MASTER))
 						affact_flag = AFF_CHEONGEUN_WITH_FALL;
 				}
 				// END_OF_ADD_GRANDMASTER_SKILL

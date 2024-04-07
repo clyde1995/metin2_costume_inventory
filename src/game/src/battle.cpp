@@ -208,12 +208,6 @@ float CalcAttackRating(LPCHARACTER pkAttacker, LPCHARACTER pkVictim, bool bIgnor
 	int iARSrc;
 	int iERSrc;
 
-	if (LC_IsYMIR()) // 천마
-	{
-		iARSrc = std::min(90, pkAttacker->GetPolymorphPoint(POINT_DX));
-		iERSrc = std::min(90, pkVictim->GetPolymorphPoint(POINT_DX));
-	}
-	else 
 	{
 		int attacker_dx = pkAttacker->GetPolymorphPoint(POINT_DX);
 		int attacker_lv = pkAttacker->GetLevel();

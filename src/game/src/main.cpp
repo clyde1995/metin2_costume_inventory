@@ -677,22 +677,6 @@ int start(int argc, char **argv)
             SPDLOG_INFO("MasterAuth {}", (int) LC_GetLocalType());
 		}
 	}
-	/* game server to teen server */
-	else
-	{
-		if (teen_addr[0] && teen_port)
-			g_TeenDesc = DESC_MANAGER::instance().CreateConnectionDesc(ev_base, dns_base, teen_addr, teen_port, PHASE_TEEN, true);
-
-		extern unsigned int g_uiSpamBlockDuration;
-		extern unsigned int g_uiSpamBlockScore;
-		extern unsigned int g_uiSpamReloadCycle;
-
-        SPDLOG_INFO("SPAM_CONFIG: duration {} score {} reload cycle {}",
-				g_uiSpamBlockDuration, g_uiSpamBlockScore, g_uiSpamReloadCycle);
-
-		extern void LoadSpamDB();
-		LoadSpamDB();
-	}
 
 	signal_timer_enable(30);
 	return 1;

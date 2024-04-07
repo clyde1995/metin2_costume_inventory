@@ -1,6 +1,5 @@
 #include "stdafx.h"
 #include "constants.h"
-#include <common/teen_packet.h>
 #include "config.h"
 #include "utils.h"
 #include "input.h"
@@ -91,7 +90,7 @@ void CInputLogin::Login(LPDESC d, const char * data)
 
 	TPacketGCLoginFailure failurePacket;
 
-	if (g_iUseLocale && !test_server)
+	if (!test_server)
 	{
 		failurePacket.header = HEADER_GC_LOGIN_FAILURE;
 		strlcpy(failurePacket.szStatus, "VERSION", sizeof(failurePacket.szStatus));
@@ -431,33 +430,18 @@ void CInputLogin::CharacterCreate(LPDESC d, const char * data)
 	// 사용할 수 없는 이름이거나, 잘못된 평상복이면 생설 실패
 	if (!check_name(pinfo->name) || pinfo->shape > 1)
 	{
-		if (LC_IsCanada() == true)
-		{
-			TPacketGCCreateFailure pack;
-			pack.header = HEADER_GC_CHARACTER_CREATE_FAILURE;
-			pack.bType = 1;
 
-			d->Packet(&pack, sizeof(pack));
-			return;
-		}
+	const TAccountTable & c_rAccountTable = d->GetAccountTable();
 
-		d->Packet(&packFailure, sizeof(packFailure));
+	if (0 == strcmp(c_rAccountTable.login, pinfo->name))
+	{
+		TPacketGCCreateFailure pack;
+		pack.header = HEADER_GC_CHARACTER_CREATE_FAILURE;
+		pack.bType = 1;
+
+		d->Packet(&pack, sizeof(pack));
 		return;
 	}
-
-	if (LC_IsEurope() == true)
-	{
-		const TAccountTable & c_rAccountTable = d->GetAccountTable();
-
-		if (0 == strcmp(c_rAccountTable.login, pinfo->name))
-		{
-			TPacketGCCreateFailure pack;
-			pack.header = HEADER_GC_CHARACTER_CREATE_FAILURE;
-			pack.bType = 1;
-
-			d->Packet(&pack, sizeof(pack));
-			return;
-		}
 	}
 
 	memset(&player_create_packet, 0, sizeof(TPlayerCreatePacket));
@@ -620,52 +604,38 @@ void CInputLogin::Entergame(LPDESC d, const char * data)
 		SPDLOG_DEBUG("PREMIUM: {} type {} {}min", ch->GetName(), i, remain);
 	}
 
-	if (LC_IsEurope())
+	if (g_bCheckClientVersion)
 	{
-		if (g_bCheckClientVersion)
+		int version = atoi(g_stClientVersion.c_str());
+		int date = atoi(d->GetClientVersion());
+
+		SPDLOG_DEBUG("VERSION CHECK {} {} {} {}", version, date, g_stClientVersion.c_str(), d->GetClientVersion());
+
+		if (!d->GetClientVersion())
 		{
-			int version = atoi(g_stClientVersion.c_str());
-			int date = atoi(d->GetClientVersion());
-
-			SPDLOG_DEBUG("VERSION CHECK {} {} {} {}", version, date, g_stClientVersion.c_str(), d->GetClientVersion());
-
-			if (!d->GetClientVersion())
-			{
-				d->DelayedDisconnect(10);
-			}
-			else
-			{
-				//if (0 != g_stClientVersion.compare(d->GetClientVersion()))
-				if (version > date)
-				{
-					ch->ChatPacket(CHAT_TYPE_NOTICE, LC_TEXT("You do not have the correct client version. Please install the normal patch."));
-					d->DelayedDisconnect(10);
-					LogManager::instance().HackLog("VERSION_CONFLICT", ch);
-
-					SPDLOG_WARN("VERSION : WRONG VERSION USER : account:{} name:{} hostName:{} server_version:{} client_version:{}",
-							d->GetAccountTable().login,
-							ch->GetName(),
-							d->GetHostName(),
-							g_stClientVersion.c_str(),
-							d->GetClientVersion());
-				}
-			}
+			d->DelayedDisconnect(10);
 		}
 		else
 		{
-			SPDLOG_WARN("VERSION : NO CHECK");
+			//if (0 != g_stClientVersion.compare(d->GetClientVersion()))
+			if (version > date)
+			{
+				ch->ChatPacket(CHAT_TYPE_NOTICE, LC_TEXT("You do not have the correct client version. Please install the normal patch."));
+				d->DelayedDisconnect(10);
+				LogManager::instance().HackLog("VERSION_CONFLICT", ch);
+
+				SPDLOG_WARN("VERSION : WRONG VERSION USER : account:{} name:{} hostName:{} server_version:{} client_version:{}",
+						d->GetAccountTable().login,
+						ch->GetName(),
+						d->GetHostName(),
+						g_stClientVersion.c_str(),
+						d->GetClientVersion());
+			}
 		}
 	}
-	else
-	{
-		SPDLOG_WARN("VERSION : NO LOGIN");
-	}
 
-	if (LC_IsEurope() == true)
-	{
-		if (ch->IsGM() == true)
-			ch->ChatPacket(CHAT_TYPE_COMMAND, "ConsoleEnable");
-	}
+	if (ch->IsGM() == true)
+		ch->ChatPacket(CHAT_TYPE_COMMAND, "ConsoleEnable");
 
 	if (ch->GetMapIndex() >= 10000)
 	{
@@ -750,19 +720,6 @@ void CInputLogin::Entergame(LPDESC d, const char * data)
 			if (!test_server)
 				ch->WarpSet(EMPIRE_START_X(ch->GetEmpire()), EMPIRE_START_Y(ch->GetEmpire()));
 		}
-	}
-
-	// 청소년 보호
-	if (g_TeenDesc) // RawPacket 사용 금지
-	{
-		TPacketGTLogin p;
-
-		p.header = HEADER_GT_LOGIN;
-		p.empty = 0;
-		p.id = d->GetAccountTable().id;
-
-		g_TeenDesc->Packet(&p, sizeof(p));
-		SPDLOG_DEBUG("TEEN_SEND: ({}, {})", d->GetAccountTable().id, ch->GetName());
 	}
 
 	if (ch->GetHorseLevel() > 0)

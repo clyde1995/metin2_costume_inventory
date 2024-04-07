@@ -6,8 +6,6 @@ typedef std::map< std::string, std::string > LocaleStringMapType;
 
 LocaleStringMapType localeString;
 
-int g_iUseLocale = 0;
-
 void locale_add(const char **strings)
 {
 	LocaleStringMapType::const_iterator iter = localeString.find( strings[0] );
@@ -20,11 +18,6 @@ void locale_add(const char **strings)
 
 const char * locale_find(const char *string)
 {
-	if (0 == g_iUseLocale || LC_IsKorea() || LC_IsWE_Korea())
-	{
-		return (string);
-	}
-
 	LocaleStringMapType::const_iterator iter = localeString.find( string );
 
 	if( iter == localeString.end() )
@@ -33,7 +26,7 @@ const char * locale_find(const char *string)
 		strlcpy(s_line + 5, string, sizeof(s_line) - 5);
 
 		SPDLOG_ERROR("LOCALE_ERROR: \"{}\";", string);
-		return s_line;
+		return string;
 	}
 
 	return iter->second.c_str();

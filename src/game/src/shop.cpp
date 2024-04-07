@@ -294,40 +294,21 @@ int CShop::Buy(LPCHARACTER ch, BYTE pos)
 	DWORD dwTax = 0;
 	int iVal = 0;
 
-	if (LC_IsYMIR() ||  LC_IsKorea())
-	{
-		if (0 < (iVal = quest::CQuestManager::instance().GetEventFlag("trade_tax")))
-		{
-			if (iVal > 100)
-				iVal = 100;
 
-			dwTax = dwPrice * iVal / 100;
-			dwPrice = dwPrice - dwTax;
-		}
-		else
-		{
-			iVal = 3;
-			dwTax = dwPrice * iVal / 100;
-			dwPrice = dwPrice - dwTax;			
-		}
+	iVal = quest::CQuestManager::instance().GetEventFlag("personal_shop");
+
+	if (0 < iVal)
+	{
+		if (iVal > 100)
+			iVal = 100;
+
+		dwTax = dwPrice * iVal / 100;
+		dwPrice = dwPrice - dwTax;
 	}
 	else
 	{
-		iVal = quest::CQuestManager::instance().GetEventFlag("personal_shop");
-
-		if (0 < iVal)
-		{
-			if (iVal > 100)
-				iVal = 100;
-
-			dwTax = dwPrice * iVal / 100;
-			dwPrice = dwPrice - dwTax;
-		}
-		else
-		{
-			iVal = 0;
-			dwTax = 0;
-		}
+		iVal = 0;
+		dwTax = 0;
 	}
 
 	// 상점에서 살?? 세금 5%

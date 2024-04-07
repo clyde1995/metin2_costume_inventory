@@ -48,11 +48,6 @@ void DescWriteHandler(bufferevent *bev, void *ctx) {
         evbuffer *output = bufferevent_get_output(bev);
         size_t buf_size = evbuffer_get_length(output);
     }
-    else if (g_TeenDesc==d)
-    {
-        evbuffer *output = bufferevent_get_output(bev);
-        size_t buf_size = evbuffer_get_length(output);
-    }
 }
 
 void DescEventHandler(bufferevent *bev, short events, void *ctx) {

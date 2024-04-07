@@ -215,11 +215,6 @@ EVENTFUNC(oxevent_timer)
 				SendNoticeMap(LC_TEXT("No (X)"), OXEVENT_MAP_INDEX, true);
 			}
 
-			if (LC_IsJapan())
-			{
-				SendNoticeMap("??????X??O??????????B", OXEVENT_MAP_INDEX, true);
-			}
-			else
 			{
 				SendNoticeMap(LC_TEXT("In 5 sec. everyone who gave an incorrect answer will be removed."), OXEVENT_MAP_INDEX, true);
 			}
