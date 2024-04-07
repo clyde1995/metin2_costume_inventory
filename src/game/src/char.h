@@ -265,6 +265,7 @@ enum EPointTypes
 	POINT_PC_BANG_EXP_BONUS,		// 125 PC방 전용 경험치 보너스
 	POINT_PC_BANG_DROP_BONUS,		// 126 PC방 전용 드롭률 보너스
 	// END_PC_BANG_ITEM_ADD
+
 	POINT_RAMADAN_CANDY_BONUS_EXP,			// 라마단 사탕 경험치 증가용
 
 	POINT_ENERGY = 128,					// 128 기력

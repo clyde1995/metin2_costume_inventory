@@ -1,2285 +1,2228 @@
-"Àá½ÃÈÄ ÇØ´ç ¸¶À»Àº  ¸¶À»·Î ÀÌµ¿µË´Ï´Ù.";
-"Všichni budou brzy teleportováni do mìsta.";
-
-"Á¸ÀçÇÏÁö ¾Ê´Â ¾ÆÀÌÅÛ ÀÔ´Ï´Ù";
-"Tento pøedmìt neexistuje.";
-
-"»óÀÚ°¡ °©ÀÚ±â Æø¹ßÇÏ¿´½À´Ï´Ù! »ı¸í·ÂÀÌ °¨¼ÒÇß½À´Ï´Ù.";
-"Bedna náhle vybuchla! Ztratil jsi body ivota (ZB).";
-
-"»óÀÚ¿¡¼­ ³ª¿Â ³ì»ö ¿¬±â¸¦ µéÀÌ¸¶½ÃÀÚ µ¶ÀÌ ¿Â¸öÀ¸·Î ÆÛÁı´Ï´Ù!";
-"Pokud vdechneš zelenı kouø vycházející z bedny, jed se rozšíøí v tvém tìle!";
-
-"%s ¾ÆÀÌÅÛ À» È¹µæÇÏ¼Ì½À´Ï´Ù";
-"Obdrel jsi %s, %d kusù";
-
-"»óÀÚ¿¡¼­ %s °¡ ³ª¿Ô½À´Ï´Ù.";
-"V bednì je %s.";
-
-"¿­¼è°¡ ¸ÂÁö ¾Ê´Â °Í °°´Ù.";
-"Zdá se, e klíè nesedí k zámku.";
-
-"¾Æ¹«°Íµµ ¾òÀ» ¼ö ¾ø¾ú½À´Ï´Ù.";
-"Nic jsi nedostal.";
-
-"°³·®À» ÇÏ±â À§ÇÑ µ·ÀÌ ºÎÁ·ÇÕ´Ï´Ù.";
-"Nemáš dostatek Yangù na pouití tohoto pøedmìtu.";
-
-"¼ÒÁö±İÀÌ ºÎÁ·ÇÏ¿© ÀÌ ¾ÆÀÌÅÛÀ» »ç¿ëÇÒ ¼ö ¾ø½À´Ï´Ù.";
-"Nemáš dostatek Yangù na pouití tohoto pøedmìtu.";
-
-"½ºÅ³ ·¹º§À» ³»¸®´Âµ¥ ¼º°øÇÏ¿´½À´Ï´Ù.";
-"Sníil jsi svou úroveò schopností.";
-
-"½ºÅ³ ·¹º§À» ³»¸± ¼ö ¾ø½À´Ï´Ù.";
-"Nemùeš sníit svou úroveò schopností.";
-
-"ÀÌ¹Ì È¿°ú°¡ °É·Á ÀÖ½À´Ï´Ù.";
-"Efekt je ji aktivní.";
-
-"ÀÌ ¾ÆÀÌÅÛÀº PC¹æ¿¡¼­¸¸ »ç¿ëÇÒ ¼ö ÀÖ½À´Ï´Ù.";
-"Tento pøedmìt mùe bıt pouity pouze v internetové kavárnì.";
-
-"»ç¿ë Á¦ÇÑ·®À» ÃÊ°úÇÏ¿´½À´Ï´Ù.";
-"Tohle je pøes limit.";
-
-"»óÇ°À» ¹ŞÀ» ÀÎº¥Åä¸®°¡ ºÎÁ·ÇÕ´Ï´Ù. ÀÎº¥Åä¸®¸¦ ºñ¿öÁÖ¼¼¿ä!";
-"Bohuel nemáš ve svém inventáøi dostatek místa.";
-
-"¿ùº´ ¶Ç´Â Á¾ÀÚ ¸¦ »ç¿ëÇÏ¿´½À´Ï´Ù";
-"Pouitı Mìsíèní koláè, nebo semínko.";
-
-"°áÈ¥ »óÅÂ°¡ ¾Æ´Ï¸é °áÈ¥¹İÁö¸¦ »ç¿ëÇÒ ¼ö ¾ø½À´Ï´Ù.";
-"Nemùeš nosit svatební prsten, pokud nejsi enatı/vdaná.";
-
-"ÀÌ °÷¿¡¼± ÀÌº¥Æ®¿ë °¨Áö±â°¡ µ¿ÀÛÇÏÁö ¾Ê´Â°Í °°½À´Ï´Ù.";
-"Nemùeš pouít Detektor událostí z tohoto místa.";
-
-"ÀÌ °³·®¼­·Î °³·®ÇÒ ¼ö ¾ø½À´Ï´Ù.";
-"Tento pøedmìt nelze absorbovat.";
-
-"ÀÌº¥Æ®¿ë °¨Áö±â°¡ ½Åºñ·Î¿î ºûÀ» ³»¸ç »ç¶óÁı´Ï´Ù.";
-"Detektor událostí zmizel v magické záøi.";
-
-"ÀÌº¥Æ®¿ë °¨Áö±â°¡ ÈçÀûµµ ¾øÀÌ »ç¶óÁı´Ï´Ù.";
-"Detektor událostí zmizel.";
-
-"ÀÌ °÷¿¡¼­ ¿µ¼® °¨Áö±â°¡ µ¿ÀÛÇÏÁö ¾Ê´Â°Í °°½À´Ï´Ù.";
-"Kompas kamene Metinu nefunguje v podzemí.";
-
-"¿µ¼® °¨Áö±â°¡ ½Åºñ·Î¿î ºûÀ» ³»¸ç »ç¶óÁı´Ï´Ù.";
-"Kompas kamene Metinu zmizel v magické záøi.";
-
-"»óÀÚ¿¡¼­ %s °¡ %d °³ ³ª¿Ô½À´Ï´Ù.";
-"Získáš: %s - %d";
-
-"¿µ¼® °¨Áö±â°¡ ÈçÀûµµ ¾øÀÌ »ç¶óÁı´Ï´Ù.";
-"Kompas kamene Metinu zmizel.";
-
-"Á¶°³¿¡¼­ µ¹Á¶°¢ÀÌ ³ª¿Ô½À´Ï´Ù.";
-"V mušli najdeš jen kousek kamene.";
-
-"Á¶°³°¡ ÈçÀûµµ ¾øÀÌ »ç¶óÁı´Ï´Ù.";
-"V mušli nic nebylo.";
-
-"Á¶°³¿¡¼­ ¹éÁøÁÖ°¡ ³ª¿Ô½À´Ï´Ù.";
-"V mušli je Bílá perla.";
-
-"Á¶°³¿¡¼­ Ã»ÁøÁÖ°¡ ³ª¿Ô½À´Ï´Ù.";
-"V mušli je Modrá perla.";
-
-"Á¶°³¿¡¼­ ÇÇÁøÁÖ°¡ ³ª¿Ô½À´Ï´Ù.";
-"V mušli je Krvavì rudá perla.";
-
-"ÀÌ Ã¥Àº ³Ê¹« ¾î·Á¿ö ÀÌÇØÇÏ±â°¡ Èûµì´Ï´Ù.";
-"Není jednoduché porozumìt této knize.";
-
-"ÀÌ Ã¥Àº ¾Æ¹«¸® ºÁµµ µµ¿òÀÌ µÉ °Í °°Áö ¾Ê½À´Ï´Ù.";
-"Tato kniha Ti nepomùe.";
-
-"·¹º§ 30ÀÌ µÇ±â Àü¿¡´Â ½ÀµæÇÒ ¼ö ÀÖÀ» °Í °°Áö ¾Ê½À´Ï´Ù.";
-"Musíš mít nejménì úroveò 30, aby jsi této knize porozumìl.";
-
-"·¹º§ 50ÀÌ µÇ±â Àü¿¡´Â ½ÀµæÇÒ ¼ö ÀÖÀ» °Í °°Áö ¾Ê½À´Ï´Ù.";
-"Musíš mít nejménì úroveò 50, aby jsi této knize porozumìl.";
-
-"¿¬°è±â´Â ´õÀÌ»ó ¼ö·ÃÇÒ ¼ö ¾ø½À´Ï´Ù.";
-"Nemùeš trénovat další komba.";
-
-"%s ±æµåÀÇ ±ê¹ßÀ» %s ´ÔÀÌ È¹µæÇÏ¿´½À´Ï´Ù.";
-"%s cech ukoøistil vlajku %s cechu!";
-
-"ÀÌ¹Ì ¿Ïº®ÇÏ°Ô ¾Ë¾ÆµéÀ» ¼ö ÀÖ´Â ¾ğ¾îÀÌ´Ù.";
-"Touto øeèí ji mluvíš plynule.";
-
-"ÀÌ Ã¥À» ÀĞÀ¸·Á¸é ·¹º§À» ´õ ¿Ã·Á¾ß ÇÕ´Ï´Ù.";
-"Musíš si zvıšit úroveò, abys porozumìl této knize.";
-
-"ÀÌ Ã¥Àº ³Ê¹« ¾î·Á¿ö¼­ ¼ö·ÃÇÒ ¼ö ¾ø½À´Ï´Ù.";
-"Tato kniha je pøíliš tìká na nauèení.";
-
-"ÀÌ Ã¥À¸·Î´Â ´õ ÀÌ»ó ¼ö·ÃÇÒ ¼ö ¾ø½À´Ï´Ù.";
-"Nemùeš dále trénovat s touto knihou.";
-
-"¼¼±İÀÌ %d %·Î ¼³Á¤µÇ¾ú½À´Ï´Ù";
-"Danì nastaveny na %d %%.";
-
-"¾ÆÁ÷ ½Â¸¶ ½ºÅ³À» ¼ö·ÃÇÒ ¼ö ÀÖ´Â ·¹º§ÀÌ ¾Æ´Õ´Ï´Ù.";
-"Potøebuješ minimálnì úroveò 50 na trénink jízdy na koni.";
-
-"ÁÖ¾È¼ú¼­¸¦ ÅëÇØ ÁÖÈ­ÀÔ¸¶¿¡¼­ ºüÁ®³ª¿Ô½À´Ï´Ù.";
-"Unikl jsi kletbì zlého ducha za pomoci pergamenu exorcismu.";
-
-"´õ ÀÌ»ó ½Â¸¶ ¼ö·Ã¼­¸¦ ÀĞÀ» ¼ö ¾ø½À´Ï´Ù.";
-"Nemùeš èíst více prùvodcù jízdou na koni.";
-
-"½Â¸¶ ¼ö·Ã¼­¸¦ ÀĞ¾î ½Â¸¶ ½ºÅ³ Æ÷ÀÎÆ®¸¦ ¾ò¾ú½À´Ï´Ù.";
-"Obdrel jsi body jízdy na koni po pøeètení prùvodce jízdou na koni.";
-
-"¾òÀº Æ÷ÀÎÆ®·Î´Â ½Â¸¶ ½ºÅ³ÀÇ ·¹º§À» ¿Ã¸± ¼ö ÀÖ½À´Ï´Ù.";
-"Tento bod mùeš pouít k vylepšení jezdeckıch schopností.";
-
-"%s ±æµå°¡ %s ±æµåÀÇ ±ê¹ßÀ» »©¾Ñ¾Ò½À´Ï´Ù!";
-"Vlajka cechu %s byla ukradena hráèem %s.";
-
-"½Â¸¶ ¼ö·Ã¼­ ÀÌÇØ¿¡ ½ÇÆĞÇÏ¿´½À´Ï´Ù.";
-"Nerozumìl jsi prùvodci jízdou na koni.";
-
-"¸¶À½ÀÌ ¸¼¾ÆÁö´Â±º. °¡½¿À» Áş´©¸£´ø ¹«¾ğ°¡°¡ Á» °¡º­¿öÁø ´À³¦ÀÌ¾ß.";
-"Tvá mysl je èistá. Teï se mùeš dobøe soustøedit.";
-
-"¼±¾ÇÄ¡°¡ %d Áõ°¡ÇÏ¿´½À´Ï´Ù.";
-"Tvá hodnost se zvıšila o %d bodù.";
-
-"ÇöÀç Çì¾î½ºÅ¸ÀÏ¿¡¼­´Â ¿°»ö°ú Å»»öÀÌ ºÒ°¡´ÉÇÕ´Ï´Ù.";
-"Nemùeš obarvit ani odbarvit tvùj souèasnı úèes.";
-
-"%d ·¹º§ÀÌ µÇ¾î¾ß ´Ù½Ã ¿°»öÇÏ½Ç ¼ö ÀÖ½À´Ï´Ù.";
-"Musíš dosáhnout úrovnì %d, abys mohl opìt obarvit svùj úèes.";
-
-"¼ºº°ÀÌ ¸ÂÁö¾Ê¾Æ ÀÌ ¾ÆÀÌÅÛÀ» ¿­ ¼ö ¾ø½À´Ï´Ù.";
-"Tento pøedmìt mùe bıt otevøen pouze druhım pohlavím.";
-
-"ÇöÀç À§Ä¡¿¡¼­ »ç¿ëÇÒ ¼ö ¾ø½À´Ï´Ù.";
-"Tohle nemùeš pouít z této pozice.";
-
-"ÀÌµ¿ÇÒ ÁØºñ°¡ µÇ¾îÀÖÀ½À¸·Î ±ÍÈ¯ºÎ¸¦ »ç¿ëÇÒ¼ö ¾ø½À´Ï´Ù";
-"Nemùeš pouít Pergamen lokality, protoe jsi pøipraven k teleportu.";
-
-"¿ø·¡ À§Ä¡·Î º¹±Í";
-"Byl jsi pøenesen zpìt na místo poèátku.";
-
-"´øÀü ¾È¿¡¼­´Â %s%s »ç¿ëÇÒ ¼ö ¾ø½À´Ï´Ù.";
-"%s%s nemohou bıt pouity v podzemí.";
-
-"<Äù½ºÆ®> ÀÌÀü¿¡ °°Àº º¸»óÀ» ¹ŞÀº ÀûÀÌ ÀÖ¾î ´Ù½Ã ¹ŞÁö ¾Ê½À´Ï´Ù.";
-"[Úkol] Ji jsi odmìnu obdrel.";
-
-"À»";
-"to";
-
-"¸¦";
-"to";
-
-"Ã»¼ÒÇÒ ¼®ÀÌ ¹ÚÇôÀÖÁö ¾Ê½À´Ï´Ù.";
-"Nejsou tu ádné odštìpky kamene k odstranìní.";
-
-"¼Ó¼ºÀ» º¯°æÇÒ ¼ö ¾ø´Â ¾ÆÀÌÅÛÀÔ´Ï´Ù.";
-"Nemùeš mìnit vylepšení tohoto pøedmìtu.";
-
-"º¯°æÇÒ ¼Ó¼ºÀÌ ¾ø½À´Ï´Ù.";
-"Nemáš ádné vylepšení, které by jsi mohl pøípadnì mìnit.";
-
-"¼Ó¼ºÀ» ¹Ù²ÛÁö %dºĞ ÀÌ³»¿¡´Â ´Ù½Ã º¯°æÇÒ ¼ö ¾ø½À´Ï´Ù.(%d ºĞ ³²À½)";
-"Tohle mùeš dìlat pouze %d minut po vylepšení. (%d minut zbıvá)";
-
-"¼Ó¼ºÀ» º¯°æÇÏ¿´½À´Ï´Ù.";
-"Zmìnil jsi vylepšení.";
-
-"¼Ó¼º Ãß°¡¿¡ ¼º°øÇÏ¿´½À´Ï´Ù.";
-"Vylepšení úspìšnì pøidáno.";
-
-"¼Ó¼º Ãß°¡¿¡ ½ÇÆĞÇÏ¿´½À´Ï´Ù.";
-"Vylepšení nebylo pøidáno.";
-
-"´õÀÌ»ó ÀÌ ¾ÆÀÌÅÛÀ» ÀÌ¿ëÇÏ¿© ¼Ó¼ºÀ» Ãß°¡ÇÒ ¼ö ¾ø½À´Ï´Ù.";
-"Musíš pouít Mramor poehnání, abys mohl pøidat další bonus.";
-
-"´ë·ÃÀå¿¡¼­ »ç¿ëÇÏ½Ç ¼ö ¾ø½À´Ï´Ù.";
-"Tohle nemùeš pouít v této arénì.";
-
-"´õ ÀÌ»ó ÀÌ ¾ÆÀÌÅÛÀ» ÀÌ¿ëÇÏ¿© ¼Ó¼ºÀ» Ãß°¡ÇÒ ¼ö ¾ø½À´Ï´Ù.";
-"Vìc ji nelze dále vylepšit. Bylo dosaeno maximálního poètu bonusù.";
-
-"¸ÕÀú Àç°¡ºñ¼­¸¦ ÀÌ¿ëÇÏ¿© ¼Ó¼ºÀ» Ãß°¡½ÃÄÑ ÁÖ¼¼¿ä.";
-"Pokud má vìc ji 4 bonusy, mùete ji vylepšit jen pomocí Mramoru poehnání.";
-
-"¼ÒÄÏÀÌ ¼º°øÀûÀ¸·Î Ãß°¡µÇ¾ú½À´Ï´Ù.";
-"Úchyt úspìšnì pøidán.";
-
-"¼ÒÄÏ Ãß°¡¿¡ ½ÇÆĞÇÏ¿´½À´Ï´Ù.";
-"Úchyt nebyl pøidán.";
-
-"ÀÌ ¾×¼¼¼­¸®¿¡´Â ´õÀÌ»ó ¼ÒÄÏÀ» Ãß°¡ÇÒ °ø°£ÀÌ ¾ø½À´Ï´Ù.";
-"Na tento pøedmìt ji nejde pøidat další úchyt.";
-
-"ÀÌ ¾ÆÀÌÅÛÀ¸·Î ¼ÒÄÏÀ» Ãß°¡ÇÒ ¼ö ¾ø´Â ¾ÆÀÌÅÛÀÔ´Ï´Ù.";
-"Tento pøedmìt nemùe mít více úchytù.";
-
-"ÀåÂø¿¡ ¼º°øÇÏ¿´½À´Ï´Ù.";
-"Ozbrojení úspìšné.";
-
-"ÀåÂø¿¡ ½ÇÆĞÇÏ¿´½À´Ï´Ù.";
-"Ozbrojení selhalo.";
-
-"¸ÕÀú ´ÙÀÌ¾Æ¸óµå·Î ¾Ç¼¼¼­¸®¿¡ ¼ÒÄÏÀ» Ãß°¡ÇØ¾ßÇÕ´Ï´Ù.";
-"Nejprve musíš pøidat úchyt. Na to pouij diamant.";
-
-"ÀÌ ¾×¼¼¼­¸®¿¡´Â ´õÀÌ»ó ÀåÂøÇÒ ¼ÒÄÏÀÌ ¾ø½À´Ï´Ù.";
-"Zde nejsou ádné úchyty pro drahokamy.";
-
-"¿­Á¤ÀÇ °¡¸éÀ» Âø¿ë½Ã¿¡¸¸ ÇÒ ¼ö ÀÖ½À´Ï´Ù.";
-"Tohle mùeš provést pokud nosíš masku emocí.";
-
-"´ÙÀÌ¾Æ¸óµå·Î ¼ÒÄÏÀ» Ãß°¡ÇØ¾ßÇÕ´Ï´Ù.";
-"Musíš pøidat úchyt, pokud chceš pouít diamant.";
-
-"ÀÌ ¾×¼¼¼­¸®¿¡´Â ´õÀÌ»ó º¸¼®À» ÀåÂøÇÒ ¼ö ¾ø½À´Ï´Ù.";
-"Na tento pøedmìt ji nelze pøidat více drahokamù.";
-
-"ÀÌ ¾ÆÀÌÅÛÀ» ÀåÂøÇÒ ¼ö ¾ø½À´Ï´Ù.";
-"Tyto pøedmìty nemohou bıt pouity spolu.";
-
-"³¬½Ã Áß¿¡ ¹Ì³¢¸¦ °¥¾Æ³¢¿ï ¼ö ¾ø½À´Ï´Ù.";
-"Nemùeš mìnit návnadu zatímco rybaøíš.";
-
-"ÀÌ¹Ì ²ÈÇôÀÖ´ø ¹Ì³¢¸¦ »©°í %s¸¦ ³¢¿ó´Ï´Ù.";
-"Vymìnil jsi dosavadní návnadu za %s.";
-
-"³¬½Ã´ë¿¡ %s¸¦ ¹Ì³¢·Î ³¢¿ó´Ï´Ù.";
-"Pøipevnil jsi %s na háèek jako návnadu.";
-
-"¹°¾à Á¶ÇÕÀ» À§ÇÑ Àç·á°¡ ºÎÁ·ÇÕ´Ï´Ù.";
-"Nemáš všechny suroviny na vırobu elixíru.";
-
-"Àç·á(%s)°¡ ºÎÁ·ÇÕ´Ï´Ù.";
-"Nemáš dostatek surovin (%s).";
-
-"ºó º´ÀÌ ¸ğÀÚ¸¨´Ï´Ù.";
-"Nemáš dostatek prázdnıch lahví.";
-
-"¹°¾à Á¦Á¶¿¡ ½ÇÆĞÇß½À´Ï´Ù.";
-"Míchání elixíru bylo neúspìšné.";
-
-"¿©ÀÚ¸¸ ÇÒ ¼ö ÀÖ½À´Ï´Ù.";
-"Pouze eny tohle dokáí.";
-
-"°°Àº Á¾·ùÀÇ ¸ŞÆ¾¼®Àº ¿©·¯°³ ºÎÂøÇÒ ¼ö ¾ø½À´Ï´Ù.";
-"Nemùeš pøidat více kamenù stejného typu.";
-
-"ÀÌ ¸ŞÆ¾¼®Àº Àåºñ¿¡ ºÎÂøÇÒ ¼ö ¾ø½À´Ï´Ù.";
-"Tento kámen ducha nemùeš pøidat na tento typ pøedmìtu.";
-
-"ÀÌ ¸ŞÆ¾¼®Àº ¹«±â¿¡ ºÎÂøÇÒ ¼ö ¾ø½À´Ï´Ù.";
-"Tento kámen ducha nemùeš pøidat na zbraò.";
-
-"¸ŞÆ¾¼® ºÎÂø¿¡ ¼º°øÇÏ¿´½À´Ï´Ù.";
-"Kámen ducha úspìšnì pøidán.";
-
-"¸ŞÆ¾¼® ºÎÂø¿¡ ½ÇÆĞÇÏ¿´½À´Ï´Ù.";
-"Kámen ducha se pøi pøidávání rozpadl.";
-
-"ºÎÂøÇÒ ¼ö ÀÖ´Â ½½·ÔÀÌ ¾ø½À´Ï´Ù.";
-"ádné volné úchyty.";
-
-"»ç¿ëÇÒ¼ö ¾ø½À´Ï´Ù.";
-"Teï a zde tato funkce není k dispozici.";
-
-"»ï°Å¸® ÀüÅõ Âü°¡Áß¿¡´Â ±ÍÈ¯ºÎ,±ÍÈ¯±â¾ïºÎ¸¦ »ç¿ëÇÒ¼ö ¾ø½À´Ï´Ù.";
-"Nemùeš pouít Pergamen lokality v prùbìhu bitvy království.";
-
-"Ã¢°í¸¦ ¿¬ÈÄ %dÃÊ ÀÌ³»¿¡´Â ±ÍÈ¯ºÎ,±ÍÈ¯±â¾ïºÎ¸¦ »ç¿ëÇÒ ¼ö ¾ø½À´Ï´Ù.";
-"Nemùeš pouít Pergamen lokality %d vteøin po otevøení skladištì.";
-
-"°Å·¡Ã¢,Ã¢°í µîÀ» ¿¬ »óÅÂ¿¡¼­´Â ±ÍÈ¯ºÎ,±ÍÈ¯±â¾ïºÎ ¸¦ »ç¿ëÇÒ¼ö ¾ø½À´Ï´Ù.";
-"Nemùeš pouít Pergamen lokality pokud máš otevøené další okno.";
-
-"±×·± »ç¶÷ÀÌ ¾ø½À´Ï´Ù.";
-"Tato osoba neexistuje.";
-
-"¾ÆÀÌÅÛ °³·®ÈÄ %dÃÊ ÀÌ³»¿¡´Â ±ÍÈ¯ºÎ,±ÍÈ¯±â¾ïºÎ¸¦ »ç¿ëÇÒ ¼ö ¾ø½À´Ï´Ù.";
-"Nemùeš pouít pergamen %d sekund po obchodu.";
-
-"°³ÀÎ»óÁ¡ »ç¿ëÈÄ %dÃÊ ÀÌ³»¿¡´Â ±ÍÈ¯ºÎ,±ÍÈ¯±â¾ïºÎ¸¦ »ç¿ëÇÒ ¼ö ¾ø½À´Ï´Ù.";
-"Nemùeš pouít Pergamen lokality %d vteøin po otevøení skladištì.";
-
-"ÀÌµ¿ µÇ¾îÁú À§Ä¡¿Í ³Ê¹« °¡±î¿ö ±ÍÈ¯ºÎ¸¦ »ç¿ëÇÒ¼ö ¾ø½À´Ï´Ù.";
-"Nemùeš pouít Pergamen lokality, protoe vzdálenost je pøíliš malá.";
-
-"°Å·¡ ÈÄ %dÃÊ ÀÌ³»¿¡´Â ±ÍÈ¯ºÎ,±ÍÈ¯±â¾ïºÎµîÀ» »ç¿ëÇÒ ¼ö ¾ø½À´Ï´Ù.";
-"Po obchodování nemùeš pouít Pergamen lokality po dobu %d vteøin.";
-
-"°Å·¡Ã¢,Ã¢°í µîÀ» ¿¬ »óÅÂ¿¡¼­´Â º¸µû¸®,ºñ´Üº¸µû¸®¸¦ »ç¿ëÇÒ¼ö ¾ø½À´Ï´Ù.";
-"Nemùeš otevøít skladištì, pokud je ji otevøené jiné okno.";
-
-"¹ö¸± ¼ö ¾ø´Â ¾ÆÀÌÅÛÀÔ´Ï´Ù.";
-"Tento pøedmìt nemùeš zahodit.";
-
-"¶³¾îÁø ¾ÆÀÌÅÛÀº 3ºĞ ÈÄ »ç¶óÁı´Ï´Ù.";
-"Zahozenı pøedmìt zmizí za 5 minut.";
-
-"¾ÆÀÌÅÛ È¹µæ: %s";
-"%s obdreno.";
-
-"¼ÒÁöÇÏ°í ÀÖ´Â ¾ÆÀÌÅÛÀÌ ³Ê¹« ¸¹½À´Ï´Ù.";
-"Máš pøíliš mnoho vìcí v inventáøi.";
-
-"¾ÆÀÌÅÛ È¹µæ: %s ´ÔÀ¸·ÎºÎÅÍ %s";
-"%s získává %s.";
-
-"Àá½ÃÈÄ ¸ğµÎ ¸¶À»·Î ÀÌµ¿µË´Ï´Ù.";
+"Everyone will be teleported into the city shortly.";
 "Všichni budou zanedlouho teleportováni do mìsta.";
 
-"³Ê¹« °¡±îÀÌ ÀÖ½À´Ï´Ù.";
+"This item does not exist.";
+"Tento pøedmìt neexistuje.";
+
+"The box suddenly exploded! You have lost Hit Points (HP).";
+"Bedna náhle vybuchla! Ztratil jsi body ivota (ZB).";
+
+"If you inhale the green smoke that is coming out of the box, the poison will spread through your body!";
+"Pokud vdechneš zelenı kouø vycházející z bedny, jed se rozšíøí v tvém tìle!";
+
+"You have received %s, %d units.";
+"Obdrel jsi %s, %d kusù";
+
+"The box contains %s.";
+"V bednì je %s.";
+
+"This key does not seem to fit the lock.";
+"Zdá se, e klíè nesedí k zámku.";
+
+"You have not received anything.";
+"Nic jsi nedostal.";
+
+"You do not have enough Yang to use this item.";
+"Nemáš dostatek Yangù na pouití tohoto pøedmìtu.";
+
+"You have lowered your Skill Level.";
+"Sníil jsi svou úroveò schopností.";
+
+"You cannot lower your Skill Level.";
+"Nemùeš sníit svou úroveò schopností.";
+
+"This effect is already activated.";
+"Efekt je ji aktivní.";
+
+"This item can only be used in an Internet cafe.";
+"Tento pøedmìt mùe bıt pouity pouze v internetové kavárnì.";
+
+"That is over the limit.";
+"Tohle je pøes limit.";
+
+"Unfortunately you don't have enough space in your inventory.";
+"Bohuel nemáš ve svém inventáøi dostatek místa.";
+
+"Used Moon Cake or Seed.";
+"Pouitı Mìsíèní koláè, nebo semínko.";
+
+"You cannot wear a Wedding Ring if you are not married.";
+"Nemùeš nosit svatební prsten, pokud nejsi enatı/vdaná.";
+
+"You cannot use the Event Detector from this position.";
+"Nemùeš pouít Detektor událostí z tohoto místa.";
+
+"This item cannot be absorbed.";
+"Tento pøedmìt nelze absorbovat.";
+
+"The Event Detector vanished in a mysterious light.";
+"Detektor událostí zmizel v magické záøi.";
+
+"The Event Detector has vanished.";
+"Detektor událostí zmizel.";
+
+"The Compass for Metin Stones does not work in dungeons.";
+"Kompas kamene Metinu nefunguje v podzemí.";
+
+"The Compass for Metin Stones has vanished in the mysterious light.";
+"Kompas kamene Metinu zmizel v magické záøi.";
+
+"Receive: %s - %d";
+"Získáš: %s - %d";
+
+"The Compass for Metin Stones has vanished.";
+"Kompas kamene Metinu zmizel.";
+
+"You find a simple Piece of Stone in the Clam.";
+"V mušli najdeš jen kousek kamene.";
+
+"The Clam has vanished.";
+"V mušli nic nebylo.";
+
+"There is a White Pearl inside the Clam.";
+"V mušli je Bílá perla.";
+
+"There is a Blue Pearl inside the Clam.";
+"V mušli je Modrá perla.";
+
+"There is a Blood-Red Pearl inside the Clam.";
+"V mušli je Krvavì rudá perla.";
+
+"It isn't easy to understand this book.";
+"Není jednoduché porozumìt této knize.";
+
+"This book will not help you.";
+"Tato kniha Ti nepomùe.";
+
+"You need to have a minimum level of 30 to understand this book.";
+"Musíš mít nejménì úroveò 30, aby jsi této knize porozumìl.";
+
+"You need a minimum level of 50 to understand this book.";
+"Musíš mít nejménì úroveò 50, aby jsi této knize porozumìl.";
+
+"You can't train any more Combos.";
+"Nemùeš trénovat další komba.";
+
+"%s has captured the flag of %s!";
+"%s cech ukoøistil vlajku %s cechu!";
+
+"You already understand this language.";
+"Touto øeèí ji mluvíš plynule.";
+
+"You have to improve your Level to read this Book.";
+"Musíš si zvıšit úroveò, abys porozumìl této knize.";
+
+"The book is too hard for practising.";
+"Tato kniha je pøíliš tìká na nauèení.";
+
+"You cannot train with this Book any more.";
+"Nemùeš dále trénovat s touto knihou.";
+
+"Taxes are set to %d%%.";
+"Danì nastaveny na %d %%.";
+
+"You need a minimum level of 50 to get riding training.";
+"Potøebuješ minimálnì úroveò 50 na trénink jízdy na koni.";
+
+"You have escaped the evil ghost curse with the help of an Exorcism Scroll.";
+"Unikl jsi kletbì zlého ducha za pomoci pergamenu exorcismu.";
+
+"You cannot read any more Riding Guides.";
+"Nemùeš èíst více prùvodcù jízdou na koni.";
+
+"You read the Horse Riding Manual and received a Riding Point.";
+"Obdrel jsi body jízdy na koni po pøeètení prùvodce jízdou na koni.";
+
+"You can use this point to improve your riding skill!";
+"Tento bod mùeš pouít k vylepšení jezdeckıch schopností.";
+
+"The guild %s's flag has been stolen by player %s.";
+"Vlajka cechu %s byla ukradena hráèem %s.";
+
+"You did not understand the riding guide.";
+"Nerozumìl jsi prùvodci jízdou na koni.";
+
+"Your mind is clear. You can concentrate really well now.";
+"Tvá mysl je èistá. Teï se mùeš dobøe soustøedit.";
+
+"Your rank has increased by %d points.";
+"Tvá hodnost se zvıšila o %d bodù.";
+
+"You cannot dye or bleach your current hairstyle.";
+"Nemùeš obarvit ani odbarvit tvùj souèasnı úèes.";
+
+"You need to have reached level %d to be able to dye your hair again.";
+"Musíš dosáhnout úrovnì %d, abys mohl opìt obarvit svùj úèes.";
+
+"This item can only be opened by the another gender.";
+"Tento pøedmìt mùe bıt otevøen pouze druhım pohlavím.";
+
+"You cannot use this from your current position.";
+"Tohle nemùeš pouít z této pozice.";
+
+"You are ready to warp, so you cannot use the Scroll of the Location.";
+"Nemùeš pouít Pergamen lokality, protoe jsi pøipraven k teleportu.";
+
+"You are being brought back to the place of origin.";
+"Byl jsi pøenesen zpìt na místo poèátku.";
+
+"%s%s cannot be used in a dungeon.";
+"%s%s nemohou bıt pouity v podzemí.";
+
+"[Quest] You have already received your reward.";
+"[Úkol] Ji jsi odmìnu obdrel.";
+
+"the";
+"to";
+
+"There aren't any Pieces of Broken Stone available for removal.";
+"Nejsou tu ádné odštìpky kamene k odstranìní.";
+
+"You cannot change the upgrade of this item.";
+"Nemùeš mìnit vylepšení tohoto pøedmìtu.";
+
+"There is no upgrade that you can change.";
+"Nemáš ádné vylepšení, které by jsi mohl pøípadnì mìnit.";
+
+"You can only do this %d minutes after an upgrade. (%d minutes left)";
+"Tohle mùeš dìlat pouze %d minut po vylepšení. (%d minut zbıvá)";
+
+"You have changed the upgrade.";
+"Zmìnil jsi vylepšení.";
+
+"Upgrade successfully added.";
+"Vylepšení úspìšnì pøidáno.";
+
+"No upgrade added.";
+"Vylepšení nebylo pøidáno.";
+
+"You must use the Blessing Marble in order to add another bonus to this item.";
+"Musíš pouít Mramor poehnání, abys mohl pøidat další bonus.";
+
+"You cannot use this in the duel arena.";
+"Tohle nemùeš pouít v této arénì.";
+
+"This item can no longer be improved. The maximum number of bonuses has been reached.";
+"Vìc ji nelze dále vylepšit. Bylo dosaeno maximálního poètu bonusù.";
+
+"You can only use the Blessing Marble with an item which already has 4 bonuses.";
+"Pokud má vìc ji 4 bonusy, mùete ji vylepšit jen pomocí Mramoru poehnání.";
+
+"Socket successfully added.";
+"Úchyt úspìšnì pøidán.";
+
+"No socket added.";
+"Úchyt nebyl pøidán.";
+
+"No additional sockets could be added to this item.";
+"Na tento pøedmìt ji nejde pøidat další úchyt.";
+
+"You cannot add a socket to this item.";
+"Tento pøedmìt nemùe mít více úchytù.";
+
+"Arming successful.";
+"Ozbrojení úspìšné.";
+
+"Arming has failed.";
+"Ozbrojení selhalo.";
+
+"You have to add a socket first. Use a diamond in order to do this.";
+"Nejprve musíš pøidat úchyt. Na to pouij diamant.";
+
+"There are no sockets for gemstones in this item.";
+"Zde nejsou ádné úchyty pro drahokamy.";
+
+"You can do this when you wear an Emotion Mask.";
+"Tohle mùeš provést pokud nosíš masku emocí.";
+
+"You have to add a socket if you want to use a Diamond.";
+"Musíš pøidat úchyt, pokud chceš pouít diamant.";
+
+"No more gems can be added to this item.";
+"Na tento pøedmìt ji nelze pøidat více drahokamù.";
+
+"These items cannot be used together.";
+"Tyto pøedmìty nemohou bıt pouity spolu.";
+
+"You cannot change the Bait whilst fishing.";
+"Nemùeš mìnit návnadu zatímco rybaøíš.";
+
+"You are exchanging the current Bait for %s.";
+"Vymìnil jsi dosavadní návnadu za %s.";
+
+"You attached %s to the hook as bait.";
+"Pøipevnil jsi %s na háèek jako návnadu.";
+
+"You are missing some ingredients to make the potion.";
+"Nemáš všechny suroviny na vırobu elixíru.";
+
+"You do not have enough material (%s).";
+"Nemáš dostatek surovin (%s).";
+
+"You do not have enough empty bottles.";
+"Nemáš dostatek prázdnıch lahví.";
+
+"The potion production has failed.";
+"Míchání elixíru bylo neúspìšné.";
+
+"Only women can do this.";
+"Pouze eny tohle dokáí.";
+
+"You cannot attach several stones of the same type.";
+"Nemùeš pøidat více kamenù stejného typu.";
+
+"This Spirit Stone cannot be attached to this type of item.";
+"Tento kámen ducha nemùeš pøidat na tento typ pøedmìtu.";
+
+"You cannot attach this Spirit Stone to a weapon.";
+"Tento kámen ducha nemùeš pøidat na zbraò.";
+
+"You have attached the Spirit Stone successfully.";
+"Kámen ducha úspìšnì pøidán.";
+
+"The Spirit Stone broke while being attached.";
+"Kámen ducha se pøi pøidávání rozpadl.";
+
+"No slot free.";
+"ádné volné úchyty.";
+
+"This function is not available right now.";
+"Teï a zde tato funkce není k dispozici.";
+
+"You cannot use a Scroll of the Location whilst taking part in a kingdom battle.";
+"Nemùeš pouít Pergamen lokality v prùbìhu bitvy království.";
+
+"After opening the Storeroom you cannot use a Scroll of the Location for %d seconds.";
+"Nemùeš pouít Pergamen lokality %d vteøin po otevøení skladištì.";
+
+"You cannot use a Scroll of the Location while another window is open.";
+"Nemùeš pouít Pergamen lokality pokud máš otevøené další okno.";
+
+"This person does not exist.";
+"Tato osoba neexistuje.";
+
+"After a trade, you cannot use a scroll for another %d seconds.";
+"Nemùeš pouít pergamen %d sekund po obchodu.";
+
+"After opening a storeroom you cannot use a Scroll of the Location for another %d seconds.";
+"Nemùeš pouít Pergamen lokality %d vteøin po otevøení skladištì.";
+
+"You cannot use the Scroll of the Location because the distance is too small.";
+"Nemùeš pouít Pergamen lokality, protoe vzdálenost je pøíliš malá.";
+
+"After a trade you cannot use a Scroll of the Location for %d seconds.";
+"Po obchodování nemùeš pouít Pergamen lokality po dobu %d vteøin.";
+
+"You cannot open the Storeroom if another window is already open.";
+"Nemùeš otevøít skladištì, pokud je ji otevøené jiné okno.";
+
+"You cannot drop this item.";
+"Tento pøedmìt nemùeš zahodit.";
+
+"The dropped item will vanish in 5 minutes.";
+"Zahozenı pøedmìt zmizí za 5 minut.";
+
+"%s received";
+"%s obdreno.";
+
+"You have too many items in your inventory.";
+"Máš pøíliš mnoho vìcí v inventáøi.";
+
+"%s receives %s.";
+"%s získává %s.";
+
+"You are too near.";
 "Jsi pøíliš blízko.";
 
-"¾ÆÀÌÅÛ Àü´Ş: %s ´Ô¿¡°Ô %s";
+"Item Trade: %s, %s";
 "Obchod s pøedmìtem: %s, %s";
 
-"µĞ°© Áß¿¡´Â Âø¿ëÁßÀÎ Àåºñ¸¦ º¯°æÇÒ ¼ö ¾ø½À´Ï´Ù.";
+"You cannot change the equipped item while you are transformed.";
 "Nemùeš mìnit pouívané vìci po dobu tvé pøemìny.";
 
-"°¡¸¸È÷ ÀÖÀ» ¶§¸¸ Âø¿ëÇÒ ¼ö ÀÖ½À´Ï´Ù.";
+"You have to stand still to equip the item.";
 "Pro nasazení tohoto pøedmìtu musíš bıt nehybnı.";
 
-"Á×Áö ¾ÊÀº ¸»¿¡°Ô ¼±ÃÊ¸¦ ¸ÔÀÏ ¼ö ¾ø½À´Ï´Ù.";
+"Monkey Herbs cannot be fed to living horses. It is used to revive dead horses.";
 "Opièí bylinky nejsou urèeny ke krmení ivıch koní. Jsou pouívány k oivení koní mrtvıch.";
 
-"Á×Àº ¸»¿¡°Ô »ç·á¸¦ ¸ÔÀÏ ¼ö ¾ø½À´Ï´Ù.";
+"You cannot feed a dead Horse.";
 "Nemùeš krmit mrtvého konì.";
 
-"¸»¿¡°Ô ¼±ÃÊ¸¦ ÁÖ¾ú½À´Ï´Ù.";
+"You fed the Horse with Herbs.";
 "Nakrmil jsi konì bylinkami.";
 
-"¸»¿¡°Ô »ç·á¸¦ ÁÖ¾ú½À´Ï´Ù.";
+"You have fed the Horse.";
 "Nakrmil jsi konì.";
 
-"¾ÆÁ÷ ÀÌ ¸Ó¸®¸¦ »ç¿ëÇÒ ¼ö ¾ø´Â ·¹º§ÀÔ´Ï´Ù.";
+"Your level is too low to wear this Hairstyle.";
 "Pro nošení tohoto úèesu máš pøíliš nízkou úroveò.";
 
-"µ¿ÀÏÇÑ ¸Ó¸® ½ºÅ¸ÀÏ·Î´Â ±³Ã¼ÇÒ ¼ö ¾ø½À´Ï´Ù.";
+"You already have this Hairstyle.";
 "Tento úèes ji máš.";
 
-"ÀÌ¹Ì µĞ°©ÁßÀÎ »óÅÂÀÔ´Ï´Ù.";
+"You have already transformed.";
 "U jsi promìnìn.";
 
-"³Ê¹« ¸Ö¸® ÀÖ½À´Ï´Ù";
+"You are too far away.";
 "Jsi pøíliš daleko.";
 
-"Àß¸øµÈ µĞ°© ¾ÆÀÌÅÛÀÔ´Ï´Ù.";
+"That's the wrong trading item.";
 "To je špatnı pøedmìt na promìòování.";
 
-"³ªº¸´Ù ³Ê¹« ³ôÀº ·¹º§ÀÇ ¸ó½ºÅÍ·Î´Â º¯½Å ÇÒ ¼ö ¾ø½À´Ï´Ù.";
+"You cannot transform into a monster who has a higher level than you.";
 "Nemùeš se promìnit v pøíšeru, která má vyšší úroveò ne ty.";
 
-"·¹º§ÀÌ ³·¾Æ Âø¿ëÇÒ ¼ö ¾ø½À´Ï´Ù.";
+"Your level is too low to equip this item.";
 "Tvá úroveò je pøíliš nízká pro nošení tohoto pøedmìtu.";
 
-"±Ù·ÂÀÌ ³·¾Æ Âø¿ëÇÒ ¼ö ¾ø½À´Ï´Ù.";
+"You are not strong enough to equip yourself with this item.";
 "Na nošení tohoto pøedmìtu nejsi dost silnı.";
 
-"Áö´ÉÀÌ ³·¾Æ Âø¿ëÇÒ ¼ö ¾ø½À´Ï´Ù.";
+"Your intelligence is too low to equip yourself with this item.";
 "Na nošení tohoto pøedmìtu nemáš dostateènou inteligenci.";
 
-"¹ÎÃ¸ÀÌ ³·¾Æ Âø¿ëÇÒ ¼ö ¾ø½À´Ï´Ù.";
+"Your dexterity is too low to equip yourself with this item.";
 "Na nošení tohoto pøedmìtu nemáš dostateènou pohyblivost.";
 
-"Ã¼·ÂÀÌ ³·¾Æ Âø¿ëÇÒ ¼ö ¾ø½À´Ï´Ù.";
+"Your vitality is too low to equip yourself with this item.";
 "Na nošení tohoto pøedmìtu nemáš dostateènou vitalitu.";
 
-"°áÈ¥ÇÏÁö ¾ÊÀº »óÅÂ¿¡¼­ ¿¹¹°À» Âø¿ëÇÒ ¼ö ¾ø½À´Ï´Ù.";
+"You cannot use this item because you are not married.";
 "Tento pøedmìt nemùeš pouít, protoe nejsi enatı/vdaná.";
 
-"°°Àº Á¾·ùÀÇ À¯´ÏÅ© ¾ÆÀÌÅÛ µÎ °³¸¦ µ¿½Ã¿¡ ÀåÂøÇÒ ¼ö ¾ø½À´Ï´Ù.";
+"You cannot equip this item twice.";
 "Tento pøedmìt nemùeš nosit dvakrát.";
 
-"%s ¿¡¼­ ¼ÒÄÏ ºüÁú¶§±îÁö ³²Àº ½Ã°£ %d";
+"Time left until the removal of the socket of %s: %d";
 "Do odstranìní úchytu z %s zbıvá èasu: %d";
 
-"ÀÌ¼º°£¿¡¸¸ ÇÒ ¼ö ÀÖ½À´Ï´Ù.";
+"This action can only be done with another gender.";
 "Tohle mùe udìlat pouze druhé pohlaví.";
 
-"%s¿¡ ¹ÚÇôÀÖ´ø º¸¼®ÀÌ »ç¶óÁı´Ï´Ù.";
+"A gem socketed in the %s has vanished.";
 "Drahokam zasazenı v %s zmizel.";
 
-"<±æµå> ±æµå ÀÌ¸§ÀÌ ÀûÇÕÇÏÁö ¾Ê½À´Ï´Ù.";
+"[Guild] This guild name is invalid.";
 "[Cech] Jméno cechu je neplatné.";
 
-"<±æµå> ÀÌ¹Ì °°Àº ÀÌ¸§ÀÇ ±æµå°¡ ÀÖ½À´Ï´Ù.";
+"[Guild] This guild name is already taken.";
 "[Cech] Tohle jméno cechu je ji obsazeno.";
 
-"<±æµå> ±æµå¸¦ »ı¼ºÇÒ ¼ö ¾ø½À´Ï´Ù.";
+"[Guild] You cannot found a guild.";
 "[Cech] Nemùeš vytvoøit cech.";
 
-"%s ±æµå°¡ %s ±æµå¿¡ ¼±ÀüÆ÷°í¸¦ ÇÏ¿´½À´Ï´Ù!";
+"The guild %s has declared war on %s!";
 "%s cech vyhlásil válku %s cechu!";
 
-"<±æµå> %s ±æµå°¡ ±æµåÀüÀ» °ÅºÎÇÏ¿´½À´Ï´Ù.";
+"[Guild] %s has refused the Guild war.";
 "[Cech] %s nepøijal cechovní válku.";
 
-"%s ±æµå¿Í %s ±æµå°¡ Àá½Ã ÈÄ ÀüÀïÀ» ½ÃÀÛÇÕ´Ï´Ù!";
+"The guild war between %s and %s will start in a few seconds!";
 "Cechovní válka mezi %s a %s zapoène za pár vteøin!";
 
-"%s ±æµå¿Í %s ±æµå°¡ ÀüÀïÀ» ½ÃÀÛÇÏ¿´½À´Ï´Ù!";
+"The guild war between %s and %s has begun!";
 "Válka mezi %s a %s zaèala!";
 
-"%s ±æµå¿Í %s ±æµå »çÀÌÀÇ ÀüÀïÀÌ ¹«½ÂºÎ·Î ³¡³µ½À´Ï´Ù.";
+"The guild war between %s and %s has ended in a draw.";
 "Válka mezi %s a %s skonèila nerozhodnì.";
 
-"%s ±æµå°¡ %s ±æµå¿ÍÀÇ ÀüÀï¿¡¼­ ½Â¸® Çß½À´Ï´Ù.";
+"%s has won the guild war against %s.";
 "Cech %s vyhrál válku proti cechu %s.";
 
-"ÀÌ Çàµ¿Àº »óÈ£µ¿ÀÇ ÇÏ¿¡ °¡´É ÇÕ´Ï´Ù.";
+"You need your fellow player's approval for this.";
 "Na tohle potøebuješ souhlas svého spoluhráèe.";
 
-"<±æµå> ±æµåÀüÀÌ Ãë¼Ò µÇ¾ú½À´Ï´Ù.";
+"[Guild] The guild war has been cancelled.";
 "[Cech] Válka cechù byla zrušena.";
 
-"%s ±æµå¿Í %s ±æµå »çÀÌÀÇ ÀüÀïÀÌ Ãë¼ÒµÇ¾ú½À´Ï´Ù.";
+"The guild war between %s and %s has been cancelled.";
 "Válka mezi cechem %s a cechem %s byla zrušena.";
 
-"´İ±â";
+"Close";
 "Zavøít";
 
-"ÀüÅõ°¡ ½ÃÀÛ µÇ¾î Ãë¼Ò µÇ¾ú½À´Ï´Ù.";
+"Action cancelled. You have entered a battle.";
 "Zrušeno. Vstoupili jste do bitvy.";
 
-"´Ù¸¥ ÄÄÇ»ÅÍ¿¡¼­ ·Î±×ÀÎ ÇÏ¿© Á¢¼ÓÀ» Á¾·á ÇÕ´Ï´Ù.";
+"Someone has logged into your account. You will be disconnected from the server.";
 "Nìkdo se pøihlásil na tvoje konto. Budeš odpojen.";
 
-"³ª¹«¿¡¼­ ºÎÅÍ ½ÅºñÇÑ ºûÀÌ ³ª¿É´Ï´Ù.";
+"A mysterious light appears from the tree.";
 "Ze stromu pøichází tajemné svìtlo.";
 
-"%dºĞÀÇ °áÁ¦½Ã°£ÀÌ Ãß°¡ µÇ¾ú½À´Ï´Ù. (°áÁ¦¹øÈ£ %d)";
+"%d Playtime added to your account. (Payment number %d)";
 "%d herního èasu bylo pøidáno na tvoje konto. (Èíslo platby %d)";
 
-"°üÀü ¸ğµå·Î ±æµåÀü¿¡ Âü°¡ÇÏ¼Ì½À´Ï´Ù.";
+"You can participate in the guild battle in viewer mode.";
 "Mùeš se zúèastnit cechovního boje v reimu diváka.";
 
-"ÀÚ½ÅÀ» ¼±ÅÃÇÏ½Ã¸é ¹ÛÀ¸·Î ³ª°¥ ¼ö ÀÖ´Â <°ü¶÷ Á¾·á> ¹öÆ°ÀÌ ³ª¿É´Ï´Ù.";
+"While choosing a character, an icon appears.";
 "Pøi vıbìru postavy se objeví ikona.";
 
-"±æµåÀü¿¡ Âü°¡ÇÑ »ó´ë¹æ ±æµå¿øÀÌ ¾Æ¹«µµ ¾ø½À´Ï´Ù.";
+"There are no opponents.";
 "Nejsou ádní nepøátelé.";
 
-"%s´Ô°úÀÇ ´ë°á ½ÃÀÛ!";
+"The battle with %s has begun!";
 "Boj s %s zaèal!";
 
-"1ºĞ ÀÌ³»¿¡ ¾Æ¹«µµ Á¢¼ÓÇÏÁö ¾ÊÀ¸¸é ±æµåÀüÀÌ ÀÚµ¿ Á¾·áµË´Ï´Ù.";
+"If no enemy can be found, the guild war will be ended automatically.";
 "Pokud nebude nalezen ádnı nepøítel, cechovní válka bude automaticky ukonèena.";
 
-"±æµåÀüÀÌ ÀÏÂï Á¾·áµÇ¾î ¹«½ÂºÎ·Î ÆÇÁ¤ µÇ¾ú½À´Ï´Ù. (5ºĞÀÌ Áö³ªÁö ¾ÊÀ½)";
+"Because the guild war finished early, the result will judged as a draw.";
 "Protoe cechovní válka byla ukonèena pøedèasnì, bude posuzována jako remíza.";
 
-"±ºÁÖ°¡ ³»¸° Ãàº¹À¸·Î ¸ğµç ¿¡³ÊÁö°¡ °¡µæ Ã¤¿öÁı´Ï´Ù";
+"The energy is reflected because of the Emperors Blessing.";
 "Energie je odráena císaøskım poehnáním.";
 
-"%d ÃÊ ÈÄ¿¡ ±ºÁÖÀÇ Ãàº¹À» »ç¿ëÇÒ ¼ö ÀÖ½À´Ï´Ù";
+"After %d seconds you can use the Emperors Blessing.";
 "Za %d vteøin mùeš pouít císaøské poehnání.";
 
-"ÄğÅ¸ÀÓ Àû¿ëÁß  %d ÈÄ »ç¿ë°¡´É";
-"Za %d vteøin mùeš pouít císaøské poehnání.";
-
-"±¹°í¿¡ ÀÚ±İÀÌ ¸ğÀÚ¶ø´Ï´Ù ±¹°í : %d ";
+"Not enough tax income : %d.";
 "Nedostatek pøíjmu z daní: %d.";
 
-"[TEST_ONLY]ÇöÀç ±¹°í : %d ";
+"[TEST_ONLY]Tax : %d";
 "[TEST_ONLY]Daò: %d";
 
-"µĞ°©¿¡ ½ÇÆĞ ÇÏ¿´½À´Ï´Ù";
+"Transformation error.";
 "Chyba pøi pøemìòování.";
 
-"µĞ°©¼­ ¼ö·ÃÀ» ¸¶Ãº½À´Ï´Ù. ½Å¼±¿¡°Ô Ã£¾Æ°¡¼¼¿ä.";
+"You learned the transmutation completely.";
 "Pøemìnu jsi se nauèil kompletnì.";
 
-"¸»À» ¸ÕÀú ¼ÒÈ¯ÇØÁÖ¼¼¿ä.";
+"Please call your Horse first.";
 "Nejdøíve si zavolej konì prosím.";
 
-"¸»À» µ¹·Áº¸³Â½À´Ï´Ù.";
+"You have sent your horse away.";
 "Poslal jsi zpátky svého konì.";
 
-"%s´ÔÀÌ ´ë°á½ÅÃ»À» Çß½À´Ï´Ù. ½Â³«ÇÏ·Á¸é ´ë°áµ¿ÀÇ¸¦ ÇÏ¼¼¿ä.";
+"%s challenged you to a battle!";
 "%s tì vyzval na souboj!";
 
-"¸»¿¡¼­ ¸ÕÀú ³»·Á¾ß ÇÕ´Ï´Ù.";
+"You have to get off your Horse.";
 "Musíš sesednout z konì.";
 
-"¸»À» Åº »óÅÂ¿¡¼­´Â ¸ÔÀÌ¸¦ ÁÙ ¼ö ¾ø½À´Ï´Ù.";
+"You cannot feed your Horse whilst sitting on it.";
 "Nemùeš nakrmit svého konì kdy na nìm sedíš!";
 
-"¸»¿¡°Ô %s%s ÁÖ¾ú½À´Ï´Ù.";
+"You have fed the Horse with %s%s.";
 "Dal jsi %s%s koni.";
 
-"%s ¾ÆÀÌÅÛÀÌ ÇÊ¿äÇÕ´Ï´Ù";
+"You need %s.";
 "Potøebuješ %s.";
 
-"¼Ë´Ù¿îÀÌ %dÃÊ ³²¾Ò½À´Ï´Ù.";
+"%d seconds until Exit.";
 "%d vteøin do vypnutí.";
 
-"%dÃÊ ÈÄ °ÔÀÓÀÌ ¼Ë´Ù¿î µË´Ï´Ù.";
+"The game will be closed in %d seconds.";
 "Hra bude ukonèena za %d vteøin.";
 
-"%dÃÊ ³²¾Ò½À´Ï´Ù.";
-"%d vteøin do vypnutí.";
-
-"Ãë¼Ò µÇ¾ú½À´Ï´Ù.";
+"Your logout has been cancelled.";
 "Tvé odhlášení bylo zrušeno.";
 
-"·Î±×ÀÎ È­¸éÀ¸·Î µ¹¾Æ °©´Ï´Ù. Àá½Ã¸¸ ±â´Ù¸®¼¼¿ä.";
+"Back to login window. Please wait.";
 "Návrat do pøihlašovacího okna. Prosím èekej.";
 
-"°ÔÀÓÀ» Á¾·á ÇÕ´Ï´Ù. Àá½Ã¸¸ ±â´Ù¸®¼¼¿ä.";
+"You have been disconnected from the server. Please wait.";
 "Byl jsi odpojen od serveru. Prosím èekej.";
 
-"%s¿¡°Ô ´ë°á½ÅÃ»À» Çß½À´Ï´Ù.";
+"You have challenged %s to a battle.";
 "Vyzval jsi %s na souboj.";
 
-"Ä³¸¯ÅÍ¸¦ ÀüÈ¯ ÇÕ´Ï´Ù. Àá½Ã¸¸ ±â´Ù¸®¼¼¿ä.";
+"You are changing character. Please wait.";
 "Zmìnil jsi osobu. Prosím èekej.";
 
-"¾ÆÁ÷ Àç½ÃÀÛ ÇÒ ¼ö ¾ø½À´Ï´Ù. (%dÃÊ ³²À½)";
+"A new start is not possible at the moment. Please wait %d seconds.";
 "Novı start není momentálnì monı. Poèkej %d vteøin.";
 
-"¾ÆÁ÷ Àç½ÃÀÛ ÇÒ ¼ö ¾ø½À´Ï´Ù.(%dÃÊ ³²À½)";
+"You cannot restart yet. Please wait another %d seconds.";
 "Restart není monı. Poèkej dalších %d vteøin.";
 
-"¾ÆÁ÷ Àç½ÃÀÛ ÇÒ ¼ö ¾ø½À´Ï´Ù.(%dÃÊ ³²À½ )";
-"Restart není monı. Poèkej dalších %d vteøin.";
-
-"¾ÆÁ÷ ¸¶À»¿¡¼­ Àç½ÃÀÛ ÇÒ ¼ö ¾ø½À´Ï´Ù. (%d ÃÊ ³²À½)";
+"You cannot restart in the city yet. Wait another %d seconds.";
 "Stále není monı restart ve mìstì. Poèkej dalších %d vteøin.";
 
-"¼ºÁö¿¡¼­ ºÎÈ° ±âÈ¸¸¦ ¸ğµÎ ÀÒ¾ú½À´Ï´Ù! ¸¶À»·Î ÀÌµ¿ÇÕ´Ï´Ù!";
+"The waiting time has expired. You will be revived in the city.";
 "Ztratil jsi šanci na oivení. Vrátíš se do mìsta.";
 
-"µĞ°© Áß¿¡´Â ´É·ÂÀ» ¿Ã¸± ¼ö ¾ø½À´Ï´Ù.";
+"You cannot change your status while you are transformed.";
 "Nemùeš mìnit svùj status po dobu tvé pøemìny.";
 
-"»ó´ë¹æÀÌ ´ë·ÃÁßÀÔ´Ï´Ù.";
+"This player is currently fighting.";
 "Hráè právì bojuje.";
 
-"<±æµå> ±æµå¿¡ ¼ÓÇØÀÖÁö ¾Ê½À´Ï´Ù.";
+"[Guild] It does not belong to the guild.";
 "[Cech]Tohle nepatøí cechu.";
 
-"<±æµå> ±æµå ½ºÅ³ ·¹º§À» º¯°æÇÒ ±ÇÇÑÀÌ ¾ø½À´Ï´Ù.";
+"[Guild] You do not have the authority to change the level of the guild skills.";
 "[Cech]Nejsi oprávnìn mìnit úroveò cechovních schopností.";
 
-"Àß¸øµÈ ¼±ÅÃÀ» Çß½À´Ï´Ù";
+"Your choice is incorrect.";
 "Volba není správná.";
 
-"<Ã¢°í> Àß¸øµÈ ¾ÏÈ£¸¦ ÀÔ·ÂÇÏ¼Ì½À´Ï´Ù.";
+"[Storeroom] You have entered an incorrect password.";
 "[Skladištì]Vloil jsi špatné heslo.";
 
-"<Ã¢°í> Ã¢°í°¡ ÀÌ¹Ì ¿­·ÁÀÖ½À´Ï´Ù.";
+"[Storeroom] The Storeroom is already open.";
 "[Skladištì]Skladištì je ji otevøeno.";
 
-"<Ã¢°í> Ã¢°í¸¦ ´İÀºÁö 10ÃÊ ¾È¿¡´Â ¿­ ¼ö ¾ø½À´Ï´Ù.";
+"[Storeroom] You have to wait 10 seconds before you can open the Storeroom again.";
 "[Skladištì]Musíš poèkat 10 vteøin na opìtovné otevøení skladištì.";
 
-"<Ã¢°í> °Å¸®°¡ ¸Ö¾î¼­ Ã¢°í¸¦ ¿­ ¼ö ¾ø½À´Ï´Ù.";
+"[Storeroom] You are too far away to open the storeroom.";
 "[Skladištì] Jsi pøíliš daleko na otevøení skladištì.";
 
-"<ÆÄÆ¼> ¼­¹ö ¹®Á¦·Î ÆÄÆ¼ °ü·Ã Ã³¸®¸¦ ÇÒ ¼ö ¾ø½À´Ï´Ù.";
+"[Group] The server cannot execute this group request.";
 "[Skupina] Server nemùe vykonat skupinovou ádost.";
 
-"<ÆÄÆ¼> ´øÀü ¾È¿¡¼­´Â ÆÄÆ¼¿¡¼­ ³ª°¥ ¼ö ¾ø½À´Ï´Ù.";
+"[Group] You cannot leave a group while you are in a dungeon.";
 "[Skupina] Na tomto místì nemùeš opustit skupinu.";
 
-"<ÆÄÆ¼> ÆÄÆ¼¿¡¼­ ³ª°¡¼Ì½À´Ï´Ù.";
+"[Group] You have left the group.";
 "[Skupina] Opustil jsi skupinu.";
 
-"<±æµå> ÀÌ¹Ì ´Ù¸¥ ÀüÀï¿¡ ÂüÀü Áß ÀÔ´Ï´Ù.";
+"[Guild] Your guild is already participating in another war.";
 "[Cech] Tvùj cech se ji úèastní jiné války.";
 
-"<±æµå> ±æµåÀü¿¡ ´ëÇÑ ±ÇÇÑÀÌ ¾ø½À´Ï´Ù.";
+"[Guild] No one is entitled to a guild war.";
 "[Cech] Není oprávnìnı na cechovní válku.";
 
-"<±æµå> ±×·± ±æµå°¡ ¾ø½À´Ï´Ù.";
+"[Guild] No guild with this name exists.";
 "[Cech] Cech s tímto jménem neexistuje.";
 
-"ÀÌ¹Ì ÀÔÈÄº¸µÇ¾îÀÖ½À´Ï´Ù";
+"There already is a candidacy.";
 "Zde u je kandidatura.";
 
-"ÀÌ¹Ì ¼±ÀüÆ÷°í ÁßÀÎ ±æµåÀÔ´Ï´Ù.";
+"[Guild] This guild is already participating in a war.";
 "[Cech] Tento cech se ji úèastní války.";
 
-"<±æµå> Àüºñ°¡ ºÎÁ·ÇÏ¿© ±æµåÀüÀ» ÇÒ ¼ö ¾ø½À´Ï´Ù.";
+"[Guild] Not enough Yang to participate in a guild war.";
 "[Cech] Nedostatek Yangù na úèast cechovní války.";
 
-"<±æµå> »ó´ë¹æ ±æµåÀÇ Àüºñ°¡ ºÎÁ·ÇÏ¿© ±æµåÀüÀ» ÇÒ ¼ö ¾ø½À´Ï´Ù.";
+"[Guild] The guild does not have enough Yang to participate in a guild war.";
 "[Cech] Cech nemá dostatek Yangù na úèast cechovní války.";
 
-"<±æµå> ÀÌ¹Ì ÀüÀïÀÌ ¿¹¾àµÈ ±æµå ÀÔ´Ï´Ù.";
+"[Guild] This Guild is already scheduled for another war.";
 "[Cech] Tento cech je ji pøihlášen na jinou cechovní válku.";
 
-"<±æµå> »ó´ë¹æ ±æµå°¡ ÀÌ¹Ì ÀüÀï Áß ÀÔ´Ï´Ù.";
+"[Guild] This guild is already participating in another war.";
 "[Cech] Tento cech se ji úèastní jiné války.";
 
-"<±æµå> ±æµåÀüÀ» ÇÏ±â À§ÇØ¼± ÃÖ¼ÒÇÑ %d¸íÀÌ ÀÖ¾î¾ß ÇÕ´Ï´Ù.";
+"[Guild] A minimum of %d players are needed to participate in a guild war.";
 "[Cech] Do války cechù se musí pøihlásit minimálnì %d hráèù.";
 
-"<±æµå> »ó´ë¹æ ±æµåÀÇ ·¹´õ Á¡¼ö°¡ ¸ğÀÚ¶ó¼­ ±æµåÀüÀ» ÇÒ ¼ö ¾ø½À´Ï´Ù.";
+"[Guild] The guild does not have enough points to participate in a guild war.";
 "[Cech] Cech nemá dostatek bodù na úèast ve válce.";
 
-"<±æµå> »ó´ë¹æ ±æµåÀÇ ±æµå¿ø ¼ö°¡ ºÎÁ·ÇÏ¿© ±æµåÀüÀ» ÇÒ ¼ö ¾ø½À´Ï´Ù.";
+"[Guild] The guild does not have enough members to participate in a guild war.";
 "[Cech] Cech nemá dostatek èlenù na úèast ve válce.";
 
-"·¹º§ 20 ÀÌÇÏ´Â ÇÚµåÆù ¹øÈ£¸¦ µî·ÏÇÒ ¼ö ¾ø½À´Ï´Ù.";
+"Your level has to be higher than 20 to register a cell phone number.";
 "Tvá úroveò musí bıt vyšší ne 20 na registraci èísla tvého mobilního telefonu.";
 
-"±ºÁÖÀÇ ÀÚ°İÀ» °¡Áö°í ÀÖÁö ¾Ê½À´Ï´Ù";
+"You do not have the emperor qualification.";
 "Nemáte schopnosti stát se císaøem.";
 
-"%s ´ÔÀ¸·Î ºÎÅÍ Ä£±¸ µî·ÏÀ» °ÅºÎ ´çÇß½À´Ï´Ù.";
+"%s declined the invitation.";
 "%s odmítl pozvání.";
 
-"ÀÌ¹Ì ÆÄÆ¼¿¡ ¼ÓÇØ ÀÖÀ¸¹Ç·Î °¡ÀÔ½ÅÃ»À» ÇÒ ¼ö ¾ø½À´Ï´Ù.";
+"You cannot accept the invitation because you are already in the group.";
 "Nemùeš pøijmout pozvání, protoe u ve skupinì jsi.";
 
-"±ºÁÖ¸¸ÀÌ »ç¿ë°¡´É ÇÑ ±â´ÉÀÔ´Ï´Ù";
+"Only the emperor can use this.";
 "Pouze císaø mùe tohle pouít.";
 
-"%d ÃÊ°£ ÄğÅ¸ÀÓÀÌ Àû¿ëÁßÀÔ´Ï´Ù.";
+"Cooldown time for approximately %d seconds";
 "Èas èekání pøiblinì %d vteøin.";
 
-"±¹°í¿¡ µ·ÀÌ ºÎÁ·ÇÕ´Ï´Ù. ÇöÀç : %lu ÇÊ¿ä±İ¾× : %lu";
+"Lack of Taxes. Current Capital : %u Missing Capital : %u";
 "Nedostatek daní. Souèasnı kapitál: %u chybìjící kapitál: %u";
 
-"»ç¿ë¹ı: warpto <character name>";
+"Command: warpto <character name>";
 "Pøíkaz: warpto <character name>";
 
-"Å¸Á¦±¹ À¯Àú¿¡°Ô´Â ÀÌµ¿ÇÒ¼ö ¾ø½À´Ï´Ù";
+"You cannot be warped to an unknown player.";
 "Nemùeš se pøemístit k neznámému hráèi.";
 
-"ÇØ´ç À¯Àú´Â %d Ã¤³Î¿¡ ÀÖ½À´Ï´Ù. (ÇöÀç Ã¤³Î %d)";
+"Adding player %d into the channel. (Present channel %d)";
 "Pøidání hráèe %d do kanálu. (Souèasnı Kanál %d)";
 
-"%s ¿¡°Ô·Î ÀÌµ¿ÇÕ´Ï´Ù";
+"Warp to player %s.";
 "Pøepravit k %s.";
 
-"Å¸Á¦±¹ À¯Àú´Â ¼ÒÈ¯ ÇÒ¼ö ¾ø½À´Ï´Ù";
+"You cannot call unknown players.";
 "Nemùeš volat neznámé hráèe.";
 
-"<±æµå> ±æµåÀüÁß¿¡´Â »ç³É¿¡ µû¸¥ ÀÌÀÍÀÌ ¾ø½À´Ï´Ù.";
+"[Guild] There are no experience points for hunting during a guild war.";
 "[Cech] Bìhem cechovní války se nepoèítají bodù zkušeností za lov.";
 
-"±ºÁÖÀÇ Ãàº¹À¸·Î ÀÌÁö¿ª %s À¯Àú´Â HP,SP°¡ ¸ğµÎ Ã¤¿öÁı´Ï´Ù.";
+"When the Blessing of the Emperor is used %s the HP and SP are restored again.";
 "Pokud pouiješ poehnání císaøe %s ZB a MB budou opìt obnoveny.";
 
-"³ªÀÇ ±ºÁÖ Á¤º¸";
+"My information about the emperor";
 "Má císaøská informace";
 
-"[%s±ºÁÖ] : %s  º¸À¯±İ¾× %lld ";
+"[%sMonarch] : %s Yang owned %lld";
 "[%sPanovník] : %s Yangù vlastnìno %lld";
 
-"[%s±ºÁÖ] : %s  ";
+"[%sMonarch] : %s";
 "[%sPanovník] : %s";
 
-"±ºÁÖ Á¤º¸";
+"Information about the emperor";
 "Císaøská informace";
 
-"±ºÁÖ¸¸ÀÌ »ç¿ëÇÒ¼ö ÀÖ´Â ±â´ÉÀÔ´Ï´Ù";
+"Only an emperor can use this.";
 "Pouze císaø smí tohle pouít";
 
-"1-50 »çÀÌÀÇ ¼öÄ¡¸¦ ¼±ÅÃÇØÁÖ¼¼¿ä";
+"Choose a number between 1 and 50.";
 "Vyber èíslo mezi 1 a 50.";
 
-"¼ÒÈ¯ÇÒ¼ö ¾ø´Â ¸ó½ºÅÍ ÀÔ´Ï´Ù. ¼ÒÈ¯°¡´ÉÇÑ ¸ó½ºÅÍ´Â È¨ÆäÀÌÁö¸¦ ÂüÁ¶ÇÏ¼¼¿ä";
+"The Monster cannot be called. Check the Mob Number.";
 "Nestvùra nemùe bıt zavolána. Zkontroluj Mob-èíslo.";
 
-"ÃÖ´ë »ı¸í·Â +%d";
+"Hit Points +%d";
 "Body ivota +%d";
 
-"ÃÖ´ë Á¤½Å·Â +%d";
+"Spell Points +%d";
 "Body many +%d";
 
-"±ºÁÖÀÇ Ãàº¹À» »ç¿ëÇÏ¿´½À´Ï´Ù.";
+"The Emperor Blessing is activated.";
 "Poehnání císaøe je aktivní.";
 
-"Ã¼·Â +%d";
+"Endurance +%d";
 "Vytrvalost +%d";
 
-"Áö´É +%d";
+"Intelligence +%d";
 "Inteligence +%d";
 
-"±Ù·Â +%d";
+"Strength +%d";
 "Síla +%d";
 
-"¹ÎÃ¸ +%d";
+"Dexterity +%d";
 "Pohyblivost +%d";
 
-"°ø°İ¼Óµµ +%d";
+"Attack Speed +%d";
 "Rychlost útoku +%d";
 
-"ÀÌµ¿¼Óµµ %d";
+"Movement Speed %d";
 "Rychlost pohybu %d";
 
-"ÄğÅ¸ÀÓ -%d";
+"Cooldown Time -%d";
 "Èas obnovení -%d";
 
-"»ı¸í·Â È¸º¹ +%d";
+"Energy Recovery +%d";
 "Obnova ivotní energie +%d";
 
-"Á¤½Å·Â È¸º¹ +%d";
+"Spell Point Recovery +%d";
 "Obnova bodù many +%d";
 
-"µ¶°ø°İ %d";
+"Poison Attack %d";
 "Útok jedem %d";
 
-"½ºÅÏ +%d";
+"Star +%d";
 "Hvìzda +%d";
 
-"½½·Î¿ì +%d";
+"Speed Reduction +%d";
 "Sniování rychlosti +%d";
 
-"%d%% È®·ü·Î Ä¡¸íÅ¸ °ø°İ";
+"Critical Attack with a chance of %d%%";
 "Šance na kritickı útok %d%%";
 
-"%d%% È®·ü·Î °üÅë °ø°İ";
+"Chance of a Speared Attack of %d%%";
 "Šance na pronikavı útok %d%%";
 
-"ÀÎ°£·ù ¸ó½ºÅÍ Å¸°İÄ¡ +%d%%";
+"Player's Attack Power against Monsters +%d%%";
 "Hráèova síla útoku proti nestvùrám +%d%%";
 
-"µ¿¹°·ù ¸ó½ºÅÍ Å¸°İÄ¡ +%d%%";
+"Horse's Attack Power against Monsters +%d%%";
 "Síla útoku konì proti nestvùrám +%d%%";
 
-"¿õ±ÍÁ· Å¸°İÄ¡ +%d%%";
+"Attack Boost against Wonggui + %d%%";
 "Posílení útoku proti Wonggui + %d%%";
 
-"¹Ğ±³·ù Å¸°İÄ¡ +%d%%";
+"Attack Boost against Milgyo + %d%%";
 "Posílení útoku proti Milgyo + %d%%";
 
-"½ÃÃ¼·ù Å¸°İÄ¡ +%d%%";
+"Attack boost against zombies + %d%%";
 "Posílení útoku proti Zombie + %d%%";
 
-"¾Ç¸¶·ù Å¸°İÄ¡ +%d%%";
+"Attack boost against devils + %d%%";
 "Posílení útoku proti ïáblùm + %d%%";
 
-"±ºÁÖÀÇ »çÀÚÈÄ ¿µÇâÀ¸·Î ÀÌÁö¿ª %s À¯Àú´Â 3ºĞ°£ 10 %% ÀÇ °ø°İ·ÂÀÌ  Áõ°¡µË´Ï´Ù";
+"Due to Emperor Sa-Za-Hu, the player %s will receive an attack power increase of 10 %% for 3 minutes in this area.";
 "Od císaøe Sa-Za-Hu dostal hráè %s o 10%% víc útoèné síly na 3 minuty.";
 
-"Å¸°İÄ¡ %d%% ¸¦ »ı¸í·ÂÀ¸·Î Èí¼ö";
+"Absorbing of Energy %d%% while attacking.";
 "Pohlcování ivotní energie %d%% pøi útoku.";
 
-"Å¸·ÂÄ¡ %d%% ¸¦ Á¤½Å·ÂÀ¸·Î Èí¼ö";
+"Absorption of Spell Points (SP) %d%% while attacking.";
 "Pohlcování bodù many (MB) %d%% pøi útoku.";
 
-"%d%% È®·ü·Î Å¸°İ½Ã »ó´ë Àü½Å·Â ¼Ò¸ğ";
+"With a chance of %d%% Spell Points (SP) will be taken from the enemy.";
 "Šancí %d%% budou body many (MB) vzaty nepøíteli.";
 
-"%d%% È®·ü·Î ÇÇÇØ½Ã Á¤½Å·Â È¸º¹";
+"Absorbing of Spell Points (SP) with a chance of %d%%";
 "Pohlcení bodù many (MB) šancí %d%%";
 
-"¹°¸®Å¸°İ½Ã ºí·° È®·ü %d%%";
+"%d%% Chance of blocking a close-combat attack";
 "%d%% šance na blok útoku boje zblízka.";
 
-"È° °ø°İ È¸ÇÇ È®·ü %d%%";
+"%d%% Chance of blocking a long range attack";
 "%d%% šance na blok útoku z dálky.";
 
-"ÇÑ¼Õ°Ë ¹æ¾î %d%%";
+"One-Handed Sword defence %d%%";
 "Obrana proti jednoruèním meèùm %d%%";
 
-"¾ç¼Õ°Ë ¹æ¾î %d%%";
+"Two-Handed Sword Defence %d%%";
 "Obrana proti obouruèním meèùm %d%%";
 
-"µÎ¼Õ°Ë ¹æ¾î %d%%";
-"Obrana proti obouruèním meèùm %d%%";
-
-"¹æ¿ï ¹æ¾î %d%%";
+"Bell Defence %d%%";
 "Obrana proti zvonu %d%%";
 
-"±ºÁÖÀÇ ±İ°­±Ç ¿µÇâÀ¸·Î ÀÌÁö¿ª %s À¯Àú´Â 3ºĞ°£ 10 %% ÀÇ ¹æ¾î·ÂÀÌ  Áõ°¡µË´Ï´Ù";
+"By the Emperor Geum-Gang-Gwon the player %s gets 10 %% more armour for 3 minutes.";
 "Od císaøe Geum-Gang-Gwon dostává hráè %s o 10%% více brnìní na 3 minuty.";
 
-"ºÎÃ¤ ¹æ¾î %d%%";
+"Fan Defence %d%%";
 "Obrana proti vìjíøi %d%%";
 
-"È°°ø°İ ÀúÇ× %d%%";
+"Distant Attack Resistance %d%%";
 "Odolnost proti útoku z dálky %d%%";
 
-"È­¿° ÀúÇ× %d%%";
+"Fire Resistance %d%%";
 "Odolnost proti ohni %d%%";
 
-"Àü±â ÀúÇ× %d%%";
+"Lightning Resistance %d%%";
 "Odolnost proti bleskùm %d%%";
 
-"¸¶¹ı ÀúÇ× %d%%";
+"Magic Resistance %d%%";
 "Odolnost proti magii %d%%";
 
-"¹Ù¶÷ ÀúÇ× %d%%";
+"Wind Resistance %d%%";
 "Odolnost proti vìtru %d%%";
 
-"Á÷Á¢ Å¸°İÄ¡ ¹İ»ç È®·ü : %d%%";
+"Reflect Direct Hit: %d%%";
 "Odraení pøímého zásahu: %d%%";
 
-"ÀúÁÖ µÇµ¹¸®±â È®·ü %d%%";
+"Reflect Curse: %d%%";
 "Odraení kletby: %d%%";
 
-"µ¶ ÀúÇ× %d%%";
+"Poison Resistance %d%%";
 "Odolnost proti jedu %d%%";
 
-"%d%% È®·ü·Î ÀûÅğÄ¡½Ã Á¤½Å·Â È¸º¹";
+"Spell Points (SP) will be increased by %d%% if you win.";
 "Body many (MB) budou zvıšeny na %d%% pokud vyhraješi.";
 
-"OX ÀÌº¥Æ®°¡ ÀÌ¹Ì ÁøÇàÁßÀÔ´Ï´Ù(flag: %d)";
+"The event is already running. (Flag: %d)";
 "Událost ji probíhá (Flag: %d)";
 
-"%d%% È®·ü·Î ÀûÅğÄ¡½Ã °æÇèÄ¡ Ãß°¡ »ó½Â";
+"Experience increases by %d%% if you win against an opponent.";
 "Zkušenosti budou zvıšeny na %d%% pokud vyhraješ proti nepøíteli.";
 
-"%d%% È®·ü·Î ÀûÅğÄ¡½Ã µ· 2¹è µå·Ó";
+"Increase of Yang up to %d%% if you win.";
 "Zvıšení Yangù na %d%% pokud vyhraješ proti nepøíteli.";
 
-"%d%% È®·ü·Î ÀûÅğÄ¡½Ã ¾ÆÀÌÅÛ 2¹è µå·Ó";
+"Increase of captured Items up to %d%% if you win.";
 "Zvıšení ukoøistìnıch pøedmìtù na %d%% pokud vyhraješ proti nepøíteli.";
 
-"¹°¾à »ç¿ë½Ã %d%% ¼º´É Áõ°¡";
+"Power increase of up to %d%% after taking the potion.";
 "Zvıšení síly na %d%% pøi vypití elixíru.";
 
-"%d%% È®·ü·Î ÀûÅğÄ¡½Ã »ı¸í·Â È¸º¹";
+"%d%% Chance of filling up Hit Points after a victory.";
 "%d%% šance na naplnìní bodù ivotní energie, pokud vyhraješ.";
 
-"±âÀıÇÏÁö ¾ÊÀ½ %d%%";
+"No Dizziness %d%%";
 "adná závra %d%%";
 
-"´À·ÁÁöÁö ¾ÊÀ½ %d%%";
+"No Slowing Down %d%%";
 "ádné zpomalení %d%%";
 
-"³Ñ¾îÁöÁö ¾ÊÀ½ %d%%";
+"No falling down %d%%";
 "ádnı pád %d%%";
 
-"°ø°İ·Â +%d";
+"Attack Power + %d";
 "Síla útoku +%d";
 
-"¹æ¾î·Â +%d";
+"Armour + %d";
 "Brnìní + %d";
 
-"OX ¹®Á¦ ½ºÅ©¸³Æ® ·Îµù ½ÇÆĞ";
+"OX quiz script could not be loaded.";
 "OX Quiz Skript nemùe bıt nahrán.";
 
-"¸¶¹ı °ø°İ·Â +%d";
+"Magical Attack + %d";
 "Magickı útok + %d";
 
-"¸¶¹ı ¹æ¾î·Â +%d";
+"Magical Defence + %d";
 "Magická obrana + %d";
 
-"ÃÖ´ë Áö±¸·Â +%d";
+"Maximum Endurance + %d";
 "Maximální vytrvalost + %d";
 
-"¹«»ç¿¡°Ô °­ÇÔ +%d%%";
+"Strong against Warriors + %d%%";
 "Síla proti Váleèníkùm + %d%%";
 
-"ÀÚ°´¿¡°Ô °­ÇÔ +%d%%";
+"Strong against Ninjas + %d%%";
 "Síla proti Ninjùm + %d%%";
 
-"¼ö¶ó¿¡°Ô °­ÇÔ +%d%%";
+"Strong against Sura + %d%%";
 "Síla proti Surùm + %d%%";
 
-"¹«´ç¿¡°Ô °­ÇÔ +%d%%";
+"Strong against Shamans + %d%%";
 "Síla proti Šamanùm + %d%%";
 
-"¸ó½ºÅÍ¿¡°Ô °­ÇÔ +%d%%";
+"Strength against monsters + %d%%";
 "Síla proti nestvùrám + %d%%";
 
-"°ø°İ·Â +%d%%";
+"Attack + %d%%";
 "Útok + %d%%";
 
-"¹æ¾î·Â +%d%%";
+"Defence + %d%%";
 "Obrana + %d%%";
 
-"OX ¹®Á¦ ½ºÅ©¸³Æ® ·Îµù ¼º°ø";
+"OX quiz script has loaded.";
 "OX Quiz Skript je nahrán.";
 
-"°æÇèÄ¡ %d%%";
+"Experience %d%%";
 "Zkušenost %d%%";
 
-"¾ÆÀÌÅÛ µå·ÓÀ² %.1f¹è";
+"Chance to find an Item %. 1f";
 "Šance nalézt pøedmìt %. 1f";
 
-"µ· µå·ÓÀ² %.1f¹è";
+"Chance to find Yang %. 1f";
 "Šance nalézt Yangy %. 1f";
 
-"ÃÖ´ë »ı¸í·Â +%d%%";
+"Maximum Energy +%d%%";
 "Horní limit ivotní energie +%d%%";
 
-"ÃÖ´ë Á¤½Å·Â +%d%%";
-"Horní limit ivotní energie +%d%%";
-
-"½ºÅ³ µ¥¹ÌÁö %d%%";
+"Skill Damage %d%%";
 "Poškození schopností %d%%";
 
-"ÆòÅ¸ µ¥¹ÌÁö %d%%";
+"Hit Damage %d%%";
 "Poškození úderem %d%%";
 
-"½ºÅ³ µ¥¹ÌÁö ÀúÇ× %d%%";
+"Resistance against Skill Damage %d%%";
 "Odolnost proti poškození schopností %d%%";
 
-"ÆòÅ¸ µ¥¹ÌÁö ÀúÇ× %d%%";
+"Resistance against Hits %d%%";
 "Odolnost proti úderùm %d%%";
 
-"¹«»ç°ø°İ¿¡ %d%% ÀúÇ×";
+"%d%% Resistance against Warrior Attacks";
 "%d%% odolnost proti útoku váleèníka";
 
-"¾È³çÇÏ¼¼¿ä. ¸ŞÆ¾2 ÀÔ´Ï´Ù.";
+"Welcome to Metin2.";
 "Vítejte v Metin2.";
 
-"ÀÚ°´°ø°İ¿¡ %d%% ÀúÇ×";
+"%d%% Resistance against Ninja Attacks";
 "%d%% odolnost proti útoku Ninji";
 
-"¼ö¶ó°ø°İ¿¡ %d%% ÀúÇ×";
+"%d%% Resistance against Sura Attacks";
 "%d%% odolnost proti útoku Sury";
 
-"¹«´ç°ø°İ¿¡ %d%% ÀúÇ×";
+"%d%% Resistance against Shaman Attacks";
 "%d%% odolnost proti útoku Šamana";
 
-" (¸¸·áÀÏ : %d³â %d¿ù %dÀÏ)";
+"(Procedure: %d y- %d m - %d d)";
 "(Procedura: %d r- %d m - %d d)";
 
-"Ã¤ÆÃ ±İÁö »óÅÂÀÔ´Ï´Ù.";
+"Your chat is blocked.";
 "Tvùj chat je blokován.";
 
-"¿ÜÄ¡±â´Â À¯·áÈ¸¿ø¸¸ »ç¿ëÇÒ¼ö ÀÖ½À´Ï´Ù";
+"You need a higher level to be able to call.";
 "Potøebuješ vyšší úroveò, abys mohl volat.";
 
-"¿ÜÄ¡±â´Â ·¹º§ %d ÀÌ»ó¸¸ »ç¿ë °¡´É ÇÕ´Ï´Ù.";
+"You need a minimum level of %d to be able to call.";
 "Potøebuješ minimálnì úroveò %d, abys mohl volat.";
 
-"ÆÄÆ¼ ÁßÀÌ ¾Æ´Õ´Ï´Ù.";
+"You are not in this Group.";
 "Nejsi v této skupinì.";
 
-"±æµå¿¡ °¡ÀÔÇÏÁö ¾Ê¾Ò½À´Ï´Ù.";
+"You did not join this Guild.";
 "Nepøipojil jsi se k tomuto cechu.";
 
-"»ó´ë¹æÀÌ ¸Ş½ÅÁ® Ãß°¡ °ÅºÎ »óÅÂÀÔ´Ï´Ù.";
+"The player has rejected your request to add him to your friend list.";
 "Hráè odmítl bıt pøidán do tvého seznamu pøátel.";
 
-"OX ÀÌº¥Æ®°¡ ½ÃÀÛµÇ¾ú½À´Ï´Ù.";
+"OX Event has started.";
 "Soutì OX zaèala.";
 
-"<¸Ş½ÅÁ®> ¿î¿µÀÚ´Â ¸Ş½ÅÁ®¿¡ Ãß°¡ÇÒ ¼ö ¾ø½À´Ï´Ù.";
+"[Friends] You cannot add a GM to your list.";
 "[Seznam pøátel]  Nemùes pøidat GM do tvého listu pøátel.";
 
-"%s ´ÔÀº Á¢¼ÓµÇ ÀÖÁö ¾Ê½À´Ï´Ù.";
+"%s is not online.";
 "%s není ve høe.";
 
-"°Å·¡ ÈÄ %dÃÊ ÀÌ³»¿¡ Ã¢°í¸¦ ¿­¼ö ¾ø½À´Ï´Ù.";
+"After a trade, you have to wait %d seconds before you can open a shop.";
 "Po skonèení obchodování mùeš otevøít stánek a za %d vteøin.";
 
-"Ã¢°í¸¦ ¿¬ÈÄ %dÃÊ ÀÌ³»¿¡´Â °Å·¡¸¦ ÇÒ¼ö ¾ø½À´Ï´Ù.";
+"You can trade again in %d seconds.";
 "Znovu mùeš obchodovat za %d vteøin.";
 
-"¾×¼ö°¡ 20¾ï ³ÉÀ» ÃÊ°úÇÏ¿© °Å·¡¸¦ ÇÒ¼ö°¡ ¾ø½À´Ï´Ù..";
+"You have more than 2 Billion Yang. You cannot trade.";
 "Máš víc jak 2 Biliony Yangù. Nemùeš obchodovat.";
 
-"´Ù¸¥ °Å·¡ÁßÀÏ°æ¿ì °³ÀÎ»óÁ¡À» ¿­¼ö°¡ ¾ø½À´Ï´Ù.";
+"You cannot open a private shop while another window is open.";
 "Nemùeš otevøít soukromı stánek, kdy je otevøeno další okno.";
 
-"»ó´ë¹æÀÇ ÃÑ±İ¾×ÀÌ 20¾ï ³ÉÀ» ÃÊ°úÇÏ¿© °Å·¡¸¦ ÇÒ¼ö°¡ ¾ø½À´Ï´Ù..";
+"The player has more than 2 Billion Yang. You cannot trade with him.";
 "Hráè má více jak 2 Biliony Yangù. Nemùeš s ním obchodovat.";
 
-"<Ã¢°í> ¿Å±æ ¼ö ¾ø´Â À§Ä¡ÀÔ´Ï´Ù.";
+"[Storeroom] No movement possible.";
 "[Skladištì] Není monı ádnı pøesun.";
 
-"<Ã¢°í> ÀÌ ¾ÆÀÌÅÛÀº ³ÖÀ» ¼ö ¾ø½À´Ï´Ù.";
+"[Storeroom] The item cannot be stored.";
 "[Skladištì] Pøedmìt nemùe bıt uskladnìn.";
 
-"<ÆÄÆ¼> ÆÄÆ¼¿äÃ»À» ÇÑ Ä³¸¯ÅÍ¸¦ Ã£À»¼ö ¾ø½À´Ï´Ù.";
+"[Group] The player who invited you is not online.";
 "[Skupina] Hráè kterı zval, není online.";
 
-"À»µÎÁö¸¦ ÅëÇÏ¿© ÀÔÀå °¡´ÉÇÕ´Ï´Ù.";
+"Uriel allowed to enter.";
 "S Urielovım svolením mùeš vstoupit.";
 
-"<ÆÄÆ¼> ¸®´õ¸¸ º¯°æÇÒ ¼ö ÀÖ½À´Ï´Ù.";
+"[Group] Only the group leader can change this.";
 "[Skupina] Pouze vùdce skupiny mùe tohle zmìnit.";
 
-"<ÆÄÆ¼> »óÅÂ¸¦ º¯°æÇÏ·Á´Â »ç¶÷ÀÌ ÆÄÆ¼¿øÀÌ ¾Æ´Õ´Ï´Ù.";
+"[Group] The target is not a member of your group.";
 "[Skupina] Cíl není èlen tvé skupiny.";
 
-"<ÆÄÆ¼> ´øÀü ¾È¿¡¼­´Â ÆÄÆ¼¿¡¼­ Ãß¹æÇÒ ¼ö ¾ø½À´Ï´Ù.";
+"[Group] You cannot kick out a player while you are in a dungeon.";
 "[Skupina] Na tomto místì nemùeš vykopnout hráèe ze skupiny.";
 
-"<ÆÄÆ¼> ´øÁ¯³»¿¡¼­´Â ÆÄÆ¼¿øÀ» Ãß¹æÇÒ ¼ö ¾ø½À´Ï´Ù.";
-"[Skupina] Na tomto místì nemùeš vykopnout hráèe ze skupiny.";
-
-"<ÆÄÆ¼> ÆÄÆ¼¿¡¼­ Ãß¹æ´çÇÏ¼Ì½À´Ï´Ù.";
+"[Group] You have been out kicked of the group.";
 "[Skupina] Byl jsi vykopnut ze skupiny.";
 
-"<ÆÄÆ¼> ´øÁ¯³»¿¡¼­´Â ÆÄÆ¼¸¦ ³ª°¥ ¼ö ¾ø½À´Ï´Ù.";
-"[Skupina] Na tomto místì nemùeš opustit skupinu.";
-
-"<ÆÄÆ¼> ´Ù¸¥ ÆÄÆ¼¿øÀ» Å»Åğ½ÃÅ³ ¼ö ¾ø½À´Ï´Ù.";
+"[Group] You cannot kick out group members.";
 "[Skupina] Nemùeš vykopnout èleny skupiny.";
 
-"<±æµå> ÇØ»êÇÑ ÈÄ %dÀÏ ÀÌ³»¿¡´Â ±æµå¸¦ ¸¸µé ¼ö ¾ø½À´Ï´Ù.";
+"[Guild] After disbanding a guild, you cannot create a new one for %d days.";
 "[Cech] Po smazání cechu nemùeš vytvoøit novı po dobu %d dní.";
 
-"<±æµå> Å»ÅğÇÑ ÈÄ %dÀÏ ÀÌ³»¿¡´Â ±æµå¸¦ ¸¸µé ¼ö ¾ø½À´Ï´Ù.";
+"[Guild] After leaving a guild, you cannot create a new one for %d days.";
 "[Cech] Po opuštìní cechu nemùeš zaloit novı po dobu %d dní.";
 
-"ÀûÇÕÇÏÁö ¾ÊÀº ±æµå ÀÌ¸§ ÀÔ´Ï´Ù.";
+"This guild name is invalid.";
 "Jméno cechu je neplatné.";
 
-"¸¹Àº Âü¿© ºÎÅ¹µå¸³´Ï´Ù.";
+"We request the participation of a lot of players.";
 "ádáme úèast mnoha hráèù.";
 
-"<±æµå> [%s] ±æµå°¡ »ı¼ºµÇ¾ú½À´Ï´Ù.";
+"[Guild] [%s] guild has been created.";
 "[Cech] [%s] cech byl vytvoøen.";
 
-"<±æµå> ±æµå »ı¼º¿¡ ½ÇÆĞÇÏ¿´½À´Ï´Ù.";
+"[Guild] Creation of the guild has failed.";
 "[Cech] Vytvoøení cechu selhalo.";
 
-"<ÆÄÆ¼> ÆÄÆ¼ ±â¼úÀº ÆÄÆ¼Àå¸¸ »ç¿ëÇÒ ¼ö ÀÖ½À´Ï´Ù.";
+"[Group] Only the group leader can use group skills.";
 "[Skupina] Jen vedoucí skupiny mùe pouívat skupinové schopnosti.";
 
-"<ÆÄÆ¼> ¼ÒÈ¯ÇÏ·Á´Â ´ë»óÀ» Ã£À» ¼ö ¾ø½À´Ï´Ù.";
+"[Group] The target has not been found.";
 "[Skupina] Cíl nenalezen.";
 
-"<±æµå> Àß¸øµÈ ±İ¾×ÀÔ´Ï´Ù.";
+"[Guild] That is not the correct amount of Yang.";
 "[Cech] Tohle není správné mnoství Yangù.";
 
-"<±æµå> °¡Áö°í ÀÖ´Â µ·ÀÌ ºÎÁ·ÇÕ´Ï´Ù.";
+"[Guild] You do not have enough Yang.";
 "[Cech] Nemáš dostatek Yangù.";
 
-"<±æµå> ±×·¯ÇÑ »ç¶÷À» Ã£À» ¼ö ¾ø½À´Ï´Ù.";
+"[Guild] The person you were searching for cannot be found.";
 "[Cech] Hledaná osoba nemùe bıt nalezena.";
 
-"<±æµå> »ó´ë¹æÀÌ °°Àº ±æµå°¡ ¾Æ´Õ´Ï´Ù.";
+"[Guild] This person is not in the same guild.";
 "[Cech] Tahle osoba není ve stejném cechu.";
 
-"<±æµå> ±æµå¿øÀ» °­Á¦ Å»Åğ ½ÃÅ³ ±ÇÇÑÀÌ ¾ø½À´Ï´Ù.";
+"[Guild] You do not have the authority to kick out guild members.";
 "[Cech] Nemùeš vykopnout èleny cechu.";
 
-"<±æµå> ±æµå¿ø %s ´ÔÀ» °­Á¦ Å»Åğ ½ÃÄ×½À´Ï´Ù.";
+"[Guild] The guild member %s has been kicked out of the Guild.";
 "[Cech] Cechovní èlen %s byl vykopnut z cechu.";
 
-"OXÀÌº¥Æ®°¡ ´İÈ÷Áö ¾Ê¾Ò°Å³ª, ÄûÁî ÃâÁ¦ÁßÀÔ´Ï´Ù.(flag: %d)";
+"OX The Event has not ended yet. An error has occurred. (flag: %d)";
 "Soutì OX ještì neskonèila, objevily se chyby.(flag: %d)";
 
-"<±æµå> ±æµå¿øÀ» °­Á¦ Å»Åğ ½ÃÄ×½À´Ï´Ù.";
+"[Guild] You have kicked a guild member out.";
 "[Cech] Vyhodil jsi èlena cechu.";
 
-"<±æµå> Á÷À§ ÀÌ¸§À» º¯°æÇÒ ±ÇÇÑÀÌ ¾ø½À´Ï´Ù.";
+"[Guild] You do not have the authority to change your rank name.";
 "[Cech] Nemùeš zmìnit své hodnostní jméno.";
 
-"<±æµå> ±æµåÀåÀÇ Á÷À§ ÀÌ¸§Àº º¯°æÇÒ ¼ö ¾ø½À´Ï´Ù.";
+"[Guild] The guild leader's rights cannot be changed.";
 "[Cech] Práva cechovního vùdce nemohou bıt zmìnìny.";
 
-"<±æµå> ÀûÇÕÇÏÁö ¾ÊÀº Á÷À§ ÀÌ¸§ ÀÔ´Ï´Ù.";
+"[Guild] This rank name is invalid.";
 "[Cech] Hodnostní jméno je neplatné.";
 
-"<±æµå> Á÷À§ ±ÇÇÑÀ» º¯°æÇÒ ±ÇÇÑÀÌ ¾ø½À´Ï´Ù.";
+"[Guild] You do not have the authority to change your position.";
 "[Cech] Nemùeš zmìnit svoji pozici.";
 
-"<±æµå> ±æµåÀåÀÇ ±ÇÇÑÀº º¯°æÇÒ ¼ö ¾ø½À´Ï´Ù.";
+"[Guild] The rights of the guild leader cannot be changed.";
 "[Cech] Práva cechovního vùdce nemùou bıt zmìnìny.";
 
-"<±æµå> %uÀÇ °æÇèÄ¡¸¦ ÅõÀÚÇÏ¿´½À´Ï´Ù.";
+"[Guild] %u experience points used.";
 "[Cech] Pouito %u zkušeností.";
 
-"<±æµå> °æÇèÄ¡ ÅõÀÚ¿¡ ½ÇÆĞÇÏ¿´½À´Ï´Ù.";
+"[Guild] Experience usage has failed.";
 "[Cech] Uití zkušeností selhalo.";
 
-"<±æµå> µ·ÀÌ ºÎÁ·ÇÕ´Ï´Ù.";
+"[Guild] Insufficient Yang in the guild treasury.";
 "[Cech] V cechovní pokladnici nemáš dostatek Yangù!";
 
-"<±æµå> ¿ë½Å·Â È¸º¹¿¡ ½ÇÆĞÇÏ¿´½À´Ï´Ù.";
+"[Guild] Dragon ghost was not restored.";
 "[Cech] Draèí duch nebyl obnoven.";
 
-"Àá½Ã ÈÄ OX ÀÌº¥Æ®¸¦ ´Ù½Ã ½ÃÀÛÇÏ°Ú½À´Ï´Ù.";
+"The OX Event will be restarted shortly.";
 "Soutì OX bude zakrátko znovu spuštìna.";
 
-"<±æµå> °øÁö±ÛÀ» ÀÛ¼ºÇÒ ±ÇÇÑÀÌ ¾ø½À´Ï´Ù.";
+"[Guild] You do not have the authority to make an announcement.";
 "[Cech] Nemùeš udìlat prohlášení.";
 
-"<±æµå> Á÷À§¸¦ º¯°æÇÒ ±ÇÇÑÀÌ ¾ø½À´Ï´Ù.";
+"[Guild] You do not have the authority to change the position.";
 "[Cech] Nemùeš zmìnit pozici.";
 
-"<±æµå> ±æµåÀåÀÇ Á÷À§´Â º¯°æÇÒ ¼ö ¾ø½À´Ï´Ù.";
+"[Guild] The guild leader's position cannot be changed.";
 "[Cech] Hodnost cechovního vùdce nemùe bıt zmìnìna.";
 
-"<±æµå> ±æµåÀåÀ¸·Î Á÷À§¸¦ º¯°æÇÒ ¼ö ¾ø½À´Ï´Ù.";
+"[Guild] You cannot make yourself guild leader.";
 "[Cech] Nemùeš se udìlat cechovním vùdcem.";
 
-"<±æµå> Àå±ºÀ» ÁöÁ¤ÇÒ ±ÇÇÑÀÌ ¾ø½À´Ï´Ù.";
+"[Guild] You do not have the authority to choose the guild leader.";
 "[Cech] Nemùeš vybrat vùdce cechu.";
 
-"<±æµå> ´õÀÌ»ó Àå¼ö¸¦ ÁöÁ¤ÇÒ ¼ö ¾ø½À´Ï´Ù.";
+"[Guild] You cannot choose any more guild leaders.";
 "[Cech] Nemùeš vybrat více vùdcù.";
 
-"¾ÆÀÌÅÛÀ» °Ç³×ÁÙ ¼ö ¾ø½À´Ï´Ù.";
+"You cannot trade this item.";
 "Nemùeš obchodovat s tímto pøedmìtem.";
 
-"ºÒ¹ı ÇÁ·Î±×·¥ÀÌ °¨Áö µÇ¾î °ÔÀÓÀÌ Á¾·á µË´Ï´Ù.";
+"Illegal software has been detected. The game is being shut down.";
 "Ilegální software rozpoznán. Hra bude ukonèena.";
 
-"¼ÒÀ¯ µ·ÀÌ 20¾ï³ÉÀ» ³Ñ¾î °Å·¡¸¦ ÇÛ¼ö°¡ ¾ø½À´Ï´Ù.";
+"You have more than 2 Billion Yang with you. You cannot trade.";
 "Máš více jak 2 Bilionù Yangù. Nemùeš obchodovat.";
 
-"±İ¾×ÀÌ ºÎÁ·ÇÕ´Ï´Ù.";
+"Invalid Yang.";
 "Neplatnı Yang.";
 
-"ÇöÀç ÀÌº¥Æ® Âü°¡ÀÚ ºĞµéÀº ¸¶À»·Î ÀÌµ¿ µÇ°Ú½À´Ï´Ù.";
+"The present event is limited to one area.";
 "Souèasná událost je omezena jen na jednu oblast.";
 
-"¾ÆÀÌÅÛ ·ê·¿ ½ÃÀÛ.";
+"Start Item Roulette.";
 "Spustit ruletu pøedmìtù.";
 
-"¸Ó´Ï  ·ê·¿ ½ÃÀÛ.";
+"Start Yang Roulette.";
 "Spustit ruletu Yangù.";
 
-"ÇöÀç ¿Â¶óÀÎ »óÅÂ ÀÔ´Ï´Ù. ±Ó¸»À» ÀÌ¿ëÇÏ¼¼¿ä.";
+"The player is online. Please use whisper to chat.";
 "Hráè je online. Pouij šeptání na rozhovor.";
 
-"ÇÚµåÆù ¹øÈ£°¡ µî·ÏµÇ¾î ÀÖÁö ¾Ê½À´Ï´Ù.";
+"The cell phone number is not registered.";
 "Mobilní telefonní èíslo není registrováno.";
 
-"¹®ÀÚ ¸Ş¼¼Áö Àü¼ÛÀº ·¹º§ 20ºÎÅÍ ÇÒ ¼ö ÀÖ½À´Ï´Ù.";
+"You need to be at least on level 20 to be able to send text messages.";
 "Musíš mít minimálnì úroveò 20 na posílání textovıch zpráv.";
 
-"¹®ÀÚ ¸Ş¼¼Áö Àü¼Û¿¡´Â 2000¿øÀÌ ÇÊ¿ä ÇÕ´Ï´Ù.";
+"You need 2000 DT to send a text message.";
 "Potøebuješ 2000 DT na poslání textové zprávy.";
 
-"¹®ÀÚ ¸Ş¼¼Áö¸¦ Àü¼Û Çß½À´Ï´Ù.";
+"Your text message has been sent.";
 "Tvá textová zpráva byla odeslána.";
 
-"%s ±æµåÀÇ %sÀÌ %d%% Áõ°¡Çß½À´Ï´Ù!";
+"%s of the Guild %s raised up to %d%% !";
 "%s cechu %s bylo zvıšeno na %d%%!";
 
-"%s ±æµåÀÇ %sÀÌ Á¤»óÀ¸·Î µ¹¾Æ¿Ô½À´Ï´Ù.";
+"%s of the Guild %s normal again.";
 "%s cechu %s je opìt normální.";
 
-"%sÀÇ %sÀÌ %d%% Áõ°¡Çß½À´Ï´Ù!";
+"%s: %s has increased by %d%%!";
 "%s: %s zvıšeno o %d%%!";
 
-"%sÀÇ %sÀÌ Á¤»óÀ¸·Î µ¹¾Æ¿Ô½À´Ï´Ù.";
+"%s 's %s normal again.";
 "%s 's %s je opìt normální.";
 
-"°î±ªÀÌ ¼ö·Ãµµ°¡ ÃÖ´ë(%d)°¡ µÇ¾ú½À´Ï´Ù.";
+"Your mining points have reached their maximum. (%d)";
 "Tvé tìební body se zvıšily na maximum. (%d).";
 
-"°î±ªÀÌ°¡ ÃÖ´ë ¼ö·Ãµµ¿¡ µµ´ŞÇÏ¿´½À´Ï´Ù.";
+"Your mining points have reached their maximum level.";
 "Tvé tìební body se zvıšily na nejvyšší úroveò.";
 
-"³ª¹«²Û¸¦ ÅëÇØ ´ÙÀ½ ·¹º§ÀÇ °î±ªÀÌ·Î ¾÷±×·¹ÀÌµå ÇÒ ¼ö ÀÖ½À´Ï´Ù.";
+"You can get lumberjack Deokbae to upgrade your Pickaxe.";
 "Mùeš vylepšit svùj krumpáè s pomocí døevorubce Deokbae.";
 
-"°î±ªÀÌÀÇ ¼ö·Ãµµ°¡ Áõ°¡ÇÏ¿´½À´Ï´Ù! (%d/%d)";
+"Your Mining Points have increased! (%d/%d)";
 "Tvé tìební body se zvıšily! (%d/%d)";
 
-"°î±ªÀÌ¸¦ µé°í ÀÖÁö ¾Ê¾Æ¼­ Ä¶ ¼ö ¾ø½À´Ï´Ù.";
+"You cannot mine without a Pick.";
 "Bez krumpáèe nemùeš kopat.";
 
-"´õÀÌ»ó Ä³³¾ ¼ö ¾ø½À´Ï´Ù.";
+"Nothing to mine here.";
 "Zde není nic na kopání.";
 
-"Ã¤±¤¿¡ ¼º°øÇÏ¿´½À´Ï´Ù.";
+"The mining has been successful.";
 "Kopání bylo úspìšné.";
 
-"Ã¤±¤¿¡ ½ÇÆĞÇÏ¿´½À´Ï´Ù.";
+"The mining has failed.";
 "Kopání se nezdaøilo.";
 
-"<¸Ş½ÅÁ®> %s ´ÔÀ» Ä£±¸·Î Ãß°¡ÇÏ¿´½À´Ï´Ù.";
+"[Friends] You have added %s as a friend.";
 "[Seznam pøátel] Pøidal jsi %s jako pøítele.";
 
-"Àá½Ã ÈÄ ¸¶À»·Î ÀÌµ¿µÇ°Ú½À´Ï´Ù.";
+"The player will be teleported into the city shortly.";
 "Hráè bude za chvíli pøemístìn do mìsta.";
 
-"<¸Ş½ÅÁ®> %s ´ÔÀ» ¸Ş½ÅÀú¿¡¼­ »èÁ¦ÇÏ¿´½À´Ï´Ù.";
+"[Friends] You have deleted %s from the list.";
 "[Seznam pøátel] Vymazal jsi %s ze seznamu.";
 
-"¼­¹ö¿¡ Ä¡¸íÀûÀÎ ¿À·ù°¡ ¹ß»ıÇÏ¿© ÀÚµ¿À¸·Î ÀçºÎÆÃµË´Ï´Ù.";
+"A critical server error has occurred. The server will restart automatically.";
 "Kritická chyba serveru. Server bude automaticky restartován.";
 
-"10ÃÊÈÄ ÀÚµ¿À¸·Î Á¢¼ÓÀÌ Á¾·áµÇ¸ç,";
+"You will be disconnected automatically in 10 seconds.";
 "Budeš odpojen za 10 vteøin.";
 
-"5ºĞ ÈÄ¿¡ Á¤»óÀûÀ¸·Î Á¢¼ÓÇÏ½Ç¼ö ÀÖ½À´Ï´Ù.";
+"You can connect again after 5 minutes.";
 "Mùeš se pøipojit za 5 minut.";
 
-"(%s) ±æµå°¡ »ı¼ºµÇ¾ú½À´Ï´Ù. [ÀÓ½Ã]";
+"(%s) guild has been created. [Temporary]";
 "(%s) Cech vytvoøen. [Doèasnì]";
 
-"ÇöÀç ÀüÀïÁßÀÎ ±æµå ÀÔ´Ï´Ù";
+"This guild is at war.";
 "Cech je ve válce.";
 
-"%s: Á¸ÀçÇÏÁö ¾Ê´Â ±æµå ÀÔ´Ï´Ù.";
+"%s: This guild does not exist.";
 "%s: Tento cech neexistuje.";
 
-"±×·± ÀÌ¸§ ¶Ç´Â ¹øÈ£ÀÇ ±æµå°¡ ¾ø½À´Ï´Ù.";
+"A guild with this name or number does not exist.";
 "Cech s tímto jménem nebo èíslem neexistuje.";
 
-"Á¸ÀçÇÏÁö ¾Ê´Â °Ç¹°ÀÔ´Ï´Ù.";
+"The building does not exist.";
 "Tato budova neexistuje.";
 
-"°°ÀÌ ÁöÀ» ¼ö ¾ø´Â Á¾·ùÀÇ °Ç¹°ÀÌ Áö¾îÁ® ÀÖ½À´Ï´Ù.";
+"This type of building can only be erected once.";
 "Tenhle typ budovy mùe bıt postaven pouze jednou.";
 
-"OXÀÌº¥Æ® ¸ÊÀ» ¸ÕÀú ´İ¾Æ ÁÖ¼¼¿ä.(Flag: %d)";
+"Close the OX event card first. (Flag: %d)";
 "Nejdøíve zavøi kartu soutìe OX. (Flag: %d)";
 
-"°Ç¼³¿¡ ÇÊ¿äÇÑ °Ç¹°ÀÌ Áö¾îÁ® ÀÖÁö ¾Ê½À´Ï´Ù.";
+"The Main Building has to be erected first.";
 "Nejdøíve musí bıt postavena základní budova.";
 
-"°Ç¹° ºñ¿ë Á¤º¸ ÀÌ»óÀ¸·Î °Ç¼³ ÀÛ¾÷¿¡ ½ÇÆĞÇß½À´Ï´Ù.";
+"Building failed because of incorrect pricing.";
 "Stavba selhala kvùli špatné stavební cenì.";
 
-"°Ç¼³ ºñ¿ëÀÌ ºÎÁ·ÇÕ´Ï´Ù.";
+"Your guild does not have enough Yang to erect this building.";
 "Tvùj cech nemá dostatek Yangù na stavbu této budovy.";
 
-"ÀÚÀç°¡ ºÎÁ·ÇÏ¿© °Ç¼³ÇÒ ¼ö ¾ø½À´Ï´Ù.";
+"You do not have enough resources to build a building.";
 "Na tuto budovu nemáš dostatek surovin.";
 
-"°Ç¹°À» ÁöÀ» ¼ö ¾ø´Â À§Ä¡ÀÔ´Ï´Ù.";
+"You cannot erect a building at this place.";
 "Nemùeš postavit budovu na tomto místì.";
 
-"Á¸ÀçÇÏÁö ¾Ê´Â Ä³¸¯ÅÍ ÀÔ´Ï´Ù.";
+"This character does not exist.";
 "Tato postava neexistuje.";
 
-"´ë·Ã °­Á¦ Á¾·á ½ÇÆĞ";
+"Duel has not been successfully cancelled.";
 "Souboj nezrušen.";
 
-"´ë·Ã °­Á¦ Á¾·á ¼º°ø";
+"Duel cancelled successfully.";
 "Souboj úspìšnì zrušen.";
 
-"´ë·ÃÀÌ ¼º°øÀûÀ¸·Î ½ÃÀÛ µÇ¾ú½À´Ï´Ù.";
+"The duel has been successfully started.";
 "Souboj úspìšnì zahájen.";
 
-"´ë·Ã ½ÃÀÛ¿¡ ¹®Á¦°¡ ÀÖ½À´Ï´Ù.";
+"There is a problem with initiating the duel.";
 "Problém se zahájením souboje.";
 
-"¹®Á¦¸¦ ÃâÁ¦ÇÏÁö ¸øÇß½À´Ï´Ù.";
+"No errors occurred.";
 "Nevyskytly se ádné chyby.";
 
-"´ë·ÃÀÚ°¡ ¾ø½À´Ï´Ù.";
+"There are no combatants.";
 "Zde nejsou ádní bojovníci.";
 
-"³²Àº ½ºÅÈ Æ÷ÀÎÆ®°¡ ¾ø½À´Ï´Ù.";
+"No status points left.";
 "Nezbyly ádné body vlastností tìla.";
 
-"³²Àº ½ºÅÈ Æ÷ÀÎÆ®°¡ Àû½À´Ï´Ù.";
+"Remaining status points are too low.";
 "Zbıvá pøíliš málo bodù vlastností tìla.";
 
-"°ªÀ» Àß¸ø ÀÔ·ÂÇÏ¿´½À´Ï´Ù.";
+"You entered an incorrect value.";
 "Vloil jsi neplatnou hodnotu.";
 
-"¸í·É¾îÀÇ ¼­ºê Ä¿¸Çµå°¡ Àß¸ø µÇ¾ú½À´Ï´Ù.";
+"Suborder or the Order is incorrect.";
 "Subordinace rozkazu je neplatná.";
 
-"ÇÃ·¹ÀÌ¾î %d ¿Í ÇÃ·¹ÀÌ¾î  %d¸¦ ÆÄÈ¥½ÃÅµ´Ï´Ù..";
+"Broken contract between player %d and player %d.";
 "Zrušenı kontrakt mezi hráèem %d a hráèem %d.";
 
-"·í·¿À» µ¹¸³´Ï´Ù. ±İ¾× %d";
+"Turn the Roulette for %d Yang.";
 "Zatoèit ruletou za %d Yangù.";
 
-"¾ÆÀÌÅÛ·Î±×°¡ syslog ¿¡ ³²¾Ò½À´Ï´Ù";
+"The Item log placed into the syslog.";
 "Záznam pøedmìtu uloen do systémového záznamu.";
 
-"°¢Á¦±¹ ÁøÇà Á¤º¸";
+"Information for the Kingdoms";
 "Informace pro království";
 
-"¼±ÅÃ ¸Ê Á¤º¸ ¼ºÁö %d Åë·Î %d %d %d";
+"Choose the Map Information of the Holy Land %d Entrance %d %d %d";
 "Vyber informace mapy svaté zemì %d vstup %d %d %d";
 
-"¹®Á¦¸¦ ÃâÁ¦ÇÏ¿´½À´Ï´Ù.";
+"An error has occurred.";
 "Objevila se chyba.";
 
-"%s killcount %d mobkillcount %d bosskillcount %d ¼ºÁö ÁøÀÔ¼ö %d";
+"%s killcount %d mobkillcount %d bosskillcount %d Number Holy Land %d";
 "%s zabití %d zabité pøíšery %d zabití bossù %d Èíslo svaté zemì %d";
 
-"³ªÀÇ »ï°Å¸® ÁøÇàÁ¤º¸";
+"Information about the status of the kingdom battle";
 "Informace o stavu bitvy království";
 
-"Äù½ºÆ®¸¦ ·ÎµåÇÏ´Â ÁßÀÔ´Ï´Ù. Àá½Ã¸¸ ±â´Ù·Á ÁÖ½Ê½Ã¿À.";
+"Your request is loading. Please wait.";
 "Tvùj poadavek je zavádìn. Prosím èekej.";
 
-"´Ù¸¥°Å·¡Ã¢ÀÌ ¿­¸°»óÅÂ¿¡¼­´Â Ã¢°í¸¦ ¿­¼ö°¡ ¾ø½À´Ï´Ù.";
+"You cannot open a Storeroom while another window is open.";
 "Nemùeš otevøít Skladištì, kdy je otevøeno další okno.";
 
-"<Ã¢°í> Ã¢°í ºñ¹Ğ¹øÈ£°¡ º¯°æµÇ¾ú½À´Ï´Ù.";
+"[Storeroom] Storeroom password has been changed.";
 "[Skladištì] Heslo ke skladišti bylo zmìnìno.";
 
-"<Ã¢°í> ±âÁ¸ ºñ¹Ğ¹øÈ£°¡ Æ²·È½À´Ï´Ù.";
+"[Storeroom] You have entered the wrong password.";
 "[Skladištì] Zadal jsi špatné heslo.";
 
-"°áÀç±â°£ÀÌ %dºĞ ÈÄ ¸¸·á µË´Ï´Ù.";
+"Your playing time is going to run out in %d minutes.";
 "Tvùj herní èas vyprší za %d minut.";
 
-"Á¤»óÀûÀ¸·Î ÅõÇ¥¸¦ÇÏ¿´½À´Ï´Ù.";
+"Regularly voted.";
 "Øádnì voleno.";
 
-"ÀÌ¹ÌÅõÇ¥¸¦ ÇßÀ½";
+"Already voted.";
 "Ji voleno.";
 
-"%s ´ÔÀº Á¤»óÀûÀ¸·Î Ãâ¸¶¸¦ ÇÏ¿´½À´Ï´Ù.";
+"%s player already in the vote.";
 "Hráè %s je ji ve volbì.";
 
-"OXÀÌº¥Æ®°¡ ¿­·Á ÀÖÁö ¾Ê°Å³ª ¹®Á¦ ÃâÁ¦ÁßÀÔ´Ï´Ù.(Flag: %d)";
+"OX Event is over. No errors occurred. (Flag: %d)";
 "Soutì OX skonèila, nevyskytly se ádné chyby.(Flag: %d)";
 
-"Ãâ¸¶¸¦ ÇÒ¼ö°¡ ¾ø½À´Ï´Ù";
+"Cannot run for office.";
 "Nemùe bıt zvolen.";
 
-"ÇöÀç %s ±¹°í¿¡´Â %lu ÀÇ µ·ÀÌ ÀÖ½À´Ï´Ù";
+"%s still has %u Yang available.";
 "%s má stále %u Yangù.";
 
-"ÇöÀç %s ±¹°í¿¡´Â %d ÀÇ µ·ÀÌ ÀÖ½À´Ï´Ù";
+"%s still has %d Yang available.";
 "%s má stále %d Yangù";
 
-"±¹°í¿¡ µ·ÀÌ ºÎÁ·ÇÏ°Å³ª µ·À» °¡Á®¿Ã¼ö ¾ø´Â »óÈ²ÀÔ´Ï´Ù";
+"You do not have enough Yang.";
 "Nemáš dostatek Yangù.";
 
-" %s ±ºÁÖ ÈÄº¸¿¡¼­ »èÁ¦ÇÏ¿´½À´Ï´Ù";
+"%s is deleted as an Emperor Candidate.";
 "%s byl smazán jako kandidát na císaøe.";
 
-" %s ´Â ±ºÁÖ ÈÄº¸°¡ ¾Æ´Õ´Ï´Ù.";
+"%s is not a candidate for the emperor elections.";
 "%s není kandidát na císaøe.";
 
-" %s ±ºÁÖ·Î ÀÔ¸í Çß½À´Ï´Ù.";
+"%s has been nominated as emperor.";
 "%s byl nominován na císaøe.";
 
-" %s ´Â ±ºÁÖ·Î ÀÔ¸íÇÒ¼ö ¾ø½À´Ï´Ù .";
+"%s cannot be nominated as emperor.";
 "%s nemùe bıt nominován na císaøe.";
 
-" %s ±ºÁÖ¸£ Á¦°Å ÇÏ¿´½À´Ï´Ù..";
+"The %s Emperor gets driven out.";
 "Císaø %s byl vyhoštìn.";
 
-" %s ±ºÁÖ¸¦ Á¦°Å ÇÒ¼ö ¾ø½À´Ï´Ù.";
+"The %s Emperor cannot be driven out.";
 "Císaø %s nemùe bıt vyhoštìn.";
 
-"´õ ÀÌ»ó OXÀÌº¥Æ® Âü°¡ÀÚ¸¦ ¹ŞÁö ¾Ê½À´Ï´Ù.";
+"OX Event is not accepting any more participants.";
 "Události OX se nemùe úèastnit více lidí.";
 
-"½Å¼ö±¹";
+"Shinsoo Kingdom";
 "Království Shinsoo";
 
-"ÃµÁ¶±¹";
+"Chunjo Kingdom";
 "Království Chunjo";
 
-"Áø³ë±¹";
+"Jinno Kingdom";
 "Království Jinno";
 
-"³¬½Ã´ëÀÇ ¼ö·Ãµµ°¡ Áõ°¡ÇÏ¿´½À´Ï´Ù! (%d/%d)";
+"Your fishing points have increased! (%d/%d)";
 "Tvé rybáøské body se zvıšily! (%d/%d)";
 
-"³¬½Ã´ë°¡ ÃÖ´ë ¼ö·Ãµµ¿¡ µµ´ŞÇÏ¿´½À´Ï´Ù.";
+"You have reached the maximum number of fishing points.";
 "Dosáhl jsi maximálního poètu rybáøskıch bodù.";
 
-"¾îºÎ¸¦ ÅëÇØ ´ÙÀ½ ·¹º§ÀÇ ³¬½Ã´ë·Î ¾÷±×·¹ÀÌµå ÇÒ ¼ö ÀÖ½À´Ï´Ù.";
+"Go to the Fisherman and get your Fishing Pole upgraded!";
 "Vylepši svùj prut za pomocí rybáøe.";
 
-"°í±â°¡ ¹Ì³¢¸¸ »©¸Ô°í Àì½Î°Ô µµ¸ÁÄ¨´Ï´Ù.";
+"You lost your bait to the fish.";
 "Ztratil si svoji návnadu.";
 
-"°í±â°¡ ÀâÇû½À´Ï´Ù! (%s)";
+"You have caught a fish! (%s)";
 "Chytil jsi rybu! (%s)";
 
-"ÀÌ¹ø¿¡ ÀâÀº ¹°°í±âÀÇ ±æÀÌ´Â %.2fcm";
+"The length of the captured fish is %.2fcm.";
 "Délka chycené ryby je %.2fcm.";
 
-"³¬½ÃÀÌº¥Æ®¿ùÃ´ºØ¾î";
+"Fishing Event 'Great Zander'";
 "Rybáøská událost 'Nejlepší Rybáø'";
 
-"OXÀÌº¥Æ®ÀÇ ³ª¸ÓÁö ÀÎ¿øÀ» ±â·ÏÇÏ¿´½À´Ï´Ù.";
+"OX The other event participants are being noted down.";
 "OX Ostatní úèastníci události jsou uvedeni.";
 
-"³¬½ÃÀÌº¥Æ®À×¾î";
+"Fishing Event 'Carp'";
 "Rybáøská událost 'Trpìlivost rùe pøináší'.";
 
-"%s : %d ¸¶¸®";
+"%s: %d";
 "%s: %d";
 
-"%d Á¾·ù %d ¸¶¸® ³¬À½";
+"You have caught %d of %d .";
 "Chytil jsi %d z %d.";
 
-"°í±â°¡ ÈçÀûµµ ¾øÀÌ »ç¶óÁı´Ï´Ù.";
+"The fish vanished in the depths of the water.";
 "Ryba zmizela do nekoneènıch hlubin vody...";
 
-"¹è ¼Ó¿¡¼­ Á¶°³°¡ ³ª¿Ô½À´Ï´Ù.";
+"There is a Clam inside the Fish.";
 "Uvnitø ryby je mušle.";
 
-"¹è ¼Ó¿¡¼­ Áö··ÀÌ°¡ ³ª¿Ô½À´Ï´Ù.";
+"There is a Worm inside the Fish.";
 "Uvnitø ryby je èerv.";
 
-"%s¸¦ ±¸¿ü½À´Ï´Ù.";
+"You are roasting %s over the fire.";
 "Opekáš %s nad ohnìm.";
 
-"20¾ï ³ÉÀ» ÃÊ°úÇÏ¿© »óÁ¡À» ¿­¼ö°¡ ¾ø½À´Ï´Ù";
+"You cannot trade because you are carrying more than 2 billion Yang.";
 "Nemùeš obchodovat, protoe neseš více jak 2 Biliony Yangù.";
 
-"ºñ¼Ó¾î³ª Àº¾î°¡ Æ÷ÇÔµÈ »óÁ¡ ÀÌ¸§À¸·Î »óÁ¡À» ¿­ ¼ö ¾ø½À´Ï´Ù.";
+"You can't give your shop an invalid name.";
 "Nemùeš pojmenovat své skladištì neplatnım jménem.";
 
-"À¯·áÈ­ ¾ÆÀÌÅÛÀº °³ÀÎ»óÁ¡¿¡¼­ ÆÇ¸ÅÇÒ ¼ö ¾ø½À´Ï´Ù.";
+"You can't sell Item-Shop items in a private shop.";
 "Nemùeš prodat pøedmìt z obchodu doplòkù v soukromém stánku.";
 
-"OXÀÌº¥Æ®ÀÇ ³ª¸ÓÁö ÀÎ¿ø ±â·ÏÀ» ½ÇÆĞÇß½À´Ï´Ù.";
+"OX The other event participants have not been noted down.";
 "OX Další úèastníci události nejsou uvedeni.";
 
-"Ã¤±¤À» Áß´ÜÇÏ¿´½À´Ï´Ù.";
+"Mining is finished.";
 "Kopání dokonèeno.";
 
-"°î±ªÀÌ¸¦ ÀåÂøÇÏ¼¼¿ä.";
+"You need a Pickaxe in order to extract ore!";
 "Vezmi si krumpáè.";
 
-"³¬½Ã´ë¸¦ ÀåÂø ÇÏ¼¼¿ä.";
+"Please choose a Fishing Pole.";
 "Vyber si prut.";
 
-"¹Ì³¢¸¦ ³¢°í ´øÁ® ÁÖ¼¼¿ä.";
+"Place the Bait on the Hook first.";
 "Nejdøíve dej návnadu na háèek.";
 
-"³¬½Ã´ë°¡ ¾Æ´Ñ ¹°°ÇÀ¸·Î ³¬½Ã¸¦ ÇÒ ¼ö ¾ø½À´Ï´Ù!";
+"You can't go fishing without a fishing pole!";
 "Nemùeš jít rybaøit bez prutu.";
 
-"ÆÄÆ¼ÀåÀÌ Á¢¼Ó »óÅÂ°¡ ¾Æ´Ï¶ó¼­ ¿äÃ»À» ÇÒ ¼ö ¾ø½À´Ï´Ù.";
+"[Group] You cannot make a request because the group leader is not online.";
 "[Skupina] Nemùeš provést poadavek, protoe vedoucí skupiny není online.";
 
-"<ÆÄÆ¼> ´Ù¸¥ Á¦±¹°ú ÆÄÆ¼¸¦ ÀÌ·ê ¼ö ¾ø½À´Ï´Ù.";
+"[Group] You cannot form a group with players from another kingdom.";
 "[Skupina] Nemùeš vytvoøit skupinu s hráèi z jinıch království.";
 
-"<ÆÄÆ¼> ´øÀü ¾È¿¡¼­´Â ÆÄÆ¼ ÃÊ´ë¸¦ ÇÒ ¼ö ¾ø½À´Ï´Ù.";
+"[Group] You cannot invite players while you are in a dungeon.";
 "[Skupina] Na tomto místì nemùeš pozvat hráèe do skupiny.";
 
-"<ÆÄÆ¼> °üÀü ¸ğµå¿¡¼± ÆÄÆ¼ ÃÊ´ë¸¦ ÇÒ ¼ö ¾ø½À´Ï´Ù.";
+"[Group] You cannot invite a player while you are in observer mode.";
 "[Skupina] Nemùeš pozvat hráèe, kdy jsi v pozorovatelském módusu.";
 
-"<ÆÄÆ¼> -30 ~ +30 ·¹º§ ÀÌ³»ÀÇ »ó´ë¹æ¸¸ ÃÊ´ëÇÒ ¼ö ÀÖ½À´Ï´Ù.";
+"[Group] Only players with a level difference of -30 to +30 can be invited.";
 "[Skupina] Pouze hráèi s rozdílem úrovní od -30 do +30 mohou bıt pozváni.";
 
-"ÇöÀç ³²Àº Âü°¡ÀÚ¼ö : %d";
+"Number of other participants : %d";
 "Poèet dalších úèastníkù: %d";
 
-"<ÆÄÆ¼> ÆÄÆ¼³» ÃÖ°í ·¹º§ º¸´Ù 30·¹º§ÀÌ ³·¾Æ ÃÊ´ëÇÒ ¼ö ¾ø½À´Ï´Ù.";
+"[Group] You cannot invite this player, as their level is too low.";
 "[Skupina] Nemùeš pozvat tohoto hráèe, jeho úroveò je pøíliš nízká.";
 
-"<ÆÄÆ¼> ÆÄÆ¼³» ÃÖÀú ·¹º§ º¸´Ù 30·¹º§ÀÌ ³ô¾Æ ÃÊ´ëÇÒ ¼ö ¾ø½À´Ï´Ù.";
+"[Group] You cannot invite this player, as their level is too high.";
 "[Skupina] Nemùeš pozvat tohoto hráèe, jeho úroveò je pøíliš vysoká.";
 
-"<ÆÄÆ¼> ´õ ÀÌ»ó ÆÄÆ¼¿øÀ» ÃÊ´ëÇÒ ¼ö ¾ø½À´Ï´Ù.";
+"[Group] You cannot invite any more players into your group.";
 "[Skupina] Nemùeš pozvat více hráèù do své skupiny.";
 
-"%s ´Ô¿¡°Ô ÆÄÆ¼°¡ÀÔ ½ÅÃ»À» Çß½À´Ï´Ù.";
+"You want to join %s's group.";
 "Chceš se pøipojit ke skupinì hráèe %s?";
 
-"»ó´ë¹æÀÌ ÆÄÆ¼¿¡ ¼ÓÇØÀÖÁö ¾Ê½À´Ï´Ù.";
+"This player is not in this group.";
 "Tento hráè není v této skupinì.";
 
-"<ÆÄÆ¼> ÆÄÆ¼ÀÇ ÀÎ¿øÁ¦ÇÑÀÌ ÃÊ°úÇÏ¿© ÆÄÆ¼¿¡ Âü°¡ÇÒ ¼ö ¾ø½À´Ï´Ù.";
+"[Group] You cannot join this group because it is already full.";
 "[Skupina] Nemùeš se pøipojit k této skupinì, tato je ji plná.";
 
-"<ÆÄÆ¼> ÆÄÆ¼¿øÀ» ÃÊ´ëÇÒ ¼ö ÀÖ´Â ±ÇÇÑÀÌ ¾ø½À´Ï´Ù.";
+"[Group] You do not have the right to invite someone.";
 "[Skupina] Nemáš právo nìkoho pozvat.";
 
-"<ÆÄÆ¼> %s ´ÔÀÌ ÆÄÆ¼ °ÅºÎ »óÅÂÀÔ´Ï´Ù.";
+"[Group] %s has declined your group invitation.";
 "[Skupina] %s odmítl pozvání do tvé skupiny.";
 
-"<ÆÄÆ¼> ÀÌ¹Ì %s´ÔÀº ÆÄÆ¼¿¡ ¼ÓÇØ ÀÖ½À´Ï´Ù.";
+"[Group] %s is already in the group.";
 "[Skupina] %s je ji ve skupinì.";
 
-"<ÆÄÆ¼> ´øÀü ¾È¿¡¼­´Â ÆÄÆ¼ ÃÊ´ë¿¡ ÀÀÇÒ ¼ö ¾ø½À´Ï´Ù.";
+"[Group] You cannot accept an invitation into a dungeon.";
 "[Skupina] Na tomto místì nemùeš pøijmout pozvání do skupiny.";
 
-"OX ÀÌº¥Æ®¸¦ ¸¶Ä¡°Ù½À´Ï´Ù.";
+"OX Event is finishing.";
 "Soutì OX je u konce.";
 
-"OXÀÌº¥Æ®¸¦ °­Á¦ Á¾·á ½ÃÅµ´Ï´Ù.";
-"Soutì OX je u konce.";
-
-"<ÆÄÆ¼> ÆÄÆ¼ ÃÊ´ë¿¡ ÀÀÇÒ ¼ö ¾ø½À´Ï´Ù.";
+"[Group] You cannot accept the invitation.";
 "[Skupina] Nemùeš pøijmout pozvání.";
 
-"<ÆÄÆ¼> %s´ÔÀÌ ÆÄÆ¼ ÃÊ´ë¸¦ °ÅÀıÇÏ¼Ì½À´Ï´Ù.";
+"[Group] %s has declined your invitation.";
 "[Skupina] %s odmítl tvé pozvání.";
 
-"<ÆÄÆ¼> %s´ÔÀÌ ÆÄÆ¼¿¡ Âü°¡ÇÏ¼Ì½À´Ï´Ù.";
+"[Group] %s has joined your group.";
 "[Skupina] %s se pøipojil k tvé skupinì.";
 
-"<ÆÄÆ¼> %s´ÔÀÇ ÆÄÆ¼¿¡ Âü°¡ÇÏ¼Ì½À´Ï´Ù.";
+"[Group] %s has joined your Group.";
 "[Skupina] %s se pøipojil k tvé skupinì.";
 
-"´Ù¸¥ °Å·¡Áß(Ã¢°í,±³È¯,»óÁ¡)¿¡´Â °³ÀÎ»óÁ¡À» »ç¿ëÇÒ ¼ö ¾ø½À´Ï´Ù.";
+"You can't use a private shop now.";
 "Teï nemùeš pouít soukromı stánek.";
 
-"»ó´ë¹æÀÌ ´Ù¸¥ °Å·¡¸¦ ÇÏ°í ÀÖ´Â ÁßÀÔ´Ï´Ù.";
+"This player is already trading with another player.";
 "Tento hráè ji s nìkım obchoduje.";
 
-"¸ŞÆ¾2ÀÎÁõ¹øÈ£: %s";
+"Metin2 Confirmation Number: %s";
 "Metin2 Potvrzovací èíslo: %s";
 
-"ÀÎÁõ¹øÈ£°¡ Æ²·È½À´Ï´Ù. ´Ù½Ã ½ÃµµÇÏ¼¼¿ä.";
+"Your Confirmation Number is not correct. Please try again.";
 "Vaše potvrzovací èíslo není správné. Prosím zkus to znovu.";
 
-"ÇÚµåÆù ¹øÈ£°¡ µî·Ï µÇ¾ú½À´Ï´Ù.";
+"The mobile phone number is registered.";
 "Mobilní telefonní èíslo je registrováno.";
 
-"»ó´ë¹æÀÌ ÀÖ´Â °÷À¸·Î ¿öÇÁÇÒ ¼ö ¾ø½À´Ï´Ù.";
+"You cannot teleport to the player.";
 "Nemùeš se pøemístit k hráèi.";
 
-"OX »óÇ°À» Áö±ŞÇÏ¿´½À´Ï´Ù. ID: %d ¼ö·®: %d";
+"OX The prize has been awarded. ID: %d Quantity: %d";
 "Odmìna soutìe OX byla pøedána. ID: %d Mnoství: %d";
 
-"»ó´ë¹æÀÌ ¿Â¶óÀÎ »óÅÂ°¡ ¾Æ´Õ´Ï´Ù.";
+"This player is not online.";
 "Hráè není online.";
 
-"»ó´ë¹æÀÌ %d Ã¤³Î¿¡ ÀÖ½À´Ï´Ù. (ÇöÀç Ã¤³Î %d)";
+"The player is playing on channel %d. (You are on channel %d.)";
 "Hráè je na kanále %d. (Ty jsi na kanále %d.)";
 
-"Ã¢°í¸¦ ¿¬ÈÄ %dÃÊ ÀÌ³»¿¡´Â ´Ù¸¥°÷À¸·Î ÀÌµ¿ÇÒ¼ö ¾ø½À´Ï´Ù.";
+"After opening the Storeroom, you cannot go anywhere else for %d seconds.";
 "Nemùeš jít nikam %d vteøin po otevøení skladištì.";
 
-"°Å·¡Ã¢,Ã¢°í µîÀ» ¿¬ »óÅÂ¿¡¼­´Â ´Ù¸¥°÷À¸·Î ÀÌµ¿,Á¾·á ÇÒ¼ö ¾ø½À´Ï´Ù";
+"You cannot go elsewhere for a period of time after the trade.";
 "Nemùeš jít nikam chvíli po obchodu.";
 
-"°Å·¡ ÈÄ %dÃÊ ÀÌ³»¿¡´Â ´Ù¸¥Áö¿ªÀ¸·Î ÀÌµ¿ ÇÒ ¼ö ¾ø½À´Ï´Ù.";
+"After trading you cannot go elsewhere for %d seconds.";
 "Nemùeš jít nikam %d vteøin po obchodu.";
 
-"´ë·Ã »ó´ë°¡ »ç¶óÁ® ´ë·ÃÀ» Á¾·áÇÕ´Ï´Ù.";
+"The duel has finished, because your combatant vanished.";
 "Souboj skonèil, tvùj bojovník zmizel.";
 
-"¹°¾à Á¦ÇÑÀÌ ¾ø½À´Ï´Ù.";
+"There is no limit for Potions.";
 "Není limit na elixíry.";
 
-"¹°¾àÀ» %d °³ ±îÁö »ç¿ë °¡´ÉÇÕ´Ï´Ù.";
+"You can use up to %d potions.";
 "Mùeš pouít a %d elixírù.";
 
-"10ÃÊµÚ ´ë·ÃÀÌ ½ÃÀÛµË´Ï´Ù.";
+"The fight will start in 10 seconds.";
 "Souboj zaène za 10 vteøin.";
 
-"´ë·ÃÀÌ ½ÃÀÛµÇ¾ú½À´Ï´Ù.";
+"The duel has begun.";
 "Souboj zaèal.";
 
-"Âü";
+"TRUE";
 "TRUE";
 
-"´ë·ÃÀå ¹®Á¦·Î ÀÎÇÏ¿© ´ë·ÃÀ» Á¾·áÇÕ´Ï´Ù.";
+"The duel is being finished because there is a problem in the duel arena.";
 "Souboj skonèil kvùli problému s arénou.";
 
-"´ë·Ã ½Ã°£ ÃÊ°ú·Î ´ë·ÃÀ» Áß´ÜÇÕ´Ï´Ù.";
+"The duel has finished because of a timeout.";
 "Souboj skonèil, èas vypršel.";
 
-"10ÃÊµÚ ¸¶À»·Î ÀÌµ¿ÇÕ´Ï´Ù.";
+"In 10 seconds you will be teleported into the city.";
 "Za 10 vteøin budeš pøesunut do mìsta.";
 
-"´ë·ÃÀÚ ¹®Á¦·Î ÀÎÇÏ¿© ´ë·ÃÀ» Áß´ÜÇÕ´Ï´Ù.";
+"The duel has been stopped because there is a problem in the arena.";
 "Souboj skonèil kvùli problému s arénou.";
 
-"»ó´ë¹æ Ä³¸¯ÅÍÀÇ ¹®Á¦·Î ÀÎÇÏ¿© ´ë·ÃÀ» Á¾·áÇÕ´Ï´Ù.";
+"Your combatant has got some problems. The duel is being cancelled.";
 "Tvùj soupeø má problémy. Souboj se ukonèuje.";
 
-"´ë·ÃÀÚ ¹®Á¦·Î ÀÎÇÏ¿© ´ë·ÃÀ» Á¾·áÇÕ´Ï´Ù.";
+"The duel is being cancelled as there is a problem with the combatant.";
 "Souboj skonèil kvùli problému se soupeøem.";
 
-"%s ´ÔÀÌ ´ë·Ã¿¡¼­ ½Â¸®ÇÏ¿´½À´Ï´Ù.";
+"%s has won the duel.";
 "%s vyhrál souboj.";
 
-"%s ´ÔÀÌ ½Â¸®ÇÏ¿´½À´Ï´Ù.";
+"%s has won.";
 "%s vyhrál.";
 
-"10ÃÊµÚ ¸¶À»·Î µÇµ¹¾Æ°©´Ï´Ù.";
+"You will be teleported into the city in 10 seconds.";
 "Budeš pøesunut do mìsta za 10 vteøin.";
 
-"10ÃÊµÚ ´ÙÀ½ ÆÇÀ» ½ÃÀÛÇÕ´Ï´Ù.";
+"The next round will begin in 10 seconds.";
 "Další kolo zaène za 10 vteøin.";
 
-"°ÅÁş";
+"FALSE";
 "FALSE";
 
-"»ó´ë¹æ Ä³¸¯ÅÍ°¡ Á¢¼ÓÀ» Á¾·áÇÏ¿© ´ë·ÃÀ» ÁßÁöÇÕ´Ï´Ù.";
+"The combatants have been separated. The duel has been stopped.";
 "Soupeø byl oddìlenı. Souboj skonèil.";
 
-"¾ÆÀÌÅÛ µå·Ó·ü  %d%% Ãß°¡ ÀÌº¥Æ® ÁßÀÔ´Ï´Ù.";
+"The quota of the Item Drop is at the moment plus %d%%";
 "Šance na upuštìní pøedmìtù je v tuto chvíli plus %d%%";
 
-"°ñµå µå·Ó·ü %d%% Ãß°¡ ÀÌº¥Æ® ÁßÀÔ´Ï´Ù.";
+"The quota of the Yang Drop is at the moment plus %d%%";
 "Kvóta upuštìnıch Yangù je v tuto chvíli plus %d%%";
 
-"´ë¹Ú°ñµå µå·Ó·ü %d%% Ãß°¡ ÀÌº¥Æ® ÁßÀÔ´Ï´Ù.";
+"The drop rate for Yang rain is currently %d%% higher.";
 "Momentální šance na padnutí Yangù je o %d%% vyšší.";
 
-"°æÇèÄ¡ %d%% Ãß°¡ È¹µæ ÀÌº¥Æ® ÁßÀÔ´Ï´Ù.";
+"The experience bonus is currently an additional %d%%.";
 "Zkušenostní bonus je momentálnì dalších %d%%.";
 
-"Å¬¶óÀÌ¾ğÆ® ¹öÀüÀÌ Æ²·Á ·Î±×¾Æ¿ô µË´Ï´Ù. Á¤»óÀûÀ¸·Î ÆĞÄ¡ ÈÄ Á¢¼ÓÇÏ¼¼¿ä.";
+"You do not have the correct client version. Please install the normal patch.";
 "Verze herního klienta není správná. Prosíme, nainstaluj poslední patch.";
 
-"´Ù¸¥ °Å·¡Ã¢ÀÌ ¿­¸°»óÅÂ¿¡¼­´Â »óÁ¡°Å·¡¸¦ ÇÒ¼ö °¡ ¾ø½À´Ï´Ù.";
+"You cannot trade in the shop while another window is open.";
 "Nemùeš obchodovat, kdy je otevøené další okno.";
 
-"»óÁ¡°úÀÇ °Å¸®°¡ ³Ê¹« ¸Ö¾î ¹°°ÇÀ» »ì ¼ö ¾ø½À´Ï´Ù.";
+"You are too far away from the shop to buy something.";
 "Jsi pøíliš daleko od obchodu na nákup.";
 
-"»óÁ¡°úÀÇ °Å¸®°¡ ³Ê¹« ¸Ö¾î ¹°°ÇÀ» ÆÈ ¼ö ¾ø½À´Ï´Ù.";
+"You are too far away from the shop to sell something.";
 "Jsi pøíliš daleko od obchodu na prodej.";
 
-"20¾ï³ÉÀÌ ÃÊ°úÇÏ¿© ¹°Ç°À» ÆÈ¼ö ¾ø½À´Ï´Ù.";
-"Nemùeš obchodovat, protoe neseš více jak 2 Biliony Yangù.";
-
-"ÃÑ ÄûÁî ¼ö: %d";
+"Total number of the Quiz: %d";
 "Celkové èíslo kvízu: %d";
 
-"ÆÇ¸Å±İ¾×ÀÇ %d %% °¡ ¼¼±İÀ¸·Î ³ª°¡°ÔµË´Ï´Ù";
+"This sale will be taxed %d%%.";
 "Daò z prodeje: %d%%.";
 
-"º¯½Å »óÅÂ¿¡¼­´Â ¸»¿¡ Å» ¼ö ¾ø½À´Ï´Ù.";
+"You cannot ride a Horse while you are transformed.";
 "Nemùeš jet na koni po dobu tvoji promìny.";
 
-"¿¹º¹À» ÀÔÀº »óÅÂ¿¡¼­ ¸»À» Å» ¼ö ¾ø½À´Ï´Ù.";
+"You cannot ride while you are wearing a Wedding Dress or a Tuxedo.";
 "Nemùeš jet na koni pokud máš na sobì svatební šaty, nebo smoking.";
 
-"¸»À» ¼ÒÀ¯ÇÏ°í ÀÖÁö ¾Ê½À´Ï´Ù.";
+"You do not have a Horse.";
 "Nemáš konì.";
 
-"¸»ÀÌ Á×¾îÀÖ´Â »óÅÂ ÀÔ´Ï´Ù.";
+"Your Horse is dead.";
 "Tvùj kùò je mrtvı.";
 
-"¸»ÀÇ ½ºÅ×¹Ì³Ê°¡ ºÎÁ·ÇÏ¿© ¸»À» Å» ¼ö ¾ø½À´Ï´Ù.";
+"Your Horse's endurance is too low.";
 "Vytrvalost tvého konì je pøíliš malá.";
 
-"¸» ¼ÒÈ¯¿¡ ½ÇÆĞÇÏ¿´½À´Ï´Ù.";
+"Calling the Horse has failed.";
 "Volání konì selhalo.";
 
-"´ÔÀÇ ¸»";
+"'s Horse";
 "Kùò";
 
-"°áÈ¥½ÄÀÌ Á¾·áµË´Ï´Ù.";
+"The wedding is finishing soon.";
 "Svatba brzy skonèí.";
 
-"ÀÚµ¿À¸·Î ³ª°¡°ÔµË´Ï´Ù.";
+"Will be left automatically.";
 "Bude automaticky opuštìno.";
 
-"ÀÌ¹Ì ÀüÀïÀÌ ³¡³µ½À´Ï´Ù.";
+"The war is already over.";
 "Válka ji skonèila.";
 
-"10ÃÊµÚ ÆÇÁ¤ÇÏ°Ú½À´Ï´Ù.";
+"The result will follow in 10 seconds.";
 "Vısledek bude znám za 10 vteøin.";
 
-"°üÀü »óÅÂ¿¡¼­´Â ±³È¯À» ÇÒ ¼ö ¾ø½À´Ï´Ù.";
+"You cannot trade while observing.";
 "Nemùeš obchodovat pøi pozorování.";
 
-"´Ù¸¥ °Å·¡Ã¢ÀÌ ¿­·ÁÀÖÀ»°æ¿ì °Å·¡¸¦ ÇÒ¼ö ¾ø½À´Ï´Ù.";
+"If the window is open, you cannot trade with others.";
 "Pokud je otevøeno okno, nemùeš obchodovat s ostatními.";
 
-"»ó´ë¹æÀÌ ´Ù¸¥ °Å·¡ÁßÀÌ¶ó °Å·¡¸¦ ÇÒ¼ö ¾ø½À´Ï´Ù.";
+"The other person is currently busy so you cannot trade right now.";
 "Druhá osoba je momentálnì zaneprázdnìna, take s ní nyní nemùeš obchodovat.";
 
-"»ó´ë¹æÀÌ ±³È¯ °ÅºÎ »óÅÂÀÔ´Ï´Ù.";
+"The other person has cancelled the trade.";
 "Druhá osoba zrušila obchod.";
 
-"µ·ÀÌ ºÎÁ·ÇÏ°Å³ª ¾ÆÀÌÅÛÀÌ Á¦ÀÚ¸®¿¡ ¾ø½À´Ï´Ù.";
+"Not enough Yang or not enough space in the inventory.";
 "Nedostatek Yangù, nebo prostoru v inventáøi.";
 
-"»ó´ë¹æÀÇ µ·ÀÌ ºÎÁ·ÇÏ°Å³ª ¾ÆÀÌÅÛÀÌ Á¦ÀÚ¸®¿¡ ¾ø½À´Ï´Ù.";
+"The other person does not have enough Yang or does not have any space left in their inventory.";
 "Druhá osoba nemá dostatek Yangù, nebo místa v inventáøi.";
 
-"»ó´ë¹æÀÇ ¼ÒÁöÇ°¿¡ ºó °ø°£ÀÌ ¾ø½À´Ï´Ù.";
+"The other person has no space left in their inventory.";
 "Druhá osoba nemá dostatek místa v inventáøi.";
 
-"%s ´Ô°úÀÇ ±³È¯ÀÌ ¼º»ç µÇ¾ú½À´Ï´Ù.";
+"The trade with %s has been successful.";
 "Obchod s %s byl úspìšnı.";
 
-"¿ë½ÅÀÇ °¡È£·Î °æÇèÄ¡°¡ ¶³¾îÁöÁö ¾Ê¾Ò½À´Ï´Ù.";
+"You did not lose any Experience because of the Blessing of the Dragon God.";
 "Neztratil jsi ádné zkušenosti, díky poehnání draèího boha.";
 
-"ÇöÀç ½ºÄÚ¾î ½Å¼ö±¹:%d ÃµÁ¶±¹:%d Áø³ë±¹:%d";
+"Current score: Shinsoo %d, Chunjo %d, Jinno %d";
 "Aktuální skóre:  Shinsoo: %d, Chunjo: %d, Jinno: %d";
 
-"Á¤´äÀº";
+"The correct answer is:";
 "Správná odpovìï je:";
 
-"Á×Àº Á¤º¸ %s deadcount %d Empire %d killcount %d(Purpose %d) killmobcount %d, RegenFlag %d";
+"%s deadcount %d Empire %d killcount %d(Purpose %d) killmobcount %d, RegenFlag %d";
 "%s deadcount %d Empire %d killcount %d(Purpose %d) killmobcount %d, RegenFlag %d";
 
-"¼ºÁöÀÇ ¸¶¿Õ: ³ÊÈñ ";
+"The devil of the hallowed place: [ENTER][ENTER]";
 "Ïábel svatého místa: [ENTER][ENTER]";
 
-"³à¼®µéÀº ÀÌ°÷ ¼ºÁö¿¡ ÀÖÀ» ÀÚ°İÀ» ÀÒ¾ú´Ù. ¸ğµÎ ¼ºÁö¿¡¼­ ¹°·¯³ª°Å¶ó~~[ENTER][ENTER] 10ÃÊ ÈÄ¿¡ ¸ğµÎ ¸¶À»·Î ÀÌµ¿ÇÏ°Ô µË´Ï´Ù. ";
+", you don't have any right to be here! The members of your kingdom will leave this hallowed ground in 10 seconds.";
 ", nemáš ádné právo tu bıt. Tohle je svaté místo. Odtáhni! Pøíslušníci tvého království opustí svaté místo za 10 sekund.";
 
-"»ï°Å¸® ÀüÅõ¿¡¼­ %s ±¹°¡°¡ °¡Àå¸ÕÀú Å»¶ôÀ» ÇÏ¿´½À´Ï´Ù";
+"%s has been defeated and drops out of the Kingdom Battle.";
 "Království %s bylo poraeno a vypadlo z bitvy království.";
 
-"»ï°Å¸® ¸÷ ¸®Á¨";
+"Number of Monsters in the Kingdom Battle:";
 "Poèet pøíšer v Bitvì královstvích:";
 
-". ³ÊÈñ°¡ ¼ºÁöÀÇ ¼öÈ£ÀÚ¸¦ Àâ°Ô µÈ´Ù¸é ³ÊÈñ´Â ¼ºÁöÀÇ ÁÖÀÎÀÌ µÈ´Ù.[ENTER][ENTER] ";
+"If you defeat the Guard of the Holy Place, you will become the owner of it.";
 "Pokud porazíš stráce svatého místa, staneš se jeho vlastníkem.";
 
-"¿ë½ÅÀÇ º¸È£·Î ¾ÆÀÌÅÛÀÌ ¶³¾îÁöÁö ¾Ê¾Ò½À´Ï´Ù.";
+"You did not drop any Item(s) as you are protected by the Dragon God.";
 "Díky ochranì draèího boha, jsi nepustil ádné vìci.";
 
-"°üÅë Ãß°¡ µ¥¹ÌÁö %d";
+"Additional Stabbing Weapon Damage %d";
 "Extra poškození bodnou zbraní %d";
 
-"%s ºí·°! (%ld%%)";
+"%s block! (%d%%)";
 "%s blok! (%d%%)";
 
-"%s È¸ÇÇ! (%ld%%)";
+"%s avoid! (%d%%)";
 "%s vyhnout! (%d%%)";
 
-"O ÀÔ´Ï´Ù";
+"Yes (O)";
 "Ano (O)";
 
-"%s[%ld]°¡ °ø°İ À§Ä¡: %d %d";
+"%s[%d]'s Attack Position: %d %d";
 "%s[%d]s Útoèná pozice: %d %d";
 
-"¸í·É¾î¸¦ ¸ğµÎ ÀÔ·ÂÇÏ¼¼¿ä.";
+"Please enter the Order in full length.";
 "Prosím zadej rozkaz v plném znìní.";
 
-"Åº »óÅÂ¿¡¼­´Â ÇÒ ¼ö ¾ø½À´Ï´Ù.";
+"You cannot do this whilst sitting on a Horse.";
 "Tohle nemùeš dìlat pokud sedíš na koni.";
 
-"¾²·¯Áø »óÅÂ¿¡¼­´Â ÇÒ ¼ö ¾ø½À´Ï´Ù.";
+"You cannot do that while you are lying on the ground.";
 "Tohle nemùeš dìlat pokud leíš na zemi.";
 
-"²Ş¼Ó¿¡¼­ ¾î¶»°Ô¿ä?";
+"In my Dreams? What?";
 "V mıch snech? Coe?";
 
-"¸ÕÀú ÀÏ¾î ³ª¼¼¿ä.";
+"Get up first.";
 "Nejprve vstaò.";
 
-"±×·± ¸í·É¾î´Â ¾ø½À´Ï´Ù";
+"This command does not exist.";
 "Tento rozkaz neexistuje.";
 
-"<ÆÄÆ¼> ÆÄÆ¼°¡ ÇØ»ê µÇ¾ú½À´Ï´Ù.";
+"[Group] This group has been disbanded.";
 "[Skupina] Skupina byla zrušena.";
 
-"<ÆÄÆ¼> ´ë»óÀ» ¼ÒÈ¯ÇÒ ¼ö ¾ø½À´Ï´Ù.";
+"[Group] You cannot call the target.";
 "[Skupina] Nemùeš zavolat cíl.";
 
-"<ÆÄÆ¼> ÆÄÆ¼¿øÀ» ÇöÀç À§Ä¡·Î ¼ÒÈ¯ÇÒ ¼ö ¾ø½À´Ï´Ù.";
+"[Group] You cannot call group members over to your current position.";
 "[Skupina] Nemùeš zavolat èleny skupiny na tvoji souèasnou pozici.";
 
-"X ÀÔ´Ï´Ù";
+"No (X)";
 "Ne (X)";
 
-"ÆÄÆ¼ÀÇ Çùµ¿·ÂÀÌ ³ô¾ÆÁ® Áö±İºÎÅÍ Ãß°¡ °æÇèÄ¡ º¸³Ê½º¸¦ ¹Ş½À´Ï´Ù.";
+"Your group works well together, and group members near the group leader will receive an experience bonus.";
 "Skupina skvìle spolupracuje a její èlenové poblí velitele obdrí zkušenostní bonus.";
 
-"±æµåÀå";
+"Leader";
 "Vùdce";
 
-"±æµå¿ø";
+"Member";
 "Èlen";
 
-"<±æµå> Á¦°øÇÏ°íÀÚ ÇÏ´Â °æÇèÄ¡°¡ ³²Àº °æÇèÄ¡º¸´Ù ¸¹½À´Ï´Ù.";
+"[Guild] Provided Experience is larger then left Experience.";
 "[Cech] Poskytnuté zkušenosti jsou vìtší ne zbylé zkušenosti.";
 
-"<±æµå> »èÁ¦ÇÒ ¼ö ¾ø´Â ±ÛÀÔ´Ï´Ù.";
+"[Guild] This message cannot be deleted.";
 "[Cech] Zpráva nemùe bıt smazána.";
 
-"<±æµå> ¿ë½Å·ÂÀÌ ºÎÁ·ÇÕ´Ï´Ù. (%d, %d)";
+"[Guild] Not enough Dragon Ghost. (%d, %d)";
 "[Cech] Nedostatek draèího ducha. (%d, %d)";
 
-"<±æµå> ÄğÅ¸ÀÓÀÌ ³¡³ªÁö ¾Ê¾Æ ±æµå ½ºÅ³À» »ç¿ëÇÒ ¼ö ¾ø½À´Ï´Ù.";
+"[Guild] You cannot use the guild skills yet.";
 "[Cech] Nemùeš ještì uít cechovní schopnost.";
 
-"<±æµå> %d ½ºÅ³À» »ç¿ëÇÔ (%d, %d) to %lu";
+"[Guild] %d skill has been applied (%d, %d) to %u.";
 "[Cech] %d -schopnost byla uita (%d, %d) na %u.";
 
-"<±æµå> »ó´ë°¡ %d Ã¤³Î¿¡ ÀÖ½À´Ï´Ù. (ÇöÀç Ã¤³Î %d)";
+"[Guild] This player is on channel %d. (Current channel: %d)";
 "[Cech] Hráè je na kanále %d. (Souèasnı kanál: %d)";
 
-"<±æµå> »ó´ë°¡ ¿Â¶óÀÎ »óÅÂ°¡ ¾Æ´Õ´Ï´Ù.";
+"[Guild] This player is not online.";
 "[Cech] Hráè není online.";
 
-"5ÃÊ µÚ Æ²¸®½Å ºĞµéÀ» ¹Ù±ùÀ¸·Î ÀÌµ¿ ½ÃÅ°°Ú½À´Ï´Ù.";
+"In 5 sec. everyone who gave an incorrect answer will be removed.";
 "Za 5 vteøin budou všichni kdo špatnì odpovìdìli vyøazeni.";
 
-"<±æµå> ±æµå ½ºÅ³Àº ±æµåÀü Áß¿¡¸¸ »ç¿ëÇÒ ¼ö ÀÖ½À´Ï´Ù.";
+"[Guild] This guild skill can only be used during war.";
 "[Cech] Tato cechovní schopnost mùe bıt pouita pouze ve válce.";
 
-"<±æµå> %luÀÇ ¿ë½Å·ÂÀ» È¸º¹ÇÏ¿´½À´Ï´Ù.";
+"[Guild] %u Dragon ghost points have been restored.";
 "[Cech] %u bodù draèího ducha bylo obnoveno.";
 
-"<±æµå> ±æµå ±İ°í¿¡¼± ±æµåÀå¸¸ Ãâ±İÇÒ ¼ö ÀÖ½À´Ï´Ù.";
+"[Guild] Only the guild leader can withdraw Yang.";
 "[Cech] Pouze cechovní mistr mùe vybrat Yangy.";
 
-"<±æµå> »ó´ë¹æÀÌ ±æµå ÃÊ´ë °ÅºÎ »óÅÂÀÔ´Ï´Ù.";
+"[Guild] The player has declined the guild invitation.";
 "[Cech] Hráè odmítl pozvání do cechu.";
 
-"<±æµå> ±æµå¿øÀ» ÃÊ´ëÇÒ ±ÇÇÑÀÌ ¾ø½À´Ï´Ù.";
+"[Guild] You do not have the authority to invite someone to join the guild.";
 "[Cech] Nemùeš pøijímat nikoho do cechu.";
 
-"<±æµå> ´Ù¸¥ Á¦±¹ »ç¶÷À» ±æµå¿¡ ÃÊ´ëÇÒ ¼ö ¾ø½À´Ï´Ù.";
+"[Guild] You cannot invite players from another kingdom into the guild.";
 "[Cech] Nemùeš pøijímat do cechu hráèe z jiného království.";
 
-"<±æµå> Å»ÅğÇÑ ÈÄ %dÀÏÀÌ Áö³ªÁö ¾ÊÀº »ç¶÷Àº ±æµå¿¡ ÃÊ´ëÇÒ ¼ö ¾ø½À´Ï´Ù.";
+"[Guild] This player can be invited again after %d day(s).";
 "[Cech] Tento hráè mùe bıt znovu pozván za %d dní.";
 
-"<±æµå> ±æµå¸¦ ÇØ»êÇÑ Áö %dÀÏÀÌ Áö³ªÁö ¾ÊÀº »ç¶÷Àº ±æµå¿¡ ÃÊ´ëÇÒ ¼ö ¾ø½À´Ï´Ù.";
+"[Guild] After the rearrangement you can invite members again after %d days.";
 "[Cech] Po novém uspoøádání mùeš opìt pøijímat èleny za %d dní.";
 
-"<±æµå> »ó´ë¹æÀÌ ÀÌ¹Ì ´Ù¸¥ ±æµå¿¡ ¼ÓÇØÀÖ½À´Ï´Ù.";
+"[Guild] This person is already a member of another Guild.";
 "[Cech] Tato osoba je ji èlenem jiného cechu.";
 
-"<±æµå> ÃÖ´ë ±æµå¿ø ¼ö¸¦ ÃÊ°úÇß½À´Ï´Ù.";
+"[Guild] The maximum guild capacity has been reached.";
 "[Cech] Kapacita cechu dosáhla nejvyšší úrovnì.";
 
-"´ÙÀ½ ¹®Á¦ ÁØºñÇØÁÖ¼¼¿ä.";
+"Ready for the next question?";
 "Pøipraven na další otázku?";
 
-"¼ö·ÃÇÒ ¼ö ¾ø´Â ½ºÅ³ÀÔ´Ï´Ù.";
+"You cannot train this skill.";
 "Nemùeš trénovat tuto schopnost.";
 
-"´õ ÀÌ»ó ¼ö·ÃÇÒ ¼ö ¾ø½À´Ï´Ù.";
-"Nemùeš trénovat tuto schopnost.";
-
-"±×·£µå ¸¶½ºÅÍ ¼ö·ÃÀ» ÇÒ ¼ö ¾ø´Â ½ºÅ³ÀÔ´Ï´Ù.";
+"You cannot train this skill up to Grand Master level.";
 "Nemùeš trénovat tuto schopnost na úroveò velmistra.";
 
-"ÆÛÆåÆ® ¸¶½ºÅÍµÈ ½ºÅ³ÀÔ´Ï´Ù. ´õ ÀÌ»ó ¼ö·Ã ÇÒ ¼ö ¾ø½À´Ï´Ù.";
+"You already are a Master of this skill. You cannot train this skill any further.";
 "Ji jsi mistr této schopnosti. Nemùeš ji dál trénovat.";
 
-"ÀÌ ½ºÅ³Àº ¾ÆÁ÷ ±×·£µå ¸¶½ºÅÍ ¼ö·ÃÀ» ÇÒ °æÁö¿¡ ÀÌ¸£Áö ¾Ê¾Ò½À´Ï´Ù.";
+"Your Skill is not high enough to become a Grand Master.";
 "Nemáš dost vysokou úroveò tvé schopnosti pro trénink na velmistra.";
 
-"Å©À¹, ±â°¡ ¿ª·ùÇÏ°í ÀÖ¾î! ÀÌ°Å ¼³¸¶ ÁÖÈ­ÀÔ¸¶ÀÎ°¡!? Á¨Àå!";
+"That did not work. Damn!";
 "Upsala, tohle nefungovalo. Hrom do toho!";
 
-"¼ö·ÃÀÌ ½ÇÆĞ·Î ³¡³µ½À´Ï´Ù. ´Ù½Ã µµÀüÇØÁÖ½Ã±â ¹Ù¶ø´Ï´Ù.";
+"Training has failed. Please try again later.";
 "Trénink selhal. Zkus to prosím pozdìji.";
 
-"¸ö¿¡¼­ ¹º°¡ ÈûÀÌ ÅÍÁ® ³ª¿À´Â ±âºĞÀÌ¾ß!";
+"My body is full of energy!";
 "Mé tìlo je plné síly!";
 
-"¶ß°Å¿î ¹«¾ùÀÌ °è¼Ó ¿ë¼ÚÀ½Ä¡°í ÀÖ¾î! ÀÌ°Ç, ÀÌ°ÍÀº!";
+"The training seems to be working already...";
 "Zdá se, e trénink funguje...";
 
-"´õ ³ôÀº °æÁöÀÇ ¼ö·ÃÀ» ¼º°øÀûÀ¸·Î ³¡³»¼Ì½À´Ï´Ù.";
+"You successfully finished your training with the book.";
 "Dokonèil jsi trénink s knihou úspìšnì.";
 
-"°æÇèÄ¡°¡ ºÎÁ·ÇÏ¿© Ã¥À» ÀĞÀ» ¼ö ¾ø½À´Ï´Ù.";
+"You cannot read this due to your lack of experience.";
 "Tohle nemùeš pøeèíst, máš málo zkušeností.";
 
-"Pregunta.";
+"Question.";
 "Otázka.";
 
-"ÀÌ ½ºÅ³Àº Ã¥À¸·Î ´õÀÌ»ó ¼ö·ÃÇÒ ¼ö ¾ø½À´Ï´Ù.";
+"You cannot train this skill with a Book.";
 "U nemùeš trénovat tuto schopnost s knihou.";
 
-"ÀÌ ½ºÅ³Àº ¾ÆÁ÷ Ã¥À¸·Î ¼ö·ÃÇÒ °æÁö¿¡ ÀÌ¸£Áö ¾Ê¾Ò½À´Ï´Ù.";
+"This skill's level is not high enough to be trained with a Book.";
 "Tato schopnost není dost vysoká, aby mohla bıt trénována s knihou.";
 
-"¾î´ÀÁ¤µµ ÀÌ ±â¼ú¿¡ ´ëÇØ ÀÌÇØ°¡ µÇ¾úÁö¸¸ Á¶±İ ºÎÁ·ÇÑµí ÇÑµ¥..";
+"I'm making progress, but I still haven't understood everything.";
 "Lepším se, ale stále nerozumím všemu.";
 
-"µåµğ¾î ³¡ÀÌ º¸ÀÌ´Â °Ç°¡...  ÀÌ ±â¼úÀº ÀÌÇØÇÏ±â°¡ ³Ê¹« Èûµé¾î..";
+"These instructions are difficult to understand. I have to carry on studying.";
 "Instrukcím je tìké porozumìt. Musím více studovat.";
 
-"¿­½ÉÈ÷ ÇÏ´Â ¹è¿òÀ» °¡Áö´Â °Í¸¸ÀÌ ±â¼úÀ» ¹è¿ï¼ö ÀÖ´Â À¯ÀÏÇÑ ±æÀÌ´Ù..";
+"I understand this chapter. But I've got to carry on working hard.";
 "Této kapitole rozumím. Ale musel jsem tvrdì pracovat.";
 
-"Ã¥À¸·Î ´õ ³ôÀº °æÁöÀÇ ¼ö·ÃÀ» ¼º°øÀûÀ¸·Î ³¡³»¼Ì½À´Ï´Ù.";
+"You have successfully finished your training with the Book.";
 "Dokonèil jsi trénink s knihou úspìšnì.";
 
-"±ÍÈ¯¿¡ ½ÇÆĞÇÏ¿´½À´Ï´Ù.";
+"Teleportation has failed.";
 "Pøemístìní selhalo.";
 
-"¸»ÀÌ ¾ø½À´Ï´Ù. ¸¶±Â°£ °æºñº´À» Ã£¾Æ°¡¼¼¿ä.";
+"No Horse here. Ask the Stable Boy.";
 "Zde není ádnı kùò. Zeptej se pacholka.";
 
-"¸» ¼ÒÈ¯ ¾ÆÀÌÅÛÀ» »ç¿ëÇÏ¼¼¿ä.";
+"Please use an item to call a Horse.";
 "Pouij pøedmìt, abys zavolal konì.";
 
-"%s SP¼Ò¸ğ: %d";
+"%s FP-Consumption: %d";
 "%s SB Spotøeba: %d";
 
-"¸ÂÀ¸¸é O, Æ²¸®¸é X·Î ÀÌµ¿ÇØÁÖ¼¼¿ä";
+"If it's correct, then go to O. If it's wrong, go to X.";
 "Pokud je to správnì, jdìte na O. Pokud je to špatnì, jdìte na X.";
 
-"¸ö ¼ÓÀÌ ¶ß°Ì±º. ÇÏÁö¸¸ ¾ÆÁÖ Æí¾ÈÇØ. ÀÌ´ë·Î ±â¸¦ ¾ÈÁ¤½ÃÅ°ÀÚ.";
+"I am burning inside, but it is calming down my body. My Chi has to stabilise.";
 "Hoøím uvnitø, ale zklidòuje to mé tìlo. Moje Chi se musí stabilizovat.";
 
-"±×·¡, ÃµÃµÈ÷. Á»´õ ÃµÃµÈ÷, ±×·¯³ª ¸·Èû ¾øÀÌ ºü¸£°Ô!";
+"A little slow, but steady... Without stopping!";
 "Pomalu... ale stále... bez zastavování!";
 
-"±×·¡, ÀÌ ´À³¦ÀÌ¾ß. Ã¼³»¿¡ ±â°¡ ¾ÆÁÖ Ãæ¸¸ÇØ.";
+"Yes, that feels great. My body is full of Chi.";
 "Ano, cítím se skvìle. Mé tìlo je plné Chi.";
 
-"´Ù ÀĞ¾ú´Ù! ÀÌÁ¦ ºñ±Ş¿¡ ÀûÇôÀÖ´Â ´ë·Î Àü½Å¿¡ ±â¸¦ µ¹¸®±â¸¸ ÇÏ¸é,";
+"I have read it! Now the Chi will spread through my body.";
 "Pøeèetl jsem to! Nyní mım tìlem protéká Chi.";
 
-"±×°ÍÀ¸·Î ¼ö·ÃÀº ³¡³­ °Å¾ß!";
+"The training is completed.";
 "Trénink je ukonèen.";
 
-"ÀÌÁ¦ Ã¥ÀÇ ¸¶Áö¸· ÀåÀÌ¾ß! ¼ö·ÃÀÇ ³¡ÀÌ ´«¿¡ º¸ÀÌ°í ÀÖ¾î!";
+"I am on the last page of the book. The training is nearly finished!";
 "Jsem na poslední stránce knihy! Trénink je témìø ukonèen!";
 
-"¾ó¸¶ ¾È ³²¾Ò¾î! Á¶±İ¸¸ ´õ!";
+"Nearly finished! Just a little bit more to go!";
 "Skoro hotovo! U jen trochu!";
 
-"ÁÁ¾Ò¾î! Á¶±İ¸¸ ´õ ÀĞÀ¸¸é ³¡ÀÌ´Ù!";
+"Eureka! I have nearly finished reading it!";
 "Jsem osvícen! Skoro jsem to pøeèetl celé!";
 
-"Ã¥Àåµµ ÀÌÁ¦ ¾ó¸¶ ³²Áö ¾Ê¾Ò±º.";
+"Only a few more pages and then I'll have read everything.";
 "U jen pár stránek zbıvá a budu to mít celé pøeèteno.";
 
-"¹º°¡ ¸ö ¾È¿¡ ÈûÀÌ »ı±â´Â ±âºĞÀÎ °É.";
+"I feel refreshed.";
 "Cítím se osvìen.";
 
-"Á¤´äÀÔ´Ï´Ù!";
+"Correct!";
 "Správnì!";
 
-"ÀÌÁ¦ Á» ½½½½ °¡´ÚÀÌ ÀâÈ÷´Â °Í °°Àºµ¥.";
+"Now I understand it!";
 "Nyní rozumím!";
 
-"ÁÁ¾Æ, ÀÌ ±â¼¼·Î °è¼Ó ³ª°£´Ù!";
+"Okay I have to stay concentrated!";
 "Dobøe, mìl bych zùstat dále soustøedìnı.";
 
-"¾Æ´Ï ¾î¶»°Ô µÈ °Ô Á¾ÀÏ ÀĞ¾îµµ ¸Ó¸®¿¡ ¾È µé¾î¿À³Ä.";
+"I keep reading the same line over and over again.";
 "Ètu ten samı øádek poøád dokola.";
 
-"°øºÎÇÏ±â ½È¾îÁö³×.";
+"I do not want to learn any more.";
 "Nechci se uèit nic dalšího.";
 
-"»ı°¢¸¸Å­ ÀĞ±â°¡ ½±Áö°¡ ¾Ê±º. ÀÌÇØµµ ¾î·Æ°í ³»¿ëµµ ³­ÇØÇØ.";
+"It is a lot more complicated and more difficult to understand than I thought.";
 "Je to sloitìjší ne jsem si myslel.";
 
-"ÀÌ·¡¼­¾ß °øºÎ°¡ ¾ÈµÈ´Ù±¸.";
+"It's hard for me to concentrate. I should take a break.";
 "Nemohu se poøádnì soustøedit. Mìl bych si dát pauzu.";
 
-"¿î¿µÀÚ Á¦Á¦·Î Ã¤ÆÃÀÌ ±İÁö µÇ¾ú½À´Ï´Ù.";
+"Your chat has been blocked by a GM.";
 "Tvùj chat byl zablokován GM.";
 
-"Ã¤ÆÃ ±İÁö°¡ Ç®·È½À´Ï´Ù.";
+"Your chat block has been lifted.";
 "Tvá blokace chatu byla zrušena.";
 
-"ÀÌ¹Ì Á¦Á¶Ã¢ÀÌ ¿­·ÁÀÖ½À´Ï´Ù.";
+"The Build window is already open.";
 "Okno vıroby je ji otevøeno.";
 
-"´Ù¸¥ °Å·¡Áß(Ã¢°í,±³È¯,»óÁ¡)¿¡´Â »ç¿ëÇÒ ¼ö ¾ø½À´Ï´Ù.";
+"You cannot build something while another trade/storeroom window is open.";
 "Nemùeš nic vyrábìt, pokud je jiné okno obchodu/skladištì otevøeno.";
 
-"´õ ÀÌ»ó °³·®ÇÒ ¼ö ¾ø½À´Ï´Ù.";
+"No further improvements possible.";
 "Další zlepšení není moné.";
 
-"Á¦Á¶Ã¢ÀÌ ¿­·ÁÀÖÁö ¾Ê½À´Ï´Ù";
+"The build window is not open.";
 "Okno vıroby není otevøeno.";
 
-"Á¦Á¶ Àç·á°¡ ºÎÁ·ÇÕ´Ï´Ù";
+"You do not have the right material.";
 "Nemáš správnı materiál.";
 
-"<±æµå> Àá½ÃÈÄ¿¡ ÀÌ¿ëÇØÁÖ½Ê½Ã¿À";
+"[Guild] Please try again later.";
 "[Cech] Zkus to prosím pozdìji.";
 
-"%d ±ÇÀ» ´õ ÀĞ¾î¾ß ¼ö·ÃÀ» ¿Ï·á ÇÒ ¼ö ÀÖ½À´Ï´Ù.";
+"You have to read %d more skill books to improve this skill.";
 "Musíš pøeèíst ještì %d knih, abys vylepšil tuto schopnost.";
 
-"<±æµå> Àá½ÃÈÄ¿¡ ÀÌ¿ëÇØÁÖ½Ê½Ã¿À.";
-"[Cech] Zkus to prosím pozdìji.";
-
-"¼º¿¡¼­¸¸ »ç¿ëÇÒ ¼ö ÀÖ´Â ±â´ÉÀÔ´Ï´Ù.";
+"You are only able to use this function while you are at the castle.";
 "Tuhle funkci mùeš pouít pouze na hradì.";
 
-"TEST : È²±İµÎ²¨ºñ°¡ ±¹°í·Î È¯¿øµÇ¾ú½À´Ï´Ù.";
+"TEST: The Gold Bar has been paid back to your kingdom's safe.";
 "TEST: Zlaté pruty byly vráceny zpìt do trezoru tvého království.";
 
-"TEST : ÇöÀç ±¹°í : %d";
+"TEST: In your kingdom's safe there are: %d";
 "TEST: V trezoru tvého království je: %d";
 
-"TEST : È²±İµÎ²¨ºñ¸¦ ±¹°í·Î È¯¿øÇÒ ¼ö ¾ø½À´Ï´Ù.";
+"TEST: You cannot pay the Gold Bar back into your kingdom's safe.";
 "TEST: Nejsi schopen zaplatit zlaté pruty zpìt do trezoru tvého království.";
 
-"<±æµå> ·¡´õ Á¡¼ö°¡ %d Á¡ÀÌ µÇ¾ú½À´Ï´Ù";
+"[Guild] The guild has reached %d points.";
 "[Cech] Dosaeno %d bodù.";
 
-"ÀÌ ¾ÆÀÌÅÛÀº °³·®ÇÒ ¼ö ¾ø½À´Ï´Ù.";
+"This item cannot be improved.";
 "Tento pøedmìt nemùe bıt zlepšen.";
 
-"¹«·á °³·® ±âÈ¸´Â 20 ÀÌÇÏÀÇ ¹«±â¸¸ °¡´ÉÇÕ´Ï´Ù";
+"The free weapon improvements can only be used on weapons up to level 20.";
 "Bezplatné zbraòové zlepšení mohou bıt uity pouze na zbranì do úrovnì 20.";
 
-"±ºÁ÷ÀÌ ¸ÂÁö¾Ê¾Æ ÀÌ ¾ÆÀÌÅÛÀ» »ç¿ëÇÒ ¼ö ¾ø½À´Ï´Ù.";
+"You cannot use this item because you do not fulfil all the requirements.";
 "Nejsi schopen pouít tento pøedmìt, protoe nemáš dostateènou kvalifikaci.";
 
-"¼ºº°ÀÌ ¸ÂÁö¾Ê¾Æ ÀÌ ¾ÆÀÌÅÛÀ» »ç¿ëÇÒ ¼ö ¾ø½À´Ï´Ù.";
+"You are not able to use that item because you do not have the right gender.";
 "Nemùeš pouít tento pøedmìt, protoe nejsi správného pohlaví.";
 
-"»ç¿ë¹ı: transfer <name>";
+"Use: transfer <name>";
 "Pouít: transfer <name>";
 
-"±ºÁÖ¸¸ÀÌ »ç¿ë °¡´ÉÇÑ ±â´ÉÀÔ´Ï´Ù";
+"This function can only be used by the emperor.";
 "Tato funkce mùe bıt pouita pouze císaøem.";
 
-"´Ù¸¥ Á¦±¹ À¯Àú´Â ¼ÒÈ¯ÇÒ ¼ö ¾ø½À´Ï´Ù.";
+"You cannot recruit players from another kingdom.";
 "Nemùeš nabírat hráèe z jiného království.";
 
-"%s ´ÔÀº %d Ã¤³Î¿¡ Á¢¼Ó Áß ÀÔ´Ï´Ù. (ÇöÀç Ã¤³Î: %d)";
+"The player %s is on channel %d at the moment. (Your channel: %d)";
 "Hráè %s je v tuto chvíli na kanále %d. (Tvùj kanál: %d)";
 
-"%s ´ÔÀ» ¼ÒÈ¯ÇÏ¿´½À´Ï´Ù.";
+"You have recruited %s players.";
 "Nabral jsi %s hráèe.";
 
-"ÀÔ·ÂÇÏ½Å ÀÌ¸§À» °¡Áø »ç¿ëÀÚ°¡ ¾ø½À´Ï´Ù.";
+"There is no user with this name.";
 "Zde není ádnı uivatel tohoto jména.";
 
-"ÀÚ½ÅÀ» ¼ÒÈ¯ÇÒ ¼ö ¾ø½À´Ï´Ù.";
+"You cannot recruit yourself.";
 "Nemùeš nabrat sám sebe.";
 
-"¾ÆÀÌÅÛÀÇ ·¹º§ Á¦ÇÑº¸´Ù ·¹º§ÀÌ ³·½À´Ï´Ù.";
-"Tvá úroveò je moc nízká, nemùeš pouít tento pøedmìt.";
-
-"Ã¢°í,°Å·¡Ã¢µîÀÌ ¿­¸° »óÅÂ¿¡¼­´Â °³·®À» ÇÒ¼ö°¡ ¾ø½À´Ï´Ù";
-"Nemùeš nic vylepšit, kdy je otevøené další okno.";
-
-"%sÀÇ ±ºÁÖ°¡ %s ´ÔÀ¸·Î ±³Ã¼µÇ¾ú½À´Ï´Ù.";
-"Císaø %s se zmìnil na %s.";
-
-"%s¿¡¼­ ºÀÈ­¸¦ µÑ·¯½Î°í ÀüÅõ°¡ ÁøÇàÁßÀÔ´Ï´Ù.";
-"V %s je válka na zapálení signálního ohnì.";
-
-"%sÀÌ ¼ö¼º¿¡ ¼º°øÇß½À´Ï´Ù.";
-"%s byl schopen se ubránit úspìšnì.";
-
-"Áö±İºÎÅÍ %sÀº 30ºĞ°£ ºÀÈ­¸¦ ÆÄ±«ÇÏ¿© º¸»óÀ» È¹µæ ÇÒ ¼ö ÀÖ½À´Ï´Ù.";
-"30 minut od teï mue hráè %s dostat odmìnu, protoe znièil signální oheò.";
-
-"30ºĞÀÌ °æ°úÇß½À´Ï´Ù.. ºÀÈ­°¡ »ç¶óÁı´Ï´Ù.";
-"30 minut ubìhlo. Signální ohnì zmizely.";
-
-"%s¿¡ ÀüÀïÀÇ ½ÃÀÛÀ» ¾Ë¸®´Â ºÀÈ­°¡ ³ªÅ¸³µ½À´Ï´Ù.";
-"Signální ohnì byly zapáleny v %s aby upozornily na boj.";
-
-"%sÀÌ ºÀÈ­¸¦ ÆÄ±«Çß½À´Ï´Ù.";
-"%s znièil signální oheò.";
-
-"%sÀÌ ¼ö¼º¿¡ ½ÇÆĞÇÏ¿© ÀüÀï¿¡ ÆĞ¹èÇÏ¿´½À´Ï´Ù..";
-"%s prohráli válku. Nebyli schopni ubránit hrad.";
-
-"%sÀÌ ¸ğµç ºÀÈ­¸¦ ÆÄ±«ÇÏ¿´½À´Ï´Ù.";
-"%s znièil všechny signální ohnì.";
-
-"°©¿ÊÀ» ¹ş¾î¾ß °³ÀÎ »óÁ¡À» ¿­ ¼ö ÀÖ½À´Ï´Ù.";
-"Jsi schopen otevøít stánek pouze pokud se svleèeš.";
-
-"%d ½Ã°£ %d ºĞ %d ÃÊ µ¿¾È Ã¤ÆÃ±İÁö »óÅÂÀÔ´Ï´Ù";
-"%d hodin, %d minut a %d sekund bude ještì trvat tvùj blok chatu";
-
-"%d ½Ã°£ %d ÃÊ µ¿¾È Ã¤ÆÃ±İÁö »óÅÂÀÔ´Ï´Ù";
-"%d hodin a %d sekund budete ještì blokování na chatu";
-
-"%d ºĞ %d ÃÊ µ¿¾È Ã¤ÆÃ±İÁö »óÅÂÀÔ´Ï´Ù";
-"%d minut a %d sekund bude ještì trvat blokace chatu.";
-
-"µ· ´ë¹ÚÀÌ ³ª¿Ã È®·ü";
-"Èetnost padání Yangù";
-
-"°³·®À» ÇÏ±â À§ÇÑ Àç·á°¡ ºÎÁ·ÇÕ´Ï´Ù.";
-"Nemáš správnı materiál na vırobu tohoto pøedmìtu.";
-
-"ÀüÁ¦±¹";
-"Všechna království";
-
-"¾ÆÀÌÅÛÀÌ ³ª¿Ã È®·ü";
-"Podíl padlıch pøedmìtù";
-
-"µ·ÀÌ ³ª¿Ã È®·ü";
-"Podíl padlıch Yangù";
-
-"°æÇèÄ¡ ¹èÀ²";
-"Procentová míra bodù zkušeností";
-
-"%d ÃÊ µ¿¾È Ã¤ÆÃ±İÁö »óÅÂÀÔ´Ï´Ù";
-"%d sekund bude ještì trvat blokace chatu.";
-
-"¸»À» Åº »óÅÂ¿¡¼­ °¨Á¤Ç¥ÇöÀ» ÇÒ ¼ö ¾ø½À´Ï´Ù.";
-"Nemùeš vyjadøovat emoce, pokud jedeš na koni.";
-
-"¸»À» Åº »ó´ë¿Í °¨Á¤Ç¥ÇöÀ» ÇÒ ¼ö ¾ø½À´Ï´Ù.";
-"Nemùeš vyjadøovat emoce hráèi, kterı jede na koni.";
-
-"<±æµå> »ó´ë¹æ ±æµåÀÇ ±æµåÀåÀÌ Á¢¼ÓÁßÀÌ ¾Æ´Õ´Ï´Ù.";
-"[Cech]Velitel nepøátelského cechu je offline.";
-
-"ÀüÀï ¼­¹ö°¡ ¿­·ÁÀÖÁö ¾Ê¾Æ ±æµåÀüÀ» ½ÃÀÛÇÒ ¼ö ¾ø½À´Ï´Ù.";
-"[Cech]Velitel nepøátelského cechu je offline.";
-
-"<±æµå> ÀÌ¹Ì ÀüÀï ÁßÀÎ ±æµåÀÔ´Ï´Ù.";
-"[Cech] Tento cech se momentálnì úèastní války.";
-
-"ÀÌ¹Ì Å»°ÍÀ» ÀÌ¿ëÁßÀÔ´Ï´Ù.";
-"Ji jedeš. Nejprve sesedni.";
-
-"ÀÌ °³·®¼­·Î ´õ ÀÌ»ó °³·®ÇÒ ¼ö ¾ø½À´Ï´Ù.";
-"Nemùeš zlepšovat s tímto pergamenem.";
-
-"»ç±Í Å¸¿ö ¿Ï·á º¸»óÀº ÇÑ¹ø±îÁö »ç¿ë°¡´ÉÇÕ´Ï´Ù.";
-"Za úkol Vìe Démonù mùeš bıt odmìnìn pouze jednou.";
-
-"¿ëÈ¥¼® ÃßÃâ¿¡ ¼º°øÇÏ¿´½À´Ï´Ù.";
-"Draèí kámen byl odebrán.";
-
-"°­È­Ã¢À» ¿¬ »óÅÂ¿¡¼­´Â ¾ÆÀÌÅÛÀ» ¿Å±æ ¼ö ¾ø½À´Ï´Ù.";
-"Nemùeš pøesunout pøedmìt v oknì pro zušlechtìní.";
-
-"¿ë½É ÃßÃâ¿¡ ¼º°øÇÏ¿´½À´Ï´Ù.";
-"Zbıvající èas Draèího kamene byl odebrán.";
-
-"¿ë½É ÃßÃâ¿¡ ½ÇÆĞÇÏ¿´½À´Ï´Ù.";
-"Odebrání zbıvajícího èasu selhalo.";
-
-"¿ëÈ¥¼® ÃßÃâ¿¡ ½ÇÆĞÇÏ¿© %s¸¦ ¾ò¾ú½À´Ï´Ù.";
-"Odebrání Draèího kamene selhalo. Ovšem povedlo se ti získat následující: %s";
-
-"¿ëÈ¥¼® ÃßÃâ¿¡ ½ÇÆĞÇÏ¿´½À´Ï´Ù.";
-"Odebrání Draèího kamene selhalo.";
-
-"µî±Ş °³·®¿¡ ÇÊ¿äÇÑ Àç·á°¡ ¾Æ´Õ´Ï´Ù.";
-"Tento pøedmìt není pro vylepšení èirosti zapotøebí.";
-
-"°­È­¿¡ ÇÊ¿äÇÑ Àç·á°¡ ¾Æ´Õ´Ï´Ù.";
-"Tento pøedmìt není pro vylepšení èirosti zapotøebí.";
-
-"µî±Ş °³·®ÇÒ ¼ö ¾ø´Â ¿ëÈ¥¼®ÀÔ´Ï´Ù.";
-"Tento pøedmìt nemùe bıt zlepšen touto cestou.";
-
-"ÀÌ ¾ÆÀÌÅÛÀº ÀÌ ¹æ½ÄÀ¸·Î´Â °³·®ÇÒ ¼ö ¾ø½À´Ï´Ù.";
-"Tento pøedmìt nemùe bıt zlepšen touto cestou.";
-
-"´Ü°è °³·®¿¡ ¼º°øÇß½À´Ï´Ù.";
-"Vylepšení èirosti bylo úspìšné.";
-
-"µî±Ş °³·®¿¡ ½ÇÆĞÇß½À´Ï´Ù.";
-"Zušlechtìní o jeden stupeò selhalo.";
-
-"´Ü°è °³·®ÇÒ ¼ö ¾ø´Â ¿ëÈ¥¼®ÀÔ´Ï´Ù.";
-"Tento pøedmìt není pro zušlechtìní tøeba.";
-
-"µî±Ş °³·®¿¡ ¼º°øÇß½À´Ï´Ù.";
-"Zušlechtìní o jeden stupeò bylo úspìšné.";
-
-"´Ü°è °³·®¿¡ ½ÇÆĞÇß½À´Ï´Ù.";
-"Vylepšení èirosti selhalo.";
-
-"´Ü°è °³·®¿¡ ÇÊ¿äÇÑ Àç·á°¡ ¾Æ´Õ´Ï´Ù.";
-"Nemáš všechny suroviny, potøebné pro vylepšení Draèího kamene.";
-
-"°­È­ÇÒ ¼ö ¾ø´Â ¿ëÈ¥¼®ÀÔ´Ï´Ù.";
-"Draèí kámen nelze vyuít pro zesílení.";
-
-"°­È­¿¡ ¼º°øÇß½À´Ï´Ù.";
-"Zesílení bylo úspìšné.";
-
-"°­È­¿¡ ½ÇÆĞÇß½À´Ï´Ù.";
-"Zesílení se nezdaøilo.";
-
-"ÀÌ¹Ì °°Àº Á¾·ùÀÇ ¿ëÈ¥¼®À» Âø¿ëÇÏ°í ÀÖ½À´Ï´Ù.";
-"Ji nosíš Draèí kámen tohoto typu.";
-
-"Âø¿ë ÁßÀÎ ¿ëÈ¥¼®Àº ÃßÃâÇÒ ¼ö ¾ø½À´Ï´Ù.";
-"Draèí kámen nelze odebrat.";
-
-"ÀÌ¹Ì Àåºñ¸¦ Âø¿ëÇÏ°í ÀÖ½À´Ï´Ù.";
-"Tento druh Draèího kamene ji máš ve vıbavì.";
-
-"ÀÎº¥ÀÌ È°¼ºÈ­ µÇÁö ¾ÊÀ½.";
-"Pøed tím, ne budeš moci otevøít Cor Draconis, musíš dokonèit úkol Draèí kámen a aktivovat Alchymii Draèích kamenù.";
-
-"¸ÕÀú ¿ëÈ¥¼® Äù½ºÆ®¸¦ ¿Ï·áÇÏ¼Å¾ß ÇÕ´Ï´Ù.";
-"Pøed tím, ne budeš moci otevøít Cor Draconis, musíš dokonèit úkol Draèí kámen a aktivovat Alchymii Draèích kamenù.";
-
-"º§Æ® ÀÎº¥Åä¸®¿¡ ¾ÆÀÌÅÛÀÌ Á¸ÀçÇÏ¸é ÇØÁ¦ÇÒ ¼ö ¾ø½À´Ï´Ù.";
-"Opasek mùeš odebrat pouze pokud v nìm ji nejsou ádné pøedmìty.";
-
-"Ãàº¹ÀÇ ¼­¿Í ÇöÃ¶À» ÇÕÄ¥ ¼ö ÀÖ½À´Ï´Ù.";
-"Mùete kombinovat Magickı kámen a Poehnanı pergamen.";
-
-"ÀÌ ¾ÆÀÌÅÛÀº º§Æ® ÀÎº¥Åä¸®·Î ¿Å±æ ¼ö ¾ø½À´Ï´Ù.";
-"Tento pøedmìt si nemùeš na opasek pøidat.";
-
-"°°Àº °³·®¼­¸¦ ÇÕÄ¥ ¼ö´Â ¾ø½À´Ï´Ù.";
-"[1106-??]No puedes unir esto.";
-
-"%d ³ÉÀ» ÅõÀÚÇÏ¼Ì½À´Ï´Ù.";
-"Investoval jsi %d Yangù.";
-
-"»©³¾ ¼ö ÀÖ´Â ¸ŞÆ¾¼®ÀÌ ¾ø½À´Ï´Ù.";
-"Zde není ádnı kámen na sebrání.";
-
-"±â¾ïÇØ µÑ ¼ö ¾ø´Â À§Ä¡ ÀÔ´Ï´Ù.";
-"Nemùeš uloit tuto pozici.";
-
-"¼ÒÁöÇ°¿¡ ºó °ø°£ÀÌ ¾ø½À´Ï´Ù.";
-"Nemáš dostatek místa v inventáøi.";
-
-"±â¾ïµÈ À§Ä¡°¡ Å¸Á¦±¹¿¡ ¼ÓÇØ ÀÖ¾î¼­ ±ÍÈ¯ÇÒ ¼ö ¾ø½À´Ï´Ù.";
-"Nemùeš se pøemístit na bezpeèné místo v cizím království.";
-
-"³²Àº »ı¸í·Â ¾çÀÌ ¸ğÀÚ¶ó »ç¿ëÇÒ ¼ö ¾ø½À´Ï´Ù.";
-"Nemáš dostatek ZB.";
-
-"³²Àº Á¤½Å·Â ¾çÀÌ ¸ğÀÚ¶ó »ç¿ëÇÒ ¼ö ¾ø½À´Ï´Ù.";
-"Nemáš dostatek bodù magie (MB) na pouití.";
-
-"%d ÃÊÈÄ ¸ñÀûÁö·Î ÀÌµ¿µË´Ï´Ù.";
-"%d vteøin po vykonání se dostaneš do místa urèení.";
-
-"°³·®µÈ ÈÄ ¾ÆÀÌÅÛÀÇ ·¹º§ Á¦ÇÑº¸´Ù ·¹º§ÀÌ ³·½À´Ï´Ù.";
+"Your level is too low to use this item.";
 "Tvá úroveò je pøíliš nízká na pouití tohoto pøedmìtu.";
 
-"¿ùº´,Á¾ÀÚ »ç¿ëÈÄ 5ÃÊµ¿¾È »ç¿ëÇÒ¼ö ¾ø½À´Ï´Ù. ";
+"You cannot upgrade anything while another window is open.";
+"Nemùeš nic vylepšit, kdy je otevøené další okno.";
+
+"The emperor of %s has changed to %s.";
+"Císaø %s se zmìnil na %s.";
+
+"There are %s wars to inflame the bonfires.";
+"V %s je válka na zapálení signálního ohnì.";
+
+"%s has successfully defended.";
+"%s byl schopen se ubránit úspìšnì.";
+
+"30 minutes from now on the player %s can get a reward because he destroyed the bonfire.";
+"30 minut od teï mue hráè %s dostat odmìnu, protoe znièil signální oheò.";
+
+"30 minutes are over. The bonfires have disappeared.";
+"30 minut ubìhlo. Signální ohnì zmizely.";
+
+"A bonfire was inflamed at %s to warn because of a battle.";
+"Signální ohnì byly zapáleny v %s aby upozornily na boj.";
+
+"%s has destroyed the bonfire.";
+"%s znièil signální oheò.";
+
+"%s lost the war as they have not been able to defend the castle.";
+"%s prohráli válku. Nebyli schopni ubránit hrad.";
+
+"%s has destroyed all the bonfires.";
+"%s znièil všechny signální ohnì.";
+
+"You can only open the shop if you take off your armour.";
+"Jsi schopen otevøít stánek pouze pokud se svleèeš.";
+
+"%d hours %d minutes %d seconds left on your chat block";
+"%d hodin, %d minut a %d sekund bude ještì trvat tvùj blok chatu";
+
+"%d hours %d seconds left on your chat block";
+"%d hodin a %d sekund budete ještì blokování na chatu";
+
+"%d minutes %d seconds left on your chat block";
+"%d minut a %d sekund bude ještì trvat blokace chatu.";
+
+"Yang rain drop rate";
+"Èetnost padání Yangù";
+
+"Not the right material for an upgrade.";
+"Nemáš správnı materiál na vırobu tohoto pøedmìtu.";
+
+"All kingdoms";
+"Všechna království";
+
+"Item drop rate in percent";
+"Podíl padlıch pøedmìtù";
+
+"Yang drop rate in percent";
+"Podíl padlıch Yangù";
+
+"Experience percentage";
+"Procentová míra bodù zkušeností";
+
+"%d seconds left on your chat block";
+"%d sekund bude ještì trvat blokace chatu.";
+
+"You cannot express emotions whilst riding a horse.";
+"Nemùeš vyjadøovat emoce, pokud jedeš na koni.";
+
+"You cannot use emotions with a player who is riding on a Horse.";
+"Nemùeš vyjadøovat emoce hráèi, kterı jede na koni.";
+
+"[Guild] The enemy's guild leader is offline.";
+"[Cech]Velitel nepøátelského cechu je offline.";
+
+"[Guild] This guild is taking part in a battle at the moment.";
+"[Cech] Tento cech se momentálnì úèastní války.";
+
+"You're already riding. Get off first.";
+"Ji jedeš. Nejprve sesedni.";
+
+"You cannot upgrade items with this Scroll.";
+"Nemùeš zlepšovat s tímto pergamenem.";
+
+"You can only be rewarded once for the Demon Tower Quest.";
+"Za úkol Vìe Démonù mùeš bıt odmìnìn pouze jednou.";
+
+"Dragon Stone has been removed.";
+"Draèí kámen byl odebrán.";
+
+"You cannot move the item within the refinement window.";
+"Nemùeš pøesunout pøedmìt v oknì pro zušlechtìní.";
+
+"Dragon Stone remaining duration has been extracted.";
+"Zbıvající èas Draèího kamene byl odebrán.";
+
+"Remaining duration extraction failed.";
+"Odebrání zbıvajícího èasu selhalo.";
+
+"Removal of Dragon Stone failed. But you have received the following: %s";
+"Odebrání Draèího kamene selhalo. Ovšem povedlo se ti získat následující: %s";
+
+"Removal of Dragon Stone failed.";
+"Odebrání Draèího kamene selhalo.";
+
+"This item is not required for improving the clarity level.";
+"Tento pøedmìt není pro vylepšení èirosti zapotøebí.";
+
+"This item cannot be advanced this way.";
+"Tento pøedmìt nemùe bıt zlepšen touto cestou.";
+
+"Improvement of the clarity level successful.";
+"Vylepšení èirosti bylo úspìšné.";
+
+"Refinement up one class failed.";
+"Zušlechtìní o jeden stupeò selhalo.";
+
+"This item is not required for refinement.";
+"Tento pøedmìt není pro zušlechtìní tøeba.";
+
+"Refinement up one class was successful.";
+"Zušlechtìní o jeden stupeò bylo úspìšné.";
+
+"Improvement of the clarity level failed.";
+"Vylepšení èirosti selhalo.";
+
+"You do not own the materials required to strengthen the Dragon Stone.";
+"Nemáš všechny suroviny, potøebné pro vylepšení Draèího kamene.";
+
+"This Dragon Stone cannot be used for strengthening.";
+"Draèí kámen nelze vyuít pro zesílení.";
+
+"Strengthening was successful.";
+"Zesílení bylo úspìšné.";
+
+"Strengthening failed.";
+"Zesílení se nezdaøilo.";
+
+"You are already carrying a Dragon Stone of this type.";
+"Ji nosíš Draèí kámen tohoto typu.";
+
+"The Dragon Stone cannot be removed.";
+"Draèí kámen nelze odebrat.";
+
+"You have already equipped this kind of Dragon Stone.";
+"Tento druh Draèího kamene ji máš ve vıbavì.";
+
+"Before you open the Cor Draconis, you have to complete the Dragon Stone quest and activate the Dragon Stone Alchemy.";
+"Pøed tím, ne budeš moci otevøít Cor Draconis, musíš dokonèit úkol Draèí kámen a aktivovat Alchymii Draèích kamenù.";
+
+"You can only discard the belt when there are no longer any items in its inventory.";
+"Opasek mùeš odebrat pouze pokud v nìm ji nejsou ádné pøedmìty.";
+
+"You can combine the Blessing Scroll with the Magic Iron Ore.";
+"Mùete kombinovat Magickı kámen a Poehnanı pergamen.";
+
+"You cannot equip this item in your belt inventory.";
+"Tento pøedmìt si nemùeš na opasek pøidat.";
+
+"[1106-??]No puedes unir esto.";
+"[1106-??]No puedes unir esto.";
+
+"You have invested %d Yang.";
+"Investoval jsi %d Yangù.";
+
+"There is no Stone available to take out.";
+"Zde není ádnı kámen na sebrání.";
+
+"You cannot store this location.";
+"Nemùeš uloit tuto pozici.";
+
+"There isn't enough space in your inventory.";
+"Nemáš dostatek místa v inventáøi.";
+
+"You cannot teleport to a safe position in a foreign Kingdom.";
+"Nemùeš se pøemístit na bezpeèné místo v cizím království.";
+
+"You don't have enough HP.";
+"Nemáš dostatek ZB.";
+
+"You don't have enough Spell Points (SP) to use this.";
+"Nemáš dostatek bodù magie (MB) na pouití.";
+
+"You'll reach your destination in %d seconds.";
+"%d vteøin po vykonání se dostaneš do místa urèení.";
+
+"You can only use a Moon Cake every 5 seconds.";
 "Mìsíèní koláèek mùeš pouít pouze kadıch 5 vteøin.";
 
-"´ë·Ã Áß¿¡´Â ÀÌ¿ëÇÒ ¼ö ¾ø´Â ¹°Ç°ÀÔ´Ï´Ù.";
+"You cannot use this item in a duel.";
 "Tento pøedmìt nemùeš pouít pøi souboji.";
 
-"%d ³ÉÀ» È¹µæÇÏ¼Ì½À´Ï´Ù.";
+"You have won %d Yang.";
 "Vyhrál jsi %d Yangù.";
 
-"¸ğ´ÚºÒÀ» ÇÇ¿ï ¼ö ¾ø´Â ÁöÁ¡ÀÔ´Ï´Ù.";
+"You cannot build a campfire here.";
 "Zde nemùeš dìlat táborák.";
 
-"¹° ¼Ó¿¡ ¸ğ´ÚºÒÀ» ÇÇ¿ï ¼ö ¾ø½À´Ï´Ù.";
+"You cannot build a campfire under water.";
 "Nemùeš dìlat táborák pod vodou... to pøeci dá rozum.";
 
-"¿­¼è·Î Àá°Ü ÀÖ¾î¼­ ¿­¸®Áö ¾Ê´Â°Í °°´Ù. ¿­¼è¸¦ ±¸ÇØº¸ÀÚ.";
+"Closed. You should look for the key.";
 "Zavøeno. Mìl bys jít hledat klíè.";
 
-"¿­¼è·Î ¿©´Â ¹°°ÇÀÌ ¾Æ´Ñ°Í °°´Ù.";
+"This item cannot be opened with a key.";
 "Tento pøedmìt nemùe bıt otevøen klíèem.";
 
-"¿­¼è´Â ¸ÂÀ¸³ª ¾ÆÀÌÅÛ ÁÖ´Â ºÎºĞ ±¸ÇöÀÌ ¾ÈµÇ¾ú½À´Ï´Ù.";
+"That's the right key.";
 "Tohle je správnı klíè.";
 
-"µ· %d ³ÉÀ» È¹µæÇß½À´Ï´Ù.";
+"You have received %d Yang.";
 "Obdrel jsi %d Yangù.";
 
-"»óÀÚ¿¡¼­ ºÎÅÍ ½ÅºñÇÑ ºûÀÌ ³ª¿É´Ï´Ù.";
+"A mysterious light comes out of the box.";
 "Z této bedny vychází tajemná záøe.";
 
-"%dÀÇ °æÇèÄ¡¸¦ È¹µæÇß½À´Ï´Ù.";
+"You have received %d experience points.";
 "Obdrel jsi %d bodù zkušeností.";
 
-"»óÀÚ¿¡¼­ ¸ó½ºÅÍ°¡ ³ªÅ¸³µ½À´Ï´Ù!";
+"Look what came out of the box!";
 "Podívej, co vypadlo z bedny!";
 
-"<±æµå> ·¹´õ Á¡¼ö°¡ ¸ğÀÚ¶ó¼­ ±æµåÀüÀ» ÇÒ ¼ö ¾ø½À´Ï´Ù.";
+"[Guild] The guild level is too low.";
 "[Cech] Úroveò cechu je pøíliš nízká.";
 
-"»óÀÚ¿¡¼­ ³ª¿Â »¡°£ ¿¬±â¸¦ µéÀÌ¸¶½ÃÀÚ ¿òÁ÷ÀÌ´Â ¼Óµµ°¡ ´À·ÁÁ³½À´Ï´Ù!";
+"If you inhale the red smoke coming out of the box, your speed will increase!";
 "Pokud vdechneš rudı kouø vycházející z bedny, budeš rychlejší!";
 
-"´õ ÀÌ»ó ÀÌ ¾ÆÀÌÅÛÀ¸·Î ¼Ó¼ºÀ» Ãß°¡ÇÒ ¼ö ¾ø½À´Ï´Ù";
+"You cannot add more bonus.";
 "You cannot add more bonus.";
 
-"¼º°øÀûÀ¸·Î ¼Ó¼ºÀÌ Ãß°¡ µÇ¾ú½À´Ï´Ù";
+"New bonus added successfully.";
 "New bonus added successfully.";
 
-"º¯°æ ½ÃÅ³ ¼Ó¼ºÀÌ ¾ø½À´Ï´Ù";
+"You cannot change the bonuses.";
 "You cannot change the bonuses.";
 
-"%sÀÌ ÇÊ¿äÇÕ´Ï´Ù.";
+"%s needed.";
 "%s needed.";
 
-"¹®Á¦ ÀÔ´Ï´Ù.";
+"OX-Question: ";
 "OX-Question: ";

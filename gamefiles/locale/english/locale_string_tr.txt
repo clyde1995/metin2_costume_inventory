@@ -1,2285 +1,2228 @@
-"Àá½ÃÈÄ ÇØ´ç ¸¶À»Àº  ¸¶À»·Î ÀÌµ¿µË´Ï´Ù.";
-"Herkes şehre ışınlanacak.";
-
-"Á¸ÀçÇÏÁö ¾Ê´Â ¾ÆÀÌÅÛ ÀÔ´Ï´Ù";
-"Bu eşya mevcut değil.";
-
-"»óÀÚ°¡ °©ÀÚ±â Æø¹ßÇÏ¿´½À´Ï´Ù! »ı¸í·ÂÀÌ °¨¼ÒÇß½À´Ï´Ù.";
-"Kutu patladı! HP seviyen düştü.";
-
-"»óÀÚ¿¡¼­ ³ª¿Â ³ì»ö ¿¬±â¸¦ µéÀÌ¸¶½ÃÀÚ µ¶ÀÌ ¿Â¸öÀ¸·Î ÆÛÁı´Ï´Ù!";
-"Eğer kutudan gelen kırmızı dumanı solursan, zehirlenirsin!";
-
-"%s ¾ÆÀÌÅÛ À» È¹µæÇÏ¼Ì½À´Ï´Ù";
-"%s : %d adet kazandın.";
-
-"»óÀÚ¿¡¼­ %s °¡ ³ª¿Ô½À´Ï´Ù.";
-"Kutuda %s var.";
-
-"¿­¼è°¡ ¸ÂÁö ¾Ê´Â °Í °°´Ù.";
-"Bu anahtar kilide uygun görünmüyor.";
-
-"¾Æ¹«°Íµµ ¾òÀ» ¼ö ¾ø¾ú½À´Ï´Ù.";
-"Hiç bir şey kazanamadın.";
-
-"°³·®À» ÇÏ±â À§ÇÑ µ·ÀÌ ºÎÁ·ÇÕ´Ï´Ù.";
-"Bu eşyayı kullanmak için yeterli Yang a sahip değilsin.";
-
-"¼ÒÁö±İÀÌ ºÎÁ·ÇÏ¿© ÀÌ ¾ÆÀÌÅÛÀ» »ç¿ëÇÒ ¼ö ¾ø½À´Ï´Ù.";
-"Bu eşyayı kullanmak için yeterli Yang a sahip değilsin.";
-
-"½ºÅ³ ·¹º§À» ³»¸®´Âµ¥ ¼º°øÇÏ¿´½À´Ï´Ù.";
-"Beceri seviyeni düşürdün.";
-
-"½ºÅ³ ·¹º§À» ³»¸± ¼ö ¾ø½À´Ï´Ù.";
-"Beceri seviyeni düşüremezsin.";
-
-"ÀÌ¹Ì È¿°ú°¡ °É·Á ÀÖ½À´Ï´Ù.";
-"Bu etki zaten çalışıyor.";
-
-"ÀÌ ¾ÆÀÌÅÛÀº PC¹æ¿¡¼­¸¸ »ç¿ëÇÒ ¼ö ÀÖ½À´Ï´Ù.";
-"Bu nesne sadece internet cafede kullanılabilir.";
-
-"»ç¿ë Á¦ÇÑ·®À» ÃÊ°úÇÏ¿´½À´Ï´Ù.";
-"Bu limitin üzerinde.";
-
-"»óÇ°À» ¹ŞÀ» ÀÎº¥Åä¸®°¡ ºÎÁ·ÇÕ´Ï´Ù. ÀÎº¥Åä¸®¸¦ ºñ¿öÁÖ¼¼¿ä!";
-"Ne yazıkki envanterinde yeterince yer yok.";
-
-"¿ùº´ ¶Ç´Â Á¾ÀÚ ¸¦ »ç¿ëÇÏ¿´½À´Ï´Ù";
-"Tohum ya da ay pastası kullanıldı.";
-
-"°áÈ¥ »óÅÂ°¡ ¾Æ´Ï¸é °áÈ¥¹İÁö¸¦ »ç¿ëÇÒ ¼ö ¾ø½À´Ï´Ù.";
-"Evli değilsen nikah yüzüğü takamazsın.";
-
-"ÀÌ °÷¿¡¼± ÀÌº¥Æ®¿ë °¨Áö±â°¡ µ¿ÀÛÇÏÁö ¾Ê´Â°Í °°½À´Ï´Ù.";
-"Etkinlik Dedektörünü bu pozisyondayken kullanamazsın.";
-
-"ÀÌ °³·®¼­·Î °³·®ÇÒ ¼ö ¾ø½À´Ï´Ù.";
-"Nesne alınamıyor.";
-
-"ÀÌº¥Æ®¿ë °¨Áö±â°¡ ½Åºñ·Î¿î ºûÀ» ³»¸ç »ç¶óÁı´Ï´Ù.";
-"Etkinlik Dedektörü gizemli bir ışıkla birlikte yok oldu.";
-
-"ÀÌº¥Æ®¿ë °¨Áö±â°¡ ÈçÀûµµ ¾øÀÌ »ç¶óÁı´Ï´Ù.";
-"Etkinlik Dedektörü kayboldu.";
-
-"ÀÌ °÷¿¡¼­ ¿µ¼® °¨Áö±â°¡ µ¿ÀÛÇÏÁö ¾Ê´Â°Í °°½À´Ï´Ù.";
-"Metin Taşı Dedektörü zindanda çalışmıyor.";
-
-"¿µ¼® °¨Áö±â°¡ ½Åºñ·Î¿î ºûÀ» ³»¸ç »ç¶óÁı´Ï´Ù.";
-"Metin Taşı Dedektörü gizemli ışıkla birlikte kayboldu.";
-
-"»óÀÚ¿¡¼­ %s °¡ %d °³ ³ª¿Ô½À´Ï´Ù.";
-"Al: %s - %d";
-
-"¿µ¼® °¨Áö±â°¡ ÈçÀûµµ ¾øÀÌ »ç¶óÁı´Ï´Ù.";
-"Metin Taşı Dedektörü kayboldu.";
-
-"Á¶°³¿¡¼­ µ¹Á¶°¢ÀÌ ³ª¿Ô½À´Ï´Ù.";
-"İstiridyenin içinde sadece sıradan bir taş parçası var.";
-
-"Á¶°³°¡ ÈçÀûµµ ¾øÀÌ »ç¶óÁı´Ï´Ù.";
-"İstiridye kayboldu.";
-
-"Á¶°³¿¡¼­ ¹éÁøÁÖ°¡ ³ª¿Ô½À´Ï´Ù.";
-"İstiridyenin içinde Beyaz bir inci var.";
-
-"Á¶°³¿¡¼­ Ã»ÁøÁÖ°¡ ³ª¿Ô½À´Ï´Ù.";
-"İstiridyenin içinde Mavi bir inci var.";
-
-"Á¶°³¿¡¼­ ÇÇÁøÁÖ°¡ ³ª¿Ô½À´Ï´Ù.";
-"İstiridyenin içinde kan kırmızı bir inci var.";
-
-"ÀÌ Ã¥Àº ³Ê¹« ¾î·Á¿ö ÀÌÇØÇÏ±â°¡ Èûµì´Ï´Ù.";
-"Bu kitabı anlamak kolay değil.";
-
-"ÀÌ Ã¥Àº ¾Æ¹«¸® ºÁµµ µµ¿òÀÌ µÉ °Í °°Áö ¾Ê½À´Ï´Ù.";
-"Bu kitap sana yardım etmeyecek.";
-
-"·¹º§ 30ÀÌ µÇ±â Àü¿¡´Â ½ÀµæÇÒ ¼ö ÀÖÀ» °Í °°Áö ¾Ê½À´Ï´Ù.";
-"Bu kitabı anlaman için 30.Seviyede olman gerekiyor.";
-
-"·¹º§ 50ÀÌ µÇ±â Àü¿¡´Â ½ÀµæÇÒ ¼ö ÀÖÀ» °Í °°Áö ¾Ê½À´Ï´Ù.";
-"Bu kitabı anlaman için 50.Seviyede olman gerekiyor.";
-
-"¿¬°è±â´Â ´õÀÌ»ó ¼ö·ÃÇÒ ¼ö ¾ø½À´Ï´Ù.";
-"Daha fazla kombo geliştiremezsin.";
-
-"%s ±æµåÀÇ ±ê¹ßÀ» %s ´ÔÀÌ È¹µæÇÏ¿´½À´Ï´Ù.";
-"%s Loncası %s Loncasının bayrağını ele geçirdi!";
-
-"ÀÌ¹Ì ¿Ïº®ÇÏ°Ô ¾Ë¾ÆµéÀ» ¼ö ÀÖ´Â ¾ğ¾îÀÌ´Ù.";
-"Bu dili zaten anlıyorsun.";
-
-"ÀÌ Ã¥À» ÀĞÀ¸·Á¸é ·¹º§À» ´õ ¿Ã·Á¾ß ÇÕ´Ï´Ù.";
-"Bu kitabı anlayabilmek için seviyeni yükseltmelisin.";
-
-"ÀÌ Ã¥Àº ³Ê¹« ¾î·Á¿ö¼­ ¼ö·ÃÇÒ ¼ö ¾ø½À´Ï´Ù.";
-"Kitabın öğrenilmesi zor.";
-
-"ÀÌ Ã¥À¸·Î´Â ´õ ÀÌ»ó ¼ö·ÃÇÒ ¼ö ¾ø½À´Ï´Ù.";
-"Bu kitapla daha fazla eğitim yapamazsın.";
-
-"¼¼±İÀÌ %d %·Î ¼³Á¤µÇ¾ú½À´Ï´Ù";
-"Vergi %%%d olarak ayarlandı.";
-
-"¾ÆÁ÷ ½Â¸¶ ½ºÅ³À» ¼ö·ÃÇÒ ¼ö ÀÖ´Â ·¹º§ÀÌ ¾Æ´Õ´Ï´Ù.";
-"Binicilik Eğitimi almak için 50'inci seviyeye ulaşmış olman gerekiyor.";
-
-"ÁÖ¾È¼ú¼­¸¦ ÅëÇØ ÁÖÈ­ÀÔ¸¶¿¡¼­ ºüÁ®³ª¿Ô½À´Ï´Ù.";
-"Kötü ruhların lanetinden Kötü Ruh Kovma Kağıdının yardımıyla kurtuldun.";
-
-"´õ ÀÌ»ó ½Â¸¶ ¼ö·Ã¼­¸¦ ÀĞÀ» ¼ö ¾ø½À´Ï´Ù.";
-"Daha fazla Binicilik Rehberi okuyamazsın.";
-
-"½Â¸¶ ¼ö·Ã¼­¸¦ ÀĞ¾î ½Â¸¶ ½ºÅ³ Æ÷ÀÎÆ®¸¦ ¾ò¾ú½À´Ï´Ù.";
-"Binicilik Kılavuzu'nu okudun ve bir tane Binicilik Puanı kazandın.";
-
-"¾òÀº Æ÷ÀÎÆ®·Î´Â ½Â¸¶ ½ºÅ³ÀÇ ·¹º§À» ¿Ã¸± ¼ö ÀÖ½À´Ï´Ù.";
-"Bu puanı Biniciliğini geliştirmek için kullanabilirsin!";
-
-"%s ±æµå°¡ %s ±æµåÀÇ ±ê¹ßÀ» »©¾Ñ¾Ò½À´Ï´Ù!";
-"%s loncasının bayrağı, %s tarafından çalındı.";
-
-"½Â¸¶ ¼ö·Ã¼­ ÀÌÇØ¿¡ ½ÇÆĞÇÏ¿´½À´Ï´Ù.";
-"Binicilik Rehberini anlamadın.";
-
-"¸¶À½ÀÌ ¸¼¾ÆÁö´Â±º. °¡½¿À» Áş´©¸£´ø ¹«¾ğ°¡°¡ Á» °¡º­¿öÁø ´À³¦ÀÌ¾ß.";
-"Zihnin açık. Şimdi iyi konsantre olabilirsin.";
-
-"¼±¾ÇÄ¡°¡ %d Áõ°¡ÇÏ¿´½À´Ï´Ù.";
-"Sıralama %d puana yükseldi.";
-
-"ÇöÀç Çì¾î½ºÅ¸ÀÏ¿¡¼­´Â ¿°»ö°ú Å»»öÀÌ ºÒ°¡´ÉÇÕ´Ï´Ù.";
-"Şu anki saç stilini beyazlatamaz veya boyayamazsın.";
-
-"%d ·¹º§ÀÌ µÇ¾î¾ß ´Ù½Ã ¿°»öÇÏ½Ç ¼ö ÀÖ½À´Ï´Ù.";
-"Saçını tekrar boyayabilmek için %d. seviyeye ulaşman gerekli.";
-
-"¼ºº°ÀÌ ¸ÂÁö¾Ê¾Æ ÀÌ ¾ÆÀÌÅÛÀ» ¿­ ¼ö ¾ø½À´Ï´Ù.";
-"Bu eşya sadece karşı cins tarafından açılabilir.";
-
-"ÇöÀç À§Ä¡¿¡¼­ »ç¿ëÇÒ ¼ö ¾ø½À´Ï´Ù.";
-"Şu anki pozisyonunda bunu kullanamazsın.";
-
-"ÀÌµ¿ÇÒ ÁØºñ°¡ µÇ¾îÀÖÀ½À¸·Î ±ÍÈ¯ºÎ¸¦ »ç¿ëÇÒ¼ö ¾ø½À´Ï´Ù";
-"Işınlanmaya hazırsın, bu nedenle geri dönüş kağıdını kullanamazsın.";
-
-"¿ø·¡ À§Ä¡·Î º¹±Í";
-"Başlangıç yerine geri gönderiliyorsun.";
-
-"´øÀü ¾È¿¡¼­´Â %s%s »ç¿ëÇÒ ¼ö ¾ø½À´Ï´Ù.";
-"%s%s zindanda kullanılamaz.";
-
-"<Äù½ºÆ®> ÀÌÀü¿¡ °°Àº º¸»óÀ» ¹ŞÀº ÀûÀÌ ÀÖ¾î ´Ù½Ã ¹ŞÁö ¾Ê½À´Ï´Ù.";
-"[Quest] Ödülünü aldın zaten.";
-
-"À»";
-"the";
-
-"¸¦";
-"the";
-
-"Ã»¼ÒÇÒ ¼®ÀÌ ¹ÚÇôÀÖÁö ¾Ê½À´Ï´Ù.";
-"Silinecek taş parçası kırıkları yok.";
-
-"¼Ó¼ºÀ» º¯°æÇÒ ¼ö ¾ø´Â ¾ÆÀÌÅÛÀÔ´Ï´Ù.";
-"Bu eşyanın geliştirilmesini değiştiremezsin.";
-
-"º¯°æÇÒ ¼Ó¼ºÀÌ ¾ø½À´Ï´Ù.";
-"Değiştirebileceğin hiçbir geliştirme yok.";
-
-"¼Ó¼ºÀ» ¹Ù²ÛÁö %dºĞ ÀÌ³»¿¡´Â ´Ù½Ã º¯°æÇÒ ¼ö ¾ø½À´Ï´Ù.(%d ºĞ ³²À½)";
-"Bunu bir geliştirmeden en az %d dakika sonra yapabilirsin. (%d dakika kaldı)";
-
-"¼Ó¼ºÀ» º¯°æÇÏ¿´½À´Ï´Ù.";
-"Geliştirmeyi değiştirdin.";
-
-"¼Ó¼º Ãß°¡¿¡ ¼º°øÇÏ¿´½À´Ï´Ù.";
-"Geliştirme başarıyla eklendi.";
-
-"¼Ó¼º Ãß°¡¿¡ ½ÇÆĞÇÏ¿´½À´Ï´Ù.";
-"Geliştirme eklenmedi.";
-
-"´õÀÌ»ó ÀÌ ¾ÆÀÌÅÛÀ» ÀÌ¿ëÇÏ¿© ¼Ó¼ºÀ» Ãß°¡ÇÒ ¼ö ¾ø½À´Ï´Ù.";
-"Kutsama Küresini bu eşyaya başka bir bonus eklemek için kullanmalısın.";
-
-"´ë·ÃÀå¿¡¼­ »ç¿ëÇÏ½Ç ¼ö ¾ø½À´Ï´Ù.";
-"Bunu arenada kullanamazsın.";
-
-"´õ ÀÌ»ó ÀÌ ¾ÆÀÌÅÛÀ» ÀÌ¿ëÇÏ¿© ¼Ó¼ºÀ» Ãß°¡ÇÒ ¼ö ¾ø½À´Ï´Ù.";
-"Bu eşya geliştirilemez. Maksimum bonus sayısına ulaşıldı.";
-
-"¸ÕÀú Àç°¡ºñ¼­¸¦ ÀÌ¿ëÇÏ¿© ¼Ó¼ºÀ» Ãß°¡½ÃÄÑ ÁÖ¼¼¿ä.";
-"Kutsama Küresini üzerinde zaten 4 bonus olan eşyalar için kullanabilirsiniz.";
-
-"¼ÒÄÏÀÌ ¼º°øÀûÀ¸·Î Ãß°¡µÇ¾ú½À´Ï´Ù.";
-"Slot başarıyla eklendi.";
-
-"¼ÒÄÏ Ãß°¡¿¡ ½ÇÆĞÇÏ¿´½À´Ï´Ù.";
-"Slot eklenmedi.";
-
-"ÀÌ ¾×¼¼¼­¸®¿¡´Â ´õÀÌ»ó ¼ÒÄÏÀ» Ãß°¡ÇÒ °ø°£ÀÌ ¾ø½À´Ï´Ù.";
-"Bu nesneye daha fazla slot eklenmiyor.";
-
-"ÀÌ ¾ÆÀÌÅÛÀ¸·Î ¼ÒÄÏÀ» Ãß°¡ÇÒ ¼ö ¾ø´Â ¾ÆÀÌÅÛÀÔ´Ï´Ù.";
-"Bu nesneye slot eklenmiyor.";
-
-"ÀåÂø¿¡ ¼º°øÇÏ¿´½À´Ï´Ù.";
-"Silahlanma başarılı.";
-
-"ÀåÂø¿¡ ½ÇÆĞÇÏ¿´½À´Ï´Ù.";
-"Silahlanma başarısız.";
-
-"¸ÕÀú ´ÙÀÌ¾Æ¸óµå·Î ¾Ç¼¼¼­¸®¿¡ ¼ÒÄÏÀ» Ãß°¡ÇØ¾ßÇÕ´Ï´Ù.";
-"İlk önce bir slot eklemen gerekiyor. Bunu yapmak için bir elmas kullan.";
-
-"ÀÌ ¾×¼¼¼­¸®¿¡´Â ´õÀÌ»ó ÀåÂøÇÒ ¼ÒÄÏÀÌ ¾ø½À´Ï´Ù.";
-"Bu nesnede mücevher slotu yok.";
-
-"¿­Á¤ÀÇ °¡¸éÀ» Âø¿ë½Ã¿¡¸¸ ÇÒ ¼ö ÀÖ½À´Ï´Ù.";
-"Bunu Duygu Maskesi taktığında yapabilirsin.";
-
-"´ÙÀÌ¾Æ¸óµå·Î ¼ÒÄÏÀ» Ãß°¡ÇØ¾ßÇÕ´Ï´Ù.";
-"Elmas kullanmak istiyorsan bir slot eklemen gerekiyor.";
-
-"ÀÌ ¾×¼¼¼­¸®¿¡´Â ´õÀÌ»ó º¸¼®À» ÀåÂøÇÒ ¼ö ¾ø½À´Ï´Ù.";
-"Bu nesneye daha fazla mücevher eklenemiyor.";
-
-"ÀÌ ¾ÆÀÌÅÛÀ» ÀåÂøÇÒ ¼ö ¾ø½À´Ï´Ù.";
-"Bu nesneler birleştirilerek kullanılmıyor.";
-
-"³¬½Ã Áß¿¡ ¹Ì³¢¸¦ °¥¾Æ³¢¿ï ¼ö ¾ø½À´Ï´Ù.";
-"Balık tutarken yemi değiştiremezsin.";
-
-"ÀÌ¹Ì ²ÈÇôÀÖ´ø ¹Ì³¢¸¦ »©°í %s¸¦ ³¢¿ó´Ï´Ù.";
-"Şu anki yemi %s ile değiştirdin.";
-
-"³¬½Ã´ë¿¡ %s¸¦ ¹Ì³¢·Î ³¢¿ó´Ï´Ù.";
-"Çengele yem olarak %s taktın.";
-
-"¹°¾à Á¶ÇÕÀ» À§ÇÑ Àç·á°¡ ºÎÁ·ÇÕ´Ï´Ù.";
-"İksir hazırlamak için tüm malzemelere sahip değilsin.";
-
-"Àç·á(%s)°¡ ºÎÁ·ÇÕ´Ï´Ù.";
-"Yeterli malzemen yok (%s).";
-
-"ºó º´ÀÌ ¸ğÀÚ¸¨´Ï´Ù.";
-"Yeterince boş şişen yok.";
-
-"¹°¾à Á¦Á¶¿¡ ½ÇÆĞÇß½À´Ï´Ù.";
-"İksir hazırlama işlemi başarısız.";
-
-"¿©ÀÚ¸¸ ÇÒ ¼ö ÀÖ½À´Ï´Ù.";
-"Bunu sadece bayanlar yapabilir.";
-
-"°°Àº Á¾·ùÀÇ ¸ŞÆ¾¼®Àº ¿©·¯°³ ºÎÂøÇÒ ¼ö ¾ø½À´Ï´Ù.";
-"Aynı türden çok sayıda zihin taşı ekleyemezsin.";
-
-"ÀÌ ¸ŞÆ¾¼®Àº Àåºñ¿¡ ºÎÂøÇÒ ¼ö ¾ø½À´Ï´Ù.";
-"Bu zihin taşı böyle bir nesneye eklenemez.";
-
-"ÀÌ ¸ŞÆ¾¼®Àº ¹«±â¿¡ ºÎÂøÇÒ ¼ö ¾ø½À´Ï´Ù.";
-"Bu zihin taşını silaha takamazsın.";
-
-"¸ŞÆ¾¼® ºÎÂø¿¡ ¼º°øÇÏ¿´½À´Ï´Ù.";
-"Zihin taşını başarıyla taktın.";
-
-"¸ŞÆ¾¼® ºÎÂø¿¡ ½ÇÆĞÇÏ¿´½À´Ï´Ù.";
-"Zihin taşı yerleştirirken kırıldı.";
-
-"ºÎÂøÇÒ ¼ö ÀÖ´Â ½½·ÔÀÌ ¾ø½À´Ï´Ù.";
-"Boş yer yok.";
-
-"»ç¿ëÇÒ¼ö ¾ø½À´Ï´Ù.";
-"Şu anda eşinize teleport olamazsınız.";
-
-"»ï°Å¸® ÀüÅõ Âü°¡Áß¿¡´Â ±ÍÈ¯ºÎ,±ÍÈ¯±â¾ïºÎ¸¦ »ç¿ëÇÒ¼ö ¾ø½À´Ï´Ù.";
-"Katılmış olduğun bir krallık savaşı devam ederken geri dönüş kağıdı kullanamazsın.";
-
-"Ã¢°í¸¦ ¿¬ÈÄ %dÃÊ ÀÌ³»¿¡´Â ±ÍÈ¯ºÎ,±ÍÈ¯±â¾ïºÎ¸¦ »ç¿ëÇÒ ¼ö ¾ø½À´Ï´Ù.";
-"Depoyu açtıktan sonra %d saniye boyunca geri dönüş kağıdı kullanamazsın.";
-
-"°Å·¡Ã¢,Ã¢°í µîÀ» ¿¬ »óÅÂ¿¡¼­´Â ±ÍÈ¯ºÎ,±ÍÈ¯±â¾ïºÎ ¸¦ »ç¿ëÇÒ¼ö ¾ø½À´Ï´Ù.";
-"Başka pencere açık olduğu sürece geri dönüş kağıdı kullanamazsın.";
-
-"±×·± »ç¶÷ÀÌ ¾ø½À´Ï´Ù.";
-"Kişi bulunamadı.";
-
-"¾ÆÀÌÅÛ °³·®ÈÄ %dÃÊ ÀÌ³»¿¡´Â ±ÍÈ¯ºÎ,±ÍÈ¯±â¾ïºÎ¸¦ »ç¿ëÇÒ ¼ö ¾ø½À´Ï´Ù.";
-"Ticaretten sonra %d saniye Parşömen kullanamazsın.";
-
-"°³ÀÎ»óÁ¡ »ç¿ëÈÄ %dÃÊ ÀÌ³»¿¡´Â ±ÍÈ¯ºÎ,±ÍÈ¯±â¾ïºÎ¸¦ »ç¿ëÇÒ ¼ö ¾ø½À´Ï´Ù.";
-"Depoyu açtıktan sonra %d saniye boyunca geri dönüş kağıdı kullanamazsın.";
-
-"ÀÌµ¿ µÇ¾îÁú À§Ä¡¿Í ³Ê¹« °¡±î¿ö ±ÍÈ¯ºÎ¸¦ »ç¿ëÇÒ¼ö ¾ø½À´Ï´Ù.";
-"Mesafe çok yakın olduğu için geri dönüş kağıdı kullanamazsın.";
-
-"°Å·¡ ÈÄ %dÃÊ ÀÌ³»¿¡´Â ±ÍÈ¯ºÎ,±ÍÈ¯±â¾ïºÎµîÀ» »ç¿ëÇÒ ¼ö ¾ø½À´Ï´Ù.";
-"Ticaretten sonra %d saniye boyunca geri dönüş kağıdı kullanamazsın.";
-
-"°Å·¡Ã¢,Ã¢°í µîÀ» ¿¬ »óÅÂ¿¡¼­´Â º¸µû¸®,ºñ´Üº¸µû¸®¸¦ »ç¿ëÇÒ¼ö ¾ø½À´Ï´Ù.";
-"Başka bir pencere açıkken depo açamazsın.";
-
-"¹ö¸± ¼ö ¾ø´Â ¾ÆÀÌÅÛÀÔ´Ï´Ù.";
-"Bu eşyayı düşüremezsin.";
-
-"¶³¾îÁø ¾ÆÀÌÅÛÀº 3ºĞ ÈÄ »ç¶óÁı´Ï´Ù.";
-"Düşürülen eşya 5 dakika içinde yok olacak.";
-
-"¾ÆÀÌÅÛ È¹µæ: %s";
-"%s Kazandın.";
-
-"¼ÒÁöÇÏ°í ÀÖ´Â ¾ÆÀÌÅÛÀÌ ³Ê¹« ¸¹½À´Ï´Ù.";
-"Çok fazla eşya taşıyorsun.";
-
-"¾ÆÀÌÅÛ È¹µæ: %s ´ÔÀ¸·ÎºÎÅÍ %s";
-"%s şunu kazandı: %s.";
-
-"Àá½ÃÈÄ ¸ğµÎ ¸¶À»·Î ÀÌµ¿µË´Ï´Ù.";
+"Everyone will be teleported into the city shortly.";
 "Kısa zamanda herkes seçilen şehre ışınlanacak.";
 
-"³Ê¹« °¡±îÀÌ ÀÖ½À´Ï´Ù.";
-"Çok yakınsın.";
+"This item does not exist.";
+"Bu eşya mevcut değil.";
 
-"¾ÆÀÌÅÛ Àü´Ş: %s ´Ô¿¡°Ô %s";
-"Eşya Ticareti:  %s, %s";
+"The box suddenly exploded! You have lost Hit Points (HP).";
+"Kutu patladı! HP seviyen düştü.";
 
-"µĞ°© Áß¿¡´Â Âø¿ëÁßÀÎ Àåºñ¸¦ º¯°æÇÒ ¼ö ¾ø½À´Ï´Ù.";
-"Dönüşüm esnasında ekipmanını değiştiremezsin.";
+"If you inhale the green smoke that is coming out of the box, the poison will spread through your body!";
+"Eğer kutudan gelen kırmızı dumanı solursan, zehirlenirsin!";
 
-"°¡¸¸È÷ ÀÖÀ» ¶§¸¸ Âø¿ëÇÒ ¼ö ÀÖ½À´Ï´Ù.";
-"Eşya giyebilmek için hareketsiz olman gerekli.";
+"You have received %s, %d units.";
+"%s : %d adet kazandın.";
 
-"Á×Áö ¾ÊÀº ¸»¿¡°Ô ¼±ÃÊ¸¦ ¸ÔÀÏ ¼ö ¾ø½À´Ï´Ù.";
-"Maymun Bitkisi yem olarak kullanılamaz. Ölmüş atları canlandırmak için kullanılır.";
+"The box contains %s.";
+"Kutuda %s var.";
 
-"Á×Àº ¸»¿¡°Ô »ç·á¸¦ ¸ÔÀÏ ¼ö ¾ø½À´Ï´Ù.";
-"Ölü Atı besleyemezsin.";
+"This key does not seem to fit the lock.";
+"Bu anahtar kilide uygun görünmüyor.";
 
-"¸»¿¡°Ô ¼±ÃÊ¸¦ ÁÖ¾ú½À´Ï´Ù.";
-"Atı otlarla beslediniz.";
+"You have not received anything.";
+"Hiç bir şey kazanamadın.";
 
-"¸»¿¡°Ô »ç·á¸¦ ÁÖ¾ú½À´Ï´Ù.";
-"Atı besledin.";
+"You do not have enough Yang to use this item.";
+"Bu eşyayı kullanmak için yeterli Yang a sahip değilsin.";
 
-"¾ÆÁ÷ ÀÌ ¸Ó¸®¸¦ »ç¿ëÇÒ ¼ö ¾ø´Â ·¹º§ÀÔ´Ï´Ù.";
-"Bu saç şekli için seviyen çok düşük.";
+"You have lowered your Skill Level.";
+"Beceri seviyeni düşürdün.";
 
-"µ¿ÀÏÇÑ ¸Ó¸® ½ºÅ¸ÀÏ·Î´Â ±³Ã¼ÇÒ ¼ö ¾ø½À´Ï´Ù.";
-"Zaten bu saç şekline sahipsin.";
+"You cannot lower your Skill Level.";
+"Beceri seviyeni düşüremezsin.";
 
-"ÀÌ¹Ì µĞ°©ÁßÀÎ »óÅÂÀÔ´Ï´Ù.";
-"Dönüşmüş haldesin zaten.";
+"This effect is already activated.";
+"Bu etki zaten çalışıyor.";
 
-"³Ê¹« ¸Ö¸® ÀÖ½À´Ï´Ù";
-"Çok uzaksın.";
+"This item can only be used in an Internet cafe.";
+"Bu nesne sadece internet cafede kullanılabilir.";
 
-"Àß¸øµÈ µĞ°© ¾ÆÀÌÅÛÀÔ´Ï´Ù.";
-"Bu yanlış ticaret eşyası.";
+"That is over the limit.";
+"Bu limitin üzerinde.";
 
-"³ªº¸´Ù ³Ê¹« ³ôÀº ·¹º§ÀÇ ¸ó½ºÅÍ·Î´Â º¯½Å ÇÒ ¼ö ¾ø½À´Ï´Ù.";
-"Kendinden daha yüksek seviyeli bir canavara dönüşemezsin.";
+"Unfortunately you don't have enough space in your inventory.";
+"Ne yazıkki envanterinde yeterince yer yok.";
 
-"·¹º§ÀÌ ³·¾Æ Âø¿ëÇÒ ¼ö ¾ø½À´Ï´Ù.";
-"Seviyen çok düşük olduğu için bu nesneyi kullanamıyorsun.";
+"Used Moon Cake or Seed.";
+"Tohum ya da ay pastası kullanıldı.";
 
-"±Ù·ÂÀÌ ³·¾Æ Âø¿ëÇÒ ¼ö ¾ø½À´Ï´Ù.";
-"Bu nesneyi kullanmak için yeterli güce sahip değilsin.";
+"You cannot wear a Wedding Ring if you are not married.";
+"Evli değilsen nikah yüzüğü takamazsın.";
 
-"Áö´ÉÀÌ ³·¾Æ Âø¿ëÇÒ ¼ö ¾ø½À´Ï´Ù.";
-"Zekân çok düşük olduğu için bu nesneyi kullanamıyorsun.";
+"You cannot use the Event Detector from this position.";
+"Etkinlik Dedektörünü bu pozisyondayken kullanamazsın.";
 
-"¹ÎÃ¸ÀÌ ³·¾Æ Âø¿ëÇÒ ¼ö ¾ø½À´Ï´Ù.";
-"Bu nesneyi kullanabilmek için yeterli çevikliğe sahip değilsin.";
+"This item cannot be absorbed.";
+"Nesne alınamıyor.";
 
-"Ã¼·ÂÀÌ ³·¾Æ Âø¿ëÇÒ ¼ö ¾ø½À´Ï´Ù.";
-"Bu nesneyi kullanmak için yeterli canlılığa sahip değilsin.";
+"The Event Detector vanished in a mysterious light.";
+"Etkinlik Dedektörü gizemli bir ışıkla birlikte yok oldu.";
 
-"°áÈ¥ÇÏÁö ¾ÊÀº »óÅÂ¿¡¼­ ¿¹¹°À» Âø¿ëÇÒ ¼ö ¾ø½À´Ï´Ù.";
-"Evli olmadığın için bu eşyayı kullanamazsın.";
+"The Event Detector has vanished.";
+"Etkinlik Dedektörü kayboldu.";
 
-"°°Àº Á¾·ùÀÇ À¯´ÏÅ© ¾ÆÀÌÅÛ µÎ °³¸¦ µ¿½Ã¿¡ ÀåÂøÇÒ ¼ö ¾ø½À´Ï´Ù.";
-"2.kez bu eşyayı giyemezsin.";
+"The Compass for Metin Stones does not work in dungeons.";
+"Metin Taşı Dedektörü zindanda çalışmıyor.";
 
-"%s ¿¡¼­ ¼ÒÄÏ ºüÁú¶§±îÁö ³²Àº ½Ã°£ %d";
-"%sgirişinin silinmesine kalan süre : %d";
+"The Compass for Metin Stones has vanished in the mysterious light.";
+"Metin Taşı Dedektörü gizemli ışıkla birlikte kayboldu.";
 
-"ÀÌ¼º°£¿¡¸¸ ÇÒ ¼ö ÀÖ½À´Ï´Ù.";
-"Bu sadece diğer cinsiyetle birlikte yapılabilen bir aksiyon.";
+"Receive: %s - %d";
+"Al: %s - %d";
 
-"%s¿¡ ¹ÚÇôÀÖ´ø º¸¼®ÀÌ »ç¶óÁı´Ï´Ù.";
-"%s Mücevherinden bir değerli taş kayboldu.";
+"The Compass for Metin Stones has vanished.";
+"Metin Taşı Dedektörü kayboldu.";
 
-"<±æµå> ±æµå ÀÌ¸§ÀÌ ÀûÇÕÇÏÁö ¾Ê½À´Ï´Ù.";
-"[Guild] Lonca adı hatalı.";
+"You find a simple Piece of Stone in the Clam.";
+"İstiridyenin içinde sadece sıradan bir taş parçası var.";
 
-"<±æµå> ÀÌ¹Ì °°Àº ÀÌ¸§ÀÇ ±æµå°¡ ÀÖ½À´Ï´Ù.";
-"[Guild] Bu Lonca adı zaten kullanılıyor.";
+"The Clam has vanished.";
+"İstiridye kayboldu.";
 
-"<±æµå> ±æµå¸¦ »ı¼ºÇÒ ¼ö ¾ø½À´Ï´Ù.";
-"[Guild] Lonca kuramazsın.";
+"There is a White Pearl inside the Clam.";
+"İstiridyenin içinde Beyaz bir inci var.";
 
-"%s ±æµå°¡ %s ±æµå¿¡ ¼±ÀüÆ÷°í¸¦ ÇÏ¿´½À´Ï´Ù!";
-"%s, %s loncasına karşı savaş ilan etti!";
+"There is a Blue Pearl inside the Clam.";
+"İstiridyenin içinde Mavi bir inci var.";
 
-"<±æµå> %s ±æµå°¡ ±æµåÀüÀ» °ÅºÎÇÏ¿´½À´Ï´Ù.";
-"[Guild] %s Lonca savaşını reddetti.";
+"There is a Blood-Red Pearl inside the Clam.";
+"İstiridyenin içinde kan kırmızı bir inci var.";
 
-"%s ±æµå¿Í %s ±æµå°¡ Àá½Ã ÈÄ ÀüÀïÀ» ½ÃÀÛÇÕ´Ï´Ù!";
-"%s ile %s arasındaki lonca savaşı birkaç dakika içinde başlayacak!";
+"It isn't easy to understand this book.";
+"Bu kitabı anlamak kolay değil.";
 
-"%s ±æµå¿Í %s ±æµå°¡ ÀüÀïÀ» ½ÃÀÛÇÏ¿´½À´Ï´Ù!";
-"%s ile %s arasında lonca savaşı başladı!";
+"This book will not help you.";
+"Bu kitap sana yardım etmeyecek.";
 
-"%s ±æµå¿Í %s ±æµå »çÀÌÀÇ ÀüÀïÀÌ ¹«½ÂºÎ·Î ³¡³µ½À´Ï´Ù.";
-"%s ile %s arasındaki lonca savaşı berabere sonuçlandı!";
+"You need to have a minimum level of 30 to understand this book.";
+"Bu kitabı anlaman için 30.Seviyede olman gerekiyor.";
 
-"%s ±æµå°¡ %s ±æµå¿ÍÀÇ ÀüÀï¿¡¼­ ½Â¸® Çß½À´Ï´Ù.";
-"Lonca savaşında %s, %s loncasına karşı kazandı.";
+"You need a minimum level of 50 to understand this book.";
+"Bu kitabı anlaman için 50.Seviyede olman gerekiyor.";
 
-"ÀÌ Çàµ¿Àº »óÈ£µ¿ÀÇ ÇÏ¿¡ °¡´É ÇÕ´Ï´Ù.";
-"Bunun için eşinin onayı gerekli.";
+"You can't train any more Combos.";
+"Daha fazla kombo geliştiremezsin.";
 
-"<±æµå> ±æµåÀüÀÌ Ãë¼Ò µÇ¾ú½À´Ï´Ù.";
-"[Guild] Lonca savaşı iptal oldu.";
+"%s has captured the flag of %s!";
+"%s Loncası %s Loncasının bayrağını ele geçirdi!";
 
-"%s ±æµå¿Í %s ±æµå »çÀÌÀÇ ÀüÀïÀÌ Ãë¼ÒµÇ¾ú½À´Ï´Ù.";
-"%s ile %s arasındaki lonca savaşı iptal oldu!";
+"You already understand this language.";
+"Bu dili zaten anlıyorsun.";
 
-"´İ±â";
-"Kapat";
+"You have to improve your Level to read this Book.";
+"Bu kitabı anlayabilmek için seviyeni yükseltmelisin.";
 
-"ÀüÅõ°¡ ½ÃÀÛ µÇ¾î Ãë¼Ò µÇ¾ú½À´Ï´Ù.";
-"Hareket iptal edildi. Bir savaşa girdin.";
+"The book is too hard for practising.";
+"Kitabın öğrenilmesi zor.";
 
-"´Ù¸¥ ÄÄÇ»ÅÍ¿¡¼­ ·Î±×ÀÎ ÇÏ¿© Á¢¼ÓÀ» Á¾·á ÇÕ´Ï´Ù.";
-"Biri hesabınıza giriş yaptı. Bağlantınız kesilecek.";
+"You cannot train with this Book any more.";
+"Bu kitapla daha fazla eğitim yapamazsın.";
 
-"³ª¹«¿¡¼­ ºÎÅÍ ½ÅºñÇÑ ºûÀÌ ³ª¿É´Ï´Ù.";
-"Ağaçtan gizemli bir ışık yayılıyor.";
+"Taxes are set to %d%%.";
+"Vergi %%%d olarak ayarlandı.";
 
-"%dºĞÀÇ °áÁ¦½Ã°£ÀÌ Ãß°¡ µÇ¾ú½À´Ï´Ù. (°áÁ¦¹øÈ£ %d)";
-"%d oyun süresi hesabınıza eklendi. (Ödeme Numarası %d)";
+"You need a minimum level of 50 to get riding training.";
+"Binicilik Eğitimi almak için 50'inci seviyeye ulaşmış olman gerekiyor.";
 
-"°üÀü ¸ğµå·Î ±æµåÀü¿¡ Âü°¡ÇÏ¼Ì½À´Ï´Ù.";
-"Lonca savaşına izleyici olarak katılabilirsin.";
+"You have escaped the evil ghost curse with the help of an Exorcism Scroll.";
+"Kötü ruhların lanetinden Kötü Ruh Kovma Kağıdının yardımıyla kurtuldun.";
 
-"ÀÚ½ÅÀ» ¼±ÅÃÇÏ½Ã¸é ¹ÛÀ¸·Î ³ª°¥ ¼ö ÀÖ´Â <°ü¶÷ Á¾·á> ¹öÆ°ÀÌ ³ª¿É´Ï´Ù.";
-"Bir karakter seçerken <izlemeyi bitir> butonu görünür.";
+"You cannot read any more Riding Guides.";
+"Daha fazla Binicilik Rehberi okuyamazsın.";
 
-"±æµåÀü¿¡ Âü°¡ÇÑ »ó´ë¹æ ±æµå¿øÀÌ ¾Æ¹«µµ ¾ø½À´Ï´Ù.";
-"Burada düşman yok.";
+"You read the Horse Riding Manual and received a Riding Point.";
+"Binicilik Kılavuzu'nu okudun ve bir tane Binicilik Puanı kazandın.";
 
-"%s´Ô°úÀÇ ´ë°á ½ÃÀÛ!";
-"%s ile olan savaş başladı!";
+"You can use this point to improve your riding skill!";
+"Bu puanı Biniciliğini geliştirmek için kullanabilirsin!";
 
-"1ºĞ ÀÌ³»¿¡ ¾Æ¹«µµ Á¢¼ÓÇÏÁö ¾ÊÀ¸¸é ±æµåÀüÀÌ ÀÚµ¿ Á¾·áµË´Ï´Ù.";
-"Eğer düşman bulunamazsa Lonca Savaşı otomatik olarak biter.";
+"The guild %s's flag has been stolen by player %s.";
+"%s loncasının bayrağı, %s tarafından çalındı.";
 
-"±æµåÀüÀÌ ÀÏÂï Á¾·áµÇ¾î ¹«½ÂºÎ·Î ÆÇÁ¤ µÇ¾ú½À´Ï´Ù. (5ºĞÀÌ Áö³ªÁö ¾ÊÀ½)";
-"Lonca Savaşı vaktinden önce bittiği için sonuç berabere sayılıyor.";
+"You did not understand the riding guide.";
+"Binicilik Rehberini anlamadın.";
 
-"±ºÁÖ°¡ ³»¸° Ãàº¹À¸·Î ¸ğµç ¿¡³ÊÁö°¡ °¡µæ Ã¤¿öÁı´Ï´Ù";
-"İmparatorların Kutsaması nedeniyle enerji yansıtıldı.";
+"Your mind is clear. You can concentrate really well now.";
+"Zihnin açık. Şimdi iyi konsantre olabilirsin.";
 
-"%d ÃÊ ÈÄ¿¡ ±ºÁÖÀÇ Ãàº¹À» »ç¿ëÇÒ ¼ö ÀÖ½À´Ï´Ù";
-"%d saniye sonra İmparator Kutsamasını kullanabilirsin.";
+"Your rank has increased by %d points.";
+"Sıralama %d puana yükseldi.";
 
-"ÄğÅ¸ÀÓ Àû¿ëÁß  %d ÈÄ »ç¿ë°¡´É";
-"%d saniye sonra İmparator Kutsamasını kullanabilirsin.";
+"You cannot dye or bleach your current hairstyle.";
+"Şu anki saç stilini beyazlatamaz veya boyayamazsın.";
 
-"±¹°í¿¡ ÀÚ±İÀÌ ¸ğÀÚ¶ø´Ï´Ù ±¹°í : %d ";
-"Yetersiz vergi geliri : %d";
+"You need to have reached level %d to be able to dye your hair again.";
+"Saçını tekrar boyayabilmek için %d. seviyeye ulaşman gerekli.";
 
-"[TEST_ONLY]ÇöÀç ±¹°í : %d ";
-"[TEST_ONLY]Vergi : %d";
+"This item can only be opened by the another gender.";
+"Bu eşya sadece karşı cins tarafından açılabilir.";
 
-"µĞ°©¿¡ ½ÇÆĞ ÇÏ¿´½À´Ï´Ù";
-"Dönüşüm sırasında hata oluştu.";
+"You cannot use this from your current position.";
+"Şu anki pozisyonunda bunu kullanamazsın.";
 
-"µĞ°©¼­ ¼ö·ÃÀ» ¸¶Ãº½À´Ï´Ù. ½Å¼±¿¡°Ô Ã£¾Æ°¡¼¼¿ä.";
-"Dönüşümü tamamen öğrendin.";
+"You are ready to warp, so you cannot use the Scroll of the Location.";
+"Işınlanmaya hazırsın, bu nedenle geri dönüş kağıdını kullanamazsın.";
 
-"¸»À» ¸ÕÀú ¼ÒÈ¯ÇØÁÖ¼¼¿ä.";
-"Lütfen önce atını çağır.";
+"You are being brought back to the place of origin.";
+"Başlangıç yerine geri gönderiliyorsun.";
 
-"¸»À» µ¹·Áº¸³Â½À´Ï´Ù.";
-"Atını gönderdin.";
+"%s%s cannot be used in a dungeon.";
+"%s%s zindanda kullanılamaz.";
 
-"%s´ÔÀÌ ´ë°á½ÅÃ»À» Çß½À´Ï´Ù. ½Â³«ÇÏ·Á¸é ´ë°áµ¿ÀÇ¸¦ ÇÏ¼¼¿ä.";
-"%s seni savaşa davet ediyor!";
+"[Quest] You have already received your reward.";
+"[Quest] Ödülünü aldın zaten.";
 
-"¸»¿¡¼­ ¸ÕÀú ³»·Á¾ß ÇÕ´Ï´Ù.";
-"Atından inmelisin.";
+"the";
+"the";
 
-"¸»À» Åº »óÅÂ¿¡¼­´Â ¸ÔÀÌ¸¦ ÁÙ ¼ö ¾ø½À´Ï´Ù.";
-"Atının üzerinde otururken onu besleyemezsin.";
+"There aren't any Pieces of Broken Stone available for removal.";
+"Silinecek taş parçası kırıkları yok.";
 
-"¸»¿¡°Ô %s%s ÁÖ¾ú½À´Ï´Ù.";
-"Ata %s%s yedirdin.";
+"You cannot change the upgrade of this item.";
+"Bu eşyanın geliştirilmesini değiştiremezsin.";
 
-"%s ¾ÆÀÌÅÛÀÌ ÇÊ¿äÇÕ´Ï´Ù";
-"%s gerekli.";
+"There is no upgrade that you can change.";
+"Değiştirebileceğin hiçbir geliştirme yok.";
 
-"¼Ë´Ù¿îÀÌ %dÃÊ ³²¾Ò½À´Ï´Ù.";
-"%d saniye sonra oyun kapanacak.";
+"You can only do this %d minutes after an upgrade. (%d minutes left)";
+"Bunu bir geliştirmeden en az %d dakika sonra yapabilirsin. (%d dakika kaldı)";
 
-"%dÃÊ ÈÄ °ÔÀÓÀÌ ¼Ë´Ù¿î µË´Ï´Ù.";
-"Oyun %d saniye sonra kapanacak.";
+"You have changed the upgrade.";
+"Geliştirmeyi değiştirdin.";
 
-"%dÃÊ ³²¾Ò½À´Ï´Ù.";
-"%d saniye sonra oyun kapanacak.";
+"Upgrade successfully added.";
+"Geliştirme başarıyla eklendi.";
 
-"Ãë¼Ò µÇ¾ú½À´Ï´Ù.";
-"Çıkışınız iptal edildi.";
+"No upgrade added.";
+"Geliştirme eklenmedi.";
 
-"·Î±×ÀÎ È­¸éÀ¸·Î µ¹¾Æ °©´Ï´Ù. Àá½Ã¸¸ ±â´Ù¸®¼¼¿ä.";
-"Giriş ekranına dön. Lütfen bekleyin.";
+"You must use the Blessing Marble in order to add another bonus to this item.";
+"Kutsama Küresini bu eşyaya başka bir bonus eklemek için kullanmalısın.";
 
-"°ÔÀÓÀ» Á¾·á ÇÕ´Ï´Ù. Àá½Ã¸¸ ±â´Ù¸®¼¼¿ä.";
-"Serverla olan bağlantınız kesiliyor. Lütfen bekleyin.";
+"You cannot use this in the duel arena.";
+"Bunu arenada kullanamazsın.";
 
-"%s¿¡°Ô ´ë°á½ÅÃ»À» Çß½À´Ï´Ù.";
-"%s savaşa davet ettiniz.";
+"This item can no longer be improved. The maximum number of bonuses has been reached.";
+"Bu eşya geliştirilemez. Maksimum bonus sayısına ulaşıldı.";
 
-"Ä³¸¯ÅÍ¸¦ ÀüÈ¯ ÇÕ´Ï´Ù. Àá½Ã¸¸ ±â´Ù¸®¼¼¿ä.";
-"Karakteri değiştirdiniz. Lütfen bekleyin.";
+"You can only use the Blessing Marble with an item which already has 4 bonuses.";
+"Kutsama Küresini üzerinde zaten 4 bonus olan eşyalar için kullanabilirsiniz.";
 
-"¾ÆÁ÷ Àç½ÃÀÛ ÇÒ ¼ö ¾ø½À´Ï´Ù. (%dÃÊ ³²À½)";
-"Yeniden dirilme henüz mümkün değil. %d saniye bekle.";
+"Socket successfully added.";
+"Slot başarıyla eklendi.";
 
-"¾ÆÁ÷ Àç½ÃÀÛ ÇÒ ¼ö ¾ø½À´Ï´Ù.(%dÃÊ ³²À½)";
-"Yeniden dirilme henüz mümkün değil. %d saniye bekle.";
+"No socket added.";
+"Slot eklenmedi.";
 
-"¾ÆÁ÷ Àç½ÃÀÛ ÇÒ ¼ö ¾ø½À´Ï´Ù.(%dÃÊ ³²À½ )";
-"Yeniden dirilme henüz mümkün değil. %d saniye bekle.";
+"No additional sockets could be added to this item.";
+"Bu nesneye daha fazla slot eklenmiyor.";
 
-"¾ÆÁ÷ ¸¶À»¿¡¼­ Àç½ÃÀÛ ÇÒ ¼ö ¾ø½À´Ï´Ù. (%d ÃÊ ³²À½)";
-"Şehirde yeniden dirilme henüz mümkün değil. %d saniye bekle.";
+"You cannot add a socket to this item.";
+"Bu nesneye slot eklenmiyor.";
 
-"¼ºÁö¿¡¼­ ºÎÈ° ±âÈ¸¸¦ ¸ğµÎ ÀÒ¾ú½À´Ï´Ù! ¸¶À»·Î ÀÌµ¿ÇÕ´Ï´Ù!";
-"Bekleme süresi doldu. Şehirde yeniden diriltileceksin.";
+"Arming successful.";
+"Silahlanma başarılı.";
 
-"µĞ°© Áß¿¡´Â ´É·ÂÀ» ¿Ã¸± ¼ö ¾ø½À´Ï´Ù.";
-"Dönüşmüş durumda olduğunuz sürece statünüzü değiştiremezsiniz.";
+"Arming has failed.";
+"Silahlanma başarısız.";
 
-"»ó´ë¹æÀÌ ´ë·ÃÁßÀÔ´Ï´Ù.";
-"Oyuncu zaten dövüşüyor.";
+"You have to add a socket first. Use a diamond in order to do this.";
+"İlk önce bir slot eklemen gerekiyor. Bunu yapmak için bir elmas kullan.";
 
-"<±æµå> ±æµå¿¡ ¼ÓÇØÀÖÁö ¾Ê½À´Ï´Ù.";
-"[Guild] Bu Loncaya ait değil.";
+"There are no sockets for gemstones in this item.";
+"Bu nesnede mücevher slotu yok.";
 
-"<±æµå> ±æµå ½ºÅ³ ·¹º§À» º¯°æÇÒ ±ÇÇÑÀÌ ¾ø½À´Ï´Ù.";
-"[Guild] Lonca Becerilerinin Seviyesini değiştiremezsin.";
+"You can do this when you wear an Emotion Mask.";
+"Bunu Duygu Maskesi taktığında yapabilirsin.";
 
-"Àß¸øµÈ ¼±ÅÃÀ» Çß½À´Ï´Ù";
-"Seçiminiz yanlış.";
+"You have to add a socket if you want to use a Diamond.";
+"Elmas kullanmak istiyorsan bir slot eklemen gerekiyor.";
 
-"<Ã¢°í> Àß¸øµÈ ¾ÏÈ£¸¦ ÀÔ·ÂÇÏ¼Ì½À´Ï´Ù.";
-"[Storages] Yanlış şifre girdin.";
+"No more gems can be added to this item.";
+"Bu nesneye daha fazla mücevher eklenemiyor.";
 
-"<Ã¢°í> Ã¢°í°¡ ÀÌ¹Ì ¿­·ÁÀÖ½À´Ï´Ù.";
-"[Storages] Depo zaten açık.";
+"These items cannot be used together.";
+"Bu nesneler birleştirilerek kullanılmıyor.";
 
-"<Ã¢°í> Ã¢°í¸¦ ´İÀºÁö 10ÃÊ ¾È¿¡´Â ¿­ ¼ö ¾ø½À´Ï´Ù.";
-"[Storages] Yeniden depo açmak için 10 saniye beklemelisin.";
+"You cannot change the Bait whilst fishing.";
+"Balık tutarken yemi değiştiremezsin.";
 
-"<Ã¢°í> °Å¸®°¡ ¸Ö¾î¼­ Ã¢°í¸¦ ¿­ ¼ö ¾ø½À´Ï´Ù.";
-"[Storeroom] Depoya uzak olduğun için açamıyorsun.";
+"You are exchanging the current Bait for %s.";
+"Şu anki yemi %s ile değiştirdin.";
 
-"<ÆÄÆ¼> ¼­¹ö ¹®Á¦·Î ÆÄÆ¼ °ü·Ã Ã³¸®¸¦ ÇÒ ¼ö ¾ø½À´Ï´Ù.";
-"[Group] Sunucu grup isteğini gerçekleştiremedi.";
+"You attached %s to the hook as bait.";
+"Çengele yem olarak %s taktın.";
 
-"<ÆÄÆ¼> ´øÀü ¾È¿¡¼­´Â ÆÄÆ¼¿¡¼­ ³ª°¥ ¼ö ¾ø½À´Ï´Ù.";
-"[Group] Zindandayken gruptan ayrılamazsın.";
+"You are missing some ingredients to make the potion.";
+"İksir hazırlamak için tüm malzemelere sahip değilsin.";
 
-"<ÆÄÆ¼> ÆÄÆ¼¿¡¼­ ³ª°¡¼Ì½À´Ï´Ù.";
-"[Group] Gruptan ayrıldın.";
+"You do not have enough material (%s).";
+"Yeterli malzemen yok (%s).";
 
-"<±æµå> ÀÌ¹Ì ´Ù¸¥ ÀüÀï¿¡ ÂüÀü Áß ÀÔ´Ï´Ù.";
-"[Guild] Loncanız zaten başka bir savaşa katılıyor.";
+"You do not have enough empty bottles.";
+"Yeterince boş şişen yok.";
 
-"<±æµå> ±æµåÀü¿¡ ´ëÇÑ ±ÇÇÑÀÌ ¾ø½À´Ï´Ù.";
-"[Guild] Lonca savaşı için kimse yetkilendirilmedi.";
+"The potion production has failed.";
+"İksir hazırlama işlemi başarısız.";
 
-"<±æµå> ±×·± ±æµå°¡ ¾ø½À´Ï´Ù.";
-"[Guild] Bu isimde bir Lonca bulunamadı.";
+"Only women can do this.";
+"Bunu sadece bayanlar yapabilir.";
 
-"ÀÌ¹Ì ÀÔÈÄº¸µÇ¾îÀÖ½À´Ï´Ù";
-"Zaten bir aday var.";
+"You cannot attach several stones of the same type.";
+"Aynı türden çok sayıda zihin taşı ekleyemezsin.";
 
-"ÀÌ¹Ì ¼±ÀüÆ÷°í ÁßÀÎ ±æµåÀÔ´Ï´Ù.";
-"[Guild] Bu Lonca zaten bir savaşa katılıyor.";
+"This Spirit Stone cannot be attached to this type of item.";
+"Bu zihin taşı böyle bir nesneye eklenemez.";
 
-"<±æµå> Àüºñ°¡ ºÎÁ·ÇÏ¿© ±æµåÀüÀ» ÇÒ ¼ö ¾ø½À´Ï´Ù.";
-"[Guild] Lonca savaşına katılmak için yeterli Yang yok.";
+"You cannot attach this Spirit Stone to a weapon.";
+"Bu zihin taşını silaha takamazsın.";
 
-"<±æµå> »ó´ë¹æ ±æµåÀÇ Àüºñ°¡ ºÎÁ·ÇÏ¿© ±æµåÀüÀ» ÇÒ ¼ö ¾ø½À´Ï´Ù.";
-"[Guild] Bu Lonca, Lonca savaşı yapmak için yeterli Yang'a sahip değil.";
+"You have attached the Spirit Stone successfully.";
+"Zihin taşını başarıyla taktın.";
 
-"<±æµå> ÀÌ¹Ì ÀüÀïÀÌ ¿¹¾àµÈ ±æµå ÀÔ´Ï´Ù.";
-"[Guild] Bu Lonca zaten başka bir Lonca savaşı için kayıt edilmiş.";
+"The Spirit Stone broke while being attached.";
+"Zihin taşı yerleştirirken kırıldı.";
 
-"<±æµå> »ó´ë¹æ ±æµå°¡ ÀÌ¹Ì ÀüÀï Áß ÀÔ´Ï´Ù.";
-"[Guild] Loncanız zaten başka bir savaşa katılıyor.";
+"No slot free.";
+"Boş yer yok.";
 
-"<±æµå> ±æµåÀüÀ» ÇÏ±â À§ÇØ¼± ÃÖ¼ÒÇÑ %d¸íÀÌ ÀÖ¾î¾ß ÇÕ´Ï´Ù.";
-"[Guild] Lonca savaşına en az %d oyuncu katılması gerekiyor.";
+"This function is not available right now.";
+"Şu anda eşinize teleport olamazsınız.";
 
-"<±æµå> »ó´ë¹æ ±æµåÀÇ ·¹´õ Á¡¼ö°¡ ¸ğÀÚ¶ó¼­ ±æµåÀüÀ» ÇÒ ¼ö ¾ø½À´Ï´Ù.";
-"[Guild] Lonca bir savaşta yer almak için yeterli Sıralama Puanına sahip değil.";
+"You cannot use a Scroll of the Location whilst taking part in a kingdom battle.";
+"Katılmış olduğun bir krallık savaşı devam ederken geri dönüş kağıdı kullanamazsın.";
 
-"<±æµå> »ó´ë¹æ ±æµåÀÇ ±æµå¿ø ¼ö°¡ ºÎÁ·ÇÏ¿© ±æµåÀüÀ» ÇÒ ¼ö ¾ø½À´Ï´Ù.";
-"[Guild] Lonca, Lonca Savaşına katılabilmek için yeterli üyeye sahip değil.";
+"After opening the Storeroom you cannot use a Scroll of the Location for %d seconds.";
+"Depoyu açtıktan sonra %d saniye boyunca geri dönüş kağıdı kullanamazsın.";
 
-"·¹º§ 20 ÀÌÇÏ´Â ÇÚµåÆù ¹øÈ£¸¦ µî·ÏÇÒ ¼ö ¾ø½À´Ï´Ù.";
-"Cep telefonu numarası kaydedebilmek için 20.Seviyeden yüksek olmalısın.";
+"You cannot use a Scroll of the Location while another window is open.";
+"Başka pencere açık olduğu sürece geri dönüş kağıdı kullanamazsın.";
 
-"±ºÁÖÀÇ ÀÚ°İÀ» °¡Áö°í ÀÖÁö ¾Ê½À´Ï´Ù";
-"İmparator olmak için gerekli özelliklere sahip değilsin.";
+"This person does not exist.";
+"Kişi bulunamadı.";
 
-"%s ´ÔÀ¸·Î ºÎÅÍ Ä£±¸ µî·ÏÀ» °ÅºÎ ´çÇß½À´Ï´Ù.";
-"%s daveti reddetti.";
+"After a trade, you cannot use a scroll for another %d seconds.";
+"Ticaretten sonra %d saniye Parşömen kullanamazsın.";
 
-"ÀÌ¹Ì ÆÄÆ¼¿¡ ¼ÓÇØ ÀÖÀ¸¹Ç·Î °¡ÀÔ½ÅÃ»À» ÇÒ ¼ö ¾ø½À´Ï´Ù.";
-"Daveti kabul edemezsin, zaten bir grubun var.";
+"After opening a storeroom you cannot use a Scroll of the Location for another %d seconds.";
+"Depoyu açtıktan sonra %d saniye boyunca geri dönüş kağıdı kullanamazsın.";
 
-"±ºÁÖ¸¸ÀÌ »ç¿ë°¡´É ÇÑ ±â´ÉÀÔ´Ï´Ù";
-"Bunu sadece İmparator kullanabilir.";
+"You cannot use the Scroll of the Location because the distance is too small.";
+"Mesafe çok yakın olduğu için geri dönüş kağıdı kullanamazsın.";
 
-"%d ÃÊ°£ ÄğÅ¸ÀÓÀÌ Àû¿ëÁßÀÔ´Ï´Ù.";
-"Dinlenme Süresi yaklaşık %d saniye";
+"After a trade you cannot use a Scroll of the Location for %d seconds.";
+"Ticaretten sonra %d saniye boyunca geri dönüş kağıdı kullanamazsın.";
 
-"±¹°í¿¡ µ·ÀÌ ºÎÁ·ÇÕ´Ï´Ù. ÇöÀç : %lu ÇÊ¿ä±İ¾× : %lu";
-"Vergi eksikliği. Mevcut Sermaye : %u Eksik Sermaye : %u";
-
-"»ç¿ë¹ı: warpto <character name>";
-"Sıra: warpto <character name>";
-
-"Å¸Á¦±¹ À¯Àú¿¡°Ô´Â ÀÌµ¿ÇÒ¼ö ¾ø½À´Ï´Ù";
-"Bilinmeyen bir oyuncuya nakledemezsiniz.";
-
-"ÇØ´ç À¯Àú´Â %d Ã¤³Î¿¡ ÀÖ½À´Ï´Ù. (ÇöÀç Ã¤³Î %d)";
-"Oyuncu %d kanala ekleniyor. (Bulunulan kanal: %d)";
-
-"%s ¿¡°Ô·Î ÀÌµ¿ÇÕ´Ï´Ù";
-"%s yanına naklet.";
-
-"Å¸Á¦±¹ À¯Àú´Â ¼ÒÈ¯ ÇÒ¼ö ¾ø½À´Ï´Ù";
-"Bilinmeyen bir oyuncuyu arayamazsın.";
-
-"<±æµå> ±æµåÀüÁß¿¡´Â »ç³É¿¡ µû¸¥ ÀÌÀÍÀÌ ¾ø½À´Ï´Ù.";
-"[Guild] Lonca savaşı sırasında avlanma, Tecrübe Puanı kazandırmıyor.";
-
-"±ºÁÖÀÇ Ãàº¹À¸·Î ÀÌÁö¿ª %s À¯Àú´Â HP,SP°¡ ¸ğµÎ Ã¤¿öÁı´Ï´Ù.";
-"İmparator kutsaması kullanıldığı zaman %s HP ve SP yeniden yüklenir.";
-
-"³ªÀÇ ±ºÁÖ Á¤º¸";
-"Benim İmparatorluk Bilgim";
-
-"[%s±ºÁÖ] : %s  º¸À¯±İ¾× %lld ";
-"[%sHükümdar] : %s Yang Sahip olunan %lld";
-
-"[%s±ºÁÖ] : %s  ";
-"[%sHükümdar] : %s";
-
-"±ºÁÖ Á¤º¸";
-"İmparator Bilgisi";
-
-"±ºÁÖ¸¸ÀÌ »ç¿ëÇÒ¼ö ÀÖ´Â ±â´ÉÀÔ´Ï´Ù";
-"Bunu sadece bir İmparator kullanabilir.";
-
-"1-50 »çÀÌÀÇ ¼öÄ¡¸¦ ¼±ÅÃÇØÁÖ¼¼¿ä";
-"1 - 50 arasında bir rakam seç.";
-
-"¼ÒÈ¯ÇÒ¼ö ¾ø´Â ¸ó½ºÅÍ ÀÔ´Ï´Ù. ¼ÒÈ¯°¡´ÉÇÑ ¸ó½ºÅÍ´Â È¨ÆäÀÌÁö¸¦ ÂüÁ¶ÇÏ¼¼¿ä";
-"Canavar çağrılamaz. Mob numarasını kontrol ediniz.";
-
-"ÃÖ´ë »ı¸í·Â +%d";
-"Hayat Puanları +%d";
-
-"ÃÖ´ë Á¤½Å·Â +%d";
-"Mana Puanı +%d";
-
-"±ºÁÖÀÇ Ãàº¹À» »ç¿ëÇÏ¿´½À´Ï´Ù.";
-"İmparator Kutsaması aktif.";
-
-"Ã¼·Â +%d";
-"Dayanıklılık +%d";
-
-"Áö´É +%d";
-"Zeka +%d";
-
-"±Ù·Â +%d";
-"Güç +%d";
-
-"¹ÎÃ¸ +%d";
-"Çeviklik +%d";
-
-"°ø°İ¼Óµµ +%d";
-"Saldırı Hızı +%d";
-
-"ÀÌµ¿¼Óµµ %d";
-"Hareket Hızı %d";
-
-"ÄğÅ¸ÀÓ -%d";
-"Dinlenme Süresi -%d";
-
-"»ı¸í·Â È¸º¹ +%d";
-"Geri Kazanılan Enerji +%d";
-
-"Á¤½Å·Â È¸º¹ +%d";
-"Geri Kazanılan SP +%d";
-
-"µ¶°ø°İ %d";
-"Zehirli Saldırı %d";
-
-"½ºÅÏ +%d";
-"Star +%d";
-
-"½½·Î¿ì +%d";
-"Hız azalması +%d";
-
-"%d%% È®·ü·Î Ä¡¸íÅ¸ °ø°İ";
-"Kritik saldırı şansı %%%d";
-
-"%d%% È®·ü·Î °üÅë °ø°İ";
-"Delici saldırı şansı %%%d";
-
-"ÀÎ°£·ù ¸ó½ºÅÍ Å¸°İÄ¡ +%d%%";
-"Yaratıklara karşı oyuncunun saldırı gücü +%%%d";
-
-"µ¿¹°·ù ¸ó½ºÅÍ Å¸°İÄ¡ +%d%%";
-"Yaratıklara karşı Atın saldırı gücü +%%%d";
-
-"¿õ±ÍÁ· Å¸°İÄ¡ +%d%%";
-"Wonggui karşısında saldırı artışı  +%%%d";
-
-"¹Ğ±³·ù Å¸°İÄ¡ +%d%%";
-"Milgyo karşısında saldırı artışı +%%%d";
-
-"½ÃÃ¼·ù Å¸°İÄ¡ +%d%%";
-"Ölümsüzlere karşı saldırı artışı: +%%%d";
-
-"¾Ç¸¶·ù Å¸°İÄ¡ +%d%%";
-"Şeytanlara karşı saldırı artışı: +%%%d";
-
-"±ºÁÖÀÇ »çÀÚÈÄ ¿µÇâÀ¸·Î ÀÌÁö¿ª %s À¯Àú´Â 3ºĞ°£ 10 %% ÀÇ °ø°İ·ÂÀÌ  Áõ°¡µË´Ï´Ù";
-"İmparator Sa-Za-Hu sayesinde, oyuncu bu alanda %s 3 dakika için %%10 daha fazla saldırı gücü aldı.";
-
-"Å¸°İÄ¡ %d%% ¸¦ »ı¸í·ÂÀ¸·Î Èí¼ö";
-"Saldırı sırasında %%%d enerji emildi.";
-
-"Å¸·ÂÄ¡ %d%% ¸¦ Á¤½Å·ÂÀ¸·Î Èí¼ö";
-"Saldırı sırasında %%%d SP emildi.";
-
-"%d%% È®·ü·Î Å¸°İ½Ã »ó´ë Àü½Å·Â ¼Ò¸ğ";
-"%%%d oranında SP düşmandan çalma şansı.";
-
-"%d%% È®·ü·Î ÇÇÇØ½Ã Á¤½Å·Â È¸º¹";
-"Oranında SP emiliyor %%%d.";
-
-"¹°¸®Å¸°İ½Ã ºí·° È®·ü %d%%";
-"Yakın dövüş saldırısını engelleme şansı %%%d";
-
-"È° °ø°İ È¸ÇÇ È®·ü %d%%";
-"Uzak dövüş saldırısını engelleme şansı %%%d";
-
-"ÇÑ¼Õ°Ë ¹æ¾î %d%%";
-"Kılıç Savunması %%%d";
-
-"¾ç¼Õ°Ë ¹æ¾î %d%%";
-"Çift-El Savunması %%%d";
-
-"µÎ¼Õ°Ë ¹æ¾î %d%%";
-"Çift-El Savunması %%%d";
-
-"¹æ¿ï ¹æ¾î %d%%";
-"Çan Savunması %%%d";
-
-"±ºÁÖÀÇ ±İ°­±Ç ¿µÇâÀ¸·Î ÀÌÁö¿ª %s À¯Àú´Â 3ºĞ°£ 10 %% ÀÇ ¹æ¾î·ÂÀÌ  Áõ°¡µË´Ï´Ù";
-"İmparator Geum-Gang-Gwon sayesinde, oyuncu %s 3 dakika süreyle %%10 daha fazla savunma aldı.";
-
-"ºÎÃ¤ ¹æ¾î %d%%";
-"Yelpaze Savunması %%%d";
-
-"È°°ø°İ ÀúÇ× %d%%";
-"Uzak Dövüş Direnci %%%d";
-
-"È­¿° ÀúÇ× %d%%";
-"Ateşe dayanıklılık %%%d";
-
-"Àü±â ÀúÇ× %d%%";
-"Şimşeğe dayanıklılık %%%d";
-
-"¸¶¹ı ÀúÇ× %d%%";
-"Büyü Savunması %%%d";
-
-"¹Ù¶÷ ÀúÇ× %d%%";
-"Rüzgara Dayanıklılık %%%d";
-
-"Á÷Á¢ Å¸°İÄ¡ ¹İ»ç È®·ü : %d%%";
-"Doğrudan Vuruş Yansıtma: %%%d";
-
-"ÀúÁÖ µÇµ¹¸®±â È®·ü %d%%";
-"Lanet Yansıtma: %%%d";
-
-"µ¶ ÀúÇ× %d%%";
-"Zehire karşı koyma %%%d";
-
-"%d%% È®·ü·Î ÀûÅğÄ¡½Ã Á¤½Å·Â È¸º¹";
-"Eğer kazanırsan SP %%%d artacak.";
-
-"OX ÀÌº¥Æ®°¡ ÀÌ¹Ì ÁøÇàÁßÀÔ´Ï´Ù(flag: %d)";
-"Etkinlik başladı bile. (Flag: %d)";
-
-"%d%% È®·ü·Î ÀûÅğÄ¡½Ã °æÇèÄ¡ Ãß°¡ »ó½Â";
-"Eğer kazanırsan tecrübe %%%d artacak.";
-
-"%d%% È®·ü·Î ÀûÅğÄ¡½Ã µ· 2¹è µå·Ó";
-"Eğer kazanırsan Yang %%%d artacak.";
-
-"%d%% È®·ü·Î ÀûÅğÄ¡½Ã ¾ÆÀÌÅÛ 2¹è µå·Ó";
-"Eğer kazanırsan ele geçirilen nesne %%%d artacak.";
-
-"¹°¾à »ç¿ë½Ã %d%% ¼º´É Áõ°¡";
-"İksir kullandığın zaman güç %%%d artacak.";
-
-"%d%% È®·ü·Î ÀûÅğÄ¡½Ã »ı¸í·Â È¸º¹";
-"Kazandıktan sonra hayat puanın %%%d oranında artacak.";
-
-"±âÀıÇÏÁö ¾ÊÀ½ %d%%";
-"Baş dönmesi yok %%%d";
-
-"´À·ÁÁöÁö ¾ÊÀ½ %d%%";
-"Yavaşlama yok %%%d";
-
-"³Ñ¾îÁöÁö ¾ÊÀ½ %d%%";
-"Düşmek yok %%%d";
-
-"°ø°İ·Â +%d";
-"Saldırı gücü + %d";
-
-"¹æ¾î·Â +%d";
-"Zırh + %d";
-
-"OX ¹®Á¦ ½ºÅ©¸³Æ® ·Îµù ½ÇÆĞ";
-"OX Quiz metni yüklenemedi.";
-
-"¸¶¹ı °ø°İ·Â +%d";
-"Büyülü Saldırı + %d";
-
-"¸¶¹ı ¹æ¾î·Â +%d";
-"Büyü Savunması + %d";
-
-"ÃÖ´ë Áö±¸·Â +%d";
-"Max. Dayanıklılık + %d";
-
-"¹«»ç¿¡°Ô °­ÇÔ +%d%%";
-"Savaşçılara karşı güçlü +%%%d";
-
-"ÀÚ°´¿¡°Ô °­ÇÔ +%d%%";
-"Ninjalara karşı güçlü +%%%d";
-
-"¼ö¶ó¿¡°Ô °­ÇÔ +%d%%";
-"Suralara karşı güçlü +%%%d";
-
-"¹«´ç¿¡°Ô °­ÇÔ +%d%%";
-"Şamanlara karşı güçlü +%%%d";
-
-"¸ó½ºÅÍ¿¡°Ô °­ÇÔ +%d%%";
-"Canavarlara karşı güçlü +%%%d";
-
-"°ø°İ·Â +%d%%";
-"Saldırı +%%%d";
-
-"¹æ¾î·Â +%d%%";
-"Savunma +%%%d";
-
-"OX ¹®Á¦ ½ºÅ©¸³Æ® ·Îµù ¼º°ø";
-"OX Quiz metni yüklendi.";
-
-"°æÇèÄ¡ %d%%";
-"Tecrübe %%%d";
-
-"¾ÆÀÌÅÛ µå·ÓÀ² %.1f¹è";
-"Nesne bulma oranı %. 1f";
-
-"µ· µå·ÓÀ² %.1f¹è";
-"Yang bulma şansı %. 1f";
-
-"ÃÖ´ë »ı¸í·Â +%d%%";
-"Enerji üst sınırı +%%%d";
-
-"ÃÖ´ë Á¤½Å·Â +%d%%";
-"Enerji üst sınırı +%%%d";
-
-"½ºÅ³ µ¥¹ÌÁö %d%%";
-"Beceri Hasarı %%%d";
-
-"ÆòÅ¸ µ¥¹ÌÁö %d%%";
-"Vuruş Hasarı %%%d";
-
-"½ºÅ³ µ¥¹ÌÁö ÀúÇ× %d%%";
-"Beceri hasarına dayanıklılık %%%d";
-
-"ÆòÅ¸ µ¥¹ÌÁö ÀúÇ× %d%%";
-"Vuruş direnci %%%d";
-
-"¹«»ç°ø°İ¿¡ %d%% ÀúÇ×";
-"Savaşçı ataklarında %%%d dayanıklılık";
-
-"¾È³çÇÏ¼¼¿ä. ¸ŞÆ¾2 ÀÔ´Ï´Ù.";
-"Metin2'ye Hoşgeldin.";
-
-"ÀÚ°´°ø°İ¿¡ %d%% ÀúÇ×";
-"Ninja ataklarında %%%d dayanıklılık";
-
-"¼ö¶ó°ø°İ¿¡ %d%% ÀúÇ×";
-"Sura ataklarında %%%d dayanıklılık";
-
-"¹«´ç°ø°İ¿¡ %d%% ÀúÇ×";
-"Şaman ataklarında %%%d dayanıklılık";
-
-" (¸¸·áÀÏ : %d³â %d¿ù %dÀÏ)";
-"(Prosedür: %d y- %d m - %d d)";
-
-"Ã¤ÆÃ ±İÁö »óÅÂÀÔ´Ï´Ù.";
-"Sohbetiniz engellendi.";
-
-"¿ÜÄ¡±â´Â À¯·áÈ¸¿ø¸¸ »ç¿ëÇÒ¼ö ÀÖ½À´Ï´Ù";
-"Çağırmak için daha yüksek seviyede olman gerekiyor.";
-
-"¿ÜÄ¡±â´Â ·¹º§ %d ÀÌ»ó¸¸ »ç¿ë °¡´É ÇÕ´Ï´Ù.";
-"Çağırmak için en az %d. seviyede olman gerekiyor.";
-
-"ÆÄÆ¼ ÁßÀÌ ¾Æ´Õ´Ï´Ù.";
-"Bu Grupta değilsin.";
-
-"±æµå¿¡ °¡ÀÔÇÏÁö ¾Ê¾Ò½À´Ï´Ù.";
-"Loncaya katılamadın.";
-
-"»ó´ë¹æÀÌ ¸Ş½ÅÁ® Ãß°¡ °ÅºÎ »óÅÂÀÔ´Ï´Ù.";
-"Oyuncu, arkadaş listene eklenmeyi reddetti.";
-
-"OX ÀÌº¥Æ®°¡ ½ÃÀÛµÇ¾ú½À´Ï´Ù.";
-"OX Etkinlik başladı.";
-
-"<¸Ş½ÅÁ®> ¿î¿µÀÚ´Â ¸Ş½ÅÁ®¿¡ Ãß°¡ÇÒ ¼ö ¾ø½À´Ï´Ù.";
-"[Friends] Listene bir GM ekleyemezsin.";
-
-"%s ´ÔÀº Á¢¼ÓµÇ ÀÖÁö ¾Ê½À´Ï´Ù.";
-"%s çevrimiçi değil.";
-
-"°Å·¡ ÈÄ %dÃÊ ÀÌ³»¿¡ Ã¢°í¸¦ ¿­¼ö ¾ø½À´Ï´Ù.";
-"Ticaret yaptıktan %d saniye sonra dükkân açabilirsin.";
-
-"Ã¢°í¸¦ ¿¬ÈÄ %dÃÊ ÀÌ³»¿¡´Â °Å·¡¸¦ ÇÒ¼ö ¾ø½À´Ï´Ù.";
-"%d saniye içinde tekrar ticaret yapabilirsin.";
-
-"¾×¼ö°¡ 20¾ï ³ÉÀ» ÃÊ°úÇÏ¿© °Å·¡¸¦ ÇÒ¼ö°¡ ¾ø½À´Ï´Ù..";
-"2 milyardan fazla Yang'ın var.Ticaret yapamazsın.";
-
-"´Ù¸¥ °Å·¡ÁßÀÏ°æ¿ì °³ÀÎ»óÁ¡À» ¿­¼ö°¡ ¾ø½À´Ï´Ù.";
-"Başka bir pencere açıkken özel dükkan açamazsın.";
-
-"»ó´ë¹æÀÇ ÃÑ±İ¾×ÀÌ 20¾ï ³ÉÀ» ÃÊ°úÇÏ¿© °Å·¡¸¦ ÇÒ¼ö°¡ ¾ø½À´Ï´Ù..";
-"Oyuncunun 2 milyardan fazla Yang'ı var.Bu oyuncuyla ticaret yapamazsın.";
-
-"<Ã¢°í> ¿Å±æ ¼ö ¾ø´Â À§Ä¡ÀÔ´Ï´Ù.";
-"[Storages] Hareket mümkün değil.";
-
-"<Ã¢°í> ÀÌ ¾ÆÀÌÅÛÀº ³ÖÀ» ¼ö ¾ø½À´Ï´Ù.";
-"[Storages] Eşya depolanamaz.";
-
-"<ÆÄÆ¼> ÆÄÆ¼¿äÃ»À» ÇÑ Ä³¸¯ÅÍ¸¦ Ã£À»¼ö ¾ø½À´Ï´Ù.";
-"[Group] Davet edilen oyuncu çevrimiçi değil.";
-
-"À»µÎÁö¸¦ ÅëÇÏ¿© ÀÔÀå °¡´ÉÇÕ´Ï´Ù.";
-"Uriel girmene izin verdi.";
-
-"<ÆÄÆ¼> ¸®´õ¸¸ º¯°æÇÒ ¼ö ÀÖ½À´Ï´Ù.";
-"[Group] Bunu sadece Grup Lideri değiştirebilir.";
-
-"<ÆÄÆ¼> »óÅÂ¸¦ º¯°æÇÏ·Á´Â »ç¶÷ÀÌ ÆÄÆ¼¿øÀÌ ¾Æ´Õ´Ï´Ù.";
-"[Group] Hedef grubunuzun üyesi değil.";
-
-"<ÆÄÆ¼> ´øÀü ¾È¿¡¼­´Â ÆÄÆ¼¿¡¼­ Ãß¹æÇÒ ¼ö ¾ø½À´Ï´Ù.";
-"[Group] Zindandayken oyuncu atamazsın.";
-
-"<ÆÄÆ¼> ´øÁ¯³»¿¡¼­´Â ÆÄÆ¼¿øÀ» Ãß¹æÇÒ ¼ö ¾ø½À´Ï´Ù.";
-"[Group] Zindandayken oyuncu atamazsın.";
-
-"<ÆÄÆ¼> ÆÄÆ¼¿¡¼­ Ãß¹æ´çÇÏ¼Ì½À´Ï´Ù.";
-"[Group] Gruptan atıldın.";
-
-"<ÆÄÆ¼> ´øÁ¯³»¿¡¼­´Â ÆÄÆ¼¸¦ ³ª°¥ ¼ö ¾ø½À´Ï´Ù.";
-"[Group] Zindandayken gruptan ayrılamazsın.";
-
-"<ÆÄÆ¼> ´Ù¸¥ ÆÄÆ¼¿øÀ» Å»Åğ½ÃÅ³ ¼ö ¾ø½À´Ï´Ù.";
-"[Group] Grup üyelerini atamazsın.";
-
-"<±æµå> ÇØ»êÇÑ ÈÄ %dÀÏ ÀÌ³»¿¡´Â ±æµå¸¦ ¸¸µé ¼ö ¾ø½À´Ï´Ù.";
-"[Guild] Lonca silindikten sonra, %d gün yeni Lonca kuramazsın.";
-
-"<±æµå> Å»ÅğÇÑ ÈÄ %dÀÏ ÀÌ³»¿¡´Â ±æµå¸¦ ¸¸µé ¼ö ¾ø½À´Ï´Ù.";
-"[Guild] Bir Loncadan ayrıldıktan sonra  %d gün yeni Lonca kuramazsın.";
-
-"ÀûÇÕÇÏÁö ¾ÊÀº ±æµå ÀÌ¸§ ÀÔ´Ï´Ù.";
-"Lonca ismi geçersiz.";
-
-"¸¹Àº Âü¿© ºÎÅ¹µå¸³´Ï´Ù.";
-"Katılım için birçok oyuncu arıyoruz.";
-
-"<±æµå> [%s] ±æµå°¡ »ı¼ºµÇ¾ú½À´Ï´Ù.";
-"[Guild] [%s] Lonca kuruldu.";
-
-"<±æµå> ±æµå »ı¼º¿¡ ½ÇÆĞÇÏ¿´½À´Ï´Ù.";
-"[Guild] Lonca kurulamadı.";
-
-"<ÆÄÆ¼> ÆÄÆ¼ ±â¼úÀº ÆÄÆ¼Àå¸¸ »ç¿ëÇÒ ¼ö ÀÖ½À´Ï´Ù.";
-"[Group] Grup Becerilerini sadece grup lideri kullanabilir.";
-
-"<ÆÄÆ¼> ¼ÒÈ¯ÇÏ·Á´Â ´ë»óÀ» Ã£À» ¼ö ¾ø½À´Ï´Ù.";
-"[Group] Hedef bulunamadı.";
-
-"<±æµå> Àß¸øµÈ ±İ¾×ÀÔ´Ï´Ù.";
-"[Guild] Yanlış Yang toplamı.";
-
-"<±æµå> °¡Áö°í ÀÖ´Â µ·ÀÌ ºÎÁ·ÇÕ´Ï´Ù.";
-"[Guild] Yeterli Yang yok.";
-
-"<±æµå> ±×·¯ÇÑ »ç¶÷À» Ã£À» ¼ö ¾ø½À´Ï´Ù.";
-"[Guild] İstenen oyuncu bulunamadı.";
-
-"<±æµå> »ó´ë¹æÀÌ °°Àº ±æµå°¡ ¾Æ´Õ´Ï´Ù.";
-"[Guild] Oyuncu aynı Loncada değil.";
-
-"<±æµå> ±æµå¿øÀ» °­Á¦ Å»Åğ ½ÃÅ³ ±ÇÇÑÀÌ ¾ø½À´Ï´Ù.";
-"[Guild] Lonca Üyelerini atamazsın.";
-
-"<±æµå> ±æµå¿ø %s ´ÔÀ» °­Á¦ Å»Åğ ½ÃÄ×½À´Ï´Ù.";
-"[Guild] Lonca Üyesi %s Loncadan atıldı.";
-
-"OXÀÌº¥Æ®°¡ ´İÈ÷Áö ¾Ê¾Ò°Å³ª, ÄûÁî ÃâÁ¦ÁßÀÔ´Ï´Ù.(flag: %d)";
-"OX Etkinlik henüz bitmedi. Hatalar oluştu. (Flag: %d)";
-
-"<±æµå> ±æµå¿øÀ» °­Á¦ Å»Åğ ½ÃÄ×½À´Ï´Ù.";
-"[Guild] Lonca üyesini attın.";
-
-"<±æµå> Á÷À§ ÀÌ¸§À» º¯°æÇÒ ±ÇÇÑÀÌ ¾ø½À´Ï´Ù.";
-"[Guild] Rütbe ismini değiştiremezsin.";
-
-"<±æµå> ±æµåÀåÀÇ Á÷À§ ÀÌ¸§Àº º¯°æÇÒ ¼ö ¾ø½À´Ï´Ù.";
-"[Guild] Lonca Liderinin gücü değiştirilemez.";
-
-"<±æµå> ÀûÇÕÇÏÁö ¾ÊÀº Á÷À§ ÀÌ¸§ ÀÔ´Ï´Ù.";
-"[Guild] Bu rütbe ismi geçersiz.";
-
-"<±æµå> Á÷À§ ±ÇÇÑÀ» º¯°æÇÒ ±ÇÇÑÀÌ ¾ø½À´Ï´Ù.";
-"[Guild] Pozisyonunu değiştiremezsin.";
-
-"<±æµå> ±æµåÀåÀÇ ±ÇÇÑÀº º¯°æÇÒ ¼ö ¾ø½À´Ï´Ù.";
-"[Guild] Lonca Liderinin yetkileri değiştirilemez.";
-
-"<±æµå> %uÀÇ °æÇèÄ¡¸¦ ÅõÀÚÇÏ¿´½À´Ï´Ù.";
-"[Guild] %u Tecrübe kullanıldı.";
-
-"<±æµå> °æÇèÄ¡ ÅõÀÚ¿¡ ½ÇÆĞÇÏ¿´½À´Ï´Ù.";
-"[Guild] Tecrübe kullanımı başarısız oldu.";
-
-"<±æµå> µ·ÀÌ ºÎÁ·ÇÕ´Ï´Ù.";
-"[Lonca] Lonca kasasında yeterli Yang yok.";
-
-"<±æµå> ¿ë½Å·Â È¸º¹¿¡ ½ÇÆĞÇÏ¿´½À´Ï´Ù.";
-"[Guild] Ejderha hayaleti yüklenemedi.";
-
-"Àá½Ã ÈÄ OX ÀÌº¥Æ®¸¦ ´Ù½Ã ½ÃÀÛÇÏ°Ú½À´Ï´Ù.";
-"Kısa süre içinde OX Etkinlik tekrar başlayacak.";
-
-"<±æµå> °øÁö±ÛÀ» ÀÛ¼ºÇÒ ±ÇÇÑÀÌ ¾ø½À´Ï´Ù.";
-"[Guild] Duyuru yapamazsın.";
-
-"<±æµå> Á÷À§¸¦ º¯°æÇÒ ±ÇÇÑÀÌ ¾ø½À´Ï´Ù.";
-"[Guild] Pozisyonunu değiştiremezsin.";
-
-"<±æµå> ±æµåÀåÀÇ Á÷À§´Â º¯°æÇÒ ¼ö ¾ø½À´Ï´Ù.";
-"[Guild] Lonca liderinin rütbesi değiştirilemez.";
-
-"<±æµå> ±æµåÀåÀ¸·Î Á÷À§¸¦ º¯°æÇÒ ¼ö ¾ø½À´Ï´Ù.";
-"[Guild] Kendini Lonca lideri yapamazsın.";
-
-"<±æµå> Àå±ºÀ» ÁöÁ¤ÇÒ ±ÇÇÑÀÌ ¾ø½À´Ï´Ù.";
-"[Guild] Lideri seçemezsin.";
-
-"<±æµå> ´õÀÌ»ó Àå¼ö¸¦ ÁöÁ¤ÇÒ ¼ö ¾ø½À´Ï´Ù.";
-"[Guild] Daha fazla Lider seçemezsin.";
-
-"¾ÆÀÌÅÛÀ» °Ç³×ÁÙ ¼ö ¾ø½À´Ï´Ù.";
-"Bu nesneyle ticaret yapamazsın.";
-
-"ºÒ¹ı ÇÁ·Î±×·¥ÀÌ °¨Áö µÇ¾î °ÔÀÓÀÌ Á¾·á µË´Ï´Ù.";
-"Yasadışı yazılım tespit edildi. Oyun kapatılacak.";
-
-"¼ÒÀ¯ µ·ÀÌ 20¾ï³ÉÀ» ³Ñ¾î °Å·¡¸¦ ÇÛ¼ö°¡ ¾ø½À´Ï´Ù.";
-"2 milyardan fazla Yang sahibisiniz. Ticaret yapamazsınız.";
-
-"±İ¾×ÀÌ ºÎÁ·ÇÕ´Ï´Ù.";
-"Geçersiz Yang.";
-
-"ÇöÀç ÀÌº¥Æ® Âü°¡ÀÚ ºĞµéÀº ¸¶À»·Î ÀÌµ¿ µÇ°Ú½À´Ï´Ù.";
-"Geçerli etkinlik bir alanla kısıtlı.";
-
-"¾ÆÀÌÅÛ ·ê·¿ ½ÃÀÛ.";
-"Nesne Ruleti Başlat.";
-
-"¸Ó´Ï  ·ê·¿ ½ÃÀÛ.";
-"Yang Ruleti Başlat.";
-
-"ÇöÀç ¿Â¶óÀÎ »óÅÂ ÀÔ´Ï´Ù. ±Ó¸»À» ÀÌ¿ëÇÏ¼¼¿ä.";
-"Oyuncu online. Lütfen fısıltı kullanın.";
-
-"ÇÚµåÆù ¹øÈ£°¡ µî·ÏµÇ¾î ÀÖÁö ¾Ê½À´Ï´Ù.";
-"Cep telefonu numarası kayıtlı değil.";
-
-"¹®ÀÚ ¸Ş¼¼Áö Àü¼ÛÀº ·¹º§ 20ºÎÅÍ ÇÒ ¼ö ÀÖ½À´Ï´Ù.";
-"Yazılı mesaj yollayabilmek için en az 20.Seviye olman gerekli.";
-
-"¹®ÀÚ ¸Ş¼¼Áö Àü¼Û¿¡´Â 2000¿øÀÌ ÇÊ¿ä ÇÕ´Ï´Ù.";
-"Yazılı mesaj yollamak için 2000 Yang gerekli.";
-
-"¹®ÀÚ ¸Ş¼¼Áö¸¦ Àü¼Û Çß½À´Ï´Ù.";
-"Yazılı mesajınız yollandı.";
-
-"%s ±æµåÀÇ %sÀÌ %d%% Áõ°¡Çß½À´Ï´Ù!";
-"Loncanın %s %s %%%d derecesine yükseldi!";
-
-"%s ±æµåÀÇ %sÀÌ Á¤»óÀ¸·Î µ¹¾Æ¿Ô½À´Ï´Ù.";
-"Loncanın %s %s tekrar normal.";
-
-"%sÀÇ %sÀÌ %d%% Áõ°¡Çß½À´Ï´Ù!";
-"%s: %s, %%%d oranında yükseldi!";
-
-"%sÀÇ %sÀÌ Á¤»óÀ¸·Î µ¹¾Æ¿Ô½À´Ï´Ù.";
-"%s 's %s tekrar normal.";
-
-"°î±ªÀÌ ¼ö·Ãµµ°¡ ÃÖ´ë(%d)°¡ µÇ¾ú½À´Ï´Ù.";
-"Madencilik Puanın maksimuma ulaştı. (%d)";
-
-"°î±ªÀÌ°¡ ÃÖ´ë ¼ö·Ãµµ¿¡ µµ´ŞÇÏ¿´½À´Ï´Ù.";
-"Madencilik Puanlarınız en üst Seviyeye ulaştı.";
-
-"³ª¹«²Û¸¦ ÅëÇØ ´ÙÀ½ ·¹º§ÀÇ °î±ªÀÌ·Î ¾÷±×·¹ÀÌµå ÇÒ ¼ö ÀÖ½À´Ï´Ù.";
-"Kazmanı, oduncu Deokbae'nin yardımıyla geliştirebilirsin.";
-
-"°î±ªÀÌÀÇ ¼ö·Ãµµ°¡ Áõ°¡ÇÏ¿´½À´Ï´Ù! (%d/%d)";
-"Madencilik Puanların arttı! (%d/%d)";
-
-"°î±ªÀÌ¸¦ µé°í ÀÖÁö ¾Ê¾Æ¼­ Ä¶ ¼ö ¾ø½À´Ï´Ù.";
-"Kazma olmadan madencilik yapamazsın.";
-
-"´õÀÌ»ó Ä³³¾ ¼ö ¾ø½À´Ï´Ù.";
-"Burada maden yok.";
-
-"Ã¤±¤¿¡ ¼º°øÇÏ¿´½À´Ï´Ù.";
-"Madencilik başarılı.";
-
-"Ã¤±¤¿¡ ½ÇÆĞÇÏ¿´½À´Ï´Ù.";
-"Madencilik başarısız.";
-
-"<¸Ş½ÅÁ®> %s ´ÔÀ» Ä£±¸·Î Ãß°¡ÇÏ¿´½À´Ï´Ù.";
-"[Friends] %s arkadaş olarak eklendi.";
-
-"Àá½Ã ÈÄ ¸¶À»·Î ÀÌµ¿µÇ°Ú½À´Ï´Ù.";
-"Kısa süre içinde oyuncu şehre ışınlanacak.";
-
-"<¸Ş½ÅÁ®> %s ´ÔÀ» ¸Ş½ÅÀú¿¡¼­ »èÁ¦ÇÏ¿´½À´Ï´Ù.";
-"[Friends] %s listenden silindi.";
-
-"¼­¹ö¿¡ Ä¡¸íÀûÀÎ ¿À·ù°¡ ¹ß»ıÇÏ¿© ÀÚµ¿À¸·Î ÀçºÎÆÃµË´Ï´Ù.";
-"Kritik sunucu hatası. Sunucu otomatik olarak yeniden başlatılacak.";
-
-"10ÃÊÈÄ ÀÚµ¿À¸·Î Á¢¼ÓÀÌ Á¾·áµÇ¸ç,";
-"10 saniye içinde bağlantınız kesilecek.";
-
-"5ºĞ ÈÄ¿¡ Á¤»óÀûÀ¸·Î Á¢¼ÓÇÏ½Ç¼ö ÀÖ½À´Ï´Ù.";
-"5 dakika sonra tekrar bağlanabilirsiniz.";
-
-"(%s) ±æµå°¡ »ı¼ºµÇ¾ú½À´Ï´Ù. [ÀÓ½Ã]";
-"(%s) Lonca kuruldu. [Temporary]";
-
-"ÇöÀç ÀüÀïÁßÀÎ ±æµå ÀÔ´Ï´Ù";
-"Bu lonca savaşta.";
-
-"%s: Á¸ÀçÇÏÁö ¾Ê´Â ±æµå ÀÔ´Ï´Ù.";
-"%s: Lonca bulunamadı.";
-
-"±×·± ÀÌ¸§ ¶Ç´Â ¹øÈ£ÀÇ ±æµå°¡ ¾ø½À´Ï´Ù.";
-"Belirtilen isim veya numarada lonca mevcut değil.";
-
-"Á¸ÀçÇÏÁö ¾Ê´Â °Ç¹°ÀÔ´Ï´Ù.";
-"Bina mevcut değil.";
-
-"°°ÀÌ ÁöÀ» ¼ö ¾ø´Â Á¾·ùÀÇ °Ç¹°ÀÌ Áö¾îÁ® ÀÖ½À´Ï´Ù.";
-"Bu tip binalar sadece bir kez inşa edilebilir.";
-
-"OXÀÌº¥Æ® ¸ÊÀ» ¸ÕÀú ´İ¾Æ ÁÖ¼¼¿ä.(Flag: %d)";
-"Önce OX Etkinlik haritasını kapat. (Flag: %d)";
-
-"°Ç¼³¿¡ ÇÊ¿äÇÑ °Ç¹°ÀÌ Áö¾îÁ® ÀÖÁö ¾Ê½À´Ï´Ù.";
-"İlk olarak temel binaları inşa etmelisin.";
-
-"°Ç¹° ºñ¿ë Á¤º¸ ÀÌ»óÀ¸·Î °Ç¼³ ÀÛ¾÷¿¡ ½ÇÆĞÇß½À´Ï´Ù.";
-"Yanlış fiyat nedeniyle bina inşa edilemedi.";
-
-"°Ç¼³ ºñ¿ëÀÌ ºÎÁ·ÇÕ´Ï´Ù.";
-"Binayi inşa edebilmek için loncan yeterli Yang'a sahip değil.";
-
-"ÀÚÀç°¡ ºÎÁ·ÇÏ¿© °Ç¼³ÇÒ ¼ö ¾ø½À´Ï´Ù.";
-"Bu binayı inşa edebilmek için yeterli kaynağın yok.";
-
-"°Ç¹°À» ÁöÀ» ¼ö ¾ø´Â À§Ä¡ÀÔ´Ï´Ù.";
-"Bu alana bir bina inşa edemezsin.";
-
-"Á¸ÀçÇÏÁö ¾Ê´Â Ä³¸¯ÅÍ ÀÔ´Ï´Ù.";
-"Karakter bulunamadı.";
-
-"´ë·Ã °­Á¦ Á¾·á ½ÇÆĞ";
-"Düello iptal edilmedi.";
-
-"´ë·Ã °­Á¦ Á¾·á ¼º°ø";
-"Düello iptali başarılı.";
-
-"´ë·ÃÀÌ ¼º°øÀûÀ¸·Î ½ÃÀÛ µÇ¾ú½À´Ï´Ù.";
-"Düello başarıyla başladı.";
-
-"´ë·Ã ½ÃÀÛ¿¡ ¹®Á¦°¡ ÀÖ½À´Ï´Ù.";
-"Düellonun başlamasıyla ilgili bir problem var.";
-
-"¹®Á¦¸¦ ÃâÁ¦ÇÏÁö ¸øÇß½À´Ï´Ù.";
-"Hata oluşmadı.";
-
-"´ë·ÃÀÚ°¡ ¾ø½À´Ï´Ù.";
-"Burada savaşçı yok.";
-
-"³²Àº ½ºÅÈ Æ÷ÀÎÆ®°¡ ¾ø½À´Ï´Ù.";
-"Statü Puanı kalmadı.";
-
-"³²Àº ½ºÅÈ Æ÷ÀÎÆ®°¡ Àû½À´Ï´Ù.";
-"Kalan Statü puanları çok düşük.";
-
-"°ªÀ» Àß¸ø ÀÔ·ÂÇÏ¿´½À´Ï´Ù.";
-"Yanlış değer girdin.";
-
-"¸í·É¾îÀÇ ¼­ºê Ä¿¸Çµå°¡ Àß¸ø µÇ¾ú½À´Ï´Ù.";
-"Sıralama veya alt sıralama yanlış.";
-
-"ÇÃ·¹ÀÌ¾î %d ¿Í ÇÃ·¹ÀÌ¾î  %d¸¦ ÆÄÈ¥½ÃÅµ´Ï´Ù..";
-"%d ve %d oyuncuları arasındaki anlaşma bozuldu.";
-
-"·í·¿À» µ¹¸³´Ï´Ù. ±İ¾× %d";
-"%d Yang için rulet çevir.";
-
-"¾ÆÀÌÅÛ·Î±×°¡ syslog ¿¡ ³²¾Ò½À´Ï´Ù";
-"Nesne logları, sistem loglarının içine yerleştirildi.";
-
-"°¢Á¦±¹ ÁøÇà Á¤º¸";
-"Krallık Bilgileri";
-
-"¼±ÅÃ ¸Ê Á¤º¸ ¼ºÁö %d Åë·Î %d %d %d";
-"Haritadan kutsal alan bilgisini seç %d Giriş Yap %d %d %d";
-
-"¹®Á¦¸¦ ÃâÁ¦ÇÏ¿´½À´Ï´Ù.";
-"Bir hata oluştu.";
-
-"%s killcount %d mobkillcount %d bosskillcount %d ¼ºÁö ÁøÀÔ¼ö %d";
-"%s öldürülen %d öldürülen mob %d öldürülen lider %d Kutsal alan numarası %d";
-
-"³ªÀÇ »ï°Å¸® ÁøÇàÁ¤º¸";
-"İmparatorluk savaşı hakkında bilgi";
-
-"Äù½ºÆ®¸¦ ·ÎµåÇÏ´Â ÁßÀÔ´Ï´Ù. Àá½Ã¸¸ ±â´Ù·Á ÁÖ½Ê½Ã¿À.";
-"İsteğin yükleniyor. Anlayışın için teşekkür ederiz.";
-
-"´Ù¸¥°Å·¡Ã¢ÀÌ ¿­¸°»óÅÂ¿¡¼­´Â Ã¢°í¸¦ ¿­¼ö°¡ ¾ø½À´Ï´Ù.";
+"You cannot open the Storeroom if another window is already open.";
 "Başka bir pencere açıkken depo açamazsın.";
 
-"<Ã¢°í> Ã¢°í ºñ¹Ğ¹øÈ£°¡ º¯°æµÇ¾ú½À´Ï´Ù.";
-"[Storeroom] Depo şifresi değişti.";
+"You cannot drop this item.";
+"Bu eşyayı düşüremezsin.";
 
-"<Ã¢°í> ±âÁ¸ ºñ¹Ğ¹øÈ£°¡ Æ²·È½À´Ï´Ù.";
+"The dropped item will vanish in 5 minutes.";
+"Düşürülen eşya 5 dakika içinde yok olacak.";
+
+"%s received";
+"%s Kazandın.";
+
+"You have too many items in your inventory.";
+"Çok fazla eşya taşıyorsun.";
+
+"%s receives %s.";
+"%s şunu kazandı: %s.";
+
+"You are too near.";
+"Çok yakınsın.";
+
+"Item Trade: %s, %s";
+"Eşya Ticareti:  %s, %s";
+
+"You cannot change the equipped item while you are transformed.";
+"Dönüşüm esnasında ekipmanını değiştiremezsin.";
+
+"You have to stand still to equip the item.";
+"Eşya giyebilmek için hareketsiz olman gerekli.";
+
+"Monkey Herbs cannot be fed to living horses. It is used to revive dead horses.";
+"Maymun Bitkisi yem olarak kullanılamaz. Ölmüş atları canlandırmak için kullanılır.";
+
+"You cannot feed a dead Horse.";
+"Ölü Atı besleyemezsin.";
+
+"You fed the Horse with Herbs.";
+"Atı otlarla beslediniz.";
+
+"You have fed the Horse.";
+"Atı besledin.";
+
+"Your level is too low to wear this Hairstyle.";
+"Bu saç şekli için seviyen çok düşük.";
+
+"You already have this Hairstyle.";
+"Zaten bu saç şekline sahipsin.";
+
+"You have already transformed.";
+"Dönüşmüş haldesin zaten.";
+
+"You are too far away.";
+"Çok uzaksın.";
+
+"That's the wrong trading item.";
+"Bu yanlış ticaret eşyası.";
+
+"You cannot transform into a monster who has a higher level than you.";
+"Kendinden daha yüksek seviyeli bir canavara dönüşemezsin.";
+
+"Your level is too low to equip this item.";
+"Seviyen çok düşük olduğu için bu nesneyi kullanamıyorsun.";
+
+"You are not strong enough to equip yourself with this item.";
+"Bu nesneyi kullanmak için yeterli güce sahip değilsin.";
+
+"Your intelligence is too low to equip yourself with this item.";
+"Zekân çok düşük olduğu için bu nesneyi kullanamıyorsun.";
+
+"Your dexterity is too low to equip yourself with this item.";
+"Bu nesneyi kullanabilmek için yeterli çevikliğe sahip değilsin.";
+
+"Your vitality is too low to equip yourself with this item.";
+"Bu nesneyi kullanmak için yeterli canlılığa sahip değilsin.";
+
+"You cannot use this item because you are not married.";
+"Evli olmadığın için bu eşyayı kullanamazsın.";
+
+"You cannot equip this item twice.";
+"2.kez bu eşyayı giyemezsin.";
+
+"Time left until the removal of the socket of %s: %d";
+"%sgirişinin silinmesine kalan süre : %d";
+
+"This action can only be done with another gender.";
+"Bu sadece diğer cinsiyetle birlikte yapılabilen bir aksiyon.";
+
+"A gem socketed in the %s has vanished.";
+"%s Mücevherinden bir değerli taş kayboldu.";
+
+"[Guild] This guild name is invalid.";
+"[Guild] Lonca adı hatalı.";
+
+"[Guild] This guild name is already taken.";
+"[Guild] Bu Lonca adı zaten kullanılıyor.";
+
+"[Guild] You cannot found a guild.";
+"[Guild] Lonca kuramazsın.";
+
+"The guild %s has declared war on %s!";
+"%s, %s loncasına karşı savaş ilan etti!";
+
+"[Guild] %s has refused the Guild war.";
+"[Guild] %s Lonca savaşını reddetti.";
+
+"The guild war between %s and %s will start in a few seconds!";
+"%s ile %s arasındaki lonca savaşı birkaç dakika içinde başlayacak!";
+
+"The guild war between %s and %s has begun!";
+"%s ile %s arasında lonca savaşı başladı!";
+
+"The guild war between %s and %s has ended in a draw.";
+"%s ile %s arasındaki lonca savaşı berabere sonuçlandı!";
+
+"%s has won the guild war against %s.";
+"Lonca savaşında %s, %s loncasına karşı kazandı.";
+
+"You need your fellow player's approval for this.";
+"Bunun için eşinin onayı gerekli.";
+
+"[Guild] The guild war has been cancelled.";
+"[Guild] Lonca savaşı iptal oldu.";
+
+"The guild war between %s and %s has been cancelled.";
+"%s ile %s arasındaki lonca savaşı iptal oldu!";
+
+"Close";
+"Kapat";
+
+"Action cancelled. You have entered a battle.";
+"Hareket iptal edildi. Bir savaşa girdin.";
+
+"Someone has logged into your account. You will be disconnected from the server.";
+"Biri hesabınıza giriş yaptı. Bağlantınız kesilecek.";
+
+"A mysterious light appears from the tree.";
+"Ağaçtan gizemli bir ışık yayılıyor.";
+
+"%d Playtime added to your account. (Payment number %d)";
+"%d oyun süresi hesabınıza eklendi. (Ödeme Numarası %d)";
+
+"You can participate in the guild battle in viewer mode.";
+"Lonca savaşına izleyici olarak katılabilirsin.";
+
+"While choosing a character, an icon appears.";
+"Bir karakter seçerken <izlemeyi bitir> butonu görünür.";
+
+"There are no opponents.";
+"Burada düşman yok.";
+
+"The battle with %s has begun!";
+"%s ile olan savaş başladı!";
+
+"If no enemy can be found, the guild war will be ended automatically.";
+"Eğer düşman bulunamazsa Lonca Savaşı otomatik olarak biter.";
+
+"Because the guild war finished early, the result will judged as a draw.";
+"Lonca Savaşı vaktinden önce bittiği için sonuç berabere sayılıyor.";
+
+"The energy is reflected because of the Emperors Blessing.";
+"İmparatorların Kutsaması nedeniyle enerji yansıtıldı.";
+
+"After %d seconds you can use the Emperors Blessing.";
+"%d saniye sonra İmparator Kutsamasını kullanabilirsin.";
+
+"Not enough tax income : %d.";
+"Yetersiz vergi geliri : %d";
+
+"[TEST_ONLY]Tax : %d";
+"[TEST_ONLY]Vergi : %d";
+
+"Transformation error.";
+"Dönüşüm sırasında hata oluştu.";
+
+"You learned the transmutation completely.";
+"Dönüşümü tamamen öğrendin.";
+
+"Please call your Horse first.";
+"Lütfen önce atını çağır.";
+
+"You have sent your horse away.";
+"Atını gönderdin.";
+
+"%s challenged you to a battle!";
+"%s seni savaşa davet ediyor!";
+
+"You have to get off your Horse.";
+"Atından inmelisin.";
+
+"You cannot feed your Horse whilst sitting on it.";
+"Atının üzerinde otururken onu besleyemezsin.";
+
+"You have fed the Horse with %s%s.";
+"Ata %s%s yedirdin.";
+
+"You need %s.";
+"%s gerekli.";
+
+"%d seconds until Exit.";
+"%d saniye sonra oyun kapanacak.";
+
+"The game will be closed in %d seconds.";
+"Oyun %d saniye sonra kapanacak.";
+
+"Your logout has been cancelled.";
+"Çıkışınız iptal edildi.";
+
+"Back to login window. Please wait.";
+"Giriş ekranına dön. Lütfen bekleyin.";
+
+"You have been disconnected from the server. Please wait.";
+"Serverla olan bağlantınız kesiliyor. Lütfen bekleyin.";
+
+"You have challenged %s to a battle.";
+"%s savaşa davet ettiniz.";
+
+"You are changing character. Please wait.";
+"Karakteri değiştirdiniz. Lütfen bekleyin.";
+
+"A new start is not possible at the moment. Please wait %d seconds.";
+"Yeniden dirilme henüz mümkün değil. %d saniye bekle.";
+
+"You cannot restart yet. Please wait another %d seconds.";
+"Yeniden dirilme henüz mümkün değil. %d saniye bekle.";
+
+"You cannot restart in the city yet. Wait another %d seconds.";
+"Şehirde yeniden dirilme henüz mümkün değil. %d saniye bekle.";
+
+"The waiting time has expired. You will be revived in the city.";
+"Bekleme süresi doldu. Şehirde yeniden diriltileceksin.";
+
+"You cannot change your status while you are transformed.";
+"Dönüşmüş durumda olduğunuz sürece statünüzü değiştiremezsiniz.";
+
+"This player is currently fighting.";
+"Oyuncu zaten dövüşüyor.";
+
+"[Guild] It does not belong to the guild.";
+"[Guild] Bu Loncaya ait değil.";
+
+"[Guild] You do not have the authority to change the level of the guild skills.";
+"[Guild] Lonca Becerilerinin Seviyesini değiştiremezsin.";
+
+"Your choice is incorrect.";
+"Seçiminiz yanlış.";
+
+"[Storeroom] You have entered an incorrect password.";
 "[Storages] Yanlış şifre girdin.";
 
-"°áÀç±â°£ÀÌ %dºĞ ÈÄ ¸¸·á µË´Ï´Ù.";
+"[Storeroom] The Storeroom is already open.";
+"[Storages] Depo zaten açık.";
+
+"[Storeroom] You have to wait 10 seconds before you can open the Storeroom again.";
+"[Storages] Yeniden depo açmak için 10 saniye beklemelisin.";
+
+"[Storeroom] You are too far away to open the storeroom.";
+"[Storeroom] Depoya uzak olduğun için açamıyorsun.";
+
+"[Group] The server cannot execute this group request.";
+"[Group] Sunucu grup isteğini gerçekleştiremedi.";
+
+"[Group] You cannot leave a group while you are in a dungeon.";
+"[Group] Zindandayken gruptan ayrılamazsın.";
+
+"[Group] You have left the group.";
+"[Group] Gruptan ayrıldın.";
+
+"[Guild] Your guild is already participating in another war.";
+"[Guild] Loncanız zaten başka bir savaşa katılıyor.";
+
+"[Guild] No one is entitled to a guild war.";
+"[Guild] Lonca savaşı için kimse yetkilendirilmedi.";
+
+"[Guild] No guild with this name exists.";
+"[Guild] Bu isimde bir Lonca bulunamadı.";
+
+"There already is a candidacy.";
+"Zaten bir aday var.";
+
+"[Guild] This guild is already participating in a war.";
+"[Guild] Bu Lonca zaten bir savaşa katılıyor.";
+
+"[Guild] Not enough Yang to participate in a guild war.";
+"[Guild] Lonca savaşına katılmak için yeterli Yang yok.";
+
+"[Guild] The guild does not have enough Yang to participate in a guild war.";
+"[Guild] Bu Lonca, Lonca savaşı yapmak için yeterli Yang'a sahip değil.";
+
+"[Guild] This Guild is already scheduled for another war.";
+"[Guild] Bu Lonca zaten başka bir Lonca savaşı için kayıt edilmiş.";
+
+"[Guild] This guild is already participating in another war.";
+"[Guild] Loncanız zaten başka bir savaşa katılıyor.";
+
+"[Guild] A minimum of %d players are needed to participate in a guild war.";
+"[Guild] Lonca savaşına en az %d oyuncu katılması gerekiyor.";
+
+"[Guild] The guild does not have enough points to participate in a guild war.";
+"[Guild] Lonca bir savaşta yer almak için yeterli Sıralama Puanına sahip değil.";
+
+"[Guild] The guild does not have enough members to participate in a guild war.";
+"[Guild] Lonca, Lonca Savaşına katılabilmek için yeterli üyeye sahip değil.";
+
+"Your level has to be higher than 20 to register a cell phone number.";
+"Cep telefonu numarası kaydedebilmek için 20.Seviyeden yüksek olmalısın.";
+
+"You do not have the emperor qualification.";
+"İmparator olmak için gerekli özelliklere sahip değilsin.";
+
+"%s declined the invitation.";
+"%s daveti reddetti.";
+
+"You cannot accept the invitation because you are already in the group.";
+"Daveti kabul edemezsin, zaten bir grubun var.";
+
+"Only the emperor can use this.";
+"Bunu sadece İmparator kullanabilir.";
+
+"Cooldown time for approximately %d seconds";
+"Dinlenme Süresi yaklaşık %d saniye";
+
+"Lack of Taxes. Current Capital : %u Missing Capital : %u";
+"Vergi eksikliği. Mevcut Sermaye : %u Eksik Sermaye : %u";
+
+"Command: warpto <character name>";
+"Sıra: warpto <character name>";
+
+"You cannot be warped to an unknown player.";
+"Bilinmeyen bir oyuncuya nakledemezsiniz.";
+
+"Adding player %d into the channel. (Present channel %d)";
+"Oyuncu %d kanala ekleniyor. (Bulunulan kanal: %d)";
+
+"Warp to player %s.";
+"%s yanına naklet.";
+
+"You cannot call unknown players.";
+"Bilinmeyen bir oyuncuyu arayamazsın.";
+
+"[Guild] There are no experience points for hunting during a guild war.";
+"[Guild] Lonca savaşı sırasında avlanma, Tecrübe Puanı kazandırmıyor.";
+
+"When the Blessing of the Emperor is used %s the HP and SP are restored again.";
+"İmparator kutsaması kullanıldığı zaman %s HP ve SP yeniden yüklenir.";
+
+"My information about the emperor";
+"Benim İmparatorluk Bilgim";
+
+"[%sMonarch] : %s Yang owned %lld";
+"[%sHükümdar] : %s Yang Sahip olunan %lld";
+
+"[%sMonarch] : %s";
+"[%sHükümdar] : %s";
+
+"Information about the emperor";
+"İmparator Bilgisi";
+
+"Only an emperor can use this.";
+"Bunu sadece bir İmparator kullanabilir.";
+
+"Choose a number between 1 and 50.";
+"1 - 50 arasında bir rakam seç.";
+
+"The Monster cannot be called. Check the Mob Number.";
+"Canavar çağrılamaz. Mob numarasını kontrol ediniz.";
+
+"Hit Points +%d";
+"Hayat Puanları +%d";
+
+"Spell Points +%d";
+"Mana Puanı +%d";
+
+"The Emperor Blessing is activated.";
+"İmparator Kutsaması aktif.";
+
+"Endurance +%d";
+"Dayanıklılık +%d";
+
+"Intelligence +%d";
+"Zeka +%d";
+
+"Strength +%d";
+"Güç +%d";
+
+"Dexterity +%d";
+"Çeviklik +%d";
+
+"Attack Speed +%d";
+"Saldırı Hızı +%d";
+
+"Movement Speed %d";
+"Hareket Hızı %d";
+
+"Cooldown Time -%d";
+"Dinlenme Süresi -%d";
+
+"Energy Recovery +%d";
+"Geri Kazanılan Enerji +%d";
+
+"Spell Point Recovery +%d";
+"Geri Kazanılan SP +%d";
+
+"Poison Attack %d";
+"Zehirli Saldırı %d";
+
+"Star +%d";
+"Star +%d";
+
+"Speed Reduction +%d";
+"Hız azalması +%d";
+
+"Critical Attack with a chance of %d%%";
+"Kritik saldırı şansı %%%d";
+
+"Chance of a Speared Attack of %d%%";
+"Delici saldırı şansı %%%d";
+
+"Player's Attack Power against Monsters +%d%%";
+"Yaratıklara karşı oyuncunun saldırı gücü +%%%d";
+
+"Horse's Attack Power against Monsters +%d%%";
+"Yaratıklara karşı Atın saldırı gücü +%%%d";
+
+"Attack Boost against Wonggui + %d%%";
+"Wonggui karşısında saldırı artışı  +%%%d";
+
+"Attack Boost against Milgyo + %d%%";
+"Milgyo karşısında saldırı artışı +%%%d";
+
+"Attack boost against zombies + %d%%";
+"Ölümsüzlere karşı saldırı artışı: +%%%d";
+
+"Attack boost against devils + %d%%";
+"Şeytanlara karşı saldırı artışı: +%%%d";
+
+"Due to Emperor Sa-Za-Hu, the player %s will receive an attack power increase of 10 %% for 3 minutes in this area.";
+"İmparator Sa-Za-Hu sayesinde, oyuncu bu alanda %s 3 dakika için %%10 daha fazla saldırı gücü aldı.";
+
+"Absorbing of Energy %d%% while attacking.";
+"Saldırı sırasında %%%d enerji emildi.";
+
+"Absorption of Spell Points (SP) %d%% while attacking.";
+"Saldırı sırasında %%%d SP emildi.";
+
+"With a chance of %d%% Spell Points (SP) will be taken from the enemy.";
+"%%%d oranında SP düşmandan çalma şansı.";
+
+"Absorbing of Spell Points (SP) with a chance of %d%%";
+"Oranında SP emiliyor %%%d.";
+
+"%d%% Chance of blocking a close-combat attack";
+"Yakın dövüş saldırısını engelleme şansı %%%d";
+
+"%d%% Chance of blocking a long range attack";
+"Uzak dövüş saldırısını engelleme şansı %%%d";
+
+"One-Handed Sword defence %d%%";
+"Kılıç Savunması %%%d";
+
+"Two-Handed Sword Defence %d%%";
+"Çift-El Savunması %%%d";
+
+"Bell Defence %d%%";
+"Çan Savunması %%%d";
+
+"By the Emperor Geum-Gang-Gwon the player %s gets 10 %% more armour for 3 minutes.";
+"İmparator Geum-Gang-Gwon sayesinde, oyuncu %s 3 dakika süreyle %%10 daha fazla savunma aldı.";
+
+"Fan Defence %d%%";
+"Yelpaze Savunması %%%d";
+
+"Distant Attack Resistance %d%%";
+"Uzak Dövüş Direnci %%%d";
+
+"Fire Resistance %d%%";
+"Ateşe dayanıklılık %%%d";
+
+"Lightning Resistance %d%%";
+"Şimşeğe dayanıklılık %%%d";
+
+"Magic Resistance %d%%";
+"Büyü Savunması %%%d";
+
+"Wind Resistance %d%%";
+"Rüzgara Dayanıklılık %%%d";
+
+"Reflect Direct Hit: %d%%";
+"Doğrudan Vuruş Yansıtma: %%%d";
+
+"Reflect Curse: %d%%";
+"Lanet Yansıtma: %%%d";
+
+"Poison Resistance %d%%";
+"Zehire karşı koyma %%%d";
+
+"Spell Points (SP) will be increased by %d%% if you win.";
+"Eğer kazanırsan SP %%%d artacak.";
+
+"The event is already running. (Flag: %d)";
+"Etkinlik başladı bile. (Flag: %d)";
+
+"Experience increases by %d%% if you win against an opponent.";
+"Eğer kazanırsan tecrübe %%%d artacak.";
+
+"Increase of Yang up to %d%% if you win.";
+"Eğer kazanırsan Yang %%%d artacak.";
+
+"Increase of captured Items up to %d%% if you win.";
+"Eğer kazanırsan ele geçirilen nesne %%%d artacak.";
+
+"Power increase of up to %d%% after taking the potion.";
+"İksir kullandığın zaman güç %%%d artacak.";
+
+"%d%% Chance of filling up Hit Points after a victory.";
+"Kazandıktan sonra hayat puanın %%%d oranında artacak.";
+
+"No Dizziness %d%%";
+"Baş dönmesi yok %%%d";
+
+"No Slowing Down %d%%";
+"Yavaşlama yok %%%d";
+
+"No falling down %d%%";
+"Düşmek yok %%%d";
+
+"Attack Power + %d";
+"Saldırı gücü + %d";
+
+"Armour + %d";
+"Zırh + %d";
+
+"OX quiz script could not be loaded.";
+"OX Quiz metni yüklenemedi.";
+
+"Magical Attack + %d";
+"Büyülü Saldırı + %d";
+
+"Magical Defence + %d";
+"Büyü Savunması + %d";
+
+"Maximum Endurance + %d";
+"Max. Dayanıklılık + %d";
+
+"Strong against Warriors + %d%%";
+"Savaşçılara karşı güçlü +%%%d";
+
+"Strong against Ninjas + %d%%";
+"Ninjalara karşı güçlü +%%%d";
+
+"Strong against Sura + %d%%";
+"Suralara karşı güçlü +%%%d";
+
+"Strong against Shamans + %d%%";
+"Şamanlara karşı güçlü +%%%d";
+
+"Strength against monsters + %d%%";
+"Canavarlara karşı güçlü +%%%d";
+
+"Attack + %d%%";
+"Saldırı +%%%d";
+
+"Defence + %d%%";
+"Savunma +%%%d";
+
+"OX quiz script has loaded.";
+"OX Quiz metni yüklendi.";
+
+"Experience %d%%";
+"Tecrübe %%%d";
+
+"Chance to find an Item %. 1f";
+"Nesne bulma oranı %. 1f";
+
+"Chance to find Yang %. 1f";
+"Yang bulma şansı %. 1f";
+
+"Maximum Energy +%d%%";
+"Enerji üst sınırı +%%%d";
+
+"Skill Damage %d%%";
+"Beceri Hasarı %%%d";
+
+"Hit Damage %d%%";
+"Vuruş Hasarı %%%d";
+
+"Resistance against Skill Damage %d%%";
+"Beceri hasarına dayanıklılık %%%d";
+
+"Resistance against Hits %d%%";
+"Vuruş direnci %%%d";
+
+"%d%% Resistance against Warrior Attacks";
+"Savaşçı ataklarında %%%d dayanıklılık";
+
+"Welcome to Metin2.";
+"Metin2'ye Hoşgeldin.";
+
+"%d%% Resistance against Ninja Attacks";
+"Ninja ataklarında %%%d dayanıklılık";
+
+"%d%% Resistance against Sura Attacks";
+"Sura ataklarında %%%d dayanıklılık";
+
+"%d%% Resistance against Shaman Attacks";
+"Şaman ataklarında %%%d dayanıklılık";
+
+"(Procedure: %d y- %d m - %d d)";
+"(Prosedür: %d y- %d m - %d d)";
+
+"Your chat is blocked.";
+"Sohbetiniz engellendi.";
+
+"You need a higher level to be able to call.";
+"Çağırmak için daha yüksek seviyede olman gerekiyor.";
+
+"You need a minimum level of %d to be able to call.";
+"Çağırmak için en az %d. seviyede olman gerekiyor.";
+
+"You are not in this Group.";
+"Bu Grupta değilsin.";
+
+"You did not join this Guild.";
+"Loncaya katılamadın.";
+
+"The player has rejected your request to add him to your friend list.";
+"Oyuncu, arkadaş listene eklenmeyi reddetti.";
+
+"OX Event has started.";
+"OX Etkinlik başladı.";
+
+"[Friends] You cannot add a GM to your list.";
+"[Friends] Listene bir GM ekleyemezsin.";
+
+"%s is not online.";
+"%s çevrimiçi değil.";
+
+"After a trade, you have to wait %d seconds before you can open a shop.";
+"Ticaret yaptıktan %d saniye sonra dükkân açabilirsin.";
+
+"You can trade again in %d seconds.";
+"%d saniye içinde tekrar ticaret yapabilirsin.";
+
+"You have more than 2 Billion Yang. You cannot trade.";
+"2 milyardan fazla Yang'ın var.Ticaret yapamazsın.";
+
+"You cannot open a private shop while another window is open.";
+"Başka bir pencere açıkken özel dükkan açamazsın.";
+
+"The player has more than 2 Billion Yang. You cannot trade with him.";
+"Oyuncunun 2 milyardan fazla Yang'ı var.Bu oyuncuyla ticaret yapamazsın.";
+
+"[Storeroom] No movement possible.";
+"[Storages] Hareket mümkün değil.";
+
+"[Storeroom] The item cannot be stored.";
+"[Storages] Eşya depolanamaz.";
+
+"[Group] The player who invited you is not online.";
+"[Group] Davet edilen oyuncu çevrimiçi değil.";
+
+"Uriel allowed to enter.";
+"Uriel girmene izin verdi.";
+
+"[Group] Only the group leader can change this.";
+"[Group] Bunu sadece Grup Lideri değiştirebilir.";
+
+"[Group] The target is not a member of your group.";
+"[Group] Hedef grubunuzun üyesi değil.";
+
+"[Group] You cannot kick out a player while you are in a dungeon.";
+"[Group] Zindandayken oyuncu atamazsın.";
+
+"[Group] You have been out kicked of the group.";
+"[Group] Gruptan atıldın.";
+
+"[Group] You cannot kick out group members.";
+"[Group] Grup üyelerini atamazsın.";
+
+"[Guild] After disbanding a guild, you cannot create a new one for %d days.";
+"[Guild] Lonca silindikten sonra, %d gün yeni Lonca kuramazsın.";
+
+"[Guild] After leaving a guild, you cannot create a new one for %d days.";
+"[Guild] Bir Loncadan ayrıldıktan sonra  %d gün yeni Lonca kuramazsın.";
+
+"This guild name is invalid.";
+"Lonca ismi geçersiz.";
+
+"We request the participation of a lot of players.";
+"Katılım için birçok oyuncu arıyoruz.";
+
+"[Guild] [%s] guild has been created.";
+"[Guild] [%s] Lonca kuruldu.";
+
+"[Guild] Creation of the guild has failed.";
+"[Guild] Lonca kurulamadı.";
+
+"[Group] Only the group leader can use group skills.";
+"[Group] Grup Becerilerini sadece grup lideri kullanabilir.";
+
+"[Group] The target has not been found.";
+"[Group] Hedef bulunamadı.";
+
+"[Guild] That is not the correct amount of Yang.";
+"[Guild] Yanlış Yang toplamı.";
+
+"[Guild] You do not have enough Yang.";
+"[Guild] Yeterli Yang yok.";
+
+"[Guild] The person you were searching for cannot be found.";
+"[Guild] İstenen oyuncu bulunamadı.";
+
+"[Guild] This person is not in the same guild.";
+"[Guild] Oyuncu aynı Loncada değil.";
+
+"[Guild] You do not have the authority to kick out guild members.";
+"[Guild] Lonca Üyelerini atamazsın.";
+
+"[Guild] The guild member %s has been kicked out of the Guild.";
+"[Guild] Lonca Üyesi %s Loncadan atıldı.";
+
+"OX The Event has not ended yet. An error has occurred. (flag: %d)";
+"OX Etkinlik henüz bitmedi. Hatalar oluştu. (Flag: %d)";
+
+"[Guild] You have kicked a guild member out.";
+"[Guild] Lonca üyesini attın.";
+
+"[Guild] You do not have the authority to change your rank name.";
+"[Guild] Rütbe ismini değiştiremezsin.";
+
+"[Guild] The guild leader's rights cannot be changed.";
+"[Guild] Lonca Liderinin gücü değiştirilemez.";
+
+"[Guild] This rank name is invalid.";
+"[Guild] Bu rütbe ismi geçersiz.";
+
+"[Guild] You do not have the authority to change your position.";
+"[Guild] Pozisyonunu değiştiremezsin.";
+
+"[Guild] The rights of the guild leader cannot be changed.";
+"[Guild] Lonca Liderinin yetkileri değiştirilemez.";
+
+"[Guild] %u experience points used.";
+"[Guild] %u Tecrübe kullanıldı.";
+
+"[Guild] Experience usage has failed.";
+"[Guild] Tecrübe kullanımı başarısız oldu.";
+
+"[Guild] Insufficient Yang in the guild treasury.";
+"[Lonca] Lonca kasasında yeterli Yang yok.";
+
+"[Guild] Dragon ghost was not restored.";
+"[Guild] Ejderha hayaleti yüklenemedi.";
+
+"The OX Event will be restarted shortly.";
+"Kısa süre içinde OX Etkinlik tekrar başlayacak.";
+
+"[Guild] You do not have the authority to make an announcement.";
+"[Guild] Duyuru yapamazsın.";
+
+"[Guild] You do not have the authority to change the position.";
+"[Guild] Pozisyonunu değiştiremezsin.";
+
+"[Guild] The guild leader's position cannot be changed.";
+"[Guild] Lonca liderinin rütbesi değiştirilemez.";
+
+"[Guild] You cannot make yourself guild leader.";
+"[Guild] Kendini Lonca lideri yapamazsın.";
+
+"[Guild] You do not have the authority to choose the guild leader.";
+"[Guild] Lideri seçemezsin.";
+
+"[Guild] You cannot choose any more guild leaders.";
+"[Guild] Daha fazla Lider seçemezsin.";
+
+"You cannot trade this item.";
+"Bu nesneyle ticaret yapamazsın.";
+
+"Illegal software has been detected. The game is being shut down.";
+"Yasadışı yazılım tespit edildi. Oyun kapatılacak.";
+
+"You have more than 2 Billion Yang with you. You cannot trade.";
+"2 milyardan fazla Yang sahibisiniz. Ticaret yapamazsınız.";
+
+"Invalid Yang.";
+"Geçersiz Yang.";
+
+"The present event is limited to one area.";
+"Geçerli etkinlik bir alanla kısıtlı.";
+
+"Start Item Roulette.";
+"Nesne Ruleti Başlat.";
+
+"Start Yang Roulette.";
+"Yang Ruleti Başlat.";
+
+"The player is online. Please use whisper to chat.";
+"Oyuncu online. Lütfen fısıltı kullanın.";
+
+"The cell phone number is not registered.";
+"Cep telefonu numarası kayıtlı değil.";
+
+"You need to be at least on level 20 to be able to send text messages.";
+"Yazılı mesaj yollayabilmek için en az 20.Seviye olman gerekli.";
+
+"You need 2000 DT to send a text message.";
+"Yazılı mesaj yollamak için 2000 Yang gerekli.";
+
+"Your text message has been sent.";
+"Yazılı mesajınız yollandı.";
+
+"%s of the Guild %s raised up to %d%% !";
+"Loncanın %s %s %%%d derecesine yükseldi!";
+
+"%s of the Guild %s normal again.";
+"Loncanın %s %s tekrar normal.";
+
+"%s: %s has increased by %d%%!";
+"%s: %s, %%%d oranında yükseldi!";
+
+"%s 's %s normal again.";
+"%s 's %s tekrar normal.";
+
+"Your mining points have reached their maximum. (%d)";
+"Madencilik Puanın maksimuma ulaştı. (%d)";
+
+"Your mining points have reached their maximum level.";
+"Madencilik Puanlarınız en üst Seviyeye ulaştı.";
+
+"You can get lumberjack Deokbae to upgrade your Pickaxe.";
+"Kazmanı, oduncu Deokbae'nin yardımıyla geliştirebilirsin.";
+
+"Your Mining Points have increased! (%d/%d)";
+"Madencilik Puanların arttı! (%d/%d)";
+
+"You cannot mine without a Pick.";
+"Kazma olmadan madencilik yapamazsın.";
+
+"Nothing to mine here.";
+"Burada maden yok.";
+
+"The mining has been successful.";
+"Madencilik başarılı.";
+
+"The mining has failed.";
+"Madencilik başarısız.";
+
+"[Friends] You have added %s as a friend.";
+"[Friends] %s arkadaş olarak eklendi.";
+
+"The player will be teleported into the city shortly.";
+"Kısa süre içinde oyuncu şehre ışınlanacak.";
+
+"[Friends] You have deleted %s from the list.";
+"[Friends] %s listenden silindi.";
+
+"A critical server error has occurred. The server will restart automatically.";
+"Kritik sunucu hatası. Sunucu otomatik olarak yeniden başlatılacak.";
+
+"You will be disconnected automatically in 10 seconds.";
+"10 saniye içinde bağlantınız kesilecek.";
+
+"You can connect again after 5 minutes.";
+"5 dakika sonra tekrar bağlanabilirsiniz.";
+
+"(%s) guild has been created. [Temporary]";
+"(%s) Lonca kuruldu. [Temporary]";
+
+"This guild is at war.";
+"Bu lonca savaşta.";
+
+"%s: This guild does not exist.";
+"%s: Lonca bulunamadı.";
+
+"A guild with this name or number does not exist.";
+"Belirtilen isim veya numarada lonca mevcut değil.";
+
+"The building does not exist.";
+"Bina mevcut değil.";
+
+"This type of building can only be erected once.";
+"Bu tip binalar sadece bir kez inşa edilebilir.";
+
+"Close the OX event card first. (Flag: %d)";
+"Önce OX Etkinlik haritasını kapat. (Flag: %d)";
+
+"The Main Building has to be erected first.";
+"İlk olarak temel binaları inşa etmelisin.";
+
+"Building failed because of incorrect pricing.";
+"Yanlış fiyat nedeniyle bina inşa edilemedi.";
+
+"Your guild does not have enough Yang to erect this building.";
+"Binayi inşa edebilmek için loncan yeterli Yang'a sahip değil.";
+
+"You do not have enough resources to build a building.";
+"Bu binayı inşa edebilmek için yeterli kaynağın yok.";
+
+"You cannot erect a building at this place.";
+"Bu alana bir bina inşa edemezsin.";
+
+"This character does not exist.";
+"Karakter bulunamadı.";
+
+"Duel has not been successfully cancelled.";
+"Düello iptal edilmedi.";
+
+"Duel cancelled successfully.";
+"Düello iptali başarılı.";
+
+"The duel has been successfully started.";
+"Düello başarıyla başladı.";
+
+"There is a problem with initiating the duel.";
+"Düellonun başlamasıyla ilgili bir problem var.";
+
+"No errors occurred.";
+"Hata oluşmadı.";
+
+"There are no combatants.";
+"Burada savaşçı yok.";
+
+"No status points left.";
+"Statü Puanı kalmadı.";
+
+"Remaining status points are too low.";
+"Kalan Statü puanları çok düşük.";
+
+"You entered an incorrect value.";
+"Yanlış değer girdin.";
+
+"Suborder or the Order is incorrect.";
+"Sıralama veya alt sıralama yanlış.";
+
+"Broken contract between player %d and player %d.";
+"%d ve %d oyuncuları arasındaki anlaşma bozuldu.";
+
+"Turn the Roulette for %d Yang.";
+"%d Yang için rulet çevir.";
+
+"The Item log placed into the syslog.";
+"Nesne logları, sistem loglarının içine yerleştirildi.";
+
+"Information for the Kingdoms";
+"Krallık Bilgileri";
+
+"Choose the Map Information of the Holy Land %d Entrance %d %d %d";
+"Haritadan kutsal alan bilgisini seç %d Giriş Yap %d %d %d";
+
+"An error has occurred.";
+"Bir hata oluştu.";
+
+"%s killcount %d mobkillcount %d bosskillcount %d Number Holy Land %d";
+"%s öldürülen %d öldürülen mob %d öldürülen lider %d Kutsal alan numarası %d";
+
+"Information about the status of the kingdom battle";
+"İmparatorluk savaşı hakkında bilgi";
+
+"Your request is loading. Please wait.";
+"İsteğin yükleniyor. Anlayışın için teşekkür ederiz.";
+
+"You cannot open a Storeroom while another window is open.";
+"Başka bir pencere açıkken depo açamazsın.";
+
+"[Storeroom] Storeroom password has been changed.";
+"[Storeroom] Depo şifresi değişti.";
+
+"[Storeroom] You have entered the wrong password.";
+"[Storages] Yanlış şifre girdin.";
+
+"Your playing time is going to run out in %d minutes.";
 "Oyun süreniz %d dakika içinde doluyor.";
 
-"Á¤»óÀûÀ¸·Î ÅõÇ¥¸¦ÇÏ¿´½À´Ï´Ù.";
+"Regularly voted.";
 "Düzenli olarak oylanır.";
 
-"ÀÌ¹ÌÅõÇ¥¸¦ ÇßÀ½";
+"Already voted.";
 "Zaten oy vermiştin.";
 
-"%s ´ÔÀº Á¤»óÀûÀ¸·Î Ãâ¸¶¸¦ ÇÏ¿´½À´Ï´Ù.";
+"%s player already in the vote.";
 "%s oyuncu zaten oylamada.";
 
-"OXÀÌº¥Æ®°¡ ¿­·Á ÀÖÁö ¾Ê°Å³ª ¹®Á¦ ÃâÁ¦ÁßÀÔ´Ï´Ù.(Flag: %d)";
+"OX Event is over. No errors occurred. (Flag: %d)";
 "OX Etkinlik bitti. Herhangi bir hata oluşmadı. (Flag: %d)";
 
-"Ãâ¸¶¸¦ ÇÒ¼ö°¡ ¾ø½À´Ï´Ù";
+"Cannot run for office.";
 "Oylanamaz.";
 
-"ÇöÀç %s ±¹°í¿¡´Â %lu ÀÇ µ·ÀÌ ÀÖ½À´Ï´Ù";
+"%s still has %u Yang available.";
 "%s hala %u Yang sahibi.";
 
-"ÇöÀç %s ±¹°í¿¡´Â %d ÀÇ µ·ÀÌ ÀÖ½À´Ï´Ù";
+"%s still has %d Yang available.";
 "%s hala %d Yang sahibi";
 
-"±¹°í¿¡ µ·ÀÌ ºÎÁ·ÇÏ°Å³ª µ·À» °¡Á®¿Ã¼ö ¾ø´Â »óÈ²ÀÔ´Ï´Ù";
+"You do not have enough Yang.";
 "Yeterli Yang'a sahip değilsin.";
 
-" %s ±ºÁÖ ÈÄº¸¿¡¼­ »èÁ¦ÇÏ¿´½À´Ï´Ù";
+"%s is deleted as an Emperor Candidate.";
 "İmparator adayı olarak %s silindi.";
 
-" %s ´Â ±ºÁÖ ÈÄº¸°¡ ¾Æ´Õ´Ï´Ù.";
+"%s is not a candidate for the emperor elections.";
 "%s İmparator olmak için bir aday değil.";
 
-" %s ±ºÁÖ·Î ÀÔ¸í Çß½À´Ï´Ù.";
+"%s has been nominated as emperor.";
 "%s İmparator adayı olarak gösterildi.";
 
-" %s ´Â ±ºÁÖ·Î ÀÔ¸íÇÒ¼ö ¾ø½À´Ï´Ù .";
+"%s cannot be nominated as emperor.";
 "%s İmparatorluğa aday olamaz.";
 
-" %s ±ºÁÖ¸£ Á¦°Å ÇÏ¿´½À´Ï´Ù..";
+"The %s Emperor gets driven out.";
 "%s İmparatorluk görevini bıraktı.";
 
-" %s ±ºÁÖ¸¦ Á¦°Å ÇÒ¼ö ¾ø½À´Ï´Ù.";
+"The %s Emperor cannot be driven out.";
 "%s İmparatoru görevi bırakamaz.";
 
-"´õ ÀÌ»ó OXÀÌº¥Æ® Âü°¡ÀÚ¸¦ ¹ŞÁö ¾Ê½À´Ï´Ù.";
+"OX Event is not accepting any more participants.";
 "OX Etkinliğine daha fazla oyuncu katılamaz.";
 
-"½Å¼ö±¹";
+"Shinsoo Kingdom";
 "Shinsoo Krallığı";
 
-"ÃµÁ¶±¹";
+"Chunjo Kingdom";
 "Chunjo Krallığı";
 
-"Áø³ë±¹";
+"Jinno Kingdom";
 "Jinno Krallığı";
 
-"³¬½Ã´ëÀÇ ¼ö·Ãµµ°¡ Áõ°¡ÇÏ¿´½À´Ï´Ù! (%d/%d)";
+"Your fishing points have increased! (%d/%d)";
 "Balıkçılık puanınız arttı! (%d/%d)";
 
-"³¬½Ã´ë°¡ ÃÖ´ë ¼ö·Ãµµ¿¡ µµ´ŞÇÏ¿´½À´Ï´Ù.";
+"You have reached the maximum number of fishing points.";
 "Maksimum Balıkçılık Puanı'na ulaştın.";
 
-"¾îºÎ¸¦ ÅëÇØ ´ÙÀ½ ·¹º§ÀÇ ³¬½Ã´ë·Î ¾÷±×·¹ÀÌµå ÇÒ ¼ö ÀÖ½À´Ï´Ù.";
+"Go to the Fisherman and get your Fishing Pole upgraded!";
 "Balıkçının yanına git ve onun yardımıyla oltanı geliştir!";
 
-"°í±â°¡ ¹Ì³¢¸¸ »©¸Ô°í Àì½Î°Ô µµ¸ÁÄ¨´Ï´Ù.";
+"You lost your bait to the fish.";
 "Balık yemini kaybettin.";
 
-"°í±â°¡ ÀâÇû½À´Ï´Ù! (%s)";
+"You have caught a fish! (%s)";
 "Bir balık yakaladın! (%s)";
 
-"ÀÌ¹ø¿¡ ÀâÀº ¹°°í±âÀÇ ±æÀÌ´Â %.2fcm";
+"The length of the captured fish is %.2fcm.";
 "Yakalanan balığın uzunluğu %.2fcm.";
 
-"³¬½ÃÀÌº¥Æ®¿ùÃ´ºØ¾î";
+"Fishing Event 'Great Zander'";
 "Balıkçılık olayı 'Büyük Sudak Balığı'";
 
-"OXÀÌº¥Æ®ÀÇ ³ª¸ÓÁö ÀÎ¿øÀ» ±â·ÏÇÏ¿´½À´Ï´Ù.";
+"OX The other event participants are being noted down.";
 "OX Etkinlikteki diğer katılımcılar listelendi.";
 
-"³¬½ÃÀÌº¥Æ®À×¾î";
+"Fishing Event 'Carp'";
 "Balıkçılık olayı 'Sazan Balığı'";
 
-"%s : %d ¸¶¸®";
+"%s: %d";
 "%s: %d";
 
-"%d Á¾·ù %d ¸¶¸® ³¬À½";
+"You have caught %d of %d .";
 "%d nın %d Yakaladın.";
 
-"°í±â°¡ ÈçÀûµµ ¾øÀÌ »ç¶óÁı´Ï´Ù.";
+"The fish vanished in the depths of the water.";
 "Balık derin suda kayboldu.";
 
-"¹è ¼Ó¿¡¼­ Á¶°³°¡ ³ª¿Ô½À´Ï´Ù.";
+"There is a Clam inside the Fish.";
 "Balığın içinde bir istiridye var.";
 
-"¹è ¼Ó¿¡¼­ Áö··ÀÌ°¡ ³ª¿Ô½À´Ï´Ù.";
+"There is a Worm inside the Fish.";
 "Balığın içinde bir solucan var.";
 
-"%s¸¦ ±¸¿ü½À´Ï´Ù.";
+"You are roasting %s over the fire.";
 "Ateşte %s kızartıyorsun.";
 
-"20¾ï ³ÉÀ» ÃÊ°úÇÏ¿© »óÁ¡À» ¿­¼ö°¡ ¾ø½À´Ï´Ù";
+"You cannot trade because you are carrying more than 2 billion Yang.";
 "Beraberinde 2 milyardan fazla Yang taşıyorsun. Bu nedenle ticaret yapamazsın.";
 
-"ºñ¼Ó¾î³ª Àº¾î°¡ Æ÷ÇÔµÈ »óÁ¡ ÀÌ¸§À¸·Î »óÁ¡À» ¿­ ¼ö ¾ø½À´Ï´Ù.";
+"You can't give your shop an invalid name.";
 "Depona hatalı bir isim veremezsin.";
 
-"À¯·áÈ­ ¾ÆÀÌÅÛÀº °³ÀÎ»óÁ¡¿¡¼­ ÆÇ¸ÅÇÒ ¼ö ¾ø½À´Ï´Ù.";
+"You can't sell Item-Shop items in a private shop.";
 "Nesne Market eşyalarını özel markette satamazsın.";
 
-"OXÀÌº¥Æ®ÀÇ ³ª¸ÓÁö ÀÎ¿ø ±â·ÏÀ» ½ÇÆĞÇß½À´Ï´Ù.";
+"OX The other event participants have not been noted down.";
 "OX Etkinlikteki diğer katılımcılar listelenemedi.";
 
-"Ã¤±¤À» Áß´ÜÇÏ¿´½À´Ï´Ù.";
+"Mining is finished.";
 "Madencilik bitti.";
 
-"°î±ªÀÌ¸¦ ÀåÂøÇÏ¼¼¿ä.";
+"You need a Pickaxe in order to extract ore!";
 "Maden çıkarmak için bir kazmaya ihtiyacın var!";
 
-"³¬½Ã´ë¸¦ ÀåÂø ÇÏ¼¼¿ä.";
+"Please choose a Fishing Pole.";
 "Lütfen bir olta seç.";
 
-"¹Ì³¢¸¦ ³¢°í ´øÁ® ÁÖ¼¼¿ä.";
+"Place the Bait on the Hook first.";
 "Önce yemi çengele geçir.";
 
-"³¬½Ã´ë°¡ ¾Æ´Ñ ¹°°ÇÀ¸·Î ³¬½Ã¸¦ ÇÒ ¼ö ¾ø½À´Ï´Ù!";
+"You can't go fishing without a fishing pole!";
 "Oltasız balığa gidemezsin.";
 
-"ÆÄÆ¼ÀåÀÌ Á¢¼Ó »óÅÂ°¡ ¾Æ´Ï¶ó¼­ ¿äÃ»À» ÇÒ ¼ö ¾ø½À´Ï´Ù.";
+"[Group] You cannot make a request because the group leader is not online.";
 "[Group] İstekte bulunamazsın çünkü grup lideri çevrim içi değil.";
 
-"<ÆÄÆ¼> ´Ù¸¥ Á¦±¹°ú ÆÄÆ¼¸¦ ÀÌ·ê ¼ö ¾ø½À´Ï´Ù.";
+"[Group] You cannot form a group with players from another kingdom.";
 "[Group] Diğer Krallıktan olan oyuncularla grup oluşturamazsın.";
 
-"<ÆÄÆ¼> ´øÀü ¾È¿¡¼­´Â ÆÄÆ¼ ÃÊ´ë¸¦ ÇÒ ¼ö ¾ø½À´Ï´Ù.";
+"[Group] You cannot invite players while you are in a dungeon.";
 "[Group] Zindandayken oyuncu davet edemezsin.";
 
-"<ÆÄÆ¼> °üÀü ¸ğµå¿¡¼± ÆÄÆ¼ ÃÊ´ë¸¦ ÇÒ ¼ö ¾ø½À´Ï´Ù.";
+"[Group] You cannot invite a player while you are in observer mode.";
 "[Group] İzleyici modundayken oyuncu davet edemezsin.";
 
-"<ÆÄÆ¼> -30 ~ +30 ·¹º§ ÀÌ³»ÀÇ »ó´ë¹æ¸¸ ÃÊ´ëÇÒ ¼ö ÀÖ½À´Ï´Ù.";
+"[Group] Only players with a level difference of -30 to +30 can be invited.";
 "[Group] -30 ile +30 Seviye aralığında olan oyuncuları davet edebilirsin.";
 
-"ÇöÀç ³²Àº Âü°¡ÀÚ¼ö : %d";
+"Number of other participants : %d";
 "Diğer Katılımcıların sayısı : %d";
 
-"<ÆÄÆ¼> ÆÄÆ¼³» ÃÖ°í ·¹º§ º¸´Ù 30·¹º§ÀÌ ³·¾Æ ÃÊ´ëÇÒ ¼ö ¾ø½À´Ï´Ù.";
+"[Group] You cannot invite this player, as their level is too low.";
 "[Group] Bu oyuncuyu seviyesi çok düşük olduğu için davet edemezsin.";
 
-"<ÆÄÆ¼> ÆÄÆ¼³» ÃÖÀú ·¹º§ º¸´Ù 30·¹º§ÀÌ ³ô¾Æ ÃÊ´ëÇÒ ¼ö ¾ø½À´Ï´Ù.";
+"[Group] You cannot invite this player, as their level is too high.";
 "[Group] Bu oyuncuyu seviyesi çok yüksek olduğu için davet edemezsin.";
 
-"<ÆÄÆ¼> ´õ ÀÌ»ó ÆÄÆ¼¿øÀ» ÃÊ´ëÇÒ ¼ö ¾ø½À´Ï´Ù.";
+"[Group] You cannot invite any more players into your group.";
 "[Group] Gruba daha fazla oyuncu davet edemezsin.";
 
-"%s ´Ô¿¡°Ô ÆÄÆ¼°¡ÀÔ ½ÅÃ»À» Çß½À´Ï´Ù.";
+"You want to join %s's group.";
 "%s Grubuna katılmak istiyor musun?";
 
-"»ó´ë¹æÀÌ ÆÄÆ¼¿¡ ¼ÓÇØÀÖÁö ¾Ê½À´Ï´Ù.";
+"This player is not in this group.";
 "Oyuncu bu grupta değil.";
 
-"<ÆÄÆ¼> ÆÄÆ¼ÀÇ ÀÎ¿øÁ¦ÇÑÀÌ ÃÊ°úÇÏ¿© ÆÄÆ¼¿¡ Âü°¡ÇÒ ¼ö ¾ø½À´Ï´Ù.";
+"[Group] You cannot join this group because it is already full.";
 "[Group] Bu grup dolu olduğu için katılamazsın.";
 
-"<ÆÄÆ¼> ÆÄÆ¼¿øÀ» ÃÊ´ëÇÒ ¼ö ÀÖ´Â ±ÇÇÑÀÌ ¾ø½À´Ï´Ù.";
+"[Group] You do not have the right to invite someone.";
 "[Grup] Birini davet etmek için yetkin yok.";
 
-"<ÆÄÆ¼> %s ´ÔÀÌ ÆÄÆ¼ °ÅºÎ »óÅÂÀÔ´Ï´Ù.";
+"[Group] %s has declined your group invitation.";
 "[Group] %s Grup davetini reddetti.";
 
-"<ÆÄÆ¼> ÀÌ¹Ì %s´ÔÀº ÆÄÆ¼¿¡ ¼ÓÇØ ÀÖ½À´Ï´Ù.";
+"[Group] %s is already in the group.";
 "[Group] %s zaten bu grupta.";
 
-"<ÆÄÆ¼> ´øÀü ¾È¿¡¼­´Â ÆÄÆ¼ ÃÊ´ë¿¡ ÀÀÇÒ ¼ö ¾ø½À´Ï´Ù.";
+"[Group] You cannot accept an invitation into a dungeon.";
 "[Group] Zindandayken davet kabul edemezsin.";
 
-"OX ÀÌº¥Æ®¸¦ ¸¶Ä¡°Ù½À´Ï´Ù.";
+"OX Event is finishing.";
 "OX Etkinlik bitti.";
 
-"OXÀÌº¥Æ®¸¦ °­Á¦ Á¾·á ½ÃÅµ´Ï´Ù.";
-"OX Etkinlik bitti.";
-
-"<ÆÄÆ¼> ÆÄÆ¼ ÃÊ´ë¿¡ ÀÀÇÒ ¼ö ¾ø½À´Ï´Ù.";
+"[Group] You cannot accept the invitation.";
 "[Group] Daveti kabul edemezsin.";
 
-"<ÆÄÆ¼> %s´ÔÀÌ ÆÄÆ¼ ÃÊ´ë¸¦ °ÅÀıÇÏ¼Ì½À´Ï´Ù.";
+"[Group] %s has declined your invitation.";
 "[Group] %s davetini reddetti.";
 
-"<ÆÄÆ¼> %s´ÔÀÌ ÆÄÆ¼¿¡ Âü°¡ÇÏ¼Ì½À´Ï´Ù.";
+"[Group] %s has joined your group.";
 "[Group] %s Grubunuza katıldı.";
 
-"<ÆÄÆ¼> %s´ÔÀÇ ÆÄÆ¼¿¡ Âü°¡ÇÏ¼Ì½À´Ï´Ù.";
+"[Group] %s has joined your Group.";
 "[Group] %s Grubunuza katıldı.";
 
-"´Ù¸¥ °Å·¡Áß(Ã¢°í,±³È¯,»óÁ¡)¿¡´Â °³ÀÎ»óÁ¡À» »ç¿ëÇÒ ¼ö ¾ø½À´Ï´Ù.";
+"You can't use a private shop now.";
 "Şu anda özel depoyu kullanamazsın.";
 
-"»ó´ë¹æÀÌ ´Ù¸¥ °Å·¡¸¦ ÇÏ°í ÀÖ´Â ÁßÀÔ´Ï´Ù.";
+"This player is already trading with another player.";
 "Bu oyuncu zaten başkasıyla ticaret yapıyor.";
 
-"¸ŞÆ¾2ÀÎÁõ¹øÈ£: %s";
+"Metin2 Confirmation Number: %s";
 "Metin2 Onay Numarası: %s";
 
-"ÀÎÁõ¹øÈ£°¡ Æ²·È½À´Ï´Ù. ´Ù½Ã ½ÃµµÇÏ¼¼¿ä.";
+"Your Confirmation Number is not correct. Please try again.";
 "Onay Numaranız doğru değil. Lütfen tekrar deneyin.";
 
-"ÇÚµåÆù ¹øÈ£°¡ µî·Ï µÇ¾ú½À´Ï´Ù.";
+"The mobile phone number is registered.";
 "Cep telefonu numarası kayıtlı.";
 
-"»ó´ë¹æÀÌ ÀÖ´Â °÷À¸·Î ¿öÇÁÇÒ ¼ö ¾ø½À´Ï´Ù.";
+"You cannot teleport to the player.";
 "Bu oyuncuya ışınlanamazsın.";
 
-"OX »óÇ°À» Áö±ŞÇÏ¿´½À´Ï´Ù. ID: %d ¼ö·®: %d";
+"OX The prize has been awarded. ID: %d Quantity: %d";
 "OX Ödül verildi. İsim: %d Değer: %d";
 
-"»ó´ë¹æÀÌ ¿Â¶óÀÎ »óÅÂ°¡ ¾Æ´Õ´Ï´Ù.";
+"This player is not online.";
 "Oyuncu çevrimdışı.";
 
-"»ó´ë¹æÀÌ %d Ã¤³Î¿¡ ÀÖ½À´Ï´Ù. (ÇöÀç Ã¤³Î %d)";
+"The player is playing on channel %d. (You are on channel %d.)";
 "Oyuncu %d numaralı kanalda. (Sen %d numaralı kanaldasın.)";
 
-"Ã¢°í¸¦ ¿¬ÈÄ %dÃÊ ÀÌ³»¿¡´Â ´Ù¸¥°÷À¸·Î ÀÌµ¿ÇÒ¼ö ¾ø½À´Ï´Ù.";
+"After opening the Storeroom, you cannot go anywhere else for %d seconds.";
 "Depo açtıktan sonra %d saniye başka bir yere gidemezsin.";
 
-"°Å·¡Ã¢,Ã¢°í µîÀ» ¿¬ »óÅÂ¿¡¼­´Â ´Ù¸¥°÷À¸·Î ÀÌµ¿,Á¾·á ÇÒ¼ö ¾ø½À´Ï´Ù";
+"You cannot go elsewhere for a period of time after the trade.";
 "Ticaretten sonra bir süre bir yere gidemezsin.";
 
-"°Å·¡ ÈÄ %dÃÊ ÀÌ³»¿¡´Â ´Ù¸¥Áö¿ªÀ¸·Î ÀÌµ¿ ÇÒ ¼ö ¾ø½À´Ï´Ù.";
+"After trading you cannot go elsewhere for %d seconds.";
 "Ticaretten sonra %d saniye bir yere gidemezsin.";
 
-"´ë·Ã »ó´ë°¡ »ç¶óÁ® ´ë·ÃÀ» Á¾·áÇÕ´Ï´Ù.";
+"The duel has finished, because your combatant vanished.";
 "Düello bitti çünkü savaşçınız gözden kayboldu.";
 
-"¹°¾à Á¦ÇÑÀÌ ¾ø½À´Ï´Ù.";
+"There is no limit for Potions.";
 "Burada iksirler için herhangi bir sınırlama yok.";
 
-"¹°¾àÀ» %d °³ ±îÁö »ç¿ë °¡´ÉÇÕ´Ï´Ù.";
+"You can use up to %d potions.";
 "%d iksir kullanabilirsiniz.";
 
-"10ÃÊµÚ ´ë·ÃÀÌ ½ÃÀÛµË´Ï´Ù.";
+"The fight will start in 10 seconds.";
 "Savaş 10 saniye içerisinde başlayacak.";
 
-"´ë·ÃÀÌ ½ÃÀÛµÇ¾ú½À´Ï´Ù.";
+"The duel has begun.";
 "Düello başladı.";
 
-"Âü";
+"TRUE";
 "DOĞRU";
 
-"´ë·ÃÀå ¹®Á¦·Î ÀÎÇÏ¿© ´ë·ÃÀ» Á¾·áÇÕ´Ï´Ù.";
+"The duel is being finished because there is a problem in the duel arena.";
 "Arenadaki bir problemden dolayı düello bitti.";
 
-"´ë·Ã ½Ã°£ ÃÊ°ú·Î ´ë·ÃÀ» Áß´ÜÇÕ´Ï´Ù.";
+"The duel has finished because of a timeout.";
 "Süre bittiği için düello sona erdi.";
 
-"10ÃÊµÚ ¸¶À»·Î ÀÌµ¿ÇÕ´Ï´Ù.";
+"In 10 seconds you will be teleported into the city.";
 "10 Saniye içerisinde şehre ışınlanmış olacaksınız.";
 
-"´ë·ÃÀÚ ¹®Á¦·Î ÀÎÇÏ¿© ´ë·ÃÀ» Áß´ÜÇÕ´Ï´Ù.";
+"The duel has been stopped because there is a problem in the arena.";
 "Arena ile ilgili bir problem olduğu için düello sona erdi.";
 
-"»ó´ë¹æ Ä³¸¯ÅÍÀÇ ¹®Á¦·Î ÀÎÇÏ¿© ´ë·ÃÀ» Á¾·áÇÕ´Ï´Ù.";
+"Your combatant has got some problems. The duel is being cancelled.";
 "Savaşçınızla ilgili bir problem olduğu için düello sona erdi.";
 
-"´ë·ÃÀÚ ¹®Á¦·Î ÀÎÇÏ¿© ´ë·ÃÀ» Á¾·áÇÕ´Ï´Ù.";
+"The duel is being cancelled as there is a problem with the combatant.";
 "Savaşçınızla ilgili bir problem olduğu için düello sona erdi.";
 
-"%s ´ÔÀÌ ´ë·Ã¿¡¼­ ½Â¸®ÇÏ¿´½À´Ï´Ù.";
+"%s has won the duel.";
 "Düelloyu %s kazandı.";
 
-"%s ´ÔÀÌ ½Â¸®ÇÏ¿´½À´Ï´Ù.";
+"%s has won.";
 "%s kazandı.";
 
-"10ÃÊµÚ ¸¶À»·Î µÇµ¹¾Æ°©´Ï´Ù.";
+"You will be teleported into the city in 10 seconds.";
 "10 saniye içerisinde şehre ışınlanmış olacaksınız.";
 
-"10ÃÊµÚ ´ÙÀ½ ÆÇÀ» ½ÃÀÛÇÕ´Ï´Ù.";
+"The next round will begin in 10 seconds.";
 "Bir sonraki raund 10 saniye içerisinde başlayacak.";
 
-"°ÅÁş";
+"FALSE";
 "YANLIŞ";
 
-"»ó´ë¹æ Ä³¸¯ÅÍ°¡ Á¢¼ÓÀ» Á¾·áÇÏ¿© ´ë·ÃÀ» ÁßÁöÇÕ´Ï´Ù.";
+"The combatants have been separated. The duel has been stopped.";
 "Savaşçılar ayrıldı. Düello sona erdi.";
 
-"¾ÆÀÌÅÛ µå·Ó·ü  %d%% Ãß°¡ ÀÌº¥Æ® ÁßÀÔ´Ï´Ù.";
+"The quota of the Item Drop is at the moment plus %d%%";
 "Düşen nesne yüzdesi şu anda +%%%d";
 
-"°ñµå µå·Ó·ü %d%% Ãß°¡ ÀÌº¥Æ® ÁßÀÔ´Ï´Ù.";
+"The quota of the Yang Drop is at the moment plus %d%%";
 "Düşen Yang yüzdesi şu anda +%%%d";
 
-"´ë¹Ú°ñµå µå·Ó·ü %d%% Ãß°¡ ÀÌº¥Æ® ÁßÀÔ´Ï´Ù.";
+"The drop rate for Yang rain is currently %d%% higher.";
 "Yang yağmurunun düşme oranı şu anda artı %%%d.";
 
-"°æÇèÄ¡ %d%% Ãß°¡ È¹µæ ÀÌº¥Æ® ÁßÀÔ´Ï´Ù.";
+"The experience bonus is currently an additional %d%%.";
 "Tecrübe puanı bonusu şu anda %%%d oranında arttırıldı.";
 
-"Å¬¶óÀÌ¾ğÆ® ¹öÀüÀÌ Æ²·Á ·Î±×¾Æ¿ô µË´Ï´Ù. Á¤»óÀûÀ¸·Î ÆĞÄ¡ ÈÄ Á¢¼ÓÇÏ¼¼¿ä.";
+"You do not have the correct client version. Please install the normal patch.";
 "İstemci versiyonunuz hatalı. Lütfen normal sürümü yükleyin.";
 
-"´Ù¸¥ °Å·¡Ã¢ÀÌ ¿­¸°»óÅÂ¿¡¼­´Â »óÁ¡°Å·¡¸¦ ÇÒ¼ö °¡ ¾ø½À´Ï´Ù.";
+"You cannot trade in the shop while another window is open.";
 "Başka bir pencere açıkken dükkanda ticaret yapamazsın.";
 
-"»óÁ¡°úÀÇ °Å¸®°¡ ³Ê¹« ¸Ö¾î ¹°°ÇÀ» »ì ¼ö ¾ø½À´Ï´Ù.";
+"You are too far away from the shop to buy something.";
 "Almak için depodan çok uzaksın.";
 
-"»óÁ¡°úÀÇ °Å¸®°¡ ³Ê¹« ¸Ö¾î ¹°°ÇÀ» ÆÈ ¼ö ¾ø½À´Ï´Ù.";
+"You are too far away from the shop to sell something.";
 "Satmak için depodan çok uzaksın.";
 
-"20¾ï³ÉÀÌ ÃÊ°úÇÏ¿© ¹°Ç°À» ÆÈ¼ö ¾ø½À´Ï´Ù.";
-"Beraberinde 2 milyardan fazla Yang taşıyorsun. Bu nedenle ticaret yapamazsın.";
-
-"ÃÑ ÄûÁî ¼ö: %d";
+"Total number of the Quiz: %d";
 "Toplam Quiz sayısı: %d";
 
-"ÆÇ¸Å±İ¾×ÀÇ %d %% °¡ ¼¼±İÀ¸·Î ³ª°¡°ÔµË´Ï´Ù";
+"This sale will be taxed %d%%.";
 "Satış için %%%d vergi alınacak.";
 
-"º¯½Å »óÅÂ¿¡¼­´Â ¸»¿¡ Å» ¼ö ¾ø½À´Ï´Ù.";
+"You cannot ride a Horse while you are transformed.";
 "Dönüşmüş durumdayken ata binemezsin.";
 
-"¿¹º¹À» ÀÔÀº »óÅÂ¿¡¼­ ¸»À» Å» ¼ö ¾ø½À´Ï´Ù.";
+"You cannot ride while you are wearing a Wedding Dress or a Tuxedo.";
 "Gelinlik veya Smokin giyerken ata binemezsin.";
 
-"¸»À» ¼ÒÀ¯ÇÏ°í ÀÖÁö ¾Ê½À´Ï´Ù.";
+"You do not have a Horse.";
 "Atın yok.";
 
-"¸»ÀÌ Á×¾îÀÖ´Â »óÅÂ ÀÔ´Ï´Ù.";
+"Your Horse is dead.";
 "Atın öldü.";
 
-"¸»ÀÇ ½ºÅ×¹Ì³Ê°¡ ºÎÁ·ÇÏ¿© ¸»À» Å» ¼ö ¾ø½À´Ï´Ù.";
+"Your Horse's endurance is too low.";
 "Atının dayanıklılığı çok az.";
 
-"¸» ¼ÒÈ¯¿¡ ½ÇÆĞÇÏ¿´½À´Ï´Ù.";
+"Calling the Horse has failed.";
 "At çağırma işlemi başarısız.";
 
-"´ÔÀÇ ¸»";
+"'s Horse";
 "At";
 
-"°áÈ¥½ÄÀÌ Á¾·áµË´Ï´Ù.";
+"The wedding is finishing soon.";
 "Düğün kısa süre sonra bitecek.";
 
-"ÀÚµ¿À¸·Î ³ª°¡°ÔµË´Ï´Ù.";
+"Will be left automatically.";
 "Otomatik olarak geçecek.";
 
-"ÀÌ¹Ì ÀüÀïÀÌ ³¡³µ½À´Ï´Ù.";
+"The war is already over.";
 "Savaş çoktan sona erdi.";
 
-"10ÃÊµÚ ÆÇÁ¤ÇÏ°Ú½À´Ï´Ù.";
+"The result will follow in 10 seconds.";
 "Sonucu 10 saniye içinde alacaksın.";
 
-"°üÀü »óÅÂ¿¡¼­´Â ±³È¯À» ÇÒ ¼ö ¾ø½À´Ï´Ù.";
+"You cannot trade while observing.";
 "İzleme sırasında ticaret yapamazsın.";
 
-"´Ù¸¥ °Å·¡Ã¢ÀÌ ¿­·ÁÀÖÀ»°æ¿ì °Å·¡¸¦ ÇÒ¼ö ¾ø½À´Ï´Ù.";
+"If the window is open, you cannot trade with others.";
 "Pencereler açıkken başkaları ile ticaret yapamazsın.";
 
-"»ó´ë¹æÀÌ ´Ù¸¥ °Å·¡ÁßÀÌ¶ó °Å·¡¸¦ ÇÒ¼ö ¾ø½À´Ï´Ù.";
+"The other person is currently busy so you cannot trade right now.";
 "Diğer oyuncu şu an meşgul, bu nedenle onunla şimdi ticaret yapamazsın.";
 
-"»ó´ë¹æÀÌ ±³È¯ °ÅºÎ »óÅÂÀÔ´Ï´Ù.";
+"The other person has cancelled the trade.";
 "Diğer oyuncu ticareti iptal etti.";
 
-"µ·ÀÌ ºÎÁ·ÇÏ°Å³ª ¾ÆÀÌÅÛÀÌ Á¦ÀÚ¸®¿¡ ¾ø½À´Ï´Ù.";
+"Not enough Yang or not enough space in the inventory.";
 "Yeterli Yang veya envanter boş yer yok.";
 
-"»ó´ë¹æÀÇ µ·ÀÌ ºÎÁ·ÇÏ°Å³ª ¾ÆÀÌÅÛÀÌ Á¦ÀÚ¸®¿¡ ¾ø½À´Ï´Ù.";
+"The other person does not have enough Yang or does not have any space left in their inventory.";
 "Diğer kişide yeterli Yang veya envanterinde boş yer yok.";
 
-"»ó´ë¹æÀÇ ¼ÒÁöÇ°¿¡ ºó °ø°£ÀÌ ¾ø½À´Ï´Ù.";
+"The other person has no space left in their inventory.";
 "Diğer kişinin envanterinde hiç boş yer yok.";
 
-"%s ´Ô°úÀÇ ±³È¯ÀÌ ¼º»ç µÇ¾ú½À´Ï´Ù.";
+"The trade with %s has been successful.";
 "%s ile olan ticaret başarıyla gerçekleşti.";
 
-"¿ë½ÅÀÇ °¡È£·Î °æÇèÄ¡°¡ ¶³¾îÁöÁö ¾Ê¾Ò½À´Ï´Ù.";
+"You did not lose any Experience because of the Blessing of the Dragon God.";
 "Ejderha Tanrının korumasında olduğun için tecrübe kaybetmedin.";
 
-"ÇöÀç ½ºÄÚ¾î ½Å¼ö±¹:%d ÃµÁ¶±¹:%d Áø³ë±¹:%d";
+"Current score: Shinsoo %d, Chunjo %d, Jinno %d";
 "Mevcut Puan Durumu: Shinsoo %d, Chunjo %d, Jinno %d";
 
-"Á¤´äÀº";
+"The correct answer is:";
 "Doğru cevap:";
 
-"Á×Àº Á¤º¸ %s deadcount %d Empire %d killcount %d(Purpose %d) killmobcount %d, RegenFlag %d";
+"%s deadcount %d Empire %d killcount %d(Purpose %d) killmobcount %d, RegenFlag %d";
 "%s deadcount %d Empire %d killcount %d(Purpose %d) killmobcount %d, RegenFlag %d";
 
-"¼ºÁöÀÇ ¸¶¿Õ: ³ÊÈñ ";
+"The devil of the hallowed place: [ENTER][ENTER]";
 "Kutsal Yerin Şeytanı: [ENTER][ENTER]";
 
-"³à¼®µéÀº ÀÌ°÷ ¼ºÁö¿¡ ÀÖÀ» ÀÚ°İÀ» ÀÒ¾ú´Ù. ¸ğµÎ ¼ºÁö¿¡¼­ ¹°·¯³ª°Å¶ó~~[ENTER][ENTER] 10ÃÊ ÈÄ¿¡ ¸ğµÎ ¸¶À»·Î ÀÌµ¿ÇÏ°Ô µË´Ï´Ù. ";
+", you don't have any right to be here! The members of your kingdom will leave this hallowed ground in 10 seconds.";
 ", burada olmaya hakkın yok. 10 saniye içinde krallığına bağlı olanlar bu kutsal toprakları terk edecek.";
 
-"»ï°Å¸® ÀüÅõ¿¡¼­ %s ±¹°¡°¡ °¡Àå¸ÕÀú Å»¶ôÀ» ÇÏ¿´½À´Ï´Ù";
+"%s has been defeated and drops out of the Kingdom Battle.";
 "%s Krallığı yenildi ve krallık savaşından çıktı.";
 
-"»ï°Å¸® ¸÷ ¸®Á¨";
+"Number of Monsters in the Kingdom Battle:";
 "Krallık savaşındaki yaratıkların sayısı:";
 
-". ³ÊÈñ°¡ ¼ºÁöÀÇ ¼öÈ£ÀÚ¸¦ Àâ°Ô µÈ´Ù¸é ³ÊÈñ´Â ¼ºÁöÀÇ ÁÖÀÎÀÌ µÈ´Ù.[ENTER][ENTER] ";
+"If you defeat the Guard of the Holy Place, you will become the owner of it.";
 "Eğer Kutsal Alanın Bekçisini öldürürsen, onun sahibi olacaksın.";
 
-"¿ë½ÅÀÇ º¸È£·Î ¾ÆÀÌÅÛÀÌ ¶³¾îÁöÁö ¾Ê¾Ò½À´Ï´Ù.";
+"You did not drop any Item(s) as you are protected by the Dragon God.";
 "Ejderha Tanrının korumasında olduğun için hiç bir nesne kaybetmedin.";
 
-"°üÅë Ãß°¡ µ¥¹ÌÁö %d";
+"Additional Stabbing Weapon Damage %d";
 "Ek olarak verilen zarar %d";
 
-"%s ºí·°! (%ld%%)";
+"%s block! (%d%%)";
 "%s engelle! (%%%d)";
 
-"%s È¸ÇÇ! (%ld%%)";
+"%s avoid! (%d%%)";
 "%s kaç! (%%%d)";
 
-"O ÀÔ´Ï´Ù";
+"Yes (O)";
 "Evet (O)";
 
-"%s[%ld]°¡ °ø°İ À§Ä¡: %d %d";
+"%s[%d]'s Attack Position: %d %d";
 "%s[%d] Saldırı pozisyonu: %d %d";
 
-"¸í·É¾î¸¦ ¸ğµÎ ÀÔ·ÂÇÏ¼¼¿ä.";
+"Please enter the Order in full length.";
 "Lütfen düzenlemenin tam ismini giriniz.";
 
-"Åº »óÅÂ¿¡¼­´Â ÇÒ ¼ö ¾ø½À´Ï´Ù.";
+"You cannot do this whilst sitting on a Horse.";
 "Bunu at üzerinde yapamazsınız.";
 
-"¾²·¯Áø »óÅÂ¿¡¼­´Â ÇÒ ¼ö ¾ø½À´Ï´Ù.";
+"You cannot do that while you are lying on the ground.";
 "Bunu düşmüş haldeyken yapamazsın.";
 
-"²Ş¼Ó¿¡¼­ ¾î¶»°Ô¿ä?";
+"In my Dreams? What?";
 "Rüyamda? Ne?";
 
-"¸ÕÀú ÀÏ¾î ³ª¼¼¿ä.";
+"Get up first.";
 "Önce kalk.";
 
-"±×·± ¸í·É¾î´Â ¾ø½À´Ï´Ù";
+"This command does not exist.";
 "Bu düzenleme mevcut değil.";
 
-"<ÆÄÆ¼> ÆÄÆ¼°¡ ÇØ»ê µÇ¾ú½À´Ï´Ù.";
+"[Group] This group has been disbanded.";
 "[Grup] Grup silindi.";
 
-"<ÆÄÆ¼> ´ë»óÀ» ¼ÒÈ¯ÇÒ ¼ö ¾ø½À´Ï´Ù.";
+"[Group] You cannot call the target.";
 "[Grup] Hedefi çağıramazsın.";
 
-"<ÆÄÆ¼> ÆÄÆ¼¿øÀ» ÇöÀç À§Ä¡·Î ¼ÒÈ¯ÇÒ ¼ö ¾ø½À´Ï´Ù.";
+"[Group] You cannot call group members over to your current position.";
 "[Grup] Bulunduğun pozisyonda grup üyelerini çağıramazsın.";
 
-"X ÀÔ´Ï´Ù";
+"No (X)";
 "Hayır (X)";
 
-"ÆÄÆ¼ÀÇ Çùµ¿·ÂÀÌ ³ô¾ÆÁ® Áö±İºÎÅÍ Ãß°¡ °æÇèÄ¡ º¸³Ê½º¸¦ ¹Ş½À´Ï´Ù.";
+"Your group works well together, and group members near the group leader will receive an experience bonus.";
 "Grubun iyi bir ortak çalışma ortaya koyuyor, liderin yakınında bulunan grup üyeleri bir tecrübe bonusu kazanıyor.";
 
-"±æµåÀå";
+"Leader";
 "Lider";
 
-"±æµå¿ø";
+"Member";
 "Üye";
 
-"<±æµå> Á¦°øÇÏ°íÀÚ ÇÏ´Â °æÇèÄ¡°¡ ³²Àº °æÇèÄ¡º¸´Ù ¸¹½À´Ï´Ù.";
+"[Guild] Provided Experience is larger then left Experience.";
 "[Guild] Sağlanan tecrübe kaybedilenden tecrübeden daha fazla.";
 
-"<±æµå> »èÁ¦ÇÒ ¼ö ¾ø´Â ±ÛÀÔ´Ï´Ù.";
+"[Guild] This message cannot be deleted.";
 "[Guild] Mesaj silinemez.";
 
-"<±æµå> ¿ë½Å·ÂÀÌ ºÎÁ·ÇÕ´Ï´Ù. (%d, %d)";
+"[Guild] Not enough Dragon Ghost. (%d, %d)";
 "[Guild] Yeterli Ejderha hayaleti yok. (%d, %d)";
 
-"<±æµå> ÄğÅ¸ÀÓÀÌ ³¡³ªÁö ¾Ê¾Æ ±æµå ½ºÅ³À» »ç¿ëÇÒ ¼ö ¾ø½À´Ï´Ù.";
+"[Guild] You cannot use the guild skills yet.";
 "[Guild] Henüz Lonca Becerilerini kullanamazsın.";
 
-"<±æµå> %d ½ºÅ³À» »ç¿ëÇÔ (%d, %d) to %lu";
+"[Guild] %d skill has been applied (%d, %d) to %u.";
 "[Guild] %d becerisi (%d, %d) %u üzerine uygulandı.";
 
-"<±æµå> »ó´ë°¡ %d Ã¤³Î¿¡ ÀÖ½À´Ï´Ù. (ÇöÀç Ã¤³Î %d)";
+"[Guild] This player is on channel %d. (Current channel: %d)";
 "[Guild]  Oyuncu şu an %d kanalında. (Bulunulan kanal: %d)";
 
-"<±æµå> »ó´ë°¡ ¿Â¶óÀÎ »óÅÂ°¡ ¾Æ´Õ´Ï´Ù.";
+"[Guild] This player is not online.";
 "[Guild] Oyuncu çevrim dışı.";
 
-"5ÃÊ µÚ Æ²¸®½Å ºĞµéÀ» ¹Ù±ùÀ¸·Î ÀÌµ¿ ½ÃÅ°°Ú½À´Ï´Ù.";
+"In 5 sec. everyone who gave an incorrect answer will be removed.";
 "Yanlış cevap veren katılımcılar 5 saniye sonra silinecekler.";
 
-"<±æµå> ±æµå ½ºÅ³Àº ±æµåÀü Áß¿¡¸¸ »ç¿ëÇÒ ¼ö ÀÖ½À´Ï´Ù.";
+"[Guild] This guild skill can only be used during war.";
 "[Guild] Bu Lonca Becerisi sadece savaşlarda kullanılabilir.";
 
-"<±æµå> %luÀÇ ¿ë½Å·ÂÀ» È¸º¹ÇÏ¿´½À´Ï´Ù.";
+"[Guild] %u Dragon ghost points have been restored.";
 "[Guild] %u oranında Ejderha Hayaleti Puanı yüklendi.";
 
-"<±æµå> ±æµå ±İ°í¿¡¼± ±æµåÀå¸¸ Ãâ±İÇÒ ¼ö ÀÖ½À´Ï´Ù.";
+"[Guild] Only the guild leader can withdraw Yang.";
 "[Guild] Sadece Lonca lideri Yang çekebilir.";
 
-"<±æµå> »ó´ë¹æÀÌ ±æµå ÃÊ´ë °ÅºÎ »óÅÂÀÔ´Ï´Ù.";
+"[Guild] The player has declined the guild invitation.";
 "[Guild] Oyuncu Lonca davetini reddetti.";
 
-"<±æµå> ±æµå¿øÀ» ÃÊ´ëÇÒ ±ÇÇÑÀÌ ¾ø½À´Ï´Ù.";
+"[Guild] You do not have the authority to invite someone to join the guild.";
 "[Guild] Loncaya birini davet edemezsin.";
 
-"<±æµå> ´Ù¸¥ Á¦±¹ »ç¶÷À» ±æµå¿¡ ÃÊ´ëÇÒ ¼ö ¾ø½À´Ï´Ù.";
+"[Guild] You cannot invite players from another kingdom into the guild.";
 "[Guild] Diğer Krallıklardan olan oyuncuları Loncaya davet edemezsin.";
 
-"<±æµå> Å»ÅğÇÑ ÈÄ %dÀÏÀÌ Áö³ªÁö ¾ÊÀº »ç¶÷Àº ±æµå¿¡ ÃÊ´ëÇÒ ¼ö ¾ø½À´Ï´Ù.";
+"[Guild] This player can be invited again after %d day(s).";
 "[Lonca] Bu oyuncuyu %d gün sonra tekrar davet edebilirsin.";
 
-"<±æµå> ±æµå¸¦ ÇØ»êÇÑ Áö %dÀÏÀÌ Áö³ªÁö ¾ÊÀº »ç¶÷Àº ±æµå¿¡ ÃÊ´ëÇÒ ¼ö ¾ø½À´Ï´Ù.";
+"[Guild] After the rearrangement you can invite members again after %d days.";
 "[Guild] Düzenlemeden sonraki  %d gün içinde üyeleri davet edebilirsin.";
 
-"<±æµå> »ó´ë¹æÀÌ ÀÌ¹Ì ´Ù¸¥ ±æµå¿¡ ¼ÓÇØÀÖ½À´Ï´Ù.";
+"[Guild] This person is already a member of another Guild.";
 "[Guild] Bu oyuncu zaten başka bir Loncaya üye.";
 
-"<±æµå> ÃÖ´ë ±æµå¿ø ¼ö¸¦ ÃÊ°úÇß½À´Ï´Ù.";
+"[Guild] The maximum guild capacity has been reached.";
 "[Guild] Lonca kapasitesi maximum seviyeye ulaştı.";
 
-"´ÙÀ½ ¹®Á¦ ÁØºñÇØÁÖ¼¼¿ä.";
+"Ready for the next question?";
 "Sonraki soru için hazır mısın?";
 
-"¼ö·ÃÇÒ ¼ö ¾ø´Â ½ºÅ³ÀÔ´Ï´Ù.";
+"You cannot train this skill.";
 "Bu beceriyi geliştiremezsiniz.";
 
-"´õ ÀÌ»ó ¼ö·ÃÇÒ ¼ö ¾ø½À´Ï´Ù.";
-"Bu beceriyi geliştiremezsiniz.";
-
-"±×·£µå ¸¶½ºÅÍ ¼ö·ÃÀ» ÇÒ ¼ö ¾ø´Â ½ºÅ³ÀÔ´Ï´Ù.";
+"You cannot train this skill up to Grand Master level.";
 "Bu beceriyi Grand Master seviyesine geliştiremezsiniz.";
 
-"ÆÛÆåÆ® ¸¶½ºÅÍµÈ ½ºÅ³ÀÔ´Ï´Ù. ´õ ÀÌ»ó ¼ö·Ã ÇÒ ¼ö ¾ø½À´Ï´Ù.";
+"You already are a Master of this skill. You cannot train this skill any further.";
 "Zaten bu beceride master konumundasın. Onu geliştiremezsin.";
 
-"ÀÌ ½ºÅ³Àº ¾ÆÁ÷ ±×·£µå ¸¶½ºÅÍ ¼ö·ÃÀ» ÇÒ °æÁö¿¡ ÀÌ¸£Áö ¾Ê¾Ò½À´Ï´Ù.";
+"Your Skill is not high enough to become a Grand Master.";
 "Becerin Grand Master seviyesi için yeterince yüksek değil.";
 
-"Å©À¹, ±â°¡ ¿ª·ùÇÏ°í ÀÖ¾î! ÀÌ°Å ¼³¸¶ ÁÖÈ­ÀÔ¸¶ÀÎ°¡!? Á¨Àå!";
+"That did not work. Damn!";
 "Çalışmadı. Lanet olsun!";
 
-"¼ö·ÃÀÌ ½ÇÆĞ·Î ³¡³µ½À´Ï´Ù. ´Ù½Ã µµÀüÇØÁÖ½Ã±â ¹Ù¶ø´Ï´Ù.";
+"Training has failed. Please try again later.";
 "Eğitim başarısız. Lütfen sonra tekrar deneyin.";
 
-"¸ö¿¡¼­ ¹º°¡ ÈûÀÌ ÅÍÁ® ³ª¿À´Â ±âºĞÀÌ¾ß!";
+"My body is full of energy!";
 "Bedenim güçle dolu!";
 
-"¶ß°Å¿î ¹«¾ùÀÌ °è¼Ó ¿ë¼ÚÀ½Ä¡°í ÀÖ¾î! ÀÌ°Ç, ÀÌ°ÍÀº!";
+"The training seems to be working already...";
 "Eğitim yavaş yavaş fayda ediyor...";
 
-"´õ ³ôÀº °æÁöÀÇ ¼ö·ÃÀ» ¼º°øÀûÀ¸·Î ³¡³»¼Ì½À´Ï´Ù.";
+"You successfully finished your training with the book.";
 "Kitapla olan eğitimini başarıyla tamamladın.";
 
-"°æÇèÄ¡°¡ ºÎÁ·ÇÏ¿© Ã¥À» ÀĞÀ» ¼ö ¾ø½À´Ï´Ù.";
+"You cannot read this due to your lack of experience.";
 "Bu kadar tecrübesizken bunu okuyamazsın.";
 
-"Pregunta.";
+"Question.";
 "Soru.";
 
-"ÀÌ ½ºÅ³Àº Ã¥À¸·Î ´õÀÌ»ó ¼ö·ÃÇÒ ¼ö ¾ø½À´Ï´Ù.";
+"You cannot train this skill with a Book.";
 "Bu beceriyi kitap okuyarak geliştiremezsin.";
 
-"ÀÌ ½ºÅ³Àº ¾ÆÁ÷ Ã¥À¸·Î ¼ö·ÃÇÒ °æÁö¿¡ ÀÌ¸£Áö ¾Ê¾Ò½À´Ï´Ù.";
+"This skill's level is not high enough to be trained with a Book.";
 "Bu becerin kitap okuyarak geliştirebilmek için yeterli seviyede değil.";
 
-"¾î´ÀÁ¤µµ ÀÌ ±â¼ú¿¡ ´ëÇØ ÀÌÇØ°¡ µÇ¾úÁö¸¸ Á¶±İ ºÎÁ·ÇÑµí ÇÑµ¥..";
+"I'm making progress, but I still haven't understood everything.";
 "İlerleyebiliyorum ama henüz hepsini anlamış değilim.";
 
-"µåµğ¾î ³¡ÀÌ º¸ÀÌ´Â °Ç°¡...  ÀÌ ±â¼úÀº ÀÌÇØÇÏ±â°¡ ³Ê¹« Èûµé¾î..";
+"These instructions are difficult to understand. I have to carry on studying.";
 "Bu talimatları anlamak kolay değil. Biraz daha çalışmam gerekiyor.";
 
-"¿­½ÉÈ÷ ÇÏ´Â ¹è¿òÀ» °¡Áö´Â °Í¸¸ÀÌ ±â¼úÀ» ¹è¿ï¼ö ÀÖ´Â À¯ÀÏÇÑ ±æÀÌ´Ù..";
+"I understand this chapter. But I've got to carry on working hard.";
 "Bu bölümü anladım. Yine de çok çalışmam gerekiyor.";
 
-"Ã¥À¸·Î ´õ ³ôÀº °æÁöÀÇ ¼ö·ÃÀ» ¼º°øÀûÀ¸·Î ³¡³»¼Ì½À´Ï´Ù.";
+"You have successfully finished your training with the Book.";
 "Kitapla olan eğitimini başarıyla tamamladın.";
 
-"±ÍÈ¯¿¡ ½ÇÆĞÇÏ¿´½À´Ï´Ù.";
+"Teleportation has failed.";
 "Işınlama başarısız.";
 
-"¸»ÀÌ ¾ø½À´Ï´Ù. ¸¶±Â°£ °æºñº´À» Ã£¾Æ°¡¼¼¿ä.";
+"No Horse here. Ask the Stable Boy.";
 "Burada at yok. Seyise sor.";
 
-"¸» ¼ÒÈ¯ ¾ÆÀÌÅÛÀ» »ç¿ëÇÏ¼¼¿ä.";
+"Please use an item to call a Horse.";
 "Lütfen at çağırma nesnesini kullan.";
 
-"%s SP¼Ò¸ğ: %d";
+"%s FP-Consumption: %d";
 "%s FP Kullanımı: %d";
 
-"¸ÂÀ¸¸é O, Æ²¸®¸é X·Î ÀÌµ¿ÇØÁÖ¼¼¿ä";
+"If it's correct, then go to O. If it's wrong, go to X.";
 "Doğruysa O'ya git, yanlışsa X'e git.";
 
-"¸ö ¼ÓÀÌ ¶ß°Ì±º. ÇÏÁö¸¸ ¾ÆÁÖ Æí¾ÈÇØ. ÀÌ´ë·Î ±â¸¦ ¾ÈÁ¤½ÃÅ°ÀÚ.";
+"I am burning inside, but it is calming down my body. My Chi has to stabilise.";
 "İçim yanıyor fakat vücudumu sakinleştiriyor.";
 
-"±×·¡, ÃµÃµÈ÷. Á»´õ ÃµÃµÈ÷, ±×·¯³ª ¸·Èû ¾øÀÌ ºü¸£°Ô!";
+"A little slow, but steady... Without stopping!";
 "Yavaşça, fakat sürekli... Ara vermeksizin.";
 
-"±×·¡, ÀÌ ´À³¦ÀÌ¾ß. Ã¼³»¿¡ ±â°¡ ¾ÆÁÖ Ãæ¸¸ÇØ.";
+"Yes, that feels great. My body is full of Chi.";
 "Evet, bu his mükemmel. Bedenim Chi ile dolu.";
 
-"´Ù ÀĞ¾ú´Ù! ÀÌÁ¦ ºñ±Ş¿¡ ÀûÇôÀÖ´Â ´ë·Î Àü½Å¿¡ ±â¸¦ µ¹¸®±â¸¸ ÇÏ¸é,";
+"I have read it! Now the Chi will spread through my body.";
 "Okudum! Şimdi Chi tüm vücudumu kaplıyor.";
 
-"±×°ÍÀ¸·Î ¼ö·ÃÀº ³¡³­ °Å¾ß!";
+"The training is completed.";
 "Eğitim tamamlandı.";
 
-"ÀÌÁ¦ Ã¥ÀÇ ¸¶Áö¸· ÀåÀÌ¾ß! ¼ö·ÃÀÇ ³¡ÀÌ ´«¿¡ º¸ÀÌ°í ÀÖ¾î!";
+"I am on the last page of the book. The training is nearly finished!";
 "Kitabın son sayfasındayım. Eğitim neredeyse bitmek üzere!";
 
-"¾ó¸¶ ¾È ³²¾Ò¾î! Á¶±İ¸¸ ´õ!";
+"Nearly finished! Just a little bit more to go!";
 "Nerdeyse bitti! Sadece azıcık kaldı!";
 
-"ÁÁ¾Ò¾î! Á¶±İ¸¸ ´õ ÀĞÀ¸¸é ³¡ÀÌ´Ù!";
+"Eureka! I have nearly finished reading it!";
 "Aydınlandım! Neredeyse hepsini okudum!";
 
-"Ã¥Àåµµ ÀÌÁ¦ ¾ó¸¶ ³²Áö ¾Ê¾Ò±º.";
+"Only a few more pages and then I'll have read everything.";
 "Sadece birkaç sayfa kaldı, onları da okuduktan sonra hepsini okumuş oluyorum.";
 
-"¹º°¡ ¸ö ¾È¿¡ ÈûÀÌ »ı±â´Â ±âºĞÀÎ °É.";
+"I feel refreshed.";
 "Yenilenmiş hissediyorum.";
 
-"Á¤´äÀÔ´Ï´Ù!";
+"Correct!";
 "Doğru!";
 
-"ÀÌÁ¦ Á» ½½½½ °¡´ÚÀÌ ÀâÈ÷´Â °Í °°Àºµ¥.";
+"Now I understand it!";
 "Şimdi anladım!";
 
-"ÁÁ¾Æ, ÀÌ ±â¼¼·Î °è¼Ó ³ª°£´Ù!";
+"Okay I have to stay concentrated!";
 "Tamam, konsantre kalmalıyım!";
 
-"¾Æ´Ï ¾î¶»°Ô µÈ °Ô Á¾ÀÏ ÀĞ¾îµµ ¸Ó¸®¿¡ ¾È µé¾î¿À³Ä.";
+"I keep reading the same line over and over again.";
 "Aynı satırı tekrar okuyup duruyorum.";
 
-"°øºÎÇÏ±â ½È¾îÁö³×.";
+"I do not want to learn any more.";
 "Daha fazla bir şey öğrenmek istemiyorum.";
 
-"»ı°¢¸¸Å­ ÀĞ±â°¡ ½±Áö°¡ ¾Ê±º. ÀÌÇØµµ ¾î·Æ°í ³»¿ëµµ ³­ÇØÇØ.";
+"It is a lot more complicated and more difficult to understand than I thought.";
 "Bu yöntem düşündüğümden çok daha karışık.";
 
-"ÀÌ·¡¼­¾ß °øºÎ°¡ ¾ÈµÈ´Ù±¸.";
+"It's hard for me to concentrate. I should take a break.";
 "Konsantre olamıyorum. Mola vermem gerekiyor.";
 
-"¿î¿µÀÚ Á¦Á¦·Î Ã¤ÆÃÀÌ ±İÁö µÇ¾ú½À´Ï´Ù.";
+"Your chat has been blocked by a GM.";
 "Sohbetiniz GM tarafından bloklandı.";
 
-"Ã¤ÆÃ ±İÁö°¡ Ç®·È½À´Ï´Ù.";
+"Your chat block has been lifted.";
 "Sohbet blokunuz kaldırıldı.";
 
-"ÀÌ¹Ì Á¦Á¶Ã¢ÀÌ ¿­·ÁÀÖ½À´Ï´Ù.";
+"The Build window is already open.";
 "İnşa penceresi zaten açık.";
 
-"´Ù¸¥ °Å·¡Áß(Ã¢°í,±³È¯,»óÁ¡)¿¡´Â »ç¿ëÇÒ ¼ö ¾ø½À´Ï´Ù.";
+"You cannot build something while another trade/storeroom window is open.";
 "Başka bir Ticaret/Depo penceresi açıkken herhangi birşey inşa edemezsiniz.";
 
-"´õ ÀÌ»ó °³·®ÇÒ ¼ö ¾ø½À´Ï´Ù.";
+"No further improvements possible.";
 "Daha fazla geliştirme imkansız.";
 
-"Á¦Á¶Ã¢ÀÌ ¿­·ÁÀÖÁö ¾Ê½À´Ï´Ù";
+"The build window is not open.";
 "İnşa penceresi açık değil.";
 
-"Á¦Á¶ Àç·á°¡ ºÎÁ·ÇÕ´Ï´Ù";
+"You do not have the right material.";
 "Doğru maddeye sahip değilsiniz.";
 
-"<±æµå> Àá½ÃÈÄ¿¡ ÀÌ¿ëÇØÁÖ½Ê½Ã¿À";
+"[Guild] Please try again later.";
 "[Guild] Lütfen daha sonra tekrar deneyin.";
 
-"%d ±ÇÀ» ´õ ÀĞ¾î¾ß ¼ö·ÃÀ» ¿Ï·á ÇÒ ¼ö ÀÖ½À´Ï´Ù.";
+"You have to read %d more skill books to improve this skill.";
 "Bu yeteneği geliştirmek için %d Yetenek Kitabı daha okumalısınız.";
 
-"<±æµå> Àá½ÃÈÄ¿¡ ÀÌ¿ëÇØÁÖ½Ê½Ã¿À.";
-"[Guild] Lütfen daha sonra tekrar deneyin.";
-
-"¼º¿¡¼­¸¸ »ç¿ëÇÒ ¼ö ÀÖ´Â ±â´ÉÀÔ´Ï´Ù.";
+"You are only able to use this function while you are at the castle.";
 "Bu özelliği sadece kaledeyken kullanabilirsin.";
 
-"TEST : È²±İµÎ²¨ºñ°¡ ±¹°í·Î È¯¿øµÇ¾ú½À´Ï´Ù.";
+"TEST: The Gold Bar has been paid back to your kingdom's safe.";
 "TEST: Altın külçe krallığınızın kasasına geri ödendi.";
 
-"TEST : ÇöÀç ±¹°í : %d";
+"TEST: In your kingdom's safe there are: %d";
 "TEST: Krallığınızın kasasında bulunan: %d";
 
-"TEST : È²±İµÎ²¨ºñ¸¦ ±¹°í·Î È¯¿øÇÒ ¼ö ¾ø½À´Ï´Ù.";
+"TEST: You cannot pay the Gold Bar back into your kingdom's safe.";
 "TEST: Altın külçeyi krallığınızın kasasına gönderme yetkiniz yok.";
 
-"<±æµå> ·¡´õ Á¡¼ö°¡ %d Á¡ÀÌ µÇ¾ú½À´Ï´Ù";
+"[Guild] The guild has reached %d points.";
 "[Guild] Sıralama %d Puana yükseldi.";
 
-"ÀÌ ¾ÆÀÌÅÛÀº °³·®ÇÒ ¼ö ¾ø½À´Ï´Ù.";
+"This item cannot be improved.";
 "Bu eşya daha iyi hale gelemez.";
 
-"¹«·á °³·® ±âÈ¸´Â 20 ÀÌÇÏÀÇ ¹«±â¸¸ °¡´ÉÇÕ´Ï´Ù";
+"The free weapon improvements can only be used on weapons up to level 20.";
 "Ücretsiz silah geliştirmeleri ancak seviye 20'ye kadar olan silahlarda kullanılabilir.";
 
-"±ºÁ÷ÀÌ ¸ÂÁö¾Ê¾Æ ÀÌ ¾ÆÀÌÅÛÀ» »ç¿ëÇÒ ¼ö ¾ø½À´Ï´Ù.";
+"You cannot use this item because you do not fulfil all the requirements.";
 "Gerekli özelliklere sahip olmadığın için bu eşyayı kullanamazsın.";
 
-"¼ºº°ÀÌ ¸ÂÁö¾Ê¾Æ ÀÌ ¾ÆÀÌÅÛÀ» »ç¿ëÇÒ ¼ö ¾ø½À´Ï´Ù.";
+"You are not able to use that item because you do not have the right gender.";
 "Doğru cinsiyette olmadığınız için bu eşyayı kullanamazsınız.";
 
-"»ç¿ë¹ı: transfer <name>";
+"Use: transfer <name>";
 "Kullan: transfer <name>";
 
-"±ºÁÖ¸¸ÀÌ »ç¿ë °¡´ÉÇÑ ±â´ÉÀÔ´Ï´Ù";
+"This function can only be used by the emperor.";
 "Bu özellik sadece İmparator tarafından kullanılabilir.";
 
-"´Ù¸¥ Á¦±¹ À¯Àú´Â ¼ÒÈ¯ÇÒ ¼ö ¾ø½À´Ï´Ù.";
+"You cannot recruit players from another kingdom.";
 "Başka krallıktan olan oyuncuları birliğine dahil edemezsin.";
 
-"%s ´ÔÀº %d Ã¤³Î¿¡ Á¢¼Ó Áß ÀÔ´Ï´Ù. (ÇöÀç Ã¤³Î: %d)";
+"The player %s is on channel %d at the moment. (Your channel: %d)";
 "%s şuanda %d kanalında. (Kanalınız: %d)";
 
-"%s ´ÔÀ» ¼ÒÈ¯ÇÏ¿´½À´Ï´Ù.";
+"You have recruited %s players.";
 "%s oyuncuları iyileştirdin.";
 
-"ÀÔ·ÂÇÏ½Å ÀÌ¸§À» °¡Áø »ç¿ëÀÚ°¡ ¾ø½À´Ï´Ù.";
+"There is no user with this name.";
 "Bu isimde bir kullanıcı yok.";
 
-"ÀÚ½ÅÀ» ¼ÒÈ¯ÇÒ ¼ö ¾ø½À´Ï´Ù.";
+"You cannot recruit yourself.";
 "Kendini birliğine ekleyemezsin.";
 
-"¾ÆÀÌÅÛÀÇ ·¹º§ Á¦ÇÑº¸´Ù ·¹º§ÀÌ ³·½À´Ï´Ù.";
-"Seviyeniz eşyanın yükseltmeden sonraki seviyesinden düşük.";
-
-"Ã¢°í,°Å·¡Ã¢µîÀÌ ¿­¸° »óÅÂ¿¡¼­´Â °³·®À» ÇÒ¼ö°¡ ¾ø½À´Ï´Ù";
-"Başka bir pencere açıkken yükseltme yapamazsın.";
-
-"%sÀÇ ±ºÁÖ°¡ %s ´ÔÀ¸·Î ±³Ã¼µÇ¾ú½À´Ï´Ù.";
-"%s İmparatoru %s oldu.";
-
-"%s¿¡¼­ ºÀÈ­¸¦ µÑ·¯½Î°í ÀüÅõ°¡ ÁøÇàÁßÀÔ´Ï´Ù.";
-"Ateşleri yakmak için %s savaşları var.";
-
-"%sÀÌ ¼ö¼º¿¡ ¼º°øÇß½À´Ï´Ù.";
-"%s başarıyla savundu.";
-
-"Áö±İºÎÅÍ %sÀº 30ºĞ°£ ºÀÈ­¸¦ ÆÄ±«ÇÏ¿© º¸»óÀ» È¹µæ ÇÒ ¼ö ÀÖ½À´Ï´Ù.";
-"%s ateşi yok ettiği için şu andan itibaren 30 dakika boyunca bir ödül alabilir.";
-
-"30ºĞÀÌ °æ°úÇß½À´Ï´Ù.. ºÀÈ­°¡ »ç¶óÁı´Ï´Ù.";
-"30 dakika doldu. Ateşler yok oldu.";
-
-"%s¿¡ ÀüÀïÀÇ ½ÃÀÛÀ» ¾Ë¸®´Â ºÀÈ­°¡ ³ªÅ¸³µ½À´Ï´Ù.";
-"%s de savaş yüzünden bir uyarı ateşi yakıldı.";
-
-"%sÀÌ ºÀÈ­¸¦ ÆÄ±«Çß½À´Ï´Ù.";
-"%s ateşi yok etti.";
-
-"%sÀÌ ¼ö¼º¿¡ ½ÇÆĞÇÏ¿© ÀüÀï¿¡ ÆĞ¹èÇÏ¿´½À´Ï´Ù..";
-"%s kaleyi koruyamadığı için savaşı kaybetti.";
-
-"%sÀÌ ¸ğµç ºÀÈ­¸¦ ÆÄ±«ÇÏ¿´½À´Ï´Ù.";
-"%s ateşi yok etti.";
-
-"°©¿ÊÀ» ¹ş¾î¾ß °³ÀÎ »óÁ¡À» ¿­ ¼ö ÀÖ½À´Ï´Ù.";
-"Sadece zırhınızı çıkardığınızda bir dükkan açabilirsiniz.";
-
-"%d ½Ã°£ %d ºĞ %d ÃÊ µ¿¾È Ã¤ÆÃ±İÁö »óÅÂÀÔ´Ï´Ù";
-"Sohbet bloklamanızın kalkmasına %d saat %d dakika %d saniye kaldı";
-
-"%d ½Ã°£ %d ÃÊ µ¿¾È Ã¤ÆÃ±İÁö »óÅÂÀÔ´Ï´Ù";
-"Sohbet bloklamanızın kalkmasına %d saat %d saniye kaldı";
-
-"%d ºĞ %d ÃÊ µ¿¾È Ã¤ÆÃ±İÁö »óÅÂÀÔ´Ï´Ù";
-"Sohbet bloklamanızın kalkmasına %d dakika %d saniye kaldı";
-
-"µ· ´ë¹ÚÀÌ ³ª¿Ã È®·ü";
-"Yang yağmuru düşme oranı";
-
-"°³·®À» ÇÏ±â À§ÇÑ Àç·á°¡ ºÎÁ·ÇÕ´Ï´Ù.";
-"Yükseltme için yeterli malzeme yok.";
-
-"ÀüÁ¦±¹";
-"Tüm Krallıklar";
-
-"¾ÆÀÌÅÛÀÌ ³ª¿Ã È®·ü";
-"Eşya düşürme oran yüzdesi";
-
-"µ·ÀÌ ³ª¿Ã È®·ü";
-"Yang düşürme oranı yüzdesi";
-
-"°æÇèÄ¡ ¹èÀ²";
-"Deneyim yüzdesi";
-
-"%d ÃÊ µ¿¾È Ã¤ÆÃ±İÁö »óÅÂÀÔ´Ï´Ù";
-"Sohbet engelinizin kalkmasına %d saniye kaldı";
-
-"¸»À» Åº »óÅÂ¿¡¼­ °¨Á¤Ç¥ÇöÀ» ÇÒ ¼ö ¾ø½À´Ï´Ù.";
-"At sürerken duygularınızı ifade edemezsiniz.";
-
-"¸»À» Åº »ó´ë¿Í °¨Á¤Ç¥ÇöÀ» ÇÒ ¼ö ¾ø½À´Ï´Ù.";
-"At süren bir kişiye duygularınızı ifade edemezsiniz.";
-
-"<±æµå> »ó´ë¹æ ±æµåÀÇ ±æµåÀåÀÌ Á¢¼ÓÁßÀÌ ¾Æ´Õ´Ï´Ù.";
-"[Lonca] Düşman lonca lideri çevrimdışı.";
-
-"ÀüÀï ¼­¹ö°¡ ¿­·ÁÀÖÁö ¾Ê¾Æ ±æµåÀüÀ» ½ÃÀÛÇÒ ¼ö ¾ø½À´Ï´Ù.";
-"[Lonca] Düşman lonca lideri çevrimdışı.";
-
-"<±æµå> ÀÌ¹Ì ÀüÀï ÁßÀÎ ±æµåÀÔ´Ï´Ù.";
-"[Lonca] Bu lonca şu anda savaşta.";
-
-"ÀÌ¹Ì Å»°ÍÀ» ÀÌ¿ëÁßÀÔ´Ï´Ù.";
-"Zaten bir binektesin. Önce in.";
-
-"ÀÌ °³·®¼­·Î ´õ ÀÌ»ó °³·®ÇÒ ¼ö ¾ø½À´Ï´Ù.";
-"Bu role ile yükseltemezsiniz.";
-
-"»ç±Í Å¸¿ö ¿Ï·á º¸»óÀº ÇÑ¹ø±îÁö »ç¿ë°¡´ÉÇÕ´Ï´Ù.";
-"Şeytan Kulesi görevi için sadece bir kez ödüllendirilebilirsiniz.";
-
-"¿ëÈ¥¼® ÃßÃâ¿¡ ¼º°øÇÏ¿´½À´Ï´Ù.";
-"Ejderha taşı başarıyla çıkarıldı.";
-
-"°­È­Ã¢À» ¿¬ »óÅÂ¿¡¼­´Â ¾ÆÀÌÅÛÀ» ¿Å±æ ¼ö ¾ø½À´Ï´Ù.";
-"Bu nesne, arındırma paneli içerisinde sürüklenemez.";
-
-"¿ë½É ÃßÃâ¿¡ ¼º°øÇÏ¿´½À´Ï´Ù.";
-"Ejderha taşında kalan süreyi çıkarma işlemi başarılıydı.";
-
-"¿ë½É ÃßÃâ¿¡ ½ÇÆĞÇÏ¿´½À´Ï´Ù.";
-"Kalan süreyi çıkarma işlemi başarısızdı.";
-
-"¿ëÈ¥¼® ÃßÃâ¿¡ ½ÇÆĞÇÏ¿© %s¸¦ ¾ò¾ú½À´Ï´Ù.";
-"Ejderha taşı çıkarılamadı, ama şunu elde ettin: %s";
-
-"¿ëÈ¥¼® ÃßÃâ¿¡ ½ÇÆĞÇÏ¿´½À´Ï´Ù.";
-"Ejderha taşı çıkarılamadı.";
-
-"µî±Ş °³·®¿¡ ÇÊ¿äÇÑ Àç·á°¡ ¾Æ´Õ´Ï´Ù.";
-"Bu nesneye saflık derecesini geliştirmek için ihtiyaç duyulmaz.";
-
-"°­È­¿¡ ÇÊ¿äÇÑ Àç·á°¡ ¾Æ´Õ´Ï´Ù.";
-"Bu nesneye saflık derecesini geliştirmek için ihtiyaç duyulmaz.";
-
-"µî±Ş °³·®ÇÒ ¼ö ¾ø´Â ¿ëÈ¥¼®ÀÔ´Ï´Ù.";
-"Bu eşya bu şekilde yükseltilemez.";
-
-"ÀÌ ¾ÆÀÌÅÛÀº ÀÌ ¹æ½ÄÀ¸·Î´Â °³·®ÇÒ ¼ö ¾ø½À´Ï´Ù.";
-"Bu eşya bu şekilde yükseltilemez.";
-
-"´Ü°è °³·®¿¡ ¼º°øÇß½À´Ï´Ù.";
-"Saflık derecesini geliştirme işlemi başarılıydı.";
-
-"µî±Ş °³·®¿¡ ½ÇÆĞÇß½À´Ï´Ù.";
-"Arındırmayı bir sınıf daha yükseltme işlemi başarısızdı.";
-
-"´Ü°è °³·®ÇÒ ¼ö ¾ø´Â ¿ëÈ¥¼®ÀÔ´Ï´Ù.";
-"Bu nesneye arındırmada ihtiyaç duyulmaz.";
-
-"µî±Ş °³·®¿¡ ¼º°øÇß½À´Ï´Ù.";
-"Arındırmayı bir sınıf daha yükseltme işlemi başarılıydı.";
-
-"´Ü°è °³·®¿¡ ½ÇÆĞÇß½À´Ï´Ù.";
-"Saflık derecesini geliştirme işlemi başarısızdı.";
-
-"´Ü°è °³·®¿¡ ÇÊ¿äÇÑ Àç·á°¡ ¾Æ´Õ´Ï´Ù.";
-"Ejderha taşını güçlendirmek için gerekli malzemeye sahip değilisn.";
-
-"°­È­ÇÒ ¼ö ¾ø´Â ¿ëÈ¥¼®ÀÔ´Ï´Ù.";
-"Bu ejderha taşı güçlendirmek için kullanılamaz.";
-
-"°­È­¿¡ ¼º°øÇß½À´Ï´Ù.";
-"Güçlendirme başarılıydı.";
-
-"°­È­¿¡ ½ÇÆĞÇß½À´Ï´Ù.";
-"Güçlendirme başarısız";
-
-"ÀÌ¹Ì °°Àº Á¾·ùÀÇ ¿ëÈ¥¼®À» Âø¿ëÇÏ°í ÀÖ½À´Ï´Ù.";
-"Üzerinde zaten bu türden bir ejderha taşı bulunuyor.";
-
-"Âø¿ë ÁßÀÎ ¿ëÈ¥¼®Àº ÃßÃâÇÒ ¼ö ¾ø½À´Ï´Ù.";
-"Ejderha taşı çıkarılamaz.";
-
-"ÀÌ¹Ì Àåºñ¸¦ Âø¿ëÇÏ°í ÀÖ½À´Ï´Ù.";
-"Böyle bir ejderha taşı kuşandın bile.";
-
-"ÀÎº¥ÀÌ È°¼ºÈ­ µÇÁö ¾ÊÀ½.";
-"Cor Draconis'i açmadan önce Ejderha Taşı görevi tamamlanmış olmalı ve Ejderha Taşı Simyası etkinleştirilmiş olmalı.";
-
-"¸ÕÀú ¿ëÈ¥¼® Äù½ºÆ®¸¦ ¿Ï·áÇÏ¼Å¾ß ÇÕ´Ï´Ù.";
-"Cor Draconis'i açmadan önce Ejderha Taşı görevi tamamlanmış olmalı ve Ejderha Taşı Simyası etkinleştirilmiş olmalı.";
-
-"º§Æ® ÀÎº¥Åä¸®¿¡ ¾ÆÀÌÅÛÀÌ Á¸ÀçÇÏ¸é ÇØÁ¦ÇÒ ¼ö ¾ø½À´Ï´Ù.";
-"Eşyaya ait envanter tamamen boş olmadığı sürece kemeri çıkaramazsın.";
-
-"Ãàº¹ÀÇ ¼­¿Í ÇöÃ¶À» ÇÕÄ¥ ¼ö ÀÖ½À´Ï´Ù.";
-"Kutsama Kağıdı ve Büyülü Demir Madeni birleştirebilirsin.";
-
-"ÀÌ ¾ÆÀÌÅÛÀº º§Æ® ÀÎº¥Åä¸®·Î ¿Å±æ ¼ö ¾ø½À´Ï´Ù.";
-"Bu eşyayı kemer envanterinde donanamazsın.";
-
-"°°Àº °³·®¼­¸¦ ÇÕÄ¥ ¼ö´Â ¾ø½À´Ï´Ù.";
-"[1106-??]No puedes unir esto.";
-
-"%d ³ÉÀ» ÅõÀÚÇÏ¼Ì½À´Ï´Ù.";
-"%d Yang yatırdın.";
-
-"»©³¾ ¼ö ÀÖ´Â ¸ŞÆ¾¼®ÀÌ ¾ø½À´Ï´Ù.";
-"Çıkartılacak metin taşı yok.";
-
-"±â¾ïÇØ µÑ ¼ö ¾ø´Â À§Ä¡ ÀÔ´Ï´Ù.";
-"Bu yeri kaydedemezsin.";
-
-"¼ÒÁöÇ°¿¡ ºó °ø°£ÀÌ ¾ø½À´Ï´Ù.";
-"Envanterde yeterli boşluk yok.";
-
-"±â¾ïµÈ À§Ä¡°¡ Å¸Á¦±¹¿¡ ¼ÓÇØ ÀÖ¾î¼­ ±ÍÈ¯ÇÒ ¼ö ¾ø½À´Ï´Ù.";
-"Yabancı Krallıkta güvenli bir yere ışınlanamazsın.";
-
-"³²Àº »ı¸í·Â ¾çÀÌ ¸ğÀÚ¶ó »ç¿ëÇÒ ¼ö ¾ø½À´Ï´Ù.";
-"Yeterli HP yok.";
-
-"³²Àº Á¤½Å·Â ¾çÀÌ ¸ğÀÚ¶ó »ç¿ëÇÒ ¼ö ¾ø½À´Ï´Ù.";
-"Bunu kullanmak için yeterli manaya sahip değilsin.";
-
-"%d ÃÊÈÄ ¸ñÀûÁö·Î ÀÌµ¿µË´Ï´Ù.";
-"%d saniye içinde hedefte olacaksın.";
-
-"°³·®µÈ ÈÄ ¾ÆÀÌÅÛÀÇ ·¹º§ Á¦ÇÑº¸´Ù ·¹º§ÀÌ ³·½À´Ï´Ù.";
+"Your level is too low to use this item.";
 "Seviyen eşyanın geliştirmeden sonraki seviyesinden düşük.";
 
-"¿ùº´,Á¾ÀÚ »ç¿ëÈÄ 5ÃÊµ¿¾È »ç¿ëÇÒ¼ö ¾ø½À´Ï´Ù. ";
+"You cannot upgrade anything while another window is open.";
+"Başka bir pencere açıkken yükseltme yapamazsın.";
+
+"The emperor of %s has changed to %s.";
+"%s İmparatoru %s oldu.";
+
+"There are %s wars to inflame the bonfires.";
+"Ateşleri yakmak için %s savaşları var.";
+
+"%s has successfully defended.";
+"%s başarıyla savundu.";
+
+"30 minutes from now on the player %s can get a reward because he destroyed the bonfire.";
+"%s ateşi yok ettiği için şu andan itibaren 30 dakika boyunca bir ödül alabilir.";
+
+"30 minutes are over. The bonfires have disappeared.";
+"30 dakika doldu. Ateşler yok oldu.";
+
+"A bonfire was inflamed at %s to warn because of a battle.";
+"%s de savaş yüzünden bir uyarı ateşi yakıldı.";
+
+"%s has destroyed the bonfire.";
+"%s ateşi yok etti.";
+
+"%s lost the war as they have not been able to defend the castle.";
+"%s kaleyi koruyamadığı için savaşı kaybetti.";
+
+"%s has destroyed all the bonfires.";
+"%s ateşi yok etti.";
+
+"You can only open the shop if you take off your armour.";
+"Sadece zırhınızı çıkardığınızda bir dükkan açabilirsiniz.";
+
+"%d hours %d minutes %d seconds left on your chat block";
+"Sohbet bloklamanızın kalkmasına %d saat %d dakika %d saniye kaldı";
+
+"%d hours %d seconds left on your chat block";
+"Sohbet bloklamanızın kalkmasına %d saat %d saniye kaldı";
+
+"%d minutes %d seconds left on your chat block";
+"Sohbet bloklamanızın kalkmasına %d dakika %d saniye kaldı";
+
+"Yang rain drop rate";
+"Yang yağmuru düşme oranı";
+
+"Not the right material for an upgrade.";
+"Yükseltme için yeterli malzeme yok.";
+
+"All kingdoms";
+"Tüm Krallıklar";
+
+"Item drop rate in percent";
+"Eşya düşürme oran yüzdesi";
+
+"Yang drop rate in percent";
+"Yang düşürme oranı yüzdesi";
+
+"Experience percentage";
+"Deneyim yüzdesi";
+
+"%d seconds left on your chat block";
+"Sohbet engelinizin kalkmasına %d saniye kaldı";
+
+"You cannot express emotions whilst riding a horse.";
+"At sürerken duygularınızı ifade edemezsiniz.";
+
+"You cannot use emotions with a player who is riding on a Horse.";
+"At süren bir kişiye duygularınızı ifade edemezsiniz.";
+
+"[Guild] The enemy's guild leader is offline.";
+"[Lonca] Düşman lonca lideri çevrimdışı.";
+
+"[Guild] This guild is taking part in a battle at the moment.";
+"[Lonca] Bu lonca şu anda savaşta.";
+
+"You're already riding. Get off first.";
+"Zaten bir binektesin. Önce in.";
+
+"You cannot upgrade items with this Scroll.";
+"Bu role ile yükseltemezsiniz.";
+
+"You can only be rewarded once for the Demon Tower Quest.";
+"Şeytan Kulesi görevi için sadece bir kez ödüllendirilebilirsiniz.";
+
+"Dragon Stone has been removed.";
+"Ejderha taşı başarıyla çıkarıldı.";
+
+"You cannot move the item within the refinement window.";
+"Bu nesne, arındırma paneli içerisinde sürüklenemez.";
+
+"Dragon Stone remaining duration has been extracted.";
+"Ejderha taşında kalan süreyi çıkarma işlemi başarılıydı.";
+
+"Remaining duration extraction failed.";
+"Kalan süreyi çıkarma işlemi başarısızdı.";
+
+"Removal of Dragon Stone failed. But you have received the following: %s";
+"Ejderha taşı çıkarılamadı, ama şunu elde ettin: %s";
+
+"Removal of Dragon Stone failed.";
+"Ejderha taşı çıkarılamadı.";
+
+"This item is not required for improving the clarity level.";
+"Bu nesneye saflık derecesini geliştirmek için ihtiyaç duyulmaz.";
+
+"This item cannot be advanced this way.";
+"Bu eşya bu şekilde yükseltilemez.";
+
+"Improvement of the clarity level successful.";
+"Saflık derecesini geliştirme işlemi başarılıydı.";
+
+"Refinement up one class failed.";
+"Arındırmayı bir sınıf daha yükseltme işlemi başarısızdı.";
+
+"This item is not required for refinement.";
+"Bu nesneye arındırmada ihtiyaç duyulmaz.";
+
+"Refinement up one class was successful.";
+"Arındırmayı bir sınıf daha yükseltme işlemi başarılıydı.";
+
+"Improvement of the clarity level failed.";
+"Saflık derecesini geliştirme işlemi başarısızdı.";
+
+"You do not own the materials required to strengthen the Dragon Stone.";
+"Ejderha taşını güçlendirmek için gerekli malzemeye sahip değilisn.";
+
+"This Dragon Stone cannot be used for strengthening.";
+"Bu ejderha taşı güçlendirmek için kullanılamaz.";
+
+"Strengthening was successful.";
+"Güçlendirme başarılıydı.";
+
+"Strengthening failed.";
+"Güçlendirme başarısız";
+
+"You are already carrying a Dragon Stone of this type.";
+"Üzerinde zaten bu türden bir ejderha taşı bulunuyor.";
+
+"The Dragon Stone cannot be removed.";
+"Ejderha taşı çıkarılamaz.";
+
+"You have already equipped this kind of Dragon Stone.";
+"Böyle bir ejderha taşı kuşandın bile.";
+
+"Before you open the Cor Draconis, you have to complete the Dragon Stone quest and activate the Dragon Stone Alchemy.";
+"Cor Draconis'i açmadan önce Ejderha Taşı görevi tamamlanmış olmalı ve Ejderha Taşı Simyası etkinleştirilmiş olmalı.";
+
+"You can only discard the belt when there are no longer any items in its inventory.";
+"Eşyaya ait envanter tamamen boş olmadığı sürece kemeri çıkaramazsın.";
+
+"You can combine the Blessing Scroll with the Magic Iron Ore.";
+"Kutsama Kağıdı ve Büyülü Demir Madeni birleştirebilirsin.";
+
+"You cannot equip this item in your belt inventory.";
+"Bu eşyayı kemer envanterinde donanamazsın.";
+
+"[1106-??]No puedes unir esto.";
+"[1106-??]No puedes unir esto.";
+
+"You have invested %d Yang.";
+"%d Yang yatırdın.";
+
+"There is no Stone available to take out.";
+"Çıkartılacak metin taşı yok.";
+
+"You cannot store this location.";
+"Bu yeri kaydedemezsin.";
+
+"There isn't enough space in your inventory.";
+"Envanterde yeterli boşluk yok.";
+
+"You cannot teleport to a safe position in a foreign Kingdom.";
+"Yabancı Krallıkta güvenli bir yere ışınlanamazsın.";
+
+"You don't have enough HP.";
+"Yeterli HP yok.";
+
+"You don't have enough Spell Points (SP) to use this.";
+"Bunu kullanmak için yeterli manaya sahip değilsin.";
+
+"You'll reach your destination in %d seconds.";
+"%d saniye içinde hedefte olacaksın.";
+
+"You can only use a Moon Cake every 5 seconds.";
 "Her 5 saniyede bir Ay Pastası kullanabilirsin.";
 
-"´ë·Ã Áß¿¡´Â ÀÌ¿ëÇÒ ¼ö ¾ø´Â ¹°Ç°ÀÔ´Ï´Ù.";
+"You cannot use this item in a duel.";
 "Bu eşyayı düelloda kullanamazsın.";
 
-"%d ³ÉÀ» È¹µæÇÏ¼Ì½À´Ï´Ù.";
+"You have won %d Yang.";
 "%d Yang kazandın.";
 
-"¸ğ´ÚºÒÀ» ÇÇ¿ï ¼ö ¾ø´Â ÁöÁ¡ÀÔ´Ï´Ù.";
+"You cannot build a campfire here.";
 "Buraya kamp ateşi yakamazsın.";
 
-"¹° ¼Ó¿¡ ¸ğ´ÚºÒÀ» ÇÇ¿ï ¼ö ¾ø½À´Ï´Ù.";
+"You cannot build a campfire under water.";
 "Suyun altında kamp ateşi yakamazsın.";
 
-"¿­¼è·Î Àá°Ü ÀÖ¾î¼­ ¿­¸®Áö ¾Ê´Â°Í °°´Ù. ¿­¼è¸¦ ±¸ÇØº¸ÀÚ.";
+"Closed. You should look for the key.";
 "Kapalı. Anahtarı aramalısın.";
 
-"¿­¼è·Î ¿©´Â ¹°°ÇÀÌ ¾Æ´Ñ°Í °°´Ù.";
+"This item cannot be opened with a key.";
 "Bu eşya bir anahtarla açılamaz.";
 
-"¿­¼è´Â ¸ÂÀ¸³ª ¾ÆÀÌÅÛ ÁÖ´Â ºÎºĞ ±¸ÇöÀÌ ¾ÈµÇ¾ú½À´Ï´Ù.";
+"That's the right key.";
 "Doğru anahtar.";
 
-"µ· %d ³ÉÀ» È¹µæÇß½À´Ï´Ù.";
+"You have received %d Yang.";
 "%d Yang kazandın.";
 
-"»óÀÚ¿¡¼­ ºÎÅÍ ½ÅºñÇÑ ºûÀÌ ³ª¿É´Ï´Ù.";
+"A mysterious light comes out of the box.";
 "Kutudan gizemli bir ışık geliyor.";
 
-"%dÀÇ °æÇèÄ¡¸¦ È¹µæÇß½À´Ï´Ù.";
+"You have received %d experience points.";
 "%d Tecrübe Puanı kazandın.";
 
-"»óÀÚ¿¡¼­ ¸ó½ºÅÍ°¡ ³ªÅ¸³µ½À´Ï´Ù!";
+"Look what came out of the box!";
 "Bak kutudan ne çıktı!";
 
-"<±æµå> ·¹´õ Á¡¼ö°¡ ¸ğÀÚ¶ó¼­ ±æµåÀüÀ» ÇÒ ¼ö ¾ø½À´Ï´Ù.";
+"[Guild] The guild level is too low.";
 "[Lonca] Lonca seviyesi çok düşük.";
 
-"»óÀÚ¿¡¼­ ³ª¿Â »¡°£ ¿¬±â¸¦ µéÀÌ¸¶½ÃÀÚ ¿òÁ÷ÀÌ´Â ¼Óµµ°¡ ´À·ÁÁ³½À´Ï´Ù!";
+"If you inhale the red smoke coming out of the box, your speed will increase!";
 "Eğer kutudan gelen kırmızı dumanı solursan, hızın artar!";
 
-"´õ ÀÌ»ó ÀÌ ¾ÆÀÌÅÛÀ¸·Î ¼Ó¼ºÀ» Ãß°¡ÇÒ ¼ö ¾ø½À´Ï´Ù";
+"You cannot add more bonus.";
 "You cannot add more bonus.";
 
-"¼º°øÀûÀ¸·Î ¼Ó¼ºÀÌ Ãß°¡ µÇ¾ú½À´Ï´Ù";
+"New bonus added successfully.";
 "New bonus added successfully.";
 
-"º¯°æ ½ÃÅ³ ¼Ó¼ºÀÌ ¾ø½À´Ï´Ù";
+"You cannot change the bonuses.";
 "You cannot change the bonuses.";
 
-"%sÀÌ ÇÊ¿äÇÕ´Ï´Ù.";
+"%s needed.";
 "%s needed.";
 
-"¹®Á¦ ÀÔ´Ï´Ù.";
+"OX-Question: ";
 "OX-Question: ";

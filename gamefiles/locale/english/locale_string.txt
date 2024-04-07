@@ -25,9 +25,6 @@
 "You do not have enough Yang to use this item.";
 "You do not have enough Yang to use this item.";
 
-"You do not have enough Yang to use this item.";
-"You do not have enough Yang to use this item.";
-
 "You have lowered your Skill Level.";
 "You have lowered your Skill Level.";
 
@@ -174,9 +171,6 @@
 
 "[Quest] You have already received your reward.";
 "[Quest] You have already received your reward.";
-
-"the";
-"the";
 
 "the";
 "the";
@@ -337,9 +331,6 @@
 "%s receives %s.";
 "%s receives %s.";
 
-"Everyone will be teleported into the city shortly.";
-"Everyone will be teleported into the city shortly.";
-
 "You are too near.";
 "You are too near.";
 
@@ -487,9 +478,6 @@
 "After %d seconds you can use the Emperors Blessing.";
 "After %d seconds you can use the Emperors Blessing.";
 
-"After %d seconds you can use the Emperors Blessing.";
-"After %d seconds you can use the Emperors Blessing.";
-
 "Not enough tax income : %d.";
 "Not enough tax income : %d.";
 
@@ -529,9 +517,6 @@
 "The game will be closed in %d seconds.";
 "The game will be closed in %d seconds.";
 
-"%d seconds until Exit.";
-"%d seconds until Exit.";
-
 "Your logout has been cancelled.";
 "Your logout has been cancelled.";
 
@@ -549,9 +534,6 @@
 
 "A new start is not possible at the moment. Please wait %d seconds.";
 "A new start is not possible at the moment. Please wait %d seconds.";
-
-"You cannot restart yet. Please wait another %d seconds.";
-"You cannot restart yet. Please wait another %d seconds.";
 
 "You cannot restart yet. Please wait another %d seconds.";
 "You cannot restart yet. Please wait another %d seconds.";
@@ -793,9 +775,6 @@
 "Two-Handed Sword Defence %d%%";
 "Two-Handed Sword Defence %d%%";
 
-"Two-Handed Sword Defence %d%%";
-"Two-Handed Sword Defence %d%%";
-
 "Bell Defence %d%%";
 "Bell Defence %d%%";
 
@@ -913,9 +892,6 @@
 "Maximum Energy +%d%%";
 "Maximum Energy +%d%%";
 
-"Maximum Energy +%d%%";
-"Maximum Energy +%d%%";
-
 "Skill Damage %d%%";
 "Skill Damage %d%%";
 
@@ -1009,14 +985,8 @@
 "[Group] You cannot kick out a player while you are in a dungeon.";
 "[Group] You cannot kick out a player while you are in a dungeon.";
 
-"[Group] You cannot kick out a player while you are in a dungeon.";
-"[Group] You cannot kick out a player while you are in a dungeon.";
-
 "[Group] You have been out kicked of the group.";
 "[Group] You have been out kicked of the group.";
-
-"[Group] You cannot leave a group while you are in a dungeon.";
-"[Group] You cannot leave a group while you are in a dungeon.";
 
 "[Group] You cannot kick out group members.";
 "[Group] You cannot kick out group members.";
@@ -1492,9 +1462,6 @@
 "OX Event is finishing.";
 "OX Event is finishing.";
 
-"OX Event is finishing.";
-"OX Event is finishing.";
-
 "[Group] You cannot accept the invitation.";
 "[Group] You cannot accept the invitation.";
 
@@ -1620,9 +1587,6 @@
 
 "You are too far away from the shop to sell something.";
 "You are too far away from the shop to sell something.";
-
-"You cannot trade because you are carrying more than 2 billion Yang.";
-"You cannot trade because you are carrying more than 2 billion Yang.";
 
 "Total number of the Quiz: %d";
 "Total number of the Quiz: %d";
@@ -1831,9 +1795,6 @@
 "You cannot train this skill.";
 "You cannot train this skill.";
 
-"You cannot train this skill.";
-"You cannot train this skill.";
-
 "You cannot train this skill up to Grand Master level.";
 "You cannot train this skill up to Grand Master level.";
 
@@ -1975,9 +1936,6 @@
 "You have to read %d more skill books to improve this skill.";
 "You have to read %d more skill books to improve this skill.";
 
-"[Guild] Please try again later.";
-"[Guild] Please try again later.";
-
 "You are only able to use this function while you are at the castle.";
 "You are only able to use this function while you are at the castle.";
 
@@ -2101,9 +2059,6 @@
 "[Guild] The enemy's guild leader is offline.";
 "[Guild] The enemy's guild leader is offline.";
 
-"[Guild] The enemy's guild leader is offline.";
-"[Guild] The enemy's guild leader is offline.";
-
 "[Guild] This guild is taking part in a battle at the moment.";
 "[Guild] This guild is taking part in a battle at the moment.";
 
@@ -2136,12 +2091,6 @@
 
 "This item is not required for improving the clarity level.";
 "This item is not required for improving the clarity level.";
-
-"This item is not required for improving the clarity level.";
-"This item is not required for improving the clarity level.";
-
-"This item cannot be advanced this way.";
-"This item cannot be advanced this way.";
 
 "This item cannot be advanced this way.";
 "This item cannot be advanced this way.";
@@ -2185,9 +2134,6 @@
 "Before you open the Cor Draconis, you have to complete the Dragon Stone quest and activate the Dragon Stone Alchemy.";
 "Before you open the Cor Draconis, you have to complete the Dragon Stone quest and activate the Dragon Stone Alchemy.";
 
-"Before you open the Cor Draconis, you have to complete the Dragon Stone quest and activate the Dragon Stone Alchemy.";
-"Before you open the Cor Draconis, you have to complete the Dragon Stone quest and activate the Dragon Stone Alchemy.";
-
 "You can only discard the belt when there are no longer any items in its inventory.";
 "You can only discard the belt when there are no longer any items in its inventory.";
 
@@ -2223,9 +2169,6 @@
 
 "You'll reach your destination in %d seconds.";
 "You'll reach your destination in %d seconds.";
-
-"Your level is too low to use this item.";
-"Your level is too low to use this item.";
 
 "You can only use a Moon Cake every 5 seconds.";
 "You can only use a Moon Cake every 5 seconds.";

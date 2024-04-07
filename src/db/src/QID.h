@@ -29,7 +29,7 @@ enum QID
 
 	// MYSHOP_PRICE_LIST
     QID_ITEMPRICE_SAVE,			///< 20, 아이템 가격정보 저장 쿼리
-    QID_ITEMPRICE_DESTROY,		///< 21, 아이템 가격정보 저장 쿼리
+    QID_ITEMPRICE_DESTROY,		///< 21, 아이템 가격정보 삭제 쿼리
     QID_ITEMPRICE_LOAD_FOR_UPDATE,	///< 22, 가격정보 업데이트를 위한 아이템 가격정보 로드 쿼리
     QID_ITEMPRICE_LOAD,			///< 22, 아이템 가격정보 로드 쿼리
 	// END_OF_MYSHOP_PRICE_LIST
