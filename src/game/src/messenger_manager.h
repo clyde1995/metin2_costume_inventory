@@ -22,10 +22,10 @@ class MessengerManager : public singleton<MessengerManager>
 		void	RequestToAdd(LPCHARACTER ch, LPCHARACTER target);
 		void	AuthToAdd(keyA account, keyA companion, bool bDeny);
 
-		void	__AddToList(keyA account, keyA companion);	// ½ÇÁ¦ m_Relation, m_InverseRelation ¼öÁ¤ÇÏ´Â ¸Þ¼Òµå
+		void	__AddToList(keyA account, keyA companion);	// ì‹¤ì œ m_Relation, m_InverseRelation ìˆ˜ì •í•˜ëŠ” ë©”ì†Œë“œ
 		void	AddToList(keyA account, keyA companion);
 
-		void	__RemoveFromList(keyA account, keyA companion); // ½ÇÁ¦ m_Relation, m_InverseRelation ¼öÁ¤ÇÏ´Â ¸Þ¼Òµå
+		void	__RemoveFromList(keyA account, keyA companion); // ì‹¤ì œ m_Relation, m_InverseRelation ìˆ˜ì •í•˜ëŠ” ë©”ì†Œë“œ
 		void	RemoveFromList(keyA account, keyA companion);	
 
 		void	RemoveAllList(keyA account);

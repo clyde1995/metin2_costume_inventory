@@ -82,8 +82,8 @@ class DBManager : public singleton<DBManager>
 		DWORD			CountQueryResult()	{ return m_sql.CountResult(); }
 		void			ResetQueryResult()	{ m_sql.ResetQueryFinished(); }
 
-		template<class Functor> void FuncQuery(Functor f, const char * c_pszFormat, ...); // °á°ú¸¦ fÀÎÀÚ·Î È£ÃâÇÔ (SQLMsg *) ¾Ë¾Æ¼­ ÇØÁ¦µÊ
-		template<class Functor> void FuncAfterQuery(Functor f, const char * c_pszFormat, ...); // ³¡³ª°í ³ª¸é f°¡ È£ÃâµÊ void			f(void) ÇüÅÂ
+		template<class Functor> void FuncQuery(Functor f, const char * c_pszFormat, ...); // ê²°ê³¼ë¥¼ fì¸ìë¡œ í˜¸ì¶œí•¨ (SQLMsg *) ì•Œì•„ì„œ í•´ì œë¨
+		template<class Functor> void FuncAfterQuery(Functor f, const char * c_pszFormat, ...); // ëë‚˜ê³  ë‚˜ë©´ fê°€ í˜¸ì¶œë¨ void			f(void) í˜•íƒœ
 
 		size_t EscapeString(char* dst, size_t dstSize, const char *src, size_t srcSize);
 

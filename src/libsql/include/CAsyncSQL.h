@@ -99,8 +99,8 @@ typedef struct _SQLMsg
 	int				iID;
 	std::string			stQuery;
 
-	std::vector<SQLResult *>	vec_pkResult;	// result º¤ÅÍ
-	unsigned int		uiResultPos;	// ÇöÀç result À§Ä¡
+	std::vector<SQLResult *>	vec_pkResult;	// result ë²¡í„°
+	unsigned int		uiResultPos;	// í˜„ìž¬ result ìœ„ì¹˜
 
 	void *			pvUserData;
 	bool			bReturn;

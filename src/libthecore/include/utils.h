@@ -13,24 +13,24 @@ using Random = effolkronium::random_static;
 #define str_cmp strcasecmp
 
 #define core_dump()	core_dump_unix(__FILE__, __LINE__)
-    extern void		core_dump_unix(const char *who, WORD line);	// ÄÚ¾î¸¦ °­Á¦·Î ´ıÇÁ
+    extern void		core_dump_unix(const char *who, WORD line);	// ì½”ì–´ë¥¼ ê°•ì œë¡œ ë¤í”„
 
 #define TOKEN(string) if (!str_cmp(token_string, string))
-    // src = ÅäÅ« : °ª
+    // src = í† í° : ê°’
     extern void		parse_token(char * src, char * token, char * value);
 
     extern void		trim_and_lower(const char * src, char * dest, size_t dest_size);
 
-    // a¿Í bÀÇ ½Ã°£ÀÌ ¾ó¸¶³ª Â÷ÀÌ³ª´ÂÁö ¸®ÅÏ
+    // aì™€ bì˜ ì‹œê°„ì´ ì–¼ë§ˆë‚˜ ì°¨ì´ë‚˜ëŠ”ì§€ ë¦¬í„´
     extern struct timeval *	timediff(const struct timeval *a, const struct timeval *b);
 
-    // aÀÇ ½Ã°£¿¡ bÀÇ ½Ã°£À» ´õÇØ ¸®ÅÏ
+    // aì˜ ì‹œê°„ì— bì˜ ì‹œê°„ì„ ë”í•´ ë¦¬í„´
     extern struct timeval *	timeadd(struct timeval *a, struct timeval *b);
 
-    // ÇöÀç ½Ã°£ curr_tmÀ¸·Î ºÎÅÍ days°¡ Áö³­ ³¯À» ¸®ÅÏ
+    // í˜„ì¬ ì‹œê°„ curr_tmìœ¼ë¡œ ë¶€í„° daysê°€ ì§€ë‚œ ë‚ ì„ ë¦¬í„´
     extern struct tm *		tm_calc(const struct tm *curr_tm, int days);
 
-    extern void		thecore_sleep(struct timeval * timeout);	// timeout¸¸Å­ ÇÁ·Î¼¼½º ½¬±â
+    extern void		thecore_sleep(struct timeval * timeout);	// timeoutë§Œí¼ í”„ë¡œì„¸ìŠ¤ ì‰¬ê¸°
 
     extern float	get_float_time();
     extern DWORD	get_dword_time();
@@ -50,7 +50,7 @@ using Random = effolkronium::random_static;
 		sys_err("realloc failed [%d] %s", errno, strerror(errno)); \
 		abort(); } } while(0)
 
-    // Next ¿Í Prev °¡ ÀÖ´Â ¸®½ºÆ®¿¡ Ãß°¡
+    // Next ì™€ Prev ê°€ ìˆëŠ” ë¦¬ìŠ¤íŠ¸ì— ì¶”ê°€
 #define INSERT_TO_TW_LIST(item, head, prev, next)   \
     if (!(head))                                    \
     {                                               \

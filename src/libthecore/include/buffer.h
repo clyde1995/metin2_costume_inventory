@@ -1,8 +1,8 @@
 /*
  *    Filename: buffer.h
- * Description: Buffer Ã³¸® ¸ğµâ
+ * Description: Buffer ì²˜ë¦¬ ëª¨ë“ˆ
  *
- *      Author: ±èÇÑÁÖ (aka. ºñ¿±, Cronan), ¼Û¿µÁø (aka. myevan, ºøÀÚ·ç)
+ *      Author: ê¹€í•œì£¼ (aka. ë¹„ì—½, Cronan), ì†¡ì˜ì§„ (aka. myevan, ë¹—ìë£¨)
  */
 #ifndef __INC_LIBTHECORE_BUFFER_H__
 #define __INC_LIBTHECORE_BUFFER_H__
@@ -28,30 +28,30 @@
 	int            flag;
     };
 
-	extern LPBUFFER	buffer_new(int size);				// »õ ¹öÆÛ »ı¼º
-    extern void		buffer_delete(LPBUFFER buffer);					// ¹öÆÛ »èÁ¦
-    extern void		buffer_reset(LPBUFFER buffer);					// ¹öÆÛ ±æÀÌµéÀ» ÃÊ±âÈ­
+	extern LPBUFFER	buffer_new(int size);				// ìƒˆ ë²„í¼ ìƒì„±
+    extern void		buffer_delete(LPBUFFER buffer);					// ë²„í¼ ì‚­ì œ
+    extern void		buffer_reset(LPBUFFER buffer);					// ë²„í¼ ê¸¸ì´ë“¤ì„ ì´ˆê¸°í™”
 
-    extern DWORD	buffer_size(LPBUFFER buffer);					// ¹öÆÛ¿¡ ³²Àº ±æÀÌ
-    extern int		buffer_has_space(LPBUFFER buffer);				// ¾µ ¼ö ÀÖ´Â ±æÀÌ¸¦ ¸®ÅÏ
+    extern DWORD	buffer_size(LPBUFFER buffer);					// ë²„í¼ì— ë‚¨ì€ ê¸¸ì´
+    extern int		buffer_has_space(LPBUFFER buffer);				// ì“¸ ìˆ˜ ìˆëŠ” ê¸¸ì´ë¥¼ ë¦¬í„´
 
-    extern void		buffer_write (LPBUFFER& buffer, const void* src, int length);	// ¹öÆÛ¿¡ ¾´´Ù.
-    extern void		buffer_read(LPBUFFER buffer, void * buf, int bytes);		// ¹öÆÛ¿¡¼­ ÀĞ´Â´Ù.
+    extern void		buffer_write (LPBUFFER& buffer, const void* src, int length);	// ë²„í¼ì— ì“´ë‹¤.
+    extern void		buffer_read(LPBUFFER buffer, void * buf, int bytes);		// ë²„í¼ì—ì„œ ì½ëŠ”ë‹¤.
     extern BYTE		buffer_get_byte(LPBUFFER buffer);
     extern WORD		buffer_get_word(LPBUFFER buffer);
     extern DWORD	buffer_get_dword(LPBUFFER buffer);
 
-    // buffer_proceed ÇÔ¼ö´Â buffer_peekÀ¸·Î ÀĞ±â¿ë Æ÷ÀÎÅÍ¸¦ ¸®ÅÏ ¹Ş¾Æ¼­ ¾µ ÇÊ¿ä°¡
-    // ÀÖÀ» ¶§ Ã³¸®°¡ ³¡³ª¸é ¾ó¸¶³ª Ã³¸®°¡ ³¡³µ´Ù°í Åëº¸ÇØ¾ß ÇÒ ¶§ ¾´´Ù. 
-    // (buffer_read, buffer_get_* ½Ã¸®ÁîÀÇ °æ¿ì¿¡´Â ¾Ë¾Æ¼­ Ã³¸®µÇÁö¸¸ peekÀ¸·Î Ã³¸®ÇßÀ»
-    //  ¶§´Â ±×·¸°Ô µÉ ¼ö°¡ ¾øÀ¸¹Ç·Î)
-    extern const void *	buffer_read_peek(LPBUFFER buffer);				// ÀĞ´Â À§Ä¡¸¦ ¸®ÅÏ
-    extern void		buffer_read_proceed(LPBUFFER buffer, int length);		// length¸¸Å­ÀÇ Ã³¸®°¡ ³¡³²
+    // buffer_proceed í•¨ìˆ˜ëŠ” buffer_peekìœ¼ë¡œ ì½ê¸°ìš© í¬ì¸í„°ë¥¼ ë¦¬í„´ ë°›ì•„ì„œ ì“¸ í•„ìš”ê°€
+    // ìˆì„ ë•Œ ì²˜ë¦¬ê°€ ëë‚˜ë©´ ì–¼ë§ˆë‚˜ ì²˜ë¦¬ê°€ ëë‚¬ë‹¤ê³  í†µë³´í•´ì•¼ í•  ë•Œ ì“´ë‹¤. 
+    // (buffer_read, buffer_get_* ì‹œë¦¬ì¦ˆì˜ ê²½ìš°ì—ëŠ” ì•Œì•„ì„œ ì²˜ë¦¬ë˜ì§€ë§Œ peekìœ¼ë¡œ ì²˜ë¦¬í–ˆì„
+    //  ë•ŒëŠ” ê·¸ë ‡ê²Œ ë  ìˆ˜ê°€ ì—†ìœ¼ë¯€ë¡œ)
+    extern const void *	buffer_read_peek(LPBUFFER buffer);				// ì½ëŠ” ìœ„ì¹˜ë¥¼ ë¦¬í„´
+    extern void		buffer_read_proceed(LPBUFFER buffer, int length);		// lengthë§Œí¼ì˜ ì²˜ë¦¬ê°€ ëë‚¨
 
-    // ¸¶Âù°¡Áö·Î write_peekÀ¸·Î ¾²±â À§Ä¡¸¦ ¾ò¾î¿Â ´ÙÀ½ ¾ó¸¶³ª ½è³ª Åëº¸ÇÒ ¶§
-    // buffer_write_proceed¸¦ »ç¿ëÇÑ´Ù.
-    extern void *	buffer_write_peek(LPBUFFER buffer);				// ¾²´Â À§Ä¡¸¦ ¸®ÅÏ
-    extern void		buffer_write_proceed(LPBUFFER buffer, int length);		// length¸¸ Áõ°¡ ½ÃÅ²´Ù.
+    // ë§ˆì°¬ê°€ì§€ë¡œ write_peekìœ¼ë¡œ ì“°ê¸° ìœ„ì¹˜ë¥¼ ì–»ì–´ì˜¨ ë‹¤ìŒ ì–¼ë§ˆë‚˜ ì¼ë‚˜ í†µë³´í•  ë•Œ
+    // buffer_write_proceedë¥¼ ì‚¬ìš©í•œë‹¤.
+    extern void *	buffer_write_peek(LPBUFFER buffer);				// ì“°ëŠ” ìœ„ì¹˜ë¥¼ ë¦¬í„´
+    extern void		buffer_write_proceed(LPBUFFER buffer, int length);		// lengthë§Œ ì¦ê°€ ì‹œí‚¨ë‹¤.
 
-    extern void		buffer_adjust_size(LPBUFFER & buffer, int add_size);		// add_size¸¸Å­ Ãß°¡ÇÒ Å©±â¸¦ È®º¸
+    extern void		buffer_adjust_size(LPBUFFER & buffer, int add_size);		// add_sizeë§Œí¼ ì¶”ê°€í•  í¬ê¸°ë¥¼ í™•ë³´
 #endif

@@ -44,22 +44,22 @@ static void _send_bonus_info(LPCHARACTER ch)
 	if (item_drop_bonus)
 	{
 		ch->ChatPacket(CHAT_TYPE_NOTICE, 
-				LC_TEXT("æ∆¿Ã≈€ µÂ∑”∑¸  %d%% √ﬂ∞° ¿Ã∫•∆Æ ¡ﬂ¿‘¥œ¥Ÿ."), item_drop_bonus);
+				LC_TEXT("The quota of the Item Drop is at the moment plus %d%%"), item_drop_bonus);
 	}
 	if (gold_drop_bonus)
 	{
 		ch->ChatPacket(CHAT_TYPE_NOTICE, 
-				LC_TEXT("∞ÒµÂ µÂ∑”∑¸ %d%% √ﬂ∞° ¿Ã∫•∆Æ ¡ﬂ¿‘¥œ¥Ÿ."), gold_drop_bonus);
+				LC_TEXT("The quota of the Yang Drop is at the moment plus %d%%"), gold_drop_bonus);
 	}
 	if (gold10_drop_bonus)
 	{
 		ch->ChatPacket(CHAT_TYPE_NOTICE, 
-				LC_TEXT("¥Îπ⁄∞ÒµÂ µÂ∑”∑¸ %d%% √ﬂ∞° ¿Ã∫•∆Æ ¡ﬂ¿‘¥œ¥Ÿ."), gold10_drop_bonus);
+				LC_TEXT("The drop rate for Yang rain is currently %d%% higher."), gold10_drop_bonus);
 	}
 	if (exp_bonus)
 	{
 		ch->ChatPacket(CHAT_TYPE_NOTICE, 
-				LC_TEXT("∞Ê«Ëƒ° %d%% √ﬂ∞° »πµÊ ¿Ã∫•∆Æ ¡ﬂ¿‘¥œ¥Ÿ."), exp_bonus);
+				LC_TEXT("The experience bonus is currently an additional %d%%."), exp_bonus);
 	}
 }
 
@@ -67,13 +67,13 @@ static bool FN_is_battle_zone(LPCHARACTER ch)
 {
 	switch (ch->GetMapIndex())
 	{
-		case 1:         // Ω≈ºˆ 1¬˜ ∏∂¿ª
-		case 2:         // Ω≈ºˆ 2¬˜ ∏∂¿ª
-		case 21:        // √µ¡∂ 1¬˜ ∏∂¿ª
-		case 23:        // √µ¡∂ 2¬˜ ∏∂¿ª
-		case 41:        // ¡¯≥Î 1¬˜ ∏∂¿ª
-		case 43:        // ¡¯≥Î 2¬˜ ∏∂¿ª
-		case 113:       // OX ∏ 
+		case 1:         // Ïã†Ïàò 1Ï∞® ÎßàÏùÑ
+		case 2:         // Ïã†Ïàò 2Ï∞® ÎßàÏùÑ
+		case 21:        // Ï≤úÏ°∞ 1Ï∞® ÎßàÏùÑ
+		case 23:        // Ï≤úÏ°∞ 2Ï∞® ÎßàÏùÑ
+		case 41:        // ÏßÑÎÖ∏ 1Ï∞® ÎßàÏùÑ
+		case 43:        // ÏßÑÎÖ∏ 2Ï∞® ÎßàÏùÑ
+		case 113:       // OX Îßµ
 			return false;
 	}
 
@@ -358,7 +358,7 @@ bool RaceToJob(unsigned race, unsigned* ret_job)
 	return true;
 }
 
-// Ω≈±‘ ƒ≥∏Ø≈Õ ¡ˆø¯
+// Ïã†Í∑ú Ï∫êÎ¶≠ÌÑ∞ ÏßÄÏõê
 bool NewPlayerTable2(TPlayerTable * table, const char * name, BYTE race, BYTE shape, BYTE bEmpire)
 {
 	if (race >= MAIN_RACE_MAX_NUM)
@@ -382,7 +382,7 @@ bool NewPlayerTable2(TPlayerTable * table, const char * name, BYTE race, BYTE sh
 	strlcpy(table->name, name, sizeof(table->name));
 
 	table->level		= 1;
-	table->job			= race;	// ¡˜æ˜¥ÎΩ≈ ¡æ¡∑¿ª ≥÷¥¬¥Ÿ
+	table->job			= race;	// ÏßÅÏóÖÎåÄÏã† Ï¢ÖÏ°±ÏùÑ ÎÑ£ÎäîÎã§
 	table->voice		= 0;
 	table->part_base	= shape;
 
@@ -428,7 +428,7 @@ void CInputLogin::CharacterCreate(LPDESC d, const char * data)
 		return;
 	}
 
-	// ªÁøÎ«“ ºˆ æ¯¥¬ ¿Ã∏ß¿Ã∞≈≥™, ¿ﬂ∏¯µ» ∆ÚªÛ∫π¿Ã∏È ª˝º≥ Ω«∆–
+	// ÏÇ¨Ïö©Ìï† Ïàò ÏóÜÎäî Ïù¥Î¶ÑÏù¥Í±∞ÎÇò, ÏûòÎ™ªÎêú ÌèâÏÉÅÎ≥µÏù¥Î©¥ ÏÉùÏÑ§ Ïã§Ìå®
 	if (!check_name(pinfo->name) || pinfo->shape > 1)
 	{
 		if (LC_IsCanada() == true)
@@ -558,7 +558,7 @@ void CInputLogin::Entergame(LPDESC d, const char * data)
 
 	CGuildManager::instance().LoginMember(ch);
 
-	// ƒ≥∏Ø≈Õ∏¶ ∏ ø° √ﬂ∞° 
+	// Ï∫êÎ¶≠ÌÑ∞Î•º ÎßµÏóê Ï∂îÍ∞Ä 
 	ch->Show(ch->GetMapIndex(), pos.x, pos.y, pos.z);
 
 	SECTREE_MANAGER::instance().SendNPCPosition(ch);
@@ -566,8 +566,8 @@ void CInputLogin::Entergame(LPDESC d, const char * data)
 
 	d->SetPhase(PHASE_GAME);
 
-	if(ch->GetItemAward_cmd())																		//∞‘¿”∆‰¿Ã¡Ó µÈæÓ∞°∏È
-		quest::CQuestManager::instance().ItemInformer(ch->GetPlayerID(),ch->GetItemAward_vnum());	//questmanager »£√‚
+	if(ch->GetItemAward_cmd())																		//Í≤åÏûÑÌéòÏù¥Ï¶à Îì§Ïñ¥Í∞ÄÎ©¥
+		quest::CQuestManager::instance().ItemInformer(ch->GetPlayerID(),ch->GetItemAward_vnum());	//questmanager Ìò∏Ï∂ú
 	
 	SPDLOG_DEBUG("ENTERGAME: {} {}x{}x{} {} map_index {}",
 			ch->GetName(), ch->GetX(), ch->GetY(), ch->GetZ(), d->GetHostName(), ch->GetMapIndex());
@@ -577,10 +577,10 @@ void CInputLogin::Entergame(LPDESC d, const char * data)
 		ch->EnterHorse();
 	}
 
-	// «√∑π¿ÃΩ√∞£ ∑πƒ⁄µ˘ Ω√¿€
+	// ÌîåÎ†àÏù¥ÏãúÍ∞Ñ Î†àÏΩîÎî© ÏãúÏûë
 	ch->ResetPlayTime();
 
-	// ¿⁄µø ¿˙¿Â ¿Ã∫•∆Æ √ﬂ∞°
+	// ÏûêÎèô Ï†ÄÏû• Ïù¥Î≤§Ìä∏ Ï∂îÍ∞Ä
 	ch->StartSaveEvent();
 	ch->StartRecoveryEvent();
 	ch->StartCheckSpeedHackEvent();
@@ -638,7 +638,7 @@ void CInputLogin::Entergame(LPDESC d, const char * data)
 				//if (0 != g_stClientVersion.compare(d->GetClientVersion()))
 				if (version > date)
 				{
-					ch->ChatPacket(CHAT_TYPE_NOTICE, LC_TEXT("≈¨∂Û¿Ãæ∆Æ πˆ¿¸¿Ã ∆≤∑¡ ∑Œ±◊æ∆øÙ µÀ¥œ¥Ÿ. ¡§ªÛ¿˚¿∏∑Œ ∆–ƒ° »ƒ ¡¢º”«œººø‰."));
+					ch->ChatPacket(CHAT_TYPE_NOTICE, LC_TEXT("You do not have the correct client version. Please install the normal patch."));
 					d->DelayedDisconnect(10);
 					LogManager::instance().HackLog("VERSION_CONFLICT", ch);
 
@@ -734,10 +734,10 @@ void CInputLogin::Entergame(LPDESC d, const char * data)
 	}
 	else if (ch->GetMapIndex() == 113)
 	{
-		// ox ¿Ã∫•∆Æ ∏ 
+		// ox Ïù¥Î≤§Ìä∏ Îßµ
 		if (COXEventManager::instance().Enter(ch) == false)
 		{
-			// ox ∏  ¡¯¿‘ «„∞°∞° ≥™¡ˆ æ ¿Ω. «√∑π¿ÃæÓ∏È ∏∂¿ª∑Œ ∫∏≥ª¿⁄
+			// ox Îßµ ÏßÑÏûÖ ÌóàÍ∞ÄÍ∞Ä ÎÇòÏßÄ ÏïäÏùå. ÌîåÎ†àÏù¥Ïñ¥Î©¥ ÎßàÏùÑÎ°ú Î≥¥ÎÇ¥Ïûê
 			if (ch->GetGMLevel() == GM_PLAYER)
 				ch->WarpSet(EMPIRE_START_X(ch->GetEmpire()), EMPIRE_START_Y(ch->GetEmpire()));
 		}
@@ -752,8 +752,8 @@ void CInputLogin::Entergame(LPDESC d, const char * data)
 		}
 	}
 
-	// √ªº“≥‚ ∫∏»£
-	if (g_TeenDesc) // RawPacket ªÁøÎ ±›¡ˆ
+	// Ï≤≠ÏÜåÎÖÑ Î≥¥Ìò∏
+	if (g_TeenDesc) // RawPacket ÏÇ¨Ïö© Í∏àÏßÄ
 	{
 		TPacketGTLogin p;
 
@@ -773,14 +773,14 @@ void CInputLogin::Entergame(LPDESC d, const char * data)
 			db_clientdesc->DBPacket(HEADER_GD_REQ_HORSE_NAME, 0, &pid, sizeof(DWORD));
 	}
 
-	// ¡ﬂ∏≥∏ ø° µÈæÓ∞¨¿ª∂ß æ»≥ª«œ±‚
+	// Ï§ëÎ¶ΩÎßµÏóê Îì§Ïñ¥Í∞îÏùÑÎïå ÏïàÎÇ¥ÌïòÍ∏∞
 	if (g_noticeBattleZone)
 	{
 		if (FN_is_battle_zone(ch))
 		{
-			ch->ChatPacket(CHAT_TYPE_NOTICE, LC_TEXT("¿Ã ∏ ø°º± ∞≠¡¶¿˚¿Œ ¥Î¿¸¿Ã ¿÷¿ªºˆ µµ ¿÷Ω¿¥œ¥Ÿ."));
-			ch->ChatPacket(CHAT_TYPE_NOTICE, LC_TEXT("¿Ã ¡∂«◊ø° µø¿««œ¡ˆ æ ¿ªΩ√"));
-			ch->ChatPacket(CHAT_TYPE_NOTICE, LC_TEXT("∫ª¿Œ¿« ¡÷º∫ π◊ ∫Œº∫¿∏∑Œ µπæ∆∞°Ω√±‚ πŸ∂¯¥œ¥Ÿ."));
+			ch->ChatPacket(CHAT_TYPE_NOTICE, LC_TEXT("There may be forced matches on this map."));
+			ch->ChatPacket(CHAT_TYPE_NOTICE, LC_TEXT("If you do not agree to these terms,"));
+			ch->ChatPacket(CHAT_TYPE_NOTICE, LC_TEXT("please return to your home province."));
 		}
 	}
 }
@@ -833,13 +833,13 @@ int CInputLogin::GuildSymbolUpload(LPDESC d, const char* c_pData, size_t uiBytes
 
 	if (iSymbolSize <= 0 || iSymbolSize > 64 * 1024)
 	{
-		// 64k ∫∏¥Ÿ ≈´ ±ÊµÂ Ω…∫º¿∫ ø√∏±ºˆæ¯¥Ÿ
-		// ¡¢º”¿ª ≤˜∞Ì π´Ω√
+		// 64k Î≥¥Îã§ ÌÅ∞ Í∏∏Îìú Ïã¨Î≥ºÏùÄ Ïò¨Î¶¥ÏàòÏóÜÎã§
+		// Ï†ëÏÜçÏùÑ ÎÅäÍ≥† Î¨¥Ïãú
 		d->SetPhase(PHASE_CLOSE);
 		return 0;
 	}
 
-	// ∂•¿ª º“¿Ø«œ¡ˆ æ ¿∫ ±ÊµÂ¿Œ ∞ÊøÏ.
+	// ÎïÖÏùÑ ÏÜåÏú†ÌïòÏßÄ ÏïäÏùÄ Í∏∏ÎìúÏù∏ Í≤ΩÏö∞.
 	if (!test_server)
 		if (!building::CManager::instance().FindLandByGuild(p->guild_id))
 		{
@@ -955,7 +955,7 @@ void CInputLogin::GuildMarkCRCList(LPDESC d, const char* c_pData)
 	CGuildMarkManager::instance().GetDiffBlocks(pCG->imgIdx, pCG->crclist, mapDiffBlocks);
 
 	DWORD blockCount = 0;
-	TEMP_BUFFER buf(1024 * 1024); // 1M πˆ∆€
+	TEMP_BUFFER buf(1024 * 1024); // 1M Î≤ÑÌçº
 
 	for (itertype(mapDiffBlocks) it = mapDiffBlocks.begin(); it != mapDiffBlocks.end(); ++it)
 	{
