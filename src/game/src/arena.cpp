@@ -1097,8 +1097,3 @@ bool CArena::RegisterObserverPtr(LPCHARACTER pChar)
 	return true;
 }
 
-bool CArenaManager::IsLimitedItem( int lMapIndex, DWORD dwVnum )
-{
-	return false;
-}
-
