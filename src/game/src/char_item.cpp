@@ -2449,7 +2449,7 @@ bool CHARACTER::UseItemEx(LPITEM item, TItemPos DestCell)
 										DWORD count;
 										int prob;
 										DWORD vnum;
-									} b1[MAX_BAG_INFO] =
+									} bi[MAX_BAG_INFO] =
 									{
 										{ 1000,	302,	1 },
 										{ 10,	150,	27002 },
@@ -2478,8 +2478,6 @@ bool CHARACTER::UseItemEx(LPITEM item, TItemPos DestCell)
 										{ 1,	1,	11682 },
 										{ 1,	1,	11882 },
 									};
-
-									LuckyBagInfo * bi = b1;
 
 									int pct = Random::get(1, 1000);
 
