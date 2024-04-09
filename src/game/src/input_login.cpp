@@ -635,6 +635,10 @@ void CInputLogin::Entergame(LPDESC d, const char * data)
 			}
 		}
 	}
+	else
+	{
+		SPDLOG_WARN("VERSION : NO CHECK");
+	}
 
 	if (ch->IsGM() == true)
 		ch->ChatPacket(CHAT_TYPE_COMMAND, "ConsoleEnable");
