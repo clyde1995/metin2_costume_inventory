@@ -317,18 +317,10 @@ void CShopManager::Sell(LPCHARACTER ch, BYTE bCell, BYTE bCount)
 	DWORD dwTax = 0;
 	int iVal = 3;
 	
-	if (LC_IsYMIR() ||  LC_IsKorea())
-	{
-		dwTax = dwPrice * iVal / 100;
-		dwPrice -= dwTax;
-	}
-	else
-	{
-		dwTax = dwPrice * iVal/100;
-		dwPrice -= dwTax;
-	}
+	dwTax = dwPrice * iVal/100;
+	dwPrice -= dwTax;
 
-    SPDLOG_TRACE("Sell Item price id {} {} itemid {}", ch->GetPlayerID(), ch->GetName(), item->GetID());
+  SPDLOG_TRACE("Sell Item price id {} {} itemid {}", ch->GetPlayerID(), ch->GetName(), item->GetID());
 
 	const int64_t nTotalMoney = static_cast<int64_t>(ch->GetGold()) + static_cast<int64_t>(dwPrice);
 
@@ -349,11 +341,6 @@ void CShopManager::Sell(LPCHARACTER ch, BYTE bCell, BYTE bCount)
 
 	if (bCount == item->GetCount())
 	{
-		// 한국에는 아이템을 버리고 복구해달라는 진상유저들이 많아서
-		// 상점 판매시 속성로그를 남긴다.
-		if (LC_IsYMIR())
-			item->AttrLog();
-
 		ITEM_MANAGER::instance().RemoveItem(item, "SELL");
 	}
 	else

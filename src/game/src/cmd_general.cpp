@@ -271,23 +271,20 @@ EVENTFUNC(timed_event)
 	{
 		ch->m_pkTimedEvent = NULL;
 
-		if (true == LC_IsEurope() || true == LC_IsYMIR() || true == LC_IsKorea())
+		switch (info->subcmd)
 		{
-			switch (info->subcmd)
-			{
-				case SCMD_LOGOUT:
-				case SCMD_QUIT:
-				case SCMD_PHASE_SELECT:
-					{
-						TPacketNeedLoginLogInfo acc_info;
-						acc_info.dwPlayerID = ch->GetDesc()->GetAccountTable().id;
+			case SCMD_LOGOUT:
+			case SCMD_QUIT:
+			case SCMD_PHASE_SELECT:
+				{
+					TPacketNeedLoginLogInfo acc_info;
+					acc_info.dwPlayerID = ch->GetDesc()->GetAccountTable().id;
 
-						db_clientdesc->DBPacket( HEADER_GD_VALID_LOGOUT, 0, &acc_info, sizeof(acc_info) );
+					db_clientdesc->DBPacket( HEADER_GD_VALID_LOGOUT, 0, &acc_info, sizeof(acc_info) );
 
-						LogManager::instance().DetailLoginLog( false, ch );
-					}
-					break;
-			}
+					LogManager::instance().DetailLoginLog( false, ch );
+				}
+				break;
 		}
 
 		switch (info->subcmd)
@@ -903,21 +900,6 @@ ACMD(do_safebox_change_password)
 		return;
 	}
 
-	if (LC_IsBrazil() == true)
-	{
-		for (int i = 0; i < 6; ++i)
-		{
-			if (arg2[i] == '\0')
-				break;
-
-			if (isalpha(arg2[i]) == false)
-			{
-				ch->ChatPacket(CHAT_TYPE_INFO, LC_TEXT("[Storeroom] The password must be alphanumeric."));
-				return;
-			}
-		}
-	}
-
 	TSafeboxChangePasswordPacket p;
 
 	p.dwID = ch->GetDesc()->GetAccountTable().id;
@@ -1443,9 +1425,6 @@ ACMD(do_party_request_deny)
 
 ACMD(do_monarch_warpto)
 {
-	if (true == LC_IsYMIR() || true == LC_IsKorea())
-		return;
-
 	if (!CMonarch::instance().IsMonarch(ch->GetPlayerID(), ch->GetEmpire()))
 	{
 		ch->ChatPacket(CHAT_TYPE_INFO, LC_TEXT("This function can only be used by the emperor."));
@@ -1559,9 +1538,6 @@ ACMD(do_monarch_warpto)
 
 ACMD(do_monarch_transfer)
 {
-	if (true == LC_IsYMIR() || true == LC_IsKorea())
-		return;
-
 	char arg1[256];
 	one_argument(argument, arg1, sizeof(arg1));
 
@@ -1844,15 +1820,6 @@ ACMD(do_monarch_mob)
 
 	BYTE pcEmpire = ch->GetEmpire();
 	BYTE mapEmpire = SECTREE_MANAGER::instance().GetEmpireFromMapIndex(ch->GetMapIndex());
-
-	if (LC_IsYMIR() == true || LC_IsKorea() == true)
-	{
-		if (mapEmpire != pcEmpire && mapEmpire != 0)
-		{
-			ch->ChatPacket(CHAT_TYPE_INFO, LC_TEXT("This feature is only available in your home territory"));
-			return;
-		}
-	}
 
 	// 군주 몹 소환 비용 
 	const int SummonPrice = 5000000;
@@ -2264,92 +2231,15 @@ ACMD(do_cube)
 
 ACMD(do_in_game_mall)
 {
-	if (LC_IsYMIR() == true || LC_IsKorea() == true)
-	{
-		ch->ChatPacket(CHAT_TYPE_COMMAND, "mall http://metin2.co.kr/04_mall/mall/login.htm");
-		return;
-	}
+	char country_code[3];
+	country_code[0] = 'd'; country_code[1] = 'e'; country_code[2] = '\0';
 
-	if (true == LC_IsTaiwan())
-	{
-		ch->ChatPacket(CHAT_TYPE_COMMAND, "mall http://203.69.141.203/mall/mall/item_main.htm");
-		return;
-	}
+	char buf[512+1];
 
-	// ㅠ_ㅠ 쾌도서버 아이템몰 URL 하드코딩 추가
-	if (true == LC_IsWE_Korea())
-	{
-		ch->ChatPacket(CHAT_TYPE_COMMAND, "mall http://metin2.co.kr/50_we_mall/mall/login.htm");
-		return;
-	}
+	snprintf(buf, sizeof(buf), "mall http://%s/ishop?pid=%u&c=%s&sid=%d",
+			g_strWebMallURL.c_str(), ch->GetPlayerID(), country_code, g_server_id);
 
-	if (LC_IsJapan() == true)
-	{
-		ch->ChatPacket(CHAT_TYPE_COMMAND, "mall http://mt2.oge.jp/itemmall/itemList.php");
-		return;
-	}
-	
-	if (LC_IsNewCIBN() == true && test_server)
-	{
-		ch->ChatPacket(CHAT_TYPE_COMMAND, "mall http://218.99.6.51/04_mall/mall/login.htm");
-		return;
-	}
-
-	if (LC_IsSingapore() == true)
-	{
-		ch->ChatPacket(CHAT_TYPE_COMMAND, "mall http://www.metin2.sg/ishop.php");
-		return;
-	}	
-	
-	/*
-	if (LC_IsCanada() == true)
-	{
-		ch->ChatPacket(CHAT_TYPE_COMMAND, "mall http://mall.z8games.com/mall_entry.aspx?tb=m2");
-		return;
-	}*/
-
-	if (LC_IsEurope() == true)
-	{
-		char country_code[3];
-
-		switch (LC_GetLocalType())
-		{
-			case LC_GERMANY:	country_code[0] = 'd'; country_code[1] = 'e'; country_code[2] = '\0'; break;
-			case LC_FRANCE:		country_code[0] = 'f'; country_code[1] = 'r'; country_code[2] = '\0'; break;
-			case LC_ITALY:		country_code[0] = 'i'; country_code[1] = 't'; country_code[2] = '\0'; break;
-			case LC_SPAIN:		country_code[0] = 'e'; country_code[1] = 's'; country_code[2] = '\0'; break;
-			case LC_UK:			country_code[0] = 'e'; country_code[1] = 'n'; country_code[2] = '\0'; break;
-			case LC_TURKEY:		country_code[0] = 't'; country_code[1] = 'r'; country_code[2] = '\0'; break;
-			case LC_POLAND:		country_code[0] = 'p'; country_code[1] = 'l'; country_code[2] = '\0'; break;
-			case LC_PORTUGAL:	country_code[0] = 'p'; country_code[1] = 't'; country_code[2] = '\0'; break;
-			case LC_GREEK:		country_code[0] = 'g'; country_code[1] = 'r'; country_code[2] = '\0'; break;
-			case LC_RUSSIA:		country_code[0] = 'r'; country_code[1] = 'u'; country_code[2] = '\0'; break;
-			case LC_DENMARK:	country_code[0] = 'd'; country_code[1] = 'k'; country_code[2] = '\0'; break;
-			case LC_BULGARIA:	country_code[0] = 'b'; country_code[1] = 'g'; country_code[2] = '\0'; break;
-			case LC_CROATIA:	country_code[0] = 'h'; country_code[1] = 'r'; country_code[2] = '\0'; break;
-			case LC_MEXICO:		country_code[0] = 'm'; country_code[1] = 'x'; country_code[2] = '\0'; break;
-			case LC_ARABIA:		country_code[0] = 'a'; country_code[1] = 'e'; country_code[2] = '\0'; break;
-			case LC_CZECH:		country_code[0] = 'c'; country_code[1] = 'z'; country_code[2] = '\0'; break;
-			case LC_ROMANIA:	country_code[0] = 'r'; country_code[1] = 'o'; country_code[2] = '\0'; break;
-			case LC_HUNGARY:	country_code[0] = 'h'; country_code[1] = 'u'; country_code[2] = '\0'; break;
-			case LC_NETHERLANDS: country_code[0] = 'n'; country_code[1] = 'l'; country_code[2] = '\0'; break;
-			case LC_USA:		country_code[0] = 'u'; country_code[1] = 's'; country_code[2] = '\0'; break;
-			case LC_CANADA:	country_code[0] = 'c'; country_code[1] = 'a'; country_code[2] = '\0'; break;
-			default:
-				if (test_server == true)
-				{
-					country_code[0] = 'd'; country_code[1] = 'e'; country_code[2] = '\0';
-				}
-				break;
-		}
-
-		char buf[512+1];
-
-		snprintf(buf, sizeof(buf), "mall http://%s/ishop?pid=%u&c=%s&sid=%d",
-				g_strWebMallURL.c_str(), ch->GetPlayerID(), country_code, g_server_id);
-
-		ch->ChatPacket(CHAT_TYPE_COMMAND, buf);
-	}
+	ch->ChatPacket(CHAT_TYPE_COMMAND, buf);
 }
 
 // 주사위

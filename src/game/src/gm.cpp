@@ -64,49 +64,16 @@ BYTE gm_new_get_level( const char * name, const char * host, const char* account
 	if (g_map_GM.end() == it)
 		return GM_PLAYER;
 
-	// GERMAN_GM_NOT_CHECK_HOST
-	// 독일 버전은 호스트 체크를 하지 않는다.
-	if ( LC_IsEurope() && !LC_IsTaiwan() || LC_IsSingapore() )
+	if (account)
 	{
-	    if (account)
-	    {
-		if ( strcmp ( it->second.Info.m_szAccount, account  ) != 0 )
+		if ( strcmp ( it->second.Info.m_szAccount, account	) != 0 )
 		{
-		    SPDLOG_DEBUG("GM_NEW_GET_LEVEL : BAD ACCOUNT [ACCOUNT:{}/{}", it->second.Info.m_szAccount, account);
-		    return GM_PLAYER;
+				SPDLOG_DEBUG("GM_NEW_GET_LEVEL : BAD ACCOUNT [ACCOUNT:{}/{}", it->second.Info.m_szAccount, account);
+				return GM_PLAYER;
 		}
-	    }
-	    SPDLOG_DEBUG("GM_NEW_GET_LEVEL : FIND ACCOUNT");
-	    return it->second.Info.m_Authority;
 	}
-	// END_OF_GERMAN_GM_NOT_CHECK_HOST
-	else
-	{
-
-	    if ( host )
-	    {
-		if ( it->second.pset_Host )
-		{
-		    if ( it->second.pset_Host->end() == it->second.pset_Host->find( host ) )
-		    {
-			SPDLOG_DEBUG("GM_NEW_GET_LEVEL : BAD HOST IN HOST_LIST");
-			return GM_PLAYER;
-		    }
-		}
-		else
-		{
-		    if ( strcmp ( it->second.Info.m_szContactIP, host  ) != 0 )
-		    {
-			SPDLOG_DEBUG("GM_NEW_GET_LEVEL : BAD HOST IN GMLIST");
-			return GM_PLAYER;
-		    }
-		}
-	    }
-	    SPDLOG_DEBUG("GM_NEW_GET_LEVEL : FIND HOST");
-	    
-	    return it->second.Info.m_Authority;
-	}
-	return GM_PLAYER;
+	SPDLOG_DEBUG("GM_NEW_GET_LEVEL : FIND ACCOUNT");
+	return it->second.Info.m_Authority;
 }
 	
 //END_ADMIN_MANAGER

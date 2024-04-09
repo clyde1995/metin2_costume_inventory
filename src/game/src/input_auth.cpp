@@ -27,62 +27,6 @@ bool FN_IS_VALID_LOGIN_STRING(const char *str)
 		if (isdigit(*tmp) || isalpha(*tmp))
 			continue;
 
-		// 캐나다는 몇몇 특수문자 허용
-		if (LC_IsCanada())
-		{
-			switch (*tmp)
-			{
-				case ' ':
-				case '_':
-				case '-':
-				case '.':
-				case '!':
-				case '@':
-				case '#':
-				case '$':
-				case '%':
-				case '^':
-				case '&':
-				case '*':
-				case '(':
-				case ')':
-					continue;
-			}
-		}
-
-		if (LC_IsYMIR() == true || LC_IsKorea() == true)
-		{
-			switch (*tmp)
-			{
-				case '-' :
-				case '_' :
-					continue;
-			}
-		}
-
-		if (LC_IsBrazil() == true)
-		{
-			switch (*tmp)
-			{
-				case '_' :
-				case '-' :
-				case '=' :
-					continue;
-			}
-		}
-
-		if (LC_IsJapan() == true)
-		{
-			switch (*tmp)
-			{
-				case '-' :
-				case '_' :
-				case '@':
-				case '#':
-					continue;
-			}
-		}
-
 		return false;
 	}
 

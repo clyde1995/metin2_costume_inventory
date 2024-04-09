@@ -1,6 +1,5 @@
 #include "stdafx.h"
 
-#include <common/teen_packet.h>
 #include <common/VnumHelper.h>
 
 #include "char.h"
@@ -598,7 +597,6 @@ void CHARACTER::OpenMyShop(const char * c_pszSign, TShopItemTable * pTable, BYTE
 	if (m_stShopSign.length() == 0)
 		return;
 
-	if (LC_IsCanada() == false)
 	{
 		if (CBanwordManager::instance().CheckString(m_stShopSign.c_str(), m_stShopSign.length()))
 		{
@@ -714,8 +712,7 @@ void CHARACTER::OpenMyShop(const char * c_pszSign, TShopItemTable * pTable, BYTE
 		RemoveAffect(AFFECT_MOUNT);
 		RemoveAffect(AFFECT_MOUNT_BONUS);
 	}
-	//if (!LC_IsNewCIBN())
-		SetPolymorph(30000, true);
+	SetPolymorph(30000, true);
 
 }
 
@@ -735,8 +732,7 @@ void CHARACTER::CloseMyShop()
 
 		PacketAround(&p, sizeof(p));
 		
-		//if (!LC_IsNewCIBN())
-			SetPolymorph(GetJob(), true);
+		SetPolymorph(GetJob(), true);
 	}
 }
 
@@ -861,46 +857,23 @@ void CHARACTER::EncodeInsertPacket(LPENTITY entity)
 		addPacket.dwMountVnum = GetMountVnum();
 		addPacket.bEmpire = m_bEmpire;
 
-		if (IsPC() == true && (LC_IsEurope() == true || LC_IsCanada() == true || LC_IsSingapore() == true))
+		if (IsPC() == true)
 		{
 			addPacket.dwLevel = GetLevel();
 		}
-		else
-		{
-			addPacket.dwLevel = 0;
-		}
 
-		if (false)
-		{
-			LPCHARACTER ch = (LPCHARACTER) entity;
+		strlcpy(addPacket.name, GetName(), sizeof(addPacket.name));
 
-			if (GetEmpire() == ch->GetEmpire() || ch->GetGMLevel() > GM_PLAYER || m_bCharType == CHAR_TYPE_NPC)
-			{
-				goto show_all_info;
-			}
-			else
-			{
-				memset(addPacket.name, 0, CHARACTER_NAME_MAX_LEN);
-				addPacket.dwGuildID = 0;
-				addPacket.sAlignment = 0;
-			}
+		if (GetGuild() != NULL)
+		{	
+			addPacket.dwGuildID = GetGuild()->GetID();
 		}
 		else
 		{
-		show_all_info:
-			strlcpy(addPacket.name, GetName(), sizeof(addPacket.name));
-
-			if (GetGuild() != NULL)
-			{	
-				addPacket.dwGuildID = GetGuild()->GetID();
-			}
-			else
-			{
-				addPacket.dwGuildID = 0;
-			}
-
-			addPacket.sAlignment = m_iAlignment / 10;
+			addPacket.dwGuildID = 0;
 		}
+
+		addPacket.sAlignment = m_iAlignment / 10;
 
 		d->Packet(&addPacket, sizeof(TPacketGCCharacterAdditionalInfo));
 	}
@@ -1302,12 +1275,6 @@ void CHARACTER::Disconnect(const char * c_pszReason)
 
 	LogManager::instance().CharLog(this, 0, "LOGOUT", buf);
 
-	if (LC_IsYMIR() || LC_IsKorea() || LC_IsBrazil())
-	{
-		int playTime = GetRealPoint(POINT_PLAYTIME) - m_dwLoginPlayTime;
-		LogManager::instance().LoginLog(false, GetDesc()->GetAccountTable().id, GetPlayerID(), GetLevel(), GetJob(), playTime);
-	}
-
 	if (m_pWarMap)
 		SetWarMap(NULL);
 
@@ -1355,24 +1322,6 @@ void CHARACTER::Disconnect(const char * c_pszReason)
 	CTargetManager::instance().Logout(GetPlayerID());
 
 	MessengerManager::instance().Logout(GetName());
-
-	if (g_TeenDesc)
-	{
-		int		offset = 0;
-		char	buf[245] = {0};
-
-		buf[0] = HEADER_GT_LOGOUT;
-		offset += 1;
-
-		memset(buf+offset, 0x00, 2);
-		offset += 2;
-
-		TAccountTable	&acc_table = GetDesc()->GetAccountTable();
-		memcpy(buf+offset, &acc_table.id, 4);
-		offset += 4;
-
-		g_TeenDesc->Packet(buf, offset);
-	}
 
 	if (GetDesc())
 	{
@@ -1880,10 +1829,7 @@ void CHARACTER::SetProto(const CMob * pkMob)
 	if (GetRaceNum() == xmas::MOB_SANTA_VNUM)
 	{
 		SetPoint(POINT_ATT_GRADE_BONUS, 10);
-		if (g_iUseLocale)
-			SetPoint(POINT_DEF_GRADE_BONUS, 6);
-		else
-			SetPoint(POINT_DEF_GRADE_BONUS, 15);
+		SetPoint(POINT_DEF_GRADE_BONUS, 6);
 
 		//산타용
 		//m_dwPlayStartTime = get_dword_time() + 10 * 60 * 1000;
@@ -2146,15 +2092,8 @@ void CHARACTER::ComputeBattlePoints()
 		iArmor += GetPoint(POINT_PARTY_DEFENDER_BONUS);
 
 		// INTERNATIONAL_VERSION
-		if (LC_IsYMIR())
-		{
-			PointChange(POINT_DEF_GRADE, iShowDef + iArmor);
-		}
-		else
-		{
-			PointChange(POINT_DEF_GRADE, iDef + iArmor);
-			PointChange(POINT_CLIENT_DEF_GRADE, (iShowDef + iArmor) - GetPoint(POINT_DEF_GRADE));
-		}
+		PointChange(POINT_DEF_GRADE, iDef + iArmor);
+		PointChange(POINT_CLIENT_DEF_GRADE, (iShowDef + iArmor) - GetPoint(POINT_DEF_GRADE));
 		// END_OF_INTERNATIONAL_VERSION
 
 		PointChange(POINT_MAGIC_ATT_GRADE, GetLevel() * 2 + GetPoint(POINT_IQ) * 2 + GetPoint(POINT_MAGIC_ATT_GRADE_BONUS));
@@ -3020,25 +2959,6 @@ void CHARACTER::PointChange(BYTE type, int amount, bool bAmount, bool bBroadcast
 				DWORD exp = GetExp();
 				DWORD next_exp = GetNextExp();
 
-				// 청소년보호
-				if (LC_IsNewCIBN())
-				{
-					if (IsOverTime(OT_NONE))
-					{
-						SPDLOG_TRACE("<EXP_LOG> {} = NONE", GetName());
-					}
-					else if (IsOverTime(OT_3HOUR))
-					{
-						amount = (amount / 2);
-						SPDLOG_TRACE("<EXP_LOG> {} = 3HOUR", GetName());
-					}
-					else if (IsOverTime(OT_5HOUR))
-					{
-						amount = 0;
-						SPDLOG_TRACE("<EXP_LOG> {} = 5HOUR", GetName());
-					}
-				}
-
 				// exp가 0 이하로 가지 않도록 한다
 				if (amount < 0 && exp < -amount)
 				{
@@ -3292,25 +3212,6 @@ void CHARACTER::PointChange(BYTE type, int amount, bool bAmount, bool bBroadcast
 					SPDLOG_ERROR("[OVERFLOW_GOLD] OriGold {} AddedGold {} id {} Name {} ", GetGold(), amount, GetPlayerID(), GetName());
 					LogManager::instance().CharLog(this, GetGold() + amount, "OVERFLOW_GOLD", "");
 					return;
-				}
-
-				// 청소년보호
-				if (LC_IsNewCIBN() && amount > 0)
-				{
-					if (IsOverTime(OT_NONE))
-					{
-						SPDLOG_TRACE("<GOLD_LOG> {} = NONE", GetName());
-					}
-					else if (IsOverTime(OT_3HOUR))
-					{
-						amount = (amount / 2);
-						SPDLOG_TRACE("<GOLD_LOG> {} = 3HOUR", GetName());
-					}
-					else if (IsOverTime(OT_5HOUR))
-					{
-						amount = 0;
-						SPDLOG_TRACE("<GOLD_LOG> {} = 5HOUR", GetName());
-					}
 				}
 
 				SetGold(GetGold() + amount);
@@ -4646,16 +4547,8 @@ CHARACTER::PartyJoinErrCode CHARACTER::IsPartyJoinableCondition(const LPCHARACTE
 
 static bool __party_can_join_by_level(LPCHARACTER leader, LPCHARACTER quest)
 {
+	//TODO: make the group level limit configurable
 	int	level_limit = 30;
-
-	if (LC_IsCanada())
-		level_limit = 15;
-	else if (LC_IsBrazil() == true)
-	{
-		level_limit = 10;
-	}
-	else
-		level_limit = 30;
 
 	return (abs(leader->GetLevel() - quest->GetLevel()) <= level_limit);
 }
@@ -4880,22 +4773,6 @@ void CHARACTER::OnClick(LPCHARACTER pkChrCauser)
 			return;
 		}
 	}
-
-	// 청소년은 퀘스트 못함
-	if (LC_IsNewCIBN())
-	{
-		if (pkChrCauser->IsOverTime(OT_3HOUR))
-		{
-			SPDLOG_DEBUG("Teen OverTime : name = {}, hour = {})", pkChrCauser->GetName(), 3);
-			return;
-		}
-		else if (pkChrCauser->IsOverTime(OT_5HOUR))
-		{
-			SPDLOG_DEBUG("Teen OverTime : name = {}, hour = {})", pkChrCauser->GetName(), 5);
-			return;
-		}
-	}
-
 
 	pkChrCauser->SetQuestNPCID(GetVID());
 
@@ -5225,12 +5102,9 @@ bool CHARACTER::WarpSet(int x, int y, int lPrivateMapIndex)
 
 	GetDesc()->Packet(&p, sizeof(TPacketGCWarp));
 
-	//if (!LC_IsNewCIBN())
-	{
-		char buf[256];
-		snprintf(buf, sizeof(buf), "%s MapIdx %d DestMapIdx%d DestX%d DestY%d Empire%d", GetName(), GetMapIndex(), lPrivateMapIndex, x, y, GetEmpire());
-		LogManager::instance().CharLog(this, 0, "WARP", buf);
-	}
+	char buf[256];
+	snprintf(buf, sizeof(buf), "%s MapIdx %d DestMapIdx%d DestX%d DestY%d Empire%d", GetName(), GetMapIndex(), lPrivateMapIndex, x, y, GetEmpire());
+	LogManager::instance().CharLog(this, 0, "WARP", buf);
 
 	return true;
 }
@@ -5695,10 +5569,7 @@ bool CHARACTER::BuildUpdatePartyPacket(TPacketGCPartyUpdate & out)
 
 	if (l && DISTANCE_APPROX(GetX() - l->GetX(), GetY() - l->GetY()) < PARTY_DEFAULT_RANGE)
 	{
-		if (g_iUseLocale)
-			out.affects[0] = GetParty()->GetPartyBonusExpPercent();
-		else
-			out.affects[0] = GetParty()->GetExpBonusPercent();
+		out.affects[0] = GetParty()->GetPartyBonusExpPercent();
 		out.affects[1] = GetPoint(POINT_PARTY_ATTACKER_BONUS);
 		out.affects[2] = GetPoint(POINT_PARTY_TANKER_BONUS);
 		out.affects[3] = GetPoint(POINT_PARTY_BUFFER_BONUS);
@@ -6925,18 +6796,6 @@ EVENTFUNC(check_speedhack_event)
 	{
 		// write hack log
 		LogManager::instance().SpeedHackLog(ch->GetPlayerID(), ch->GetX(), ch->GetY(), ch->m_speed_hack_count);
-
-		if (false == LC_IsEurope())
-		{
-			// close connection
-			LPDESC desc = ch->GetDesc();
-
-			if (desc)
-			{
-				DESC_MANAGER::instance().DestroyDesc(desc);
-				return 0;
-			}
-		}
 	}
 
 	ch->m_speed_hack_count = 0;

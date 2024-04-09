@@ -302,17 +302,7 @@ void CHARACTER::DeathPenalty(BYTE bTown)
 		REMOVE_BIT(m_pointsInstant.instant_flag, INSTANT_FLAG_DEATH_PENALTY);
 
 		// NO_DEATH_PENALTY_BUG_FIX 
-		if (LC_IsYMIR()) // 천마 버전에서는 언제나 용신의 가호 아이템을 체크한다.
-		{
-			if (FindAffect(AFFECT_NO_DEATH_PENALTY))
-			{
-				SPDLOG_DEBUG("NO_DEATH_PENALTY_AFFECT({})", GetName());
-				ChatPacket(CHAT_TYPE_INFO, LC_TEXT("You did not lose any Experience because of the Blessing of the Dragon God."));
-				RemoveAffect(AFFECT_NO_DEATH_PENALTY);
-				return;
-			}
-		}
-		else if (!bTown) // 국제 버전에서는 제자리 부활시만 용신의 가호를 사용한다. (마을 복귀시는 경험치 패널티 없음)
+		if (!bTown) // 국제 버전에서는 제자리 부활시만 용신의 가호를 사용한다. (마을 복귀시는 경험치 패널티 없음)
 		{
 			if (FindAffect(AFFECT_NO_DEATH_PENALTY))
 			{
@@ -326,32 +316,11 @@ void CHARACTER::DeathPenalty(BYTE bTown)
 
 		int iLoss = ((GetNextExp() * aiExpLossPercents[std::clamp<int>(GetLevel(), 1, PLAYER_EXP_TABLE_MAX)]) / 100);
 
-		if (true == LC_IsYMIR())
-		{
-			if (PLAYER_EXP_TABLE_MAX < GetLevel())
-			{
-				iLoss = std::min(500000, iLoss);
-			}
-			else
-			{
-				iLoss = std::min(200000, iLoss);
-			}
-		}
-		else if (true == LC_IsEurope())
-		{
-			iLoss = std::min(800000, iLoss);
-		}
+		iLoss = std::min(800000, iLoss);
 
 		if (bTown)
 		{
-			if (g_iUseLocale)
-			{
 				iLoss = 0;
-			}
-			else
-			{
-				iLoss -= iLoss / 3;
-			}
 		}
 
 		if (IsEquipUniqueItem(UNIQUE_ITEM_TEARDROP_OF_GODNESS))
@@ -681,7 +650,7 @@ void CHARACTER::RewardGold(LPCHARACTER pkAttacker)
 
 		int iSplitCount;
 
-		if (iGold >= 3 && !LC_IsYMIR()) 
+		if (iGold >= 3)
 			iSplitCount = Random::get(1, 3);
 		else if (GetMobRank() >= MOB_RANK_BOSS)
 		{
@@ -977,11 +946,8 @@ void CHARACTER::ItemDropPenalty(LPCHARACTER pkKiller)
 	if (GetMyShop())
 		return;
 
-	if (false == LC_IsYMIR())
-	{
-		if (GetLevel() < 50)
-			return;
-	}
+	if (GetLevel() < 50)
+		return;
 	
 	if (CBattleArena::instance().IsBattleArenaMap(GetMapIndex()) == true)
 	{
@@ -1321,19 +1287,16 @@ void CHARACTER::Dead(LPCHARACTER pkKiller, bool bImmediateDead)
 				{
 					int iNoPenaltyProb = 0;
 
-					if (g_iUseLocale)
-					{
-						if (pkKiller->GetAlignment() >= 0)	// 1/3 percent down
-							iNoPenaltyProb = 33;
-						else				// 4/5 percent down
-							iNoPenaltyProb = 20;
-					}
+					if (pkKiller->GetAlignment() >= 0)	// 1/3 percent down
+						iNoPenaltyProb = 33;
+					else				// 4/5 percent down
+						iNoPenaltyProb = 20;
 
 					if (Random::get(1, 100) < iNoPenaltyProb)
 						pkKiller->ChatPacket(CHAT_TYPE_INFO, LC_TEXT("You did not drop any Item(s) as you are protected by the Dragon God."));
 					else
 					{
-						if (g_iUseLocale && pkKiller->GetParty())
+						if (pkKiller->GetParty())
 						{
 							FPartyAlignmentCompute f(-20000, pkKiller->GetX(), pkKiller->GetY());
 							pkKiller->GetParty()->ForEachOnlineMember(f);
@@ -1348,8 +1311,6 @@ void CHARACTER::Dead(LPCHARACTER pkKiller, bool bImmediateDead)
 								pkKiller->GetParty()->ForEachOnlineMember(f);
 							}
 						}
-						else
-							pkKiller->UpdateAlignment(-20000);
 					}
 				}
 
@@ -2070,14 +2031,6 @@ bool CHARACTER::Damage(LPCHARACTER pAttacker, int dam, EDamageType type) // retu
 		int lMapIndex = GetMapIndex();
 		int iMapEmpire = SECTREE_MANAGER::instance().GetEmpireFromMapIndex(lMapIndex);
 
-		if (LC_IsYMIR() == true)
-		{
-			if (iEmpire && iMapEmpire && iEmpire != iMapEmpire)
-			{
-				dam += (dam * 30) / 100;
-			}
-		}
-
 		if (pAttacker->IsPC())
 		{
 			iEmpire = pAttacker->GetEmpire();
@@ -2087,22 +2040,7 @@ bool CHARACTER::Damage(LPCHARACTER pAttacker, int dam, EDamageType type) // retu
 			// 다른 제국 사람인 경우 데미지 10% 감소
 			if (iEmpire && iMapEmpire && iEmpire != iMapEmpire)
 			{
-				int percent = 10;
-				
-				if (184 <= lMapIndex && lMapIndex <= 189)
-				{
-					if (LC_IsYMIR() == true)
-						percent = 7;
-					else
-						percent = 9;
-				}
-				else
-				{
-					if (LC_IsYMIR() == true)
-						percent = 8;
-					else
-						percent = 9;
-				}
+				const int percent = 9;
 
 				dam = dam * percent / 10;
 			}
@@ -2175,15 +2113,6 @@ bool CHARACTER::Damage(LPCHARACTER pAttacker, int dam, EDamageType type) // retu
 		{
 			dam = GetHP() - 1;
 		}
-	}
-
-	// ------------------------
-	// 독일 프리미엄 모드 
-	// -----------------------
-	if (LC_IsGermany() && pAttacker && pAttacker->IsPC())
-	{
-		int iDmgPct = CHARACTER_MANAGER::instance().GetUserDamageRate(pAttacker);
-		dam = dam * iDmgPct / 100;
 	}
 
 	// STONE SKIN : 피해 반으로 감소
@@ -2381,7 +2310,6 @@ static void GiveExp(LPCHARACTER from, LPCHARACTER to, int iExp)
 	}
 
 	// 아이템 몰 판매 경험치 보너스
-	if (LC_IsHongKong() || LC_IsEurope() || LC_IsCanada())
 	{
 		// 아이템 몰: 경험치 결제
 		if (to->GetPremiumRemainSeconds(PREMIUM_EXP) > 0)
@@ -2392,38 +2320,6 @@ static void GiveExp(LPCHARACTER from, LPCHARACTER to, int iExp)
 		if (to->IsEquipUniqueGroup(UNIQUE_GROUP_RING_OF_EXP) == true)
 		{
 			iExp += (iExp * 50 / 100);
-		}
-
-		// 결혼 보너스
-		iExp += iExp * to->GetMarriageBonus(UNIQUE_ITEM_MARRIAGE_EXP_BONUS) / 100;
-	}
-	else if (/*LC_IsNewCIBN() || */LC_IsBrazil())
-	{
-		// 아이템 몰: 경험치 결제
-		if (to->GetPremiumRemainSeconds(PREMIUM_EXP) > 0)
-		{
-			iExp += iExp;
-		}
-
-		if (to->IsEquipUniqueGroup(UNIQUE_GROUP_RING_OF_EXP) == true)
-		{
-			iExp += iExp;
-		}
-
-		// 결혼 보너스
-		iExp += iExp * to->GetMarriageBonus(UNIQUE_ITEM_MARRIAGE_EXP_BONUS) / 100;
-	}
-	else
-	{
-		// 아이템 몰: 경험치 결제
-		if (to->GetPremiumRemainSeconds(PREMIUM_EXP) > 0)
-		{
-			iExp += (iExp * 20 / 100);
-		}
-
-		if (to->IsEquipUniqueGroup(UNIQUE_GROUP_RING_OF_EXP) == true)
-		{
-			iExp += (iExp * 20 / 100);
 		}
 
 		// 결혼 보너스
@@ -2502,11 +2398,7 @@ namespace NPartyExpDistribute
 		{
 			if (DISTANCE_APPROX(ch->GetX() - x, ch->GetY() - y) <= PARTY_DEFAULT_RANGE)
 			{
-				if (LC_IsYMIR())
-					total += ch->GetLevel();
-				else
-					total += party_exp_distribute_table[ch->GetLevel()];
-
+				total += party_exp_distribute_table[ch->GetLevel()];
 				++member_count;
 			}
 		}
@@ -2537,10 +2429,7 @@ namespace NPartyExpDistribute
 				switch (m_iMode)
 				{
 					case PARTY_EXP_DISTRIBUTION_NON_PARITY:
-						if (LC_IsYMIR())
-							iExp2 = (DWORD) ((_iExp * ch->GetLevel()) / total);
-						else
-							iExp2 = (DWORD) (_iExp * (float) party_exp_distribute_table[ch->GetLevel()] / total);
+						iExp2 = (DWORD) (_iExp * (float) party_exp_distribute_table[ch->GetLevel()] / total);
 						break;
 
 					case PARTY_EXP_DISTRIBUTION_PARITY:
@@ -3293,7 +3182,7 @@ void CHARACTER::UpdateKillerMode()
 	if (!IsKillerMode())
 		return;
 
-	int iKillerSeconds = ! LC_IsYMIR() ? 30 : 60;
+	int iKillerSeconds = 30;
 
 	if (thecore_pulse() - m_iKillerModePulse >= PASSES_PER_SEC(iKillerSeconds))
 		SetKillerMode(false);

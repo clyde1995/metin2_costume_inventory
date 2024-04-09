@@ -676,13 +676,10 @@ int start(int argc, char **argv)
 		{
             SPDLOG_INFO("MasterAuth {}", (int) LC_GetLocalType());
 		}
-	}
-	/* game server to teen server */
+	}	
+	/* game server to spam server */
 	else
 	{
-		if (teen_addr[0] && teen_port)
-			g_TeenDesc = DESC_MANAGER::instance().CreateConnectionDesc(ev_base, dns_base, teen_addr, teen_port, PHASE_TEEN, true);
-
 		extern unsigned int g_uiSpamBlockDuration;
 		extern unsigned int g_uiSpamBlockScore;
 		extern unsigned int g_uiSpamReloadCycle;

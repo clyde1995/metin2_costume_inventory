@@ -431,14 +431,6 @@ bool CPVPManager::CanAttack(LPCHARACTER pkChr, LPCHARACTER pkVictim)
 
 	if (pkChr->GetEmpire() != pkVictim->GetEmpire())
 	{
-		if ( LC_IsYMIR() == true || LC_IsKorea() == true )
-		{
-			if ( pkChr->GetPKMode() == PK_MODE_PROTECT || pkVictim->GetPKMode() == PK_MODE_PROTECT )
-			{
-				return false;
-			}
-		}
-
 		return true;
 	}
 
@@ -477,51 +469,19 @@ bool CPVPManager::CanAttack(LPCHARACTER pkChr, LPCHARACTER pkVictim)
 
 				if (pkChr->GetPKMode() == PK_MODE_REVENGE)
 				{
-					//if (!g_iUseLocale)
-					if (1)
+					if (pkChr->GetAlignment() < 0 && pkVictim->GetAlignment() >= 0)
 					{
-						if (pkChr->GetAlignment() < 0 && pkVictim->GetAlignment() >= 0)
-						{
-							pkChr->SetKillerMode(true);
-							return true;
-						}
-						else if (pkChr->GetAlignment() >= 0 && pkVictim->GetAlignment() < 0)
-							return true;
+						pkChr->SetKillerMode(true);
+						return true;
 					}
-					else
-					{
-						if (pkChr->GetAlignment() < 0 && pkVictim->GetAlignment() < 0)
-							break;
-						else if (pkChr->GetAlignment() >= 0 && pkVictim->GetAlignment() >= 0)
-							break;
-
-						beKillerMode = true;
-					}
+					else if (pkChr->GetAlignment() >= 0 && pkVictim->GetAlignment() < 0)
+						return true;
 				}
 				break;
 
 			case PK_MODE_GUILD:
 				// Same implementation from PK_MODE_FREE except for attacking same guild
 				if (!pkChr->GetGuild() || (pkVictim->GetGuild() != pkChr->GetGuild()))
-				{
-					if (1)
-					//if (!g_iUseLocale)
-					{
-						if (pkVictim->GetAlignment() >= 0)
-							pkChr->SetKillerMode(true);
-						else if (pkChr->GetAlignment() < 0 && pkVictim->GetAlignment() < 0)
-							pkChr->SetKillerMode(true);
-
-						return true;
-					}
-					else
-						beKillerMode = true;
-				}
-				break;
-
-			case PK_MODE_FREE:
-				//if (!g_iUseLocale)
-				if (1)
 				{
 					if (pkVictim->GetAlignment() >= 0)
 						pkChr->SetKillerMode(true);
@@ -530,9 +490,15 @@ bool CPVPManager::CanAttack(LPCHARACTER pkChr, LPCHARACTER pkVictim)
 
 					return true;
 				}
-				else
-					beKillerMode = true;
 				break;
+
+			case PK_MODE_FREE:
+				if (pkVictim->GetAlignment() >= 0)
+					pkChr->SetKillerMode(true);
+				else if (pkChr->GetAlignment() < 0 && pkVictim->GetAlignment() < 0)
+					pkChr->SetKillerMode(true);
+
+				return true;
 		}
 	}
 

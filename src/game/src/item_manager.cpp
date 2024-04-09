@@ -151,29 +151,6 @@ LPITEM ITEM_MANAGER::CreateItem(DWORD vnum, DWORD count, DWORD id, bool bTryMagi
 		dwMaskVnum = GetMaskVnum(vnum);
 	}
 
-	if (LC_IsKorea() || LC_IsYMIR())
-	{
-		if (vnum == 50300 && bTryMagic)
-		{
-			// 수련서를 아이템 번호를 다르게 만들어 준다.
-			DWORD dwSkillVnum;
-
-			do
-			{
-				dwSkillVnum = Random::get(1, 111);
-
-				CSkillProto * pkSk = CSkillManager::instance().Get(dwSkillVnum);
-
-				if (!pkSk)
-					continue;
-
-				break;
-			} while (1);
-
-			vnum = 50400 + dwSkillVnum;
-		}
-	}
-
 	const TItemTable* table = GetTable(vnum);
 
 	if (NULL == table)
@@ -768,7 +745,7 @@ int GetDropPerKillPct(int iMinimum, int iDefault, int iDeltaPercent, const char 
 
 	if ((iVal = quest::CQuestManager::instance().GetEventFlag(c_pszFlag)))
 	{
-		if (!test_server && !LC_IsJapan())
+		if (!test_server)
 		{
 			if (iVal < iMinimum)
 				iVal = iDefault;
@@ -1055,55 +1032,6 @@ bool ITEM_MANAGER::CreateDropItem(LPCHARACTER pkChr, LPCHARACTER pkKiller, std::
 		DBManager::instance().SendMoneyLog(MONEY_LOG_DROP, item->GetVnum(), item->GetCount());
 	}
 
-	//
-	// 승룡곡 천의동굴 2층에서만 수룡방 입장권
-	//
-	if (LC_IsYMIR() || LC_IsKorea())
-	{
-		if (73 == pkKiller->GetMapIndex())
-		{
-			int per = 25;	// 0.25%
-			if (Random::get(1, 10000) <= per)
-			{
-				LPITEM item = 0;
-				if ((item = CreateItem(71122, 1, 0, true)))
-					vec_item.push_back(item);
-			}
-		}
-	}
-
-	//
-	// 승룡곡 1층, 2층에서만 7,8 스킬입문서 드롭
-	//
-	if (LC_IsYMIR() || LC_IsKorea())
-	{
-		switch (pkKiller->GetMapIndex())
-		{
-			case 72:	// 천의동굴 1층
-			case 73:	// 천의동굴 2층
-				{
-					int vnum = 0;
-
-					if (2403 == pkChr->GetRaceNum())	// 천의법사
-						vnum = 69200;	// 7스킬 입문서
-					else if (2411 == pkChr->GetRaceNum())	// 진천의병사
-						vnum = 69201;	// 8스킬 입문서
-					else
-						break;
-
-					int per = 5;	// 0.05%
-					if (Random::get(1, 10000) <= per)
-					{
-						LPITEM item = 0;
-						item = CreateItem(vnum, 1, 0, true);
-						if (item)
-							vec_item.push_back(item);
-					}
-				}
-				break;
-		}
-	}
-
 	return vec_item.size();
 }
 
@@ -1174,9 +1102,6 @@ static void __DropEvent_CharStone_DropItem(CHARACTER & killer, CHARACTER & victi
 	int dropPercent = __DropEvent_CharStone_GetDropPercent(killer_level);
 
 	int MaxRange = 10000;
-
-	if (LC_IsCanada() == true)
-		MaxRange = 20000;
 
 	if (Random::get(1, MaxRange) <= dropPercent)
 	{
@@ -1386,16 +1311,7 @@ void ITEM_MANAGER::CreateQuestDropItem(LPCHARACTER pkChr, LPCHARACTER pkKiller, 
 	// 크리스마스 양말
 	if (quest::CQuestManager::instance().GetEventFlag("xmas_sock"))
 	{
-		//const DWORD SOCK_ITEM_VNUM = 50010;
-		DWORD	SOCK_ITEM_VNUM	= 0;
-		if (LC_IsKorea() || LC_IsYMIR())
-		{
-			SOCK_ITEM_VNUM = (Random::get(1,100)<=50) ? 50010 : 71111;
-		}
-		else
-		{
-			SOCK_ITEM_VNUM = 50010;
-		}
+		const DWORD	SOCK_ITEM_VNUM = 50010;
 
 		int iDropPerKill[MOB_RANK_MAX_NUM] =
 		{
@@ -1411,12 +1327,7 @@ void ITEM_MANAGER::CreateQuestDropItem(LPCHARACTER pkChr, LPCHARACTER pkKiller, 
 		{
 			int iPercent = 40000 * iDeltaPercent / iDropPerKill[pkChr->GetMobRank()];
 
-			if ( LC_IsHongKong() )
-			{
-				iPercent *= 10;
-			}
-
-            SPDLOG_DEBUG("SOCK DROP {} {}", iPercent, iRandRange);
+			SPDLOG_DEBUG("SOCK DROP {} {}", iPercent, iRandRange);
 			if (iPercent >= Random::get(1, iRandRange))
 			{
 				if ((item = CreateItem(SOCK_ITEM_VNUM, 1, 0, true)))
@@ -1452,27 +1363,24 @@ void ITEM_MANAGER::CreateQuestDropItem(LPCHARACTER pkChr, LPCHARACTER pkKiller, 
 		}
 	}
 
-	if (LC_IsEurope())
+	if (pkKiller->GetLevel() >= 15 && abs(pkKiller->GetLevel() - pkChr->GetLevel()) <= 5)
 	{
-		if (pkKiller->GetLevel() >= 15 && abs(pkKiller->GetLevel() - pkChr->GetLevel()) <= 5)
+		int pct = quest::CQuestManager::instance().GetEventFlag("hc_drop");
+
+		if (pct > 0)
 		{
-			int pct = quest::CQuestManager::instance().GetEventFlag("hc_drop");
+			const DWORD ITEM_VNUM = 30178;
 
-			if (pct > 0)
+			if (Random::get(1,100) <= pct)
 			{
-				const DWORD ITEM_VNUM = 30178;
-
-				if (Random::get(1,100) <= pct)
-				{
-					if ((item = CreateItem(ITEM_VNUM, 1, 0, true)))
-						vec_item.push_back(item);
-				}
+				if ((item = CreateItem(ITEM_VNUM, 1, 0, true)))
+					vec_item.push_back(item);
 			}
 		}
 	}
 
 	//육각보합
-	if (GetDropPerKillPct(100, g_iUseLocale ? 2000 : 800, iDeltaPercent, "2006_drop") >= Random::get(1, iRandRange))
+	if (GetDropPerKillPct(100, 2000, iDeltaPercent, "2006_drop") >= Random::get(1, iRandRange))
 	{
         SPDLOG_DEBUG("Hexagonal Treasure Chest DROP EVENT ");
 
@@ -1484,7 +1392,7 @@ void ITEM_MANAGER::CreateQuestDropItem(LPCHARACTER pkChr, LPCHARACTER pkKiller, 
 	}
 
 	//육각보합+
-	if (GetDropPerKillPct(100, g_iUseLocale ? 2000 : 800, iDeltaPercent, "2007_drop") >= Random::get(1, iRandRange))
+	if (GetDropPerKillPct(100, 2000, iDeltaPercent, "2007_drop") >= Random::get(1, iRandRange))
 	{
         SPDLOG_DEBUG("Hexagonal Treasure Chest DROP EVENT ");
 
@@ -1498,7 +1406,7 @@ void ITEM_MANAGER::CreateQuestDropItem(LPCHARACTER pkChr, LPCHARACTER pkKiller, 
 	if (GetDropPerKillPct(/* minimum */ 100, /* default */ 1000, iDeltaPercent, "newyear_fire") >= Random::get(1, iRandRange))
 	{
 		// 중국은 폭죽, 한국 팽이
-		const DWORD ITEM_VNUM_FIRE = g_iUseLocale ? 50107 : 50108;
+		const DWORD ITEM_VNUM_FIRE = 50107;
 
 		if ((item = CreateItem(ITEM_VNUM_FIRE, 1, 0, true)))
 			vec_item.push_back(item);
@@ -1517,7 +1425,7 @@ void ITEM_MANAGER::CreateQuestDropItem(LPCHARACTER pkChr, LPCHARACTER pkKiller, 
 	}
 
 	// 발렌타인 데이 이벤트. OGE의 요구에 따라 event 최소값을 1로 변경.(다른 이벤트는 일단 그대로 둠.)
-	if (GetDropPerKillPct(1, g_iUseLocale ? 2000 : 800, iDeltaPercent, "valentine_drop") >= Random::get(1, iRandRange))
+	if (GetDropPerKillPct(1, 2000, iDeltaPercent, "valentine_drop") >= Random::get(1, iRandRange))
 	{
         SPDLOG_DEBUG("EVENT VALENTINE_DROP");
 
@@ -1529,7 +1437,7 @@ void ITEM_MANAGER::CreateQuestDropItem(LPCHARACTER pkChr, LPCHARACTER pkKiller, 
 	}
 
 	// 아이스크림 이벤트
-	if (GetDropPerKillPct(100, g_iUseLocale ? 2000 : 800, iDeltaPercent, "icecream_drop") >= Random::get(1, iRandRange))
+	if (GetDropPerKillPct(100, 2000, iDeltaPercent, "icecream_drop") >= Random::get(1, iRandRange))
 	{
 		const static DWORD icecream = 50123;
 
@@ -1558,7 +1466,7 @@ void ITEM_MANAGER::CreateQuestDropItem(LPCHARACTER pkChr, LPCHARACTER pkKiller, 
 	//		vec_item.push_back(item);
 	//}
 
-	if ( GetDropPerKillPct(100, g_iUseLocale ? 2000 : 800, iDeltaPercent, "halloween_drop") >= Random::get(1, iRandRange) )
+	if ( GetDropPerKillPct(100, 2000, iDeltaPercent, "halloween_drop") >= Random::get(1, iRandRange) )
 	{
 		const static DWORD halloween_item = 30321;
 
@@ -1566,7 +1474,7 @@ void ITEM_MANAGER::CreateQuestDropItem(LPCHARACTER pkChr, LPCHARACTER pkKiller, 
 			vec_item.push_back(item);
 	}
 	
-	if ( GetDropPerKillPct(100, g_iUseLocale ? 2000 : 800, iDeltaPercent, "ramadan_drop") >= Random::get(1, iRandRange) )
+	if ( GetDropPerKillPct(100, 2000, iDeltaPercent, "ramadan_drop") >= Random::get(1, iRandRange) )
 	{
 		const static DWORD ramadan_item = 30315;
 
@@ -1574,7 +1482,7 @@ void ITEM_MANAGER::CreateQuestDropItem(LPCHARACTER pkChr, LPCHARACTER pkKiller, 
 			vec_item.push_back(item);
 	}
 
-	if ( GetDropPerKillPct(100, g_iUseLocale ? 2000 : 800, iDeltaPercent, "easter_drop") >= Random::get(1, iRandRange) )
+	if ( GetDropPerKillPct(100, 2000, iDeltaPercent, "easter_drop") >= Random::get(1, iRandRange) )
 	{
 		const static DWORD easter_item_base = 50160;
 
@@ -1583,7 +1491,7 @@ void ITEM_MANAGER::CreateQuestDropItem(LPCHARACTER pkChr, LPCHARACTER pkKiller, 
 	}
 
 	// 월드컵 이벤트
-	if ( GetDropPerKillPct(100, g_iUseLocale ? 2000 : 800, iDeltaPercent, "football_drop") >= Random::get(1, iRandRange) )
+	if ( GetDropPerKillPct(100, 2000, iDeltaPercent, "football_drop") >= Random::get(1, iRandRange) )
 	{
 		const static DWORD football_item = 50096;
 
@@ -1592,7 +1500,7 @@ void ITEM_MANAGER::CreateQuestDropItem(LPCHARACTER pkChr, LPCHARACTER pkKiller, 
 	}
 
 	// 화이트 데이 이벤트
-	if (GetDropPerKillPct(100, g_iUseLocale ? 2000 : 800, iDeltaPercent, "whiteday_drop") >= Random::get(1, iRandRange))
+	if (GetDropPerKillPct(100, 2000, iDeltaPercent, "whiteday_drop") >= Random::get(1, iRandRange))
 	{
         SPDLOG_DEBUG("EVENT WHITEDAY_DROP");
 		const static DWORD whiteday_items[2] = { ITEM_WHITEDAY_ROSE, ITEM_WHITEDAY_CANDY };

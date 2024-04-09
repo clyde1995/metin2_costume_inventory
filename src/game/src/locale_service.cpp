@@ -390,18 +390,6 @@ void LocaleService_LoadEmpireTextConvertTables()
 	}
 }
 
-static void __LocaleService_Init_DEFAULT()
-{
-	g_stLocaleFilename = "";
-
-	g_stServiceBasePath = "locale/" + g_stServiceName;
-	g_stServiceMapPath = g_stServiceBasePath + "/map";
-	g_stQuestDir = g_stServiceBasePath + "/quest";
-
-	g_setQuestObjectDir.clear();	
-	g_setQuestObjectDir.insert(g_stQuestDir + "/object");
-}
-
 static void __LocaleService_Init_JAPAN()
 {
 	g_stLocale = "sjis";
@@ -431,7 +419,6 @@ static void __LocaleService_Init_English()
 	g_setQuestObjectDir.insert("locale/english/quest/object");
 	g_stLocaleFilename = "locale/english/locale_string.txt";
 
-	g_iUseLocale = true;
 	check_name = check_name_alphabet;
 }
 
@@ -978,6 +965,11 @@ static void __LocaleService_Init_Taiwan()
 	PK_PROTECT_LEVEL = 15;
 }
 
+static void __LocaleService_Init_DEFAULT()
+{
+	__LocaleService_Init_English();
+}
+
 static void __CheckPlayerSlot(const std::string& service_name)
 {
 	if (PLAYER_PER_ACCOUNT != 4)
@@ -1263,67 +1255,3 @@ eLocalization LC_GetLocalType()
 {
 	return g_eLocalType;
 }
-
-bool LC_IsLocale( const eLocalization t ) 
-{
-	return LC_GetLocalType() == t ? true : false;
-}
-
-bool LC_IsYMIR()		{ return LC_GetLocalType() == LC_YMIR ? true : false; }
-bool LC_IsJapan()		{ return LC_GetLocalType() == LC_JAPAN ? true : false; }
-bool LC_IsEnglish()		{ return LC_GetLocalType() == LC_ENGLISH ? true : false; } 
-bool LC_IsHongKong()	{ return LC_GetLocalType() == LC_HONGKONG ? true : false; }
-bool LC_IsNewCIBN()		{ return LC_GetLocalType() == LC_NEWCIBN ? true : false; }
-bool LC_IsGermany()		{ return LC_GetLocalType() == LC_GERMANY ? true : false; }
-bool LC_IsKorea()		{ return LC_GetLocalType() == LC_KOREA ? true : false; }
-bool LC_IsCanada()		{ return LC_GetLocalType() == LC_CANADA ? false : false; }
-bool LC_IsBrazil()		{ return LC_GetLocalType() == LC_BRAZIL ? true : false; }
-bool LC_IsSingapore()	{ return LC_GetLocalType() == LC_SINGAPORE ? true : false; }
-bool LC_IsVietnam()		{ return LC_GetLocalType() == LC_VIETNAM ? true : false; }
-bool LC_IsThailand()	{ return LC_GetLocalType() == LC_THAILAND ? true : false; }
-bool LC_IsWE_Korea()	{ return LC_GetLocalType() == LC_WE_KOREA ? true : false; }
-bool LC_IsTaiwan()	{ return LC_GetLocalType() == LC_TAIWAN ? true : false; }
-
-bool LC_IsWorldEdition()
-{
-	return LC_IsWE_Korea() || LC_IsEurope();
-}
-
-bool LC_IsEurope()
-{
-	eLocalization val = LC_GetLocalType();
-
-	switch ((int) val)
-	{
-		case LC_ENGLISH:
-		case LC_GERMANY:
-		case LC_FRANCE:
-		case LC_ITALY:
-		case LC_TURKEY:
-		case LC_POLAND:
-		case LC_UK:
-		case LC_SPAIN:
-		case LC_PORTUGAL:
-		case LC_GREEK:
-		case LC_RUSSIA:
-		case LC_DENMARK:
-		case LC_BULGARIA:
-		case LC_CROATIA:
-		case LC_MEXICO: // 남미지만 GF에서 서비스 하므로 여기 넣음
-		case LC_ARABIA: // 중동이지만 GF에서 서비스 하므로 여기 넣음
-		case LC_CZECH:
-		case LC_ROMANIA:
-		case LC_HUNGARY:
-		case LC_NETHERLANDS:
-		case LC_USA:
-		case LC_WE_KOREA:	// 한국이지만 UK 버전 기반이므로 여기 넣음
-		case LC_TAIWAN:		// 대만이지만 WE_KOREA 버전 기반이므로 여기 넣음
-		case LC_JAPAN:		// 일본이지만 WE(World Edition -_-) 버전이므로 여기 넣음
-		case LC_NEWCIBN:
-		case LC_CANADA:	// 캐나다 GF에서 서비스 시작
-			return true;
-	}
-
-	return false;
-}
-
