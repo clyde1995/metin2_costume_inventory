@@ -13,7 +13,6 @@ enum
 	INPROC_DB,
 	INPROC_P2P,
 	INPROC_AUTH,
-	INPROC_TEEN,
 };
 
 void LoginFailure(LPDESC d, const char * c_pszStatus);
@@ -177,7 +176,7 @@ protected:
 protected:
 	void		MapLocations(const char * c_pData);
 	void		LoginSuccess(DWORD dwHandle, const char *data);
-	void		PlayerCreateFailure(LPDESC d, BYTE bType);	// 0 = ÀÏ¹İ ½ÇÆĞ 1 = ÀÌ¹Ì ÀÖÀ½
+	void		PlayerCreateFailure(LPDESC d, BYTE bType);	// 0 = ì¼ë°˜ ì‹¤íŒ¨ 1 = ì´ë¯¸ ìˆìŒ
 	void		PlayerDeleteSuccess(LPDESC d, const char * data);
 	void		PlayerDeleteFail(LPDESC d);
 	void		PlayerLoad(LPDESC d, const char* data);
@@ -240,12 +239,6 @@ protected:
 
 	void		SetEventFlag(const char* c_pData);
 
-	void		BillingRepair(const char * c_pData);
-	void		BillingExpire(const char * c_pData);
-	void		BillingLogin(const char * c_pData);
-	void		BillingCheck(const char * c_pData);
-	void		VCard(const char * c_pData);
-
 	void		CreateObject(const char * c_pData);
 	void		DeleteObject(const char * c_pData);
 	void		UpdateLand(const char * c_pData);
@@ -268,14 +261,12 @@ protected:
 
 	void		ChangeMonarchLord(TPacketChangeMonarchLordACK* data);
 	void		UpdateMonarchInfo(TMonarchInfo* data);
-	void		AddBlockCountryIp(TPacketBlockCountryIp * data);
-	void		BlockException(TPacketBlockException * data);
 
 	// MYSHOP_PRICE_LIST
-	/// ¾ÆÀÌÅÛ °¡°İÁ¤º¸ ¸®½ºÆ® ¿äÃ»¿¡ ´ëÇÑ ÀÀ´ä ÆĞÅ¶(HEADER_DG_MYSHOP_PRICELIST_RES) Ã³¸®ÇÔ¼ö
+	/// ì•„ì´í…œ ê°€ê²©ì •ë³´ ë¦¬ìŠ¤íŠ¸ ìš”ì²­ì— ëŒ€í•œ ì‘ë‹µ íŒ¨í‚·(HEADER_DG_MYSHOP_PRICELIST_RES) ì²˜ë¦¬í•¨ìˆ˜
 	/**
-	* @param	d ¾ÆÀÌÅÛ °¡°İÁ¤º¸ ¸®½ºÆ®¸¦ ¿äÃ»ÇÑ ÇÃ·¹ÀÌ¾îÀÇ descriptor
-	* @param	p ÆĞÅ¶µ¥ÀÌÅÍÀÇ Æ÷ÀÎÅÍ
+	* @param	d ì•„ì´í…œ ê°€ê²©ì •ë³´ ë¦¬ìŠ¤íŠ¸ë¥¼ ìš”ì²­í•œ í”Œë ˆì´ì–´ì˜ descriptor
+	* @param	p íŒ¨í‚·ë°ì´í„°ì˜ í¬ì¸í„°
 	*/
 	void		MyshopPricelistRes( LPDESC d, const TPacketMyshopPricelistHeader* p );
 	// END_OF_MYSHOP_PRICE_LIST
@@ -285,7 +276,7 @@ protected:
 	//END_RELOAD_ADMIN
 
 	void		DetailLog(const TPacketNeedLoginLogInfo* info);
-	// µ¶ÀÏ ¼±¹° ±â´É Å×½ºÆ®
+	// ë…ì¼ ì„ ë¬¼ ê¸°ëŠ¥ í…ŒìŠ¤íŠ¸
 	void		ItemAwardInformer(TPacketItemAwardInfromer* data);
 
 	void		RespondChannelStatus(LPDESC desc, const char* pcData);
@@ -316,7 +307,6 @@ class CInputP2P : public CInputProcessor
 		void		Disconnect(const char * c_pData);
 		void		MessengerAdd(const char * c_pData);
 		void		MessengerRemove(const char * c_pData);
-		void		MessengerMobile(const char * c_pData);
 		void		FindPosition(LPDESC d, const char* c_pData);
 		void		WarpCharacter(const char* c_pData);
 		void		GuildWarZoneMapIndex(const char* c_pData);
@@ -325,7 +315,6 @@ class CInputP2P : public CInputProcessor
 		void		XmasWarpSantaReply(const char * c_pData);
 		void		LoginPing(LPDESC d, const char * c_pData);
 		void		BlockChat(const char * c_pData);
-		void		PCBangUpdate(const char* c_pData);
 		void		IamAwake(LPDESC d, const char * c_pData);
 
 	protected:
@@ -343,24 +332,6 @@ class CInputAuth : public CInputProcessor
 
 	public:
 		void		Login(LPDESC d, const char * c_pData);
-};
-
-class CInputTeen : public CInputProcessor
-{
-	public :
-		virtual BYTE GetType() { return INPROC_TEEN; }
-
-		void SetStep(int step);
-
-	protected :
-		virtual bool Process(LPDESC lpDesc, const void * c_pvOrig, int iBytes, int & r_iBytesProceed);
-		virtual int	Analyze(LPDESC d, BYTE bHeader, const char * c_pData) { return 0; };
-
-	private:
-		int	m_step;
-
-		bool ProcessHandshake(LPDESC lpDesc, const void * c_pvOrig, size_t uiBytes, int & r_iBytesProceed);
-		bool ProcessMain(LPDESC lpDesc, const void * c_pvOrig, size_t uiBytes, int & r_iBytesProceed);
 };
 
 #endif /* __INC_METIN_II_GAME_INPUT_PROCESSOR__ */

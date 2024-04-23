@@ -14,7 +14,6 @@
 LPCLIENT_DESC db_clientdesc = NULL;
 LPCLIENT_DESC g_pkAuthMasterDesc = NULL;
 LPCLIENT_DESC g_NetmarbleDBDesc = NULL;
-LPCLIENT_DESC g_TeenDesc		= NULL;
 
 static const char* GetKnownClientDescName(LPCLIENT_DESC desc) {
 	if (desc == db_clientdesc) {
@@ -23,9 +22,7 @@ static const char* GetKnownClientDescName(LPCLIENT_DESC desc) {
 		return "g_pkAuthMasterDesc";
 	} else if (desc == g_NetmarbleDBDesc) {
 		return "g_NetmarbleDBDesc";
-	} else if (desc == g_TeenDesc) {
-		return "g_TeenDesc";
-	}
+	} 
 	return "unknown";
 }
 
@@ -75,7 +72,6 @@ void CLIENT_DESC::Destroy()
 		CPartyManager::instance().DeleteAllParty();
 		CPartyManager::instance().DisablePCParty();
 		CGuildManager::instance().StopAllGuildWar();
-		DBManager::instance().StopAllBilling();
 	}
 
 	SPDLOG_DEBUG("SYSTEM: closing client socket.");
@@ -97,7 +93,7 @@ bool CLIENT_DESC::Connect(int iPhaseWhenSucceed)
 	if (iPhaseWhenSucceed != 0)
 		m_iPhaseWhenSucceed = iPhaseWhenSucceed;
 
-	if (get_global_time() - m_LastTryToConnectTime < 3)	// 3ÃÊ
+	if (get_global_time() - m_LastTryToConnectTime < 3)	// 3ì´ˆ
 		return false;
 
 	m_LastTryToConnectTime = get_global_time();
@@ -220,7 +216,7 @@ void CLIENT_DESC::SetPhase(int iPhase)
 
 					SPDLOG_DEBUG("DB_SETUP current user {} size {}", p.dwLoginCount, buf.size());
 
-					// ÆÄÆ¼¸¦ Ã³¸®ÇÒ ¼ö ÀÖ°Ô µÊ.
+					// íŒŒí‹°ë¥¼ ì²˜ë¦¬í•  ìˆ˜ ìžˆê²Œ ë¨.
 					CPartyManager::instance().EnablePCParty();
 					//CPartyManager::instance().SendPartyToDB();
 				}
@@ -242,11 +238,6 @@ void CLIENT_DESC::SetPhase(int iPhase)
 
 		case PHASE_CLOSE:
 			m_pInputProcessor = NULL;
-			break;
-
-		case PHASE_TEEN:
-			m_inputTeen.SetStep(0);
-			m_pInputProcessor = &m_inputTeen;
 			break;
 
 	}
@@ -301,7 +292,7 @@ void CLIENT_DESC::Update(DWORD t)
 void CLIENT_DESC::UpdateChannelStatus(DWORD t, bool fForce)
 {
 	enum {
-		CHANNELSTATUS_UPDATE_PERIOD = 5*60*1000,	// 5ºÐ¸¶´Ù
+		CHANNELSTATUS_UPDATE_PERIOD = 5*60*1000,	// 5ë¶„ë§ˆë‹¤
 	};
 	if (fForce || m_tLastChannelStatusUpdateTime+CHANNELSTATUS_UPDATE_PERIOD < t) {
 		int iTotal; 

@@ -63,12 +63,12 @@ CGuild::CGuild(TGuildCreateParameter & cp)
 
 	strlcpy(m_data.name, cp.name, sizeof(m_data.name));
 	m_data.master_pid = cp.master->GetPlayerID();
-	strlcpy(m_data.grade_array[0].grade_name, LC_TEXT("±ÊµÂ¿Â"), sizeof(m_data.grade_array[0].grade_name));
+	strlcpy(m_data.grade_array[0].grade_name, LC_TEXT("Leader"), sizeof(m_data.grade_array[0].grade_name));
 	m_data.grade_array[0].auth_flag = GUILD_AUTH_ADD_MEMBER | GUILD_AUTH_REMOVE_MEMBER | GUILD_AUTH_NOTICE | GUILD_AUTH_USE_SKILL;
 
 	for (int i = 1; i < GUILD_GRADE_COUNT; ++i)
 	{
-		strlcpy(m_data.grade_array[i].grade_name, LC_TEXT("±ÊµÂø¯"), sizeof(m_data.grade_array[i].grade_name));
+		strlcpy(m_data.grade_array[i].grade_name, LC_TEXT("Member"), sizeof(m_data.grade_array[i].grade_name));
 		m_data.grade_array[i].auth_flag = 0;
 	}
 
@@ -226,11 +226,6 @@ bool CGuild::RemoveMember(DWORD pid)
 		//GuildRemoveAffect(ch);
 		m_memberOnline.erase(ch);
 		ch->SetGuild(NULL);
-	}
-
-	if ( LC_IsBrazil() == true )
-	{
-		DBManager::instance().Query("REPLACE INTO guild_invite_limit VALUES(%d, %d)", GetID(), get_global_time());
 	}
 
 	return true;
@@ -418,7 +413,7 @@ void CGuild::SendListPacket(LPCHARACTER ch)
 	   Count (byte)
 	   [
 	   ...
-	   name_flag 1 - ¿Ã∏ß¿ª ∫∏≥ª¥¿≥ƒ æ»∫∏≥ª¥¿≥ƒ
+	   name_flag 1 - Ïù¥Î¶ÑÏùÑ Î≥¥ÎÇ¥ÎäêÎÉê ÏïàÎ≥¥ÎÇ¥ÎäêÎÉê
 	   name CHARACTER_NAME_MAX_LEN+1
 	   ] * Count
 
@@ -560,7 +555,7 @@ void CGuild::LoadGuildMemberData(SQLMsg* pmsg)
 void CGuild::LoadGuildGradeData(SQLMsg* pmsg)
 {
 	/*
-    // 15∞≥ æ∆¥“ ∞°¥…º∫ ¡∏¿Á
+    // 15Í∞ú ÏïÑÎãê Í∞ÄÎä•ÏÑ± Ï°¥Ïû¨
 	if (pmsg->Get()->iNumRows != 15)
 	{
 		SPDLOG_ERROR("Query failed: getting guild grade data. GuildID({})", GetID());
@@ -698,7 +693,7 @@ void CGuild::__P2PUpdateGrade(SQLMsg* pmsg)
 
 		grade--;
 
-		// µÓ±ﬁ ∏Ìƒ™¿Ã «ˆ¿ÁøÕ ¥Ÿ∏£¥Ÿ∏È æ˜µ•¿Ã∆Æ
+		// Îì±Í∏â Î™ÖÏπ≠Ïù¥ ÌòÑÏû¨ÏôÄ Îã§Î•¥Îã§Î©¥ ÏóÖÎç∞Ïù¥Ìä∏
 		if (0 != strcmp(m_data.grade_array[grade].grade_name, name))
 		{
 			strlcpy(m_data.grade_array[grade].grade_name, name, sizeof(m_data.grade_array[grade].grade_name));
@@ -920,7 +915,7 @@ bool CGuild::OfferExp(LPCHARACTER ch, int amount)
 
 	if (ch->GetExp() < (DWORD) amount)
 	{
-		ch->ChatPacket(CHAT_TYPE_INFO, LC_TEXT("<±ÊµÂ> ¡¶∞¯«œ∞Ì¿⁄ «œ¥¬ ∞Ê«Ëƒ°∞° ≥≤¿∫ ∞Ê«Ëƒ°∫∏¥Ÿ ∏πΩ¿¥œ¥Ÿ."));
+		ch->ChatPacket(CHAT_TYPE_INFO, LC_TEXT("[Guild] Provided Experience is larger then left Experience."));
 		return false;
 	}
 
@@ -1031,7 +1026,7 @@ void CGuild::DeleteComment(LPCHARACTER ch, DWORD comment_id)
 		pmsg = DBManager::instance().DirectQuery("DELETE FROM guild_comment%s WHERE id = %u AND guild_id = %u AND name = '%s'",get_table_postfix(), comment_id, m_data.guild_id, ch->GetName());
 
 	if (pmsg->Get()->uiAffectedRows == 0 || pmsg->Get()->uiAffectedRows == (uint32_t)-1)
-		ch->ChatPacket(CHAT_TYPE_INFO, LC_TEXT("<±ÊµÂ> ªË¡¶«“ ºˆ æ¯¥¬ ±€¿‘¥œ¥Ÿ."));
+		ch->ChatPacket(CHAT_TYPE_INFO, LC_TEXT("[Guild] This message cannot be deleted."));
 	else
 		RefreshCommentForce(ch->GetPlayerID());
 
@@ -1084,7 +1079,7 @@ void CGuild::RefreshCommentForce(DWORD player_id)
         d->RawPacket(szName, sizeof(szName));
 
 		if (i == pmsg->Get()->uiNumRows - 1)
-			d->Packet(szContent, sizeof(szContent)); // ∏∂¡ˆ∏∑ ¡Ÿ¿Ã∏È ∫∏≥ª±‚
+			d->Packet(szContent, sizeof(szContent)); // ÎßàÏßÄÎßâ Ï§ÑÏù¥Î©¥ Î≥¥ÎÇ¥Í∏∞
 		else
             d->RawPacket(szContent, sizeof(szContent));
 	}
@@ -1263,7 +1258,7 @@ void CGuild::UseSkill(DWORD dwVnum, LPCHARACTER ch, DWORD pid)
 
 	if ((pkSk->dwFlag & SKILL_FLAG_SELFONLY))
 	{
-		// ¿ÃπÃ ∞…∑¡ ¿÷¿∏π«∑Œ ªÁøÎ«œ¡ˆ æ ¿Ω.
+		// Ïù¥ÎØ∏ Í±∏Î†§ ÏûàÏúºÎØÄÎ°ú ÏÇ¨Ïö©ÌïòÏßÄ ÏïäÏùå.
 		if (ch->FindAffect(pkSk->dwVnum))
 			return;
 
@@ -1282,7 +1277,7 @@ void CGuild::UseSkill(DWORD dwVnum, LPCHARACTER ch, DWORD pid)
 
 	if (GetSP() < iNeededSP)
 	{
-		ch->ChatPacket(CHAT_TYPE_INFO, LC_TEXT("<±ÊµÂ> øÎΩ≈∑¬¿Ã ∫Œ¡∑«’¥œ¥Ÿ. (%d, %d)"), GetSP(), iNeededSP);
+		ch->ChatPacket(CHAT_TYPE_INFO, LC_TEXT("[Guild] Not enough Dragon Ghost. (%d, %d)"), GetSP(), iNeededSP);
 		return;
 	}
 
@@ -1291,7 +1286,7 @@ void CGuild::UseSkill(DWORD dwVnum, LPCHARACTER ch, DWORD pid)
 
 	if (!abSkillUsable[dwRealVnum])
 	{
-		ch->ChatPacket(CHAT_TYPE_INFO, LC_TEXT("<±ÊµÂ> ƒ≈∏¿”¿Ã ≥°≥™¡ˆ æ æ∆ ±ÊµÂ Ω∫≈≥¿ª ªÁøÎ«“ ºˆ æ¯Ω¿¥œ¥Ÿ."));
+		ch->ChatPacket(CHAT_TYPE_INFO, LC_TEXT("[Guild] You cannot use the guild skills yet."));
 		return;
 	}
 
@@ -1310,12 +1305,12 @@ void CGuild::UseSkill(DWORD dwVnum, LPCHARACTER ch, DWORD pid)
 	//GuildPointChange(POINT_SP, -iNeededSP);
 
 	if (test_server)
-		ch->ChatPacket(CHAT_TYPE_INFO, LC_TEXT("<±ÊµÂ> %d Ω∫≈≥¿ª ªÁøÎ«‘ (%d, %d) to %u"), dwVnum, GetSP(), iNeededSP, pid);
+		ch->ChatPacket(CHAT_TYPE_INFO, LC_TEXT("[Guild] %d skill used (%d, %d) to %u"), dwVnum, GetSP(), iNeededSP, pid);
 
 	switch (dwVnum)
 	{
 		case GUILD_SKILL_TELEPORT:
-			// «ˆ¿Á º≠πˆø° ¿÷¥¬ ªÁ∂˜¿ª ∏’¿˙ Ω√µµ.
+			// ÌòÑÏû¨ ÏÑúÎ≤ÑÏóê ÏûàÎäî ÏÇ¨ÎûåÏùÑ Î®ºÏ†Ä ÏãúÎèÑ.
 			SendDBSkillUpdate(-iNeededSP);
 			if ((victim = (CHARACTER_MANAGER::instance().FindByPID(pid))))
 				ch->WarpSet(victim->GetX(), victim->GetY());
@@ -1323,15 +1318,15 @@ void CGuild::UseSkill(DWORD dwVnum, LPCHARACTER ch, DWORD pid)
 			{
 				if (m_memberP2POnline.find(pid) != m_memberP2POnline.end())
 				{
-					// ¥Ÿ∏• º≠πˆø° ∑Œ±◊¿Œµ» ªÁ∂˜¿Ã ¿÷¿Ω -> ∏ﬁΩ√¡ˆ ∫∏≥ª ¡¬«•∏¶ πﬁæ∆ø¿¿⁄
-					// 1. A.pid, B.pid ∏¶ ª—∏≤
-					// 2. B.pid∏¶ ∞°¡¯ º≠πˆ∞° ª—∏∞º≠πˆø°∞‘ A.pid, ¡¬«• ∏¶ ∫∏≥ø
-					// 3. øˆ«¡
+					// Îã§Î•∏ ÏÑúÎ≤ÑÏóê Î°úÍ∑∏Ïù∏Îêú ÏÇ¨ÎûåÏù¥ ÏûàÏùå -> Î©îÏãúÏßÄ Î≥¥ÎÇ¥ Ï¢åÌëúÎ•º Î∞õÏïÑÏò§Ïûê
+					// 1. A.pid, B.pid Î•º ÎøåÎ¶º
+					// 2. B.pidÎ•º Í∞ÄÏßÑ ÏÑúÎ≤ÑÍ∞Ä ÎøåÎ¶∞ÏÑúÎ≤ÑÏóêÍ≤å A.pid, Ï¢åÌëú Î•º Î≥¥ÎÉÑ
+					// 3. ÏõåÌîÑ
 					CCI * pcci = P2P_MANAGER::instance().FindByPID(pid);
 
 					if (pcci->bChannel != g_bChannel)
 					{
-						ch->ChatPacket(CHAT_TYPE_INFO, LC_TEXT("<±ÊµÂ> ªÛ¥Î∞° %d √§≥Œø° ¿÷Ω¿¥œ¥Ÿ. («ˆ¿Á √§≥Œ %d)"), pcci->bChannel, g_bChannel);
+						ch->ChatPacket(CHAT_TYPE_INFO, LC_TEXT("[Guild] This player is on channel %d. (Current channel: %d)"), pcci->bChannel, g_bChannel);
 					}
 					else
 					{
@@ -1344,7 +1339,7 @@ void CGuild::UseSkill(DWORD dwVnum, LPCHARACTER ch, DWORD pid)
 					}
 				}
 				else
-					ch->ChatPacket(CHAT_TYPE_INFO, LC_TEXT("<±ÊµÂ> ªÛ¥Î∞° ø¬∂Û¿Œ ªÛ≈¬∞° æ∆¥’¥œ¥Ÿ."));
+					ch->ChatPacket(CHAT_TYPE_INFO, LC_TEXT("[Guild] This player is not online."));
 			}
 			break;
 
@@ -1358,13 +1353,13 @@ void CGuild::UseSkill(DWORD dwVnum, LPCHARACTER ch, DWORD pid)
 			{
 				/*if (ch->GetPlayerID() != GetMasterPID())
 				  {
-				  ch->ChatPacket(CHAT_TYPE_INFO, LC_TEXT("<±ÊµÂ> ±ÊµÂ¿Â∏∏ ±ÊµÂ Ω∫≈≥¿ª ªÁøÎ«“ ºˆ ¿÷Ω¿¥œ¥Ÿ."));
+				  ch->ChatPacket(CHAT_TYPE_INFO, LC_TEXT("[Guild] Only guild leaders can use guild skills."));
 				  return;
 				  }*/
 
 				if (!UnderAnyWar())
 				{
-					ch->ChatPacket(CHAT_TYPE_INFO, LC_TEXT("<±ÊµÂ> ±ÊµÂ Ω∫≈≥¿∫ ±ÊµÂ¿¸ ¡ﬂø°∏∏ ªÁøÎ«“ ºˆ ¿÷Ω¿¥œ¥Ÿ."));
+					ch->ChatPacket(CHAT_TYPE_INFO, LC_TEXT("[Guild] This guild skill can only be used during war."));
 					return;
 				}
 
@@ -1470,14 +1465,7 @@ void CGuild::UpdateSkill(BYTE skill_point, BYTE* skill_levels)
 
 static DWORD __guild_levelup_exp(int level)
 {
-	if (LC_IsYMIR())
-	{
-		return guild_exp_table[level];
-	}
-	else
-	{
-		return guild_exp_table2[level];
-	}
+	return guild_exp_table2[level];
 }
 
 void CGuild::GuildPointChange(BYTE type, int amount, bool save)
@@ -1731,7 +1719,7 @@ bool CGuild::ChargeSP(LPCHARACTER ch, int iSP)
 
 	SendDBSkillUpdate(iSP);
 	{
-		ch->ChatPacket(CHAT_TYPE_INFO, LC_TEXT("<±ÊµÂ> %u¿« øÎΩ≈∑¬¿ª »∏∫π«œø¥Ω¿¥œ¥Ÿ."), iSP);
+		ch->ChatPacket(CHAT_TYPE_INFO, LC_TEXT("[Guild] %u Dragon ghost points have been restored."), iSP);
 	}
 	return true;
 }
@@ -1776,19 +1764,6 @@ int CGuild::GetMaxMemberCount()
 		m_iMemberCountBonus = 0;
 	// END_GUILD_IS_FULL_BUG_FIX
 
-	if ( LC_IsHongKong() == true )
-	{
-		quest::PC* pPC = quest::CQuestManager::instance().GetPC(GetMasterPID());
-
-		if ( pPC != NULL )
-		{
-			if ( pPC->GetFlag("guild.is_unlimit_member") == 1 )
-			{
-				return INT_MAX;
-			}
-		}
-	}
-
 	return 32 + 2 * (m_data.level-1) + m_iMemberCountBonus;
 }
 // END_OF_GUILD_MEMBER_COUNT_BONUS
@@ -1805,7 +1780,7 @@ void CGuild::RequestDepositMoney(LPCHARACTER ch, int iGold)
 {
 	if (false==ch->CanDeposit())
 	{
-		ch->ChatPacket(CHAT_TYPE_INFO, LC_TEXT("<±ÊµÂ> ¿·Ω√»ƒø° ¿ÃøÎ«ÿ¡÷Ω Ω√ø¿"));
+		ch->ChatPacket(CHAT_TYPE_INFO, LC_TEXT("[Guild] Please try again later."));
 		return;
 	}
 
@@ -1832,19 +1807,19 @@ void CGuild::RequestWithdrawMoney(LPCHARACTER ch, int iGold)
 {
 	if (false==ch->CanDeposit())
 	{
-		ch->ChatPacket(CHAT_TYPE_INFO, LC_TEXT("<±ÊµÂ> ¿·Ω√»ƒø° ¿ÃøÎ«ÿ¡÷Ω Ω√ø¿"));
+		ch->ChatPacket(CHAT_TYPE_INFO, LC_TEXT("[Guild] Please try again later."));
 		return;
 	}
 
 	if (ch->GetPlayerID() != GetMasterPID())
 	{
-		ch->ChatPacket(CHAT_TYPE_INFO, LC_TEXT("<±ÊµÂ> ±ÊµÂ ±›∞Ìø°º± ±ÊµÂ¿Â∏∏ √‚±›«“ ºˆ ¿÷Ω¿¥œ¥Ÿ."));
+		ch->ChatPacket(CHAT_TYPE_INFO, LC_TEXT("[Guild] Only the guild leader can withdraw Yang."));
 		return;
 	}
 
 	if (m_data.gold < iGold)
 	{
-		ch->ChatPacket(CHAT_TYPE_INFO, LC_TEXT("<±ÊµÂ> ∞°¡ˆ∞Ì ¿÷¥¬ µ∑¿Ã ∫Œ¡∑«’¥œ¥Ÿ."));
+		ch->ChatPacket(CHAT_TYPE_INFO, LC_TEXT("[Guild] You do not have enough Yang."));
 		return;
 	}
 
@@ -1897,11 +1872,11 @@ bool CGuild::HasLand()
 }
 
 // GUILD_JOIN_BUG_FIX
-/// ±ÊµÂ √ ¥Î event ¡§∫∏
+/// Í∏∏Îìú Ï¥àÎåÄ event Ï†ïÎ≥¥
 EVENTINFO(TInviteGuildEventInfo)
 {
-	DWORD	dwInviteePID;		///< √ ¥Îπﬁ¿∫ character ¿« PID
-	DWORD	dwGuildID;		///< √ ¥Î«— Guild ¿« ID
+	DWORD	dwInviteePID;		///< Ï¥àÎåÄÎ∞õÏùÄ character Ïùò PID
+	DWORD	dwGuildID;		///< Ï¥àÎåÄÌïú Guild Ïùò ID
 
 	TInviteGuildEventInfo()
 	: dwInviteePID( 0 )
@@ -1911,8 +1886,8 @@ EVENTINFO(TInviteGuildEventInfo)
 };
 
 /**
- * ±ÊµÂ √ ¥Î event callback «‘ºˆ.
- * event ∞° πﬂµø«œ∏È √ ¥Î ∞≈¿˝∑Œ √≥∏Æ«—¥Ÿ.
+ * Í∏∏Îìú Ï¥àÎåÄ event callback Ìï®Ïàò.
+ * event Í∞Ä Î∞úÎèôÌïòÎ©¥ Ï¥àÎåÄ Í±∞Ï†àÎ°ú Ï≤òÎ¶¨ÌïúÎã§.
  */
 EVENTFUNC( GuildInviteEvent )
 {
@@ -1939,7 +1914,7 @@ void CGuild::Invite( LPCHARACTER pchInviter, LPCHARACTER pchInvitee )
 {
 	if (quest::CQuestManager::instance().GetPCForce(pchInviter->GetPlayerID())->IsRunning() == true)
 	{
-	    pchInviter->ChatPacket(CHAT_TYPE_INFO, LC_TEXT("<±ÊµÂ> ªÛ¥ÎπÊ¿Ã √ ¥Î Ω≈√ª¿ª πﬁ¿ª ºˆ æ¯¥¬ ªÛ≈¬¿‘¥œ¥Ÿ."));
+	    pchInviter->ChatPacket(CHAT_TYPE_INFO, LC_TEXT("[Guild] The other person is unable to accept the invitation."));
 	    return;
 	}
 
@@ -1949,17 +1924,17 @@ void CGuild::Invite( LPCHARACTER pchInviter, LPCHARACTER pchInvitee )
 
 	if ( pchInvitee->IsBlockMode( BLOCK_GUILD_INVITE ) ) 
 	{
-		pchInviter->ChatPacket( CHAT_TYPE_INFO, LC_TEXT("<±ÊµÂ> ªÛ¥ÎπÊ¿Ã ±ÊµÂ √ ¥Î ∞≈∫Œ ªÛ≈¬¿‘¥œ¥Ÿ.") );
+		pchInviter->ChatPacket( CHAT_TYPE_INFO, LC_TEXT("[Guild] The player has declined the guild invitation.") );
 		return;
 	} 
 	else if ( !HasGradeAuth( GetMember( pchInviter->GetPlayerID() )->grade, GUILD_AUTH_ADD_MEMBER ) ) 
 	{
-		pchInviter->ChatPacket( CHAT_TYPE_INFO, LC_TEXT("<±ÊµÂ> ±ÊµÂø¯¿ª √ ¥Î«“ ±««—¿Ã æ¯Ω¿¥œ¥Ÿ.") );
+		pchInviter->ChatPacket( CHAT_TYPE_INFO, LC_TEXT("[Guild] You do not have the authority to invite someone to join the guild.") );
 		return;
 	} 
 	else if ( pchInvitee->GetEmpire() != pchInviter->GetEmpire() ) 
 	{
-		pchInviter->ChatPacket( CHAT_TYPE_INFO, LC_TEXT("<±ÊµÂ> ¥Ÿ∏• ¡¶±π ªÁ∂˜¿ª ±ÊµÂø° √ ¥Î«“ ºˆ æ¯Ω¿¥œ¥Ÿ.") );
+		pchInviter->ChatPacket( CHAT_TYPE_INFO, LC_TEXT("[Guild] You cannot invite players from another kingdom into the guild.") );
 		return;
 	}
 
@@ -1969,18 +1944,18 @@ void CGuild::Invite( LPCHARACTER pchInviter, LPCHARACTER pchInvitee )
 		case GERR_NONE: break;
 		case GERR_WITHDRAWPENALTY:
 						pchInviter->ChatPacket( CHAT_TYPE_INFO, 
-								LC_TEXT("<±ÊµÂ> ≈ª≈«— »ƒ %d¿œ¿Ã ¡ˆ≥™¡ˆ æ ¿∫ ªÁ∂˜¿∫ ±ÊµÂø° √ ¥Î«“ ºˆ æ¯Ω¿¥œ¥Ÿ."), 
+								LC_TEXT("[Guild] This player can be invited again after %d day(s)."), 
 								quest::CQuestManager::instance().GetEventFlag( "guild_withdraw_delay" ) );
 						return;
 		case GERR_COMMISSIONPENALTY:
 						pchInviter->ChatPacket( CHAT_TYPE_INFO, 
-								LC_TEXT("<±ÊµÂ> ±ÊµÂ∏¶ «ÿªÍ«— ¡ˆ %d¿œ¿Ã ¡ˆ≥™¡ˆ æ ¿∫ ªÁ∂˜¿∫ ±ÊµÂø° √ ¥Î«“ ºˆ æ¯Ω¿¥œ¥Ÿ."), 
+								LC_TEXT("[Guild] After the rearrangement you can invite members again after %d days."), 
 								quest::CQuestManager::instance().GetEventFlag( "guild_disband_delay") );
 						return;
-		case GERR_ALREADYJOIN:	pchInviter->ChatPacket(CHAT_TYPE_INFO, LC_TEXT("<±ÊµÂ> ªÛ¥ÎπÊ¿Ã ¿ÃπÃ ¥Ÿ∏• ±ÊµÂø° º”«ÿ¿÷Ω¿¥œ¥Ÿ.")); return;
-		case GERR_GUILDISFULL:	pchInviter->ChatPacket(CHAT_TYPE_INFO, LC_TEXT("<±ÊµÂ> √÷¥Î ±ÊµÂø¯ ºˆ∏¶ √ ∞˙«ﬂΩ¿¥œ¥Ÿ.")); return;
-		case GERR_GUILD_IS_IN_WAR : pchInviter->ChatPacket( CHAT_TYPE_INFO, LC_TEXT("<±ÊµÂ> «ˆ¿Á ±ÊµÂ∞° ¿¸¿Ô ¡ﬂ ¿‘¥œ¥Ÿ.") ); return;
-		case GERR_INVITE_LIMIT : pchInviter->ChatPacket( CHAT_TYPE_INFO, LC_TEXT("<±ÊµÂ> «ˆ¿Á Ω≈±‘ ∞°¿‘ ¡¶«— ªÛ≈¬ ¿‘¥œ¥Ÿ.") ); return;
+		case GERR_ALREADYJOIN:	pchInviter->ChatPacket(CHAT_TYPE_INFO, LC_TEXT("[Guild] This person is already a member of another Guild.")); return;
+		case GERR_GUILDISFULL:	pchInviter->ChatPacket(CHAT_TYPE_INFO, LC_TEXT("[Guild] The maximum guild capacity has been reached.")); return;
+		case GERR_GUILD_IS_IN_WAR : pchInviter->ChatPacket( CHAT_TYPE_INFO, LC_TEXT("[Guild] Your guild is currently at war.") ); return;
+		case GERR_INVITE_LIMIT : pchInviter->ChatPacket( CHAT_TYPE_INFO, LC_TEXT("[Guild] You are currently closed to new signups.") ); return;
 
 		default: SPDLOG_ERROR("ignore guild join error({})", (int) errcode ); return;
 	}
@@ -1989,7 +1964,7 @@ void CGuild::Invite( LPCHARACTER pchInviter, LPCHARACTER pchInvitee )
 		return;
 
 	//
-	// ¿Ã∫•∆Æ ª˝º∫
+	// Ïù¥Î≤§Ìä∏ ÏÉùÏÑ±
 	// 
 	TInviteGuildEventInfo* pInfo = AllocEventInfo<TInviteGuildEventInfo>();
 	pInfo->dwInviteePID = pchInvitee->GetPlayerID();
@@ -1998,7 +1973,7 @@ void CGuild::Invite( LPCHARACTER pchInviter, LPCHARACTER pchInvitee )
 	m_GuildInviteEventMap.insert(EventMap::value_type(pchInvitee->GetPlayerID(), event_create(GuildInviteEvent, pInfo, PASSES_PER_SEC(10))));
 
 	//
-	// √ ¥Î πﬁ¥¬ character ø°∞‘ √ ¥Î ∆–≈∂ ¿¸º€
+	// Ï¥àÎåÄ Î∞õÎäî character ÏóêÍ≤å Ï¥àÎåÄ Ìå®ÌÇ∑ Ï†ÑÏÜ°
 	// 
 
 	DWORD gid = GetID();
@@ -2034,18 +2009,18 @@ void CGuild::InviteAccept( LPCHARACTER pchInvitee )
 		case GERR_NONE: break;
 		case GERR_WITHDRAWPENALTY:
 						pchInvitee->ChatPacket( CHAT_TYPE_INFO, 
-								LC_TEXT("<±ÊµÂ> ≈ª≈«— »ƒ %d¿œ¿Ã ¡ˆ≥™¡ˆ æ ¿∫ ªÁ∂˜¿∫ ±ÊµÂø° √ ¥Î«“ ºˆ æ¯Ω¿¥œ¥Ÿ."), 
+								LC_TEXT("[Guild] This player can be invited again after %d day(s)."), 
 								quest::CQuestManager::instance().GetEventFlag( "guild_withdraw_delay" ) );
 						return;
 		case GERR_COMMISSIONPENALTY:
 						pchInvitee->ChatPacket( CHAT_TYPE_INFO, 
-								LC_TEXT("<±ÊµÂ> ±ÊµÂ∏¶ «ÿªÍ«— ¡ˆ %d¿œ¿Ã ¡ˆ≥™¡ˆ æ ¿∫ ªÁ∂˜¿∫ ±ÊµÂø° √ ¥Î«“ ºˆ æ¯Ω¿¥œ¥Ÿ."), 
+								LC_TEXT("[Guild] After the rearrangement you can invite members again after %d days."), 
 								quest::CQuestManager::instance().GetEventFlag( "guild_disband_delay") );
 						return;
-		case GERR_ALREADYJOIN:	pchInvitee->ChatPacket(CHAT_TYPE_INFO, LC_TEXT("<±ÊµÂ> ªÛ¥ÎπÊ¿Ã ¿ÃπÃ ¥Ÿ∏• ±ÊµÂø° º”«ÿ¿÷Ω¿¥œ¥Ÿ.")); return;
-		case GERR_GUILDISFULL:	pchInvitee->ChatPacket(CHAT_TYPE_INFO, LC_TEXT("<±ÊµÂ> √÷¥Î ±ÊµÂø¯ ºˆ∏¶ √ ∞˙«ﬂΩ¿¥œ¥Ÿ.")); return;
-		case GERR_GUILD_IS_IN_WAR : pchInvitee->ChatPacket( CHAT_TYPE_INFO, LC_TEXT("<±ÊµÂ> «ˆ¿Á ±ÊµÂ∞° ¿¸¿Ô ¡ﬂ ¿‘¥œ¥Ÿ.") ); return;
-		case GERR_INVITE_LIMIT : pchInvitee->ChatPacket( CHAT_TYPE_INFO, LC_TEXT("<±ÊµÂ> «ˆ¿Á Ω≈±‘ ∞°¿‘ ¡¶«— ªÛ≈¬ ¿‘¥œ¥Ÿ.") ); return;
+		case GERR_ALREADYJOIN:	pchInvitee->ChatPacket(CHAT_TYPE_INFO, LC_TEXT("[Guild] This person is already a member of another Guild.")); return;
+		case GERR_GUILDISFULL:	pchInvitee->ChatPacket(CHAT_TYPE_INFO, LC_TEXT("[Guild] The maximum guild capacity has been reached.")); return;
+		case GERR_GUILD_IS_IN_WAR : pchInvitee->ChatPacket( CHAT_TYPE_INFO, LC_TEXT("[Guild] Your guild is currently at war.") ); return;
+		case GERR_INVITE_LIMIT : pchInvitee->ChatPacket( CHAT_TYPE_INFO, LC_TEXT("[Guild] You are currently closed to new signups.") ); return;
 
 		default: SPDLOG_ERROR("ignore guild join error({})", (int) errcode); return;
 	}
@@ -2085,28 +2060,6 @@ CGuild::GuildJoinErrCode CGuild::VerifyGuildJoinableCondition( const LPCHARACTER
 	else if ( UnderAnyWar() != 0 )
 	{
 		return GERR_GUILD_IS_IN_WAR;
-	}
-	else if ( LC_IsBrazil() == true )
-	{
-		std::unique_ptr<SQLMsg> pMsg( DBManager::instance().DirectQuery("SELECT value FROM guild_invite_limit WHERE id=%d", GetID()) );
-
-		if ( pMsg->Get()->uiNumRows > 0 )
-		{
-			MYSQL_ROW row = mysql_fetch_row(pMsg->Get()->pSQLResult);
-			time_t limit_time=0;
-			str_to_number( limit_time, row[0] );
-
-			if ( test_server == true )
-			{
-				limit_time += quest::CQuestManager::instance().GetEventFlag("guild_invite_limit") * 60;
-			}
-			else
-			{
-				limit_time += quest::CQuestManager::instance().GetEventFlag("guild_invite_limit") * 24 * 60 * 60;
-			}
-
-			if ( get_global_time() < limit_time ) return GERR_INVITE_LIMIT;
-		}
 	}
 
 	return GERR_NONE;

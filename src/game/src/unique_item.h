@@ -40,13 +40,13 @@ enum
 
 	ITEM_GIVE_STAT_RESET_COUNT_VNUM = 70014,
 	ITEM_SKILLFORGET_VNUM = 70037,
-	ITEM_SKILLFORGET2_VNUM = 70055,		// 7, 8 ½ºÅ³ ¸Á°¢¼­
+	ITEM_SKILLFORGET2_VNUM = 70055,		// 7, 8 ìŠ¤í‚¬ ë§ê°ì„œ
 
-	UNIQUE_ITEM_FISH_MIND = 71008,		// ¿ù°£¾î½É
-	UNIQUE_ITEM_SAFEBOX_EXPAND = 71009,		// Ã¢°íÈ®Àå±Ç
-	UNIQUE_ITEM_AUTOLOOT_GOLD = 71010,		// Á¦3ÀÇ ¼Õ
-	UNIQUE_ITEM_EMOTION_MASK = 71011,	// ¿­Á¤ÀÇ °¡¸é
-	UNIQUE_ITEM_EMOTION_MASK2 = 71033,	// ¿­Á¤ÀÇ °¡¸é
+	UNIQUE_ITEM_FISH_MIND = 71008,		// ì›”ê°„ì–´ì‹¬
+	UNIQUE_ITEM_SAFEBOX_EXPAND = 71009,		// ì°½ê³ í™•ìž¥ê¶Œ
+	UNIQUE_ITEM_AUTOLOOT_GOLD = 71010,		// ì œ3ì˜ ì†
+	UNIQUE_ITEM_EMOTION_MASK = 71011,	// ì—´ì •ì˜ ê°€ë©´
+	UNIQUE_ITEM_EMOTION_MASK2 = 71033,	// ì—´ì •ì˜ ê°€ë©´
 
 	ITEM_NEW_YEAR_GREETING_VNUM = 50023,
 
@@ -106,11 +106,11 @@ enum
 
 	REWARD_BOX_UNIQUE_ITEM_CAPE_OF_COURAGE = 76007,
 	
-	// ¿ëÈ¥¼® ÃßÃâ È®·üÀ» ³ô¿©ÁÖ´Â ¾ÆÀÌÅÛ
+	// ìš©í˜¼ì„ ì¶”ì¶œ í™•ë¥ ì„ ë†’ì—¬ì£¼ëŠ” ì•„ì´í…œ
 	DRAGON_SOUL_EXTRACTOR_GROUP = 10600,
-	// ¿ë½É ÃßÃâÇØÁÖ´Â ¾ÆÀÌÅÛ
+	// ìš©ì‹¬ ì¶”ì¶œí•´ì£¼ëŠ” ì•„ì´í…œ
 	DRAGON_HEART_EXTRACTOR_GROUP = 10601,
-	// ¿ëÈ¥¼®¿¡¼­ ÃßÃâÇÒ ¶§ ÁÖ´Â ¿ë½É.
+	// ìš©í˜¼ì„ì—ì„œ ì¶”ì¶œí•  ë•Œ ì£¼ëŠ” ìš©ì‹¬.
 	DRAGON_HEART_VNUM = 100000,
 };
 

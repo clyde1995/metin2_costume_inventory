@@ -5,12 +5,10 @@
 #include "ClientManager.h"
 #include "GuildManager.h"
 #include "ItemAwardManager.h"
-#include "HB.h"
 #include "PrivManager.h"
 #include "MoneyLog.h"
 #include "Marriage.h"
 #include "Monarch.h"
-#include "BlockCountry.h"
 #include "ItemIDRangeManager.h"
 #include <version.h>
 #ifdef __AUCTION__
@@ -28,14 +26,13 @@ std::string g_stLocale = "euckr";
 std::string g_stPlayerDBName = "";
 
 
-bool g_bHotBackup = false;
 BOOL g_test_server = false;
 
-//¥‹¿ß √ 
+//Îã®ÏúÑ Ï¥à
 int g_iPlayerCacheFlushSeconds = 60*7;
 int g_iItemCacheFlushSeconds = 60*5;
 
-//g_iLogoutSeconds ºˆƒ°¥¬ g_iPlayerCacheFlushSeconds øÕ g_iItemCacheFlushSeconds ∫∏¥Ÿ ±ÊæÓæﬂ «—¥Ÿ.
+//g_iLogoutSeconds ÏàòÏπòÎäî g_iPlayerCacheFlushSeconds ÏôÄ g_iItemCacheFlushSeconds Î≥¥Îã§ Í∏∏Ïñ¥Ïïº ÌïúÎã§.
 int g_iLogoutSeconds = 60*10;
 
 
@@ -70,14 +67,12 @@ int main()
 	CConfig Config;
 	CDBManager DBManager; 
 	CClientManager ClientManager;
-	PlayerHB player_hb;
 	CGuildManager GuildManager;
 	CPrivManager PrivManager;
 	CMoneyLog MoneyLog;
 	ItemAwardManager ItemAwardManager;
 	marriage::CManager MarriageManager;
 	CMonarch Monarch;
-	CBlockCountry	BlockCountry;
 	CItemIDRangeManager ItemIDRangeManager;
 #ifdef __AUCTION__
 	AuctionManager auctionManager;
@@ -87,7 +82,6 @@ int main()
 
 	GuildManager.Initialize();
 	MarriageManager.Initialize();
-	BlockCountry.Load();
 	ItemIDRangeManager.Build();
 #ifdef __AUCTION__
 	AuctionManager::instance().Initialize();
@@ -122,13 +116,13 @@ int main()
 
 void emptybeat(LPHEART heart, int pulse)
 {
-	if (!(pulse % heart->passes_per_sec))	// 1√ ø° «—π¯
+	if (!(pulse % heart->passes_per_sec))	// 1Ï¥àÏóê ÌïúÎ≤à
 	{
 	}
 }
 
 //
-// @version	05/06/13 Bang2ni - æ∆¿Ã≈€ ∞°∞›¡§∫∏ ƒ≥Ω√ flush timeout º≥¡§ √ﬂ∞°.
+// @version	05/06/13 Bang2ni - ÏïÑÏù¥ÌÖú Í∞ÄÍ≤©Ï†ïÎ≥¥ Ï∫êÏãú flush timeout ÏÑ§Ï†ï Ï∂îÍ∞Ä.
 //
 int Start()
 {
@@ -170,26 +164,7 @@ int Start()
 	{
 		g_stLocale = szBuf;
 		SPDLOG_INFO("LOCALE set to {}", g_stLocale.c_str());
-
-		// CHINA_DISABLE_HOTBACKUP
-		if ("gb2312" == g_stLocale)
-		{
-			SPDLOG_INFO("CIBN_LOCALE: DISABLE_HOTBACKUP");
-			g_bHotBackup = false;
-		}
-		// END_OF_CHINA_DISABLE_HOTBACKUP
 	}
-
-	int iDisableHotBackup;
-	if (CConfig::instance().GetValue("DISABLE_HOTBACKUP", &iDisableHotBackup))
-	{
-		if (iDisableHotBackup)
-		{
-            SPDLOG_INFO("CONFIG: DISABLE_HOTBACKUP");
-			g_bHotBackup = false;
-		}
-	}
-
 
 	if (!CConfig::instance().GetValue("TABLE_POSTFIX", szBuf, 256))
 	{
@@ -324,35 +299,6 @@ int Start()
 		return false;
 	}
 
-	if (CConfig::instance().GetValue("SQL_HOTBACKUP", line, 256))
-	{
-		sscanf(line, " %s %s %s %s %d ", szAddr, szDB, szUser, szPassword, &iPort);
-		SPDLOG_DEBUG("connecting to MySQL server (hotbackup)");
-
-		int iRetry = 5;
-
-		do
-		{
-			if (CDBManager::instance().Connect(SQL_HOTBACKUP, szAddr, iPort, szDB, szUser, szPassword))
-			{
-				SPDLOG_DEBUG("   OK");
-				break;
-			}
-
-			SPDLOG_DEBUG("   failed, retrying in 5 seconds");
-			SPDLOG_ERROR("   failed, retrying in 5 seconds");
-			sleep(5);
-		}
-		while (iRetry--);
-
-        SPDLOG_INFO("Success HOTBACKUP");
-	}
-	else
-	{
-		SPDLOG_ERROR("SQL_HOTBACKUP not configured");
-		return false;
-	}
-
 	if (!CClientManager::instance().Initialize())
 	{
         SPDLOG_ERROR("ClientManager initialization failed");
@@ -360,12 +306,6 @@ int Start()
 	}
 
     SPDLOG_INFO("ClientManager initialization OK");
-
-    if (!PlayerHB::instance().Initialize())
-	{
-        SPDLOG_ERROR("cannot initialize player hotbackup");
-		return false;
-	}
 
 #ifndef __WIN32__
 	signal(SIGUSR1, emergency_sig);

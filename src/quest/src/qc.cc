@@ -519,7 +519,7 @@ void parse(char * filename)
 
 					if (lexstate.lookahead.token == TK_OR)
 					{
-						// ¥Ÿ¡ﬂ when name
+						// Îã§Ï§ë when name
 						// push to somewhere -.-
 						ps = ST_WHEN_NAME;
 						when_name_arg_vector.push_back(make_pair(current_when_name, current_when_argument));
@@ -539,7 +539,7 @@ void parse(char * filename)
 					current_when_condition = "";
 					if (t.token == TK_WITH)
 					{
-						// here comes ¡∂∞«Ωƒ
+						// here comes Ï°∞Í±¥Ïãù
 						next(&lexstate);
 						ostringstream os;
 						os << (lexstate.t);
@@ -848,7 +848,7 @@ void parse(char * filename)
 			}
 		}
 
-		// quest functionµÈ¿ª ±‚∑œ
+		// quest functionÎì§ÏùÑ Í∏∞Î°ù
 		ouf << all_functions;
 
 		ouf << "}";

@@ -6,10 +6,7 @@
 #include "Main.h"
 #include "QID.h"
 #include "ItemAwardManager.h"
-#include "HB.h"
 #include "Cache.h"
-
-extern bool g_bHotBackup;
 
 extern std::string g_stLocale;
 extern int g_test_server;
@@ -31,7 +28,7 @@ bool CreateItemTableFromRes(MYSQL_RES * res, std::vector<TPlayerItem> * pVec, DW
 
 	int rows;
 
-	if ((rows = mysql_num_rows(res)) <= 0)	// µ¥ÀÌÅÍ ¾øÀ½
+	if ((rows = mysql_num_rows(res)) <= 0)	// ë°ì´í„° ì—†ìŒ
 	{
 		pVec->clear();
 		return true;
@@ -158,7 +155,7 @@ size_t CreatePlayerSaveQuery(char * pszQuery, size_t querySize, TPlayerTable * p
 		pkTab->horse.sStamina,
 		pkTab->horse_skill_point);
 
-	// Binary ·Î ¹Ù²Ù±â À§ÇÑ ÀÓ½Ã °ø°£
+	// Binary ë¡œ ë°”ê¾¸ê¸° ìœ„í•œ ì„ì‹œ ê³µê°„
 	char text[8192 + 1];
 
 	CDBManager::instance().EscapeString(text, pkTab->skills, sizeof(pkTab->skills));
@@ -195,9 +192,6 @@ void CClientManager::PutPlayerCache(TPlayerTable * pNew)
 		m_map_playerCache.insert(TPlayerTableCacheMap::value_type(pNew->id, c));
 	}
 
-	if (g_bHotBackup)
-		PlayerHB::instance().Put(pNew->id);
-
 	c->Put(pNew);
 }
 
@@ -210,7 +204,7 @@ void CClientManager::QUERY_PLAYER_LOAD(CPeer * peer, DWORD dwHandle, TPlayerLoad
 	TPlayerTable * pTab;
 	
 	//
-	// ÇÑ °èÁ¤¿¡ ¼ÓÇÑ ¸ğµç Ä³¸¯ÅÍµé Ä³½¬Ã³¸®
+	// í•œ ê³„ì •ì— ì†í•œ ëª¨ë“  ìºë¦­í„°ë“¤ ìºì‰¬ì²˜ë¦¬
 	//
 	CLoginData * pLoginData = GetLoginDataByAID(packet->account_id);
 
@@ -222,12 +216,12 @@ void CClientManager::QUERY_PLAYER_LOAD(CPeer * peer, DWORD dwHandle, TPlayerLoad
 	}
 
 	//----------------------------------------------------------------
-	// 1. À¯ÀúÁ¤º¸°¡ DBCache ¿¡ Á¸Àç : DBCache¿¡¼­ 
-	// 2. À¯ÀúÁ¤º¸°¡ DBCache ¿¡ ¾øÀ½ : DB¿¡¼­ 
+	// 1. ìœ ì €ì •ë³´ê°€ DBCache ì— ì¡´ì¬ : DBCacheì—ì„œ 
+	// 2. ìœ ì €ì •ë³´ê°€ DBCache ì— ì—†ìŒ : DBì—ì„œ 
 	// ---------------------------------------------------------------
 	
 	//----------------------------------
-	// 1. À¯ÀúÁ¤º¸°¡ DBCache ¿¡ Á¸Àç : DBCache¿¡¼­ 
+	// 1. ìœ ì €ì •ë³´ê°€ DBCache ì— ì¡´ì¬ : DBCacheì—ì„œ 
 	//----------------------------------
 	if ((c = GetPlayerCache(packet->player_id)))
 	{
@@ -243,7 +237,6 @@ void CClientManager::QUERY_PLAYER_LOAD(CPeer * peer, DWORD dwHandle, TPlayerLoad
 		pTab = c->Get();
 
 		pkLD->SetPlay(true);
-		SendLoginToBilling(pkLD, true);
 		memcpy(pTab->aiPremiumTimes, pkLD->GetPremiumPtr(), sizeof(pTab->aiPremiumTimes));
 
 		peer->EncodeHeader(HEADER_DG_PLAYER_LOAD_SUCCESS, dwHandle, sizeof(TPlayerTable));
@@ -267,13 +260,13 @@ void CClientManager::QUERY_PLAYER_LOAD(CPeer * peer, DWORD dwHandle, TPlayerLoad
 		SPDLOG_DEBUG("[PLAYER_LOAD] ID {} pid {} gold {} ", pTab->name, pTab->id, pTab->gold);
 
 		//--------------------------------------------
-		// ¾ÆÀÌÅÛ & AFFECT & QUEST ·Îµù : 
+		// ì•„ì´í…œ & AFFECT & QUEST ë¡œë”© : 
 		//--------------------------------------------
-		// 1) ¾ÆÀÌÅÛÀÌ DBCache ¿¡ Á¸Àç : DBCache ¿¡¼­ °¡Á®¿È
-		// 2) ¾ÆÀÌÅÛÀÌ DBCache ¿¡ ¾øÀ½ : DB ¿¡¼­ °¡Á®¿È 
+		// 1) ì•„ì´í…œì´ DBCache ì— ì¡´ì¬ : DBCache ì—ì„œ ê°€ì ¸ì˜´
+		// 2) ì•„ì´í…œì´ DBCache ì— ì—†ìŒ : DB ì—ì„œ ê°€ì ¸ì˜´ 
 
 		/////////////////////////////////////////////
-		// 1) ¾ÆÀÌÅÛÀÌ DBCache ¿¡ Á¸Àç : DBCache ¿¡¼­ °¡Á®¿È
+		// 1) ì•„ì´í…œì´ DBCache ì— ì¡´ì¬ : DBCache ì—ì„œ ê°€ì ¸ì˜´
 		/////////////////////////////////////////////
 		if (pSet)
 		{
@@ -288,7 +281,7 @@ void CClientManager::QUERY_PLAYER_LOAD(CPeer * peer, DWORD dwHandle, TPlayerLoad
 				CItemCache * c = *it++;
 				TPlayerItem * p = c->Get();
 
-				if (p->vnum) // vnumÀÌ ¾øÀ¸¸é »èÁ¦µÈ ¾ÆÀÌÅÛÀÌ´Ù.
+				if (p->vnum) // vnumì´ ì—†ìœ¼ë©´ ì‚­ì œëœ ì•„ì´í…œì´ë‹¤.
 					memcpy(&s_items[dwCount++], p, sizeof(TPlayerItem));
 			}
 
@@ -314,7 +307,7 @@ void CClientManager::QUERY_PLAYER_LOAD(CPeer * peer, DWORD dwHandle, TPlayerLoad
 			CDBManager::instance().ReturnQuery(szQuery, QID_AFFECT, peer->GetHandle(), new ClientHandleInfo(dwHandle));
 		}
 		/////////////////////////////////////////////
-		// 2) ¾ÆÀÌÅÛÀÌ DBCache ¿¡ ¾øÀ½ : DB ¿¡¼­ °¡Á®¿È 
+		// 2) ì•„ì´í…œì´ DBCache ì— ì—†ìŒ : DB ì—ì„œ ê°€ì ¸ì˜´ 
 		/////////////////////////////////////////////
 		else
 		{
@@ -348,7 +341,7 @@ void CClientManager::QUERY_PLAYER_LOAD(CPeer * peer, DWORD dwHandle, TPlayerLoad
 		//return;
 	}
 	//----------------------------------
-	// 2. À¯ÀúÁ¤º¸°¡ DBCache ¿¡ ¾øÀ½ : DB¿¡¼­ 
+	// 2. ìœ ì €ì •ë³´ê°€ DBCache ì— ì—†ìŒ : DBì—ì„œ 
 	//----------------------------------
 	else
 	{
@@ -357,14 +350,14 @@ void CClientManager::QUERY_PLAYER_LOAD(CPeer * peer, DWORD dwHandle, TPlayerLoad
 		char queryStr[QUERY_MAX_LEN];
 
 		//--------------------------------------------------------------
-		// Ä³¸¯ÅÍ Á¤º¸ ¾ò¾î¿À±â : ¹«Á¶°Ç DB¿¡¼­ 
+		// ìºë¦­í„° ì •ë³´ ì–»ì–´ì˜¤ê¸° : ë¬´ì¡°ê±´ DBì—ì„œ 
 		//--------------------------------------------------------------
 		snprintf(queryStr, sizeof(queryStr),
 				"SELECT "
 				"id,name,job,voice,dir,x,y,z,map_index,exit_x,exit_y,exit_map_index,hp,mp,stamina,random_hp,random_sp,playtime,"
 				"gold,level,level_step,st,ht,dx,iq,exp,"
 				"stat_point,skill_point,sub_skill_point,stat_reset_count,part_base,part_hair,"
-				"skill_level,quickslot,skill_group,alignment,mobile,horse_level,horse_riding,horse_hp,horse_hp_droptime,horse_stamina,"
+				"skill_level,quickslot,skill_group,alignment,horse_level,horse_riding,horse_hp,horse_hp_droptime,horse_stamina,"
 				"UNIX_TIMESTAMP(NOW())-UNIX_TIMESTAMP(last_play),horse_skill_point FROM player%s WHERE id=%d",
 				GetTablePostfix(), packet->player_id);
 
@@ -373,7 +366,7 @@ void CClientManager::QUERY_PLAYER_LOAD(CPeer * peer, DWORD dwHandle, TPlayerLoad
 		CDBManager::instance().ReturnQuery(queryStr, QID_PLAYER, peer->GetHandle(), pkInfo);
 
 		//--------------------------------------------------------------
-		// ¾ÆÀÌÅÛ °¡Á®¿À±â 
+		// ì•„ì´í…œ ê°€ì ¸ì˜¤ê¸° 
 		//--------------------------------------------------------------
 		snprintf(queryStr, sizeof(queryStr),
 				"SELECT id,window+0,pos,count,vnum,socket0,socket1,socket2,attrtype0,attrvalue0,attrtype1,attrvalue1,attrtype2,attrvalue2,attrtype3,attrvalue3,attrtype4,attrvalue4,attrtype5,attrvalue5,attrtype6,attrvalue6 "
@@ -382,15 +375,15 @@ void CClientManager::QUERY_PLAYER_LOAD(CPeer * peer, DWORD dwHandle, TPlayerLoad
 		CDBManager::instance().ReturnQuery(queryStr, QID_ITEM, peer->GetHandle(), new ClientHandleInfo(dwHandle, packet->player_id));
 
 		//--------------------------------------------------------------
-		// QUEST °¡Á®¿À±â 
+		// QUEST ê°€ì ¸ì˜¤ê¸° 
 		//--------------------------------------------------------------
 		snprintf(queryStr, sizeof(queryStr),
 				"SELECT dwPID,szName,szState,lValue FROM quest%s WHERE dwPID=%d",
 				GetTablePostfix(), packet->player_id);
 		CDBManager::instance().ReturnQuery(queryStr, QID_QUEST, peer->GetHandle(), new ClientHandleInfo(dwHandle, packet->player_id,packet->account_id));
-		//µ¶ÀÏ ¼±¹° ±â´É¿¡¼­ item_awardÅ×ÀÌºí¿¡¼­ login Á¤º¸¸¦ ¾ò±âÀ§ÇØ account idµµ ³Ñ°ÜÁØ´Ù
+		//ë…ì¼ ì„ ë¬¼ ê¸°ëŠ¥ì—ì„œ item_awardí…Œì´ë¸”ì—ì„œ login ì •ë³´ë¥¼ ì–»ê¸°ìœ„í•´ account idë„ ë„˜ê²¨ì¤€ë‹¤
 		//--------------------------------------------------------------
-		// AFFECT °¡Á®¿À±â 
+		// AFFECT ê°€ì ¸ì˜¤ê¸° 
 		//--------------------------------------------------------------
 		snprintf(queryStr, sizeof(queryStr),
 				"SELECT dwPID,bType,bApplyOn,lApplyValue,dwFlag,lDuration,lSPCost FROM affect%s WHERE dwPID=%d",
@@ -407,21 +400,21 @@ void CClientManager::ItemAward(CPeer * peer,char* login)
 	std::set<TItemAward *> * pSet = ItemAwardManager::instance().GetByLogin(login_t);	
 	if(pSet == NULL)
 		return;
-	typeof(pSet->begin()) it = pSet->begin();	//taken_timeÀÌ NULLÀÎ°Íµé ÀĞ¾î¿È	
+	typeof(pSet->begin()) it = pSet->begin();	//taken_timeì´ NULLì¸ê²ƒë“¤ ì½ì–´ì˜´	
 	while(it != pSet->end() )
 	{				
 		TItemAward * pItemAward = *(it++);		
-		char* whyStr = pItemAward->szWhy;	//why Äİ·ë ÀĞ±â
-		char cmdStr[100] = "";	//whyÄİ·ë¿¡¼­ ÀĞÀº °ªÀ» ÀÓ½Ã ¹®ÀÚ¿­¿¡ º¹»çÇØµÒ
-		strcpy(cmdStr,whyStr);	//¸í·É¾î ¾ò´Â °úÁ¤¿¡¼­ ÅäÅ«¾²¸é ¿øº»µµ ÅäÅ«È­ µÇ±â ¶§¹®
+		char* whyStr = pItemAward->szWhy;	//why ì½œë£¸ ì½ê¸°
+		char cmdStr[100] = "";	//whyì½œë£¸ì—ì„œ ì½ì€ ê°’ì„ ì„ì‹œ ë¬¸ìì—´ì— ë³µì‚¬í•´ë‘ 
+		strcpy(cmdStr,whyStr);	//ëª…ë ¹ì–´ ì–»ëŠ” ê³¼ì •ì—ì„œ í† í°ì“°ë©´ ì›ë³¸ë„ í† í°í™” ë˜ê¸° ë•Œë¬¸
 		char command[20] = "";
-		strcpy(command,GetCommand(cmdStr).c_str());	// command ¾ò±â
-		if( !(strcmp(command,"GIFT") ))	// command °¡ GIFTÀÌ¸é
+		strcpy(command,GetCommand(cmdStr).c_str());	// command ì–»ê¸°
+		if( !(strcmp(command,"GIFT") ))	// command ê°€ GIFTì´ë©´
 		{
 			TPacketItemAwardInfromer giftData;
-			strcpy(giftData.login, pItemAward->szLogin);	//·Î±×ÀÎ ¾ÆÀÌµğ º¹»ç
-			strcpy(giftData.command, command);					//¸í·É¾î º¹»ç
-			giftData.vnum = pItemAward->dwVnum;				//¾ÆÀÌÅÛ vnumµµ º¹»ç
+			strcpy(giftData.login, pItemAward->szLogin);	//ë¡œê·¸ì¸ ì•„ì´ë”” ë³µì‚¬
+			strcpy(giftData.command, command);					//ëª…ë ¹ì–´ ë³µì‚¬
+			giftData.vnum = pItemAward->dwVnum;				//ì•„ì´í…œ vnumë„ ë³µì‚¬
 			ForwardPacket(HEADER_DG_ITEMAWARD_INFORMER,&giftData,sizeof(TPacketItemAwardInfromer));
 		}
 	}
@@ -442,7 +435,7 @@ std::string CClientManager::GetCommand(char* str)
 
 bool CreatePlayerTableFromRes(MYSQL_RES * res, TPlayerTable * pkTab)
 {
-	if (mysql_num_rows(res) == 0)	// µ¥ÀÌÅÍ ¾øÀ½
+	if (mysql_num_rows(res) == 0)	// ë°ì´í„° ì—†ìŒ
 		return false;
 
 	memset(pkTab, 0, sizeof(TPlayerTable));
@@ -454,7 +447,7 @@ bool CreatePlayerTableFromRes(MYSQL_RES * res, TPlayerTable * pkTab)
 	// "id,name,job,voice,dir,x,y,z,map_index,exit_x,exit_y,exit_map_index,hp,mp,stamina,random_hp,random_sp,playtime,"
 	// "gold,level,level_step,st,ht,dx,iq,exp,"
 	// "stat_point,skill_point,sub_skill_point,stat_reset_count,part_base,part_hair,"
-	// "skill_level,quickslot,skill_group,alignment,mobile,horse_level,horse_riding,horse_hp,horse_stamina FROM player%s WHERE id=%d",
+	// "skill_level,quickslot,skill_group,alignment,horse_level,horse_riding,horse_hp,horse_stamina FROM player%s WHERE id=%d",
 	str_to_number(pkTab->id, row[col++]);
 	strlcpy(pkTab->name, row[col++], sizeof(pkTab->name));
 	str_to_number(pkTab->job, row[col++]);
@@ -505,13 +498,6 @@ bool CreatePlayerTableFromRes(MYSQL_RES * res, TPlayerTable * pkTab)
 	str_to_number(pkTab->skill_group, row[col++]);
 	str_to_number(pkTab->lAlignment, row[col++]);
 
-	if (row[col])
-	{
-		strlcpy(pkTab->szMobile, row[col], sizeof(pkTab->szMobile));
-	}
-
-	col++;
-
 	str_to_number(pkTab->horse.bLevel, row[col++]);
 	str_to_number(pkTab->horse.bRiding, row[col++]);
 	str_to_number(pkTab->horse.sHealth, row[col++]);
@@ -529,11 +515,11 @@ bool CreatePlayerTableFromRes(MYSQL_RES * res, TPlayerTable * pkTab)
 			int max_point = pkTab->level - 9;
 
 			int skill_point = 
-				std::min<int>(20, pkTab->skills[121].bLevel) +	// SKILL_LEADERSHIP			Åë¼Ö·Â
-				std::min<int>(20, pkTab->skills[124].bLevel) +	// SKILL_MINING				Ã¤±¤
-				std::min<int>(10, pkTab->skills[131].bLevel) +	// SKILL_HORSE_SUMMON		¸»¼ÒÈ¯
-				std::min<int>(20, pkTab->skills[141].bLevel) +	// SKILL_ADD_HP				HPº¸°­
-				std::min<int>(20, pkTab->skills[142].bLevel);		// SKILL_RESIST_PENETRATE	°üÅëÀúÇ×
+				std::min<int>(20, pkTab->skills[121].bLevel) +	// SKILL_LEADERSHIP			í†µì†”ë ¥
+				std::min<int>(20, pkTab->skills[124].bLevel) +	// SKILL_MINING				ì±„ê´‘
+				std::min<int>(10, pkTab->skills[131].bLevel) +	// SKILL_HORSE_SUMMON		ë§ì†Œí™˜
+				std::min<int>(20, pkTab->skills[141].bLevel) +	// SKILL_ADD_HP				HPë³´ê°•
+				std::min<int>(20, pkTab->skills[142].bLevel);		// SKILL_RESIST_PENETRATE	ê´€í†µì €í•­
 
 			pkTab->sub_skill_point = max_point - skill_point;
 		}
@@ -573,13 +559,13 @@ void CClientManager::RESULT_COMPOSITE_PLAYER(CPeer * peer, SQLMsg * pMsg, DWORD 
 			{
 				SPDLOG_DEBUG("QID_QUEST {}", info->dwHandle);
 				RESULT_QUEST_LOAD(peer, pSQLResult, info->dwHandle, info->player_id);
-				//aid¾ò±â
+				//aidì–»ê¸°
 				ClientHandleInfo*  temp1 = info.get();
 				if (temp1 == NULL)
 					break;
 				
 				CLoginData* pLoginData1 = GetLoginDataByAID(temp1->account_id);	//				
-				//µ¶ÀÏ ¼±¹° ±â´É
+				//ë…ì¼ ì„ ë¬¼ ê¸°ëŠ¥
 				if( pLoginData1->GetAccountRef().login == NULL)
 					break;
 				if( pLoginData1 == NULL )
@@ -649,7 +635,6 @@ void CClientManager::RESULT_PLAYER_LOAD(CPeer * peer, MYSQL_RES * pRes, ClientHa
 	}
 
 	pkLD->SetPlay(true);
-	SendLoginToBilling(pkLD, true);
 	memcpy(tab.aiPremiumTimes, pkLD->GetPremiumPtr(), sizeof(tab.aiPremiumTimes));
 
 	peer->EncodeHeader(HEADER_DG_PLAYER_LOAD_SUCCESS, pkInfo->dwHandle, sizeof(TPlayerTable));
@@ -670,14 +655,14 @@ void CClientManager::RESULT_PLAYER_LOAD(CPeer * peer, MYSQL_RES * pRes, ClientHa
 void CClientManager::RESULT_ITEM_LOAD(CPeer * peer, MYSQL_RES * pRes, DWORD dwHandle, DWORD dwPID)
 {
 	static std::vector<TPlayerItem> s_items;
-	//DB¿¡¼­ ¾ÆÀÌÅÛ Á¤º¸¸¦ ÀĞ¾î¿Â´Ù.
+	//DBì—ì„œ ì•„ì´í…œ ì •ë³´ë¥¼ ì½ì–´ì˜¨ë‹¤.
 	CreateItemTableFromRes(pRes, &s_items, dwPID);
 	DWORD dwCount = s_items.size();
 
 	peer->EncodeHeader(HEADER_DG_ITEM_LOAD, dwHandle, sizeof(DWORD) + sizeof(TPlayerItem) * dwCount);
 	peer->EncodeDWORD(dwCount);
 
-	//CacheSetÀ» ¸¸µç´Ù  
+	//CacheSetì„ ë§Œë“ ë‹¤  
 	CreateItemCacheSet(dwPID);
 
 	// ITEM_LOAD_LOG_ATTACH_PID
@@ -689,7 +674,7 @@ void CClientManager::RESULT_ITEM_LOAD(CPeer * peer, MYSQL_RES * pRes, DWORD dwHa
 		peer->Encode(&s_items[0], sizeof(TPlayerItem) * dwCount);
 
 		for (DWORD i = 0; i < dwCount; ++i)
-			PutItemCache(&s_items[i], true); // ·ÎµåÇÑ °ÍÀº µû·Î ÀúÀåÇÒ ÇÊ¿ä ¾øÀ¸¹Ç·Î, ÀÎÀÚ bSkipQuery¿¡ true¸¦ ³Ö´Â´Ù.
+			PutItemCache(&s_items[i], true); // ë¡œë“œí•œ ê²ƒì€ ë”°ë¡œ ì €ì¥í•  í•„ìš” ì—†ìœ¼ë¯€ë¡œ, ì¸ì bSkipQueryì— trueë¥¼ ë„£ëŠ”ë‹¤.
 	}
 }
 
@@ -697,7 +682,7 @@ void CClientManager::RESULT_AFFECT_LOAD(CPeer * peer, MYSQL_RES * pRes, DWORD dw
 {
 	int iNumRows;
 
-	if ((iNumRows = mysql_num_rows(pRes)) == 0) // µ¥ÀÌÅÍ ¾øÀ½
+	if ((iNumRows = mysql_num_rows(pRes)) == 0) // ë°ì´í„° ì—†ìŒ
 		return;
 
 	static std::vector<TPacketAffectElement> s_elements;
@@ -793,7 +778,7 @@ void CClientManager::__QUERY_PLAYER_CREATE(CPeer *peer, DWORD dwHandle, TPlayerC
 	int		queryLen;
 	DWORD   player_id;
 
-	// ÇÑ °èÁ¤¿¡ XÃÊ ³»·Î Ä³¸¯ÅÍ »ı¼ºÀ» ÇÒ ¼ö ¾ø´Ù.
+	// í•œ ê³„ì •ì— Xì´ˆ ë‚´ë¡œ ìºë¦­í„° ìƒì„±ì„ í•  ìˆ˜ ì—†ë‹¤.
 	auto it = s_createTimeByAccountID.find(packet->account_id);
 
 	if (it != s_createTimeByAccountID.end())
@@ -1022,7 +1007,7 @@ void CClientManager::__QUERY_PLAYER_DELETE(CPeer* peer, DWORD dwHandle, TPlayerD
 }
 
 //
-// @version	05/06/10 Bang2ni - ÇÃ·¹ÀÌ¾î »èÁ¦½Ã °¡°İÁ¤º¸ ¸®½ºÆ® »èÁ¦ Ãß°¡.
+// @version	05/06/10 Bang2ni - í”Œë ˆì´ì–´ ì‚­ì œì‹œ ê°€ê²©ì •ë³´ ë¦¬ìŠ¤íŠ¸ ì‚­ì œ ì¶”ê°€.
 //
 void CClientManager::__RESULT_PLAYER_DELETE(CPeer *peer, SQLMsg* msg)
 {
@@ -1073,14 +1058,14 @@ void CClientManager::__RESULT_PLAYER_DELETE(CPeer *peer, SQLMsg* msg)
 			return;
 		}
 
-		// »èÁ¦ ¼º°ø
+		// ì‚­ì œ ì„±ê³µ
 		SPDLOG_DEBUG("PLAYER_DELETE SUCCESS {}", dwPID);
 
 		char account_index_string[16];
 
 		snprintf(account_index_string, sizeof(account_index_string), "player_id%d", m_iPlayerIDStart + pi->account_index);
 
-		// ÇÃ·¹ÀÌ¾î Å×ÀÌºíÀ» Ä³½¬¿¡¼­ »èÁ¦ÇÑ´Ù.
+		// í”Œë ˆì´ì–´ í…Œì´ë¸”ì„ ìºì‰¬ì—ì„œ ì‚­ì œí•œë‹¤.
 		CPlayerTableCache * pkPlayerCache = GetPlayerCache(pi->player_id);
 
 		if (pkPlayerCache)
@@ -1089,7 +1074,7 @@ void CClientManager::__RESULT_PLAYER_DELETE(CPeer *peer, SQLMsg* msg)
 			delete pkPlayerCache;
 		}
 
-		// ¾ÆÀÌÅÛµéÀ» Ä³½¬¿¡¼­ »èÁ¦ÇÑ´Ù.
+		// ì•„ì´í…œë“¤ì„ ìºì‰¬ì—ì„œ ì‚­ì œí•œë‹¤.
 		TItemCacheSet * pSet = GetItemCacheSet(pi->player_id);
 
 		if (pSet)
@@ -1152,7 +1137,7 @@ void CClientManager::__RESULT_PLAYER_DELETE(CPeer *peer, SQLMsg* msg)
 	}
 	else
 	{
-		// »èÁ¦ ½ÇÆĞ
+		// ì‚­ì œ ì‹¤íŒ¨
 		SPDLOG_DEBUG("PLAYER_DELETE FAIL NO ROW");
 		peer->EncodeHeader(HEADER_DG_PLAYER_DELETE_FAILED, pi->dwHandle, 1);
 		peer->EncodeBYTE(pi->account_index);
@@ -1206,84 +1191,14 @@ void CClientManager::QUERY_REMOVE_AFFECT(CPeer * peer, TPacketGDRemoveAffect * p
 	CDBManager::instance().AsyncQuery(queryStr);
 }
 
-
-void CClientManager::QUERY_HIGHSCORE_REGISTER(CPeer* peer, TPacketGDHighscore * data)
-{
-	char szQuery[128];
-	snprintf(szQuery, sizeof(szQuery), "SELECT value FROM highscore%s WHERE board='%s' AND pid = %u", GetTablePostfix(), data->szBoard, data->dwPID);
-
-	SPDLOG_DEBUG("HEADER_GD_HIGHSCORE_REGISTER: PID {}", data->dwPID);
-
-	ClientHandleInfo * pi = new ClientHandleInfo(0);
-	strlcpy(pi->login, data->szBoard, sizeof(pi->login));
-	pi->account_id = (DWORD)data->lValue;
-	pi->player_id = data->dwPID;
-	pi->account_index = (data->cDir > 0);
-
-	CDBManager::instance().ReturnQuery(szQuery, QID_HIGHSCORE_REGISTER, peer->GetHandle(), pi);
-}
-
-void CClientManager::RESULT_HIGHSCORE_REGISTER(CPeer * pkPeer, SQLMsg * msg)
-{
-	CQueryInfo * qi = (CQueryInfo *) msg->pvUserData;
-	ClientHandleInfo * pi = (ClientHandleInfo *) qi->pvData;
-	//DWORD dwHandle = pi->dwHandle;
-
-	char szBoard[21];
-	strlcpy(szBoard, pi->login, sizeof(szBoard));
-	int value = (int)pi->account_id;
-
-	SQLResult * res = msg->Get();
-
-	if (res->uiNumRows == 0)
-	{
-		// »õ·Î¿î ÇÏÀÌ½ºÄÚ¾î¸¦ »ğÀÔ
-		char buf[256];
-		snprintf(buf, sizeof(buf), "INSERT INTO highscore%s VALUES('%s', %u, %d)", GetTablePostfix(), szBoard, pi->player_id, value);
-		CDBManager::instance().AsyncQuery(buf);
-	}
-	else
-	{
-		if (!res->pSQLResult)
-		{
-			delete pi;
-			return;
-		}
-
-		MYSQL_ROW row = mysql_fetch_row(res->pSQLResult);
-		if (row && row[0])
-		{
-			int current_value = 0; str_to_number(current_value, row[0]);
-			if (pi->account_index && current_value >= value || !pi->account_index && current_value <= value)
-			{
-				value = current_value;
-			}
-			else
-			{
-				char buf[256];
-				snprintf(buf, sizeof(buf), "REPLACE INTO highscore%s VALUES('%s', %u, %d)", GetTablePostfix(), szBoard, pi->player_id, value);
-				CDBManager::instance().AsyncQuery(buf);
-			}
-		}
-		else
-		{
-			char buf[256];
-			snprintf(buf, sizeof(buf), "INSERT INTO highscore%s VALUES('%s', %u, %d)", GetTablePostfix(), szBoard, pi->player_id, value);
-			CDBManager::instance().AsyncQuery(buf);
-		}
-	}
-	// TODO: ÀÌ°÷¿¡¼­ ÇÏÀÌ½ºÄÚ¾î°¡ ¾÷µ¥ÀÌÆ® µÇ¾ú´ÂÁö Ã¼Å©ÇÏ¿© °øÁö¸¦ »Ñ·Á¾ßÇÑ´Ù.
-	delete pi;
-}
-
 void CClientManager::InsertLogoutPlayer(DWORD pid)
 {
 	TLogoutPlayerMap::iterator it = m_map_logout.find(pid);
 
-	// Á¸ÀçÇÏÁö ¾ÊÀ»°æ¿ì Ãß°¡
+	// ì¡´ì¬í•˜ì§€ ì•Šì„ê²½ìš° ì¶”ê°€
 	if (it != m_map_logout.end())
 	{
-		// Á¸ÀçÇÒ°æ¿ì ½Ã°£¸¸ °»½Å
+		// ì¡´ì¬í• ê²½ìš° ì‹œê°„ë§Œ ê°±ì‹ 
         SPDLOG_TRACE("LOGOUT: Update player time pid({})", pid);
 
 		it->second->time = time(0);

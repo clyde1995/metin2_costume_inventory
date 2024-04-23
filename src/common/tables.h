@@ -6,7 +6,7 @@
 typedef	DWORD IDENT;
 
 /**
- * @version 05/06/10	Bang2ni - Myshop Pricelist ∞¸∑√ ∆–≈∂ HEADER_XX_MYSHOP_PRICELIST_XXX √ﬂ∞°
+ * @version 05/06/10	Bang2ni - Myshop Pricelist Í¥ÄÎ†® Ìå®ÌÇ∑ HEADER_XX_MYSHOP_PRICELIST_XXX Ï∂îÍ∞Ä
  */
 enum
 {
@@ -49,7 +49,6 @@ enum
 	HEADER_GD_ADD_AFFECT		= 32,
 	HEADER_GD_REMOVE_AFFECT		= 33,
 
-	HEADER_GD_HIGHSCORE_REGISTER	= 34,
 	HEADER_GD_ITEM_FLUSH		= 35,
 
 	HEADER_GD_PARTY_CREATE		= 36,
@@ -63,7 +62,6 @@ enum
 	HEADER_GD_RELOAD_PROTO		= 43,
 
 	HEADER_GD_CHANGE_NAME		= 44,
-	HEADER_GD_SMS				= 45,
 
 	HEADER_GD_GUILD_CHANGE_LADDER_POINT	= 46,
 	HEADER_GD_GUILD_USE_SKILL		= 47,
@@ -99,38 +97,27 @@ enum
 
 	HEADER_GD_AUTH_LOGIN		= 100,
 	HEADER_GD_LOGIN_BY_KEY		= 101,
-	HEADER_GD_BILLING_EXPIRE	= 104,
-	HEADER_GD_VCARD				= 105,
-	HEADER_GD_BILLING_CHECK		= 106,
 	HEADER_GD_MALL_LOAD			= 107,
 
-	HEADER_GD_MYSHOP_PRICELIST_UPDATE	= 108,		///< ∞°∞›¡§∫∏ ∞ªΩ≈ ø‰√ª
-	HEADER_GD_MYSHOP_PRICELIST_REQ		= 109,		///< ∞°∞›¡§∫∏ ∏ÆΩ∫∆Æ ø‰√ª
+	HEADER_GD_MYSHOP_PRICELIST_UPDATE	= 108,		///< Í∞ÄÍ≤©Ï†ïÎ≥¥ Í∞±Ïã† ÏöîÏ≤≠
+	HEADER_GD_MYSHOP_PRICELIST_REQ		= 109,		///< Í∞ÄÍ≤©Ï†ïÎ≥¥ Î¶¨Ïä§Ìä∏ ÏöîÏ≤≠
 
 	HEADER_GD_BLOCK_CHAT				= 110,
 
-	// PCBANG_IP_LIST_BY_AUTH
-	HEADER_GD_PCBANG_REQUEST_IP_LIST	= 111,
-	HEADER_GD_PCBANG_CLEAR_IP_LIST		= 112,
-	HEADER_GD_PCBANG_INSERT_IP			= 113,
-	// END_OF_PCBANG_IP_LIST_BY_AUTH
-
 	HEADER_GD_HAMMER_OF_TOR			= 114,
-	HEADER_GD_RELOAD_ADMIN			= 115,			///<øÓøµ¿⁄ ¡§∫∏ ø‰√ª
-	HEADER_GD_BREAK_MARRIAGE		= 116,			///< ∞·»• ∆ƒ±‚
-	HEADER_GD_ELECT_MONARCH			= 117,			///< ±∫¡÷ ≈ı«•
-	HEADER_GD_CANDIDACY				= 118,			///< ±∫¡÷ µÓ∑œ
-	HEADER_GD_ADD_MONARCH_MONEY		= 119,			///< ±∫¡÷ µ∑ ¡ı∞° 
-	HEADER_GD_TAKE_MONARCH_MONEY	= 120,			///< ±∫¡÷ µ∑ ∞®º“ 
-	HEADER_GD_COME_TO_VOTE			= 121,			///< «•∞·
-	HEADER_GD_RMCANDIDACY			= 122,			///< »ƒ∫∏ ¡¶∞≈ (øÓøµ¿⁄)
-	HEADER_GD_SETMONARCH			= 123,			///<±∫¡÷º≥¡§ (øÓøµ¿⁄)
-	HEADER_GD_RMMONARCH			= 124,			///<±∫¡÷ªË¡¶
+	HEADER_GD_RELOAD_ADMIN			= 115,			///<Ïö¥ÏòÅÏûê Ï†ïÎ≥¥ ÏöîÏ≤≠
+	HEADER_GD_BREAK_MARRIAGE		= 116,			///< Í≤∞Ìòº ÌååÍ∏∞
+	HEADER_GD_ELECT_MONARCH			= 117,			///< Íµ∞Ï£º Ìà¨Ìëú
+	HEADER_GD_CANDIDACY				= 118,			///< Íµ∞Ï£º Îì±Î°ù
+	HEADER_GD_ADD_MONARCH_MONEY		= 119,			///< Íµ∞Ï£º Îèà Ï¶ùÍ∞Ä 
+	HEADER_GD_TAKE_MONARCH_MONEY	= 120,			///< Íµ∞Ï£º Îèà Í∞êÏÜå 
+	HEADER_GD_COME_TO_VOTE			= 121,			///< ÌëúÍ≤∞
+	HEADER_GD_RMCANDIDACY			= 122,			///< ÌõÑÎ≥¥ Ï†úÍ±∞ (Ïö¥ÏòÅÏûê)
+	HEADER_GD_SETMONARCH			= 123,			///<Íµ∞Ï£ºÏÑ§Ï†ï (Ïö¥ÏòÅÏûê)
+	HEADER_GD_RMMONARCH			= 124,			///<Íµ∞Ï£ºÏÇ≠Ï†ú
 	HEADER_GD_DEC_MONARCH_MONEY = 125,
 
 	HEADER_GD_CHANGE_MONARCH_LORD = 126,
-	HEADER_GD_BLOCK_COUNTRY_IP		= 127,		// ±§¥Îø™ IP-Block
-	HEADER_GD_BLOCK_EXCEPTION		= 128,		// ±§¥Îø™ IP-Block øπø‹
 
 	HEADER_GD_REQ_CHANGE_GUILD_MASTER	= 129,
 
@@ -139,7 +126,7 @@ enum
 	HEADER_GD_UPDATE_HORSE_NAME		= 131,
 	HEADER_GD_REQ_HORSE_NAME		= 132,
 
-	HEADER_GD_DC					= 133,		// Login Key∏¶ ¡ˆøÚ
+	HEADER_GD_DC					= 133,		// Login KeyÎ•º ÏßÄÏõÄ
 
 	HEADER_GD_VALID_LOGOUT			= 134,
 
@@ -238,12 +225,6 @@ enum
 
 	HEADER_DG_CHANGE_CHARACTER_PRIV	= 127,
 
-	HEADER_DG_BILLING_REPAIR		= 128,
-	HEADER_DG_BILLING_EXPIRE		= 129,
-	HEADER_DG_BILLING_LOGIN		= 130,
-	HEADER_DG_VCARD			= 131,
-	HEADER_DG_BILLING_CHECK		= 132,
-
 	HEADER_DG_CREATE_OBJECT		= 140,
 	HEADER_DG_DELETE_OBJECT		= 141,
 	HEADER_DG_UPDATE_LAND		= 142,
@@ -257,23 +238,21 @@ enum
 	HEADER_DG_WEDDING_START		= 155,
 	HEADER_DG_WEDDING_END		= 156,
 
-	HEADER_DG_MYSHOP_PRICELIST_RES	= 157,		///< ∞°∞›¡§∫∏ ∏ÆΩ∫∆Æ ¿¿¥‰
-	HEADER_DG_RELOAD_ADMIN = 158, 				///< øÓøµ¿⁄ ¡§∫∏ ∏Æ∑ŒµÂ 
-	HEADER_DG_BREAK_MARRIAGE = 159,				///< ∞·»• ∆ƒ±‚
-	HEADER_DG_ELECT_MONARCH			= 160,			///< ±∫¡÷ ≈ı«•
-	HEADER_DG_CANDIDACY				= 161,			///< ±∫¡÷ µÓ∑œ
-	HEADER_DG_ADD_MONARCH_MONEY		= 162,			///< ±∫¡÷ µ∑ ¡ı∞° 
-	HEADER_DG_TAKE_MONARCH_MONEY	= 163,			///< ±∫¡÷ µ∑ ∞®º“ 
-	HEADER_DG_COME_TO_VOTE			= 164,			///< «•∞·
-	HEADER_DG_RMCANDIDACY			= 165,			///< »ƒ∫∏ ¡¶∞≈ (øÓøµ¿⁄)
-	HEADER_DG_SETMONARCH			= 166,			///<±∫¡÷º≥¡§ (øÓøµ¿⁄)
-	HEADER_DG_RMMONARCH			= 167,			///<±∫¡÷ªË¡¶
+	HEADER_DG_MYSHOP_PRICELIST_RES	= 157,		///< Í∞ÄÍ≤©Ï†ïÎ≥¥ Î¶¨Ïä§Ìä∏ ÏùëÎãµ
+	HEADER_DG_RELOAD_ADMIN = 158, 				///< Ïö¥ÏòÅÏûê Ï†ïÎ≥¥ Î¶¨Î°úÎìú 
+	HEADER_DG_BREAK_MARRIAGE = 159,				///< Í≤∞Ìòº ÌååÍ∏∞
+	HEADER_DG_ELECT_MONARCH			= 160,			///< Íµ∞Ï£º Ìà¨Ìëú
+	HEADER_DG_CANDIDACY				= 161,			///< Íµ∞Ï£º Îì±Î°ù
+	HEADER_DG_ADD_MONARCH_MONEY		= 162,			///< Íµ∞Ï£º Îèà Ï¶ùÍ∞Ä 
+	HEADER_DG_TAKE_MONARCH_MONEY	= 163,			///< Íµ∞Ï£º Îèà Í∞êÏÜå 
+	HEADER_DG_COME_TO_VOTE			= 164,			///< ÌëúÍ≤∞
+	HEADER_DG_RMCANDIDACY			= 165,			///< ÌõÑÎ≥¥ Ï†úÍ±∞ (Ïö¥ÏòÅÏûê)
+	HEADER_DG_SETMONARCH			= 166,			///<Íµ∞Ï£ºÏÑ§Ï†ï (Ïö¥ÏòÅÏûê)
+	HEADER_DG_RMMONARCH			= 167,			///<Íµ∞Ï£ºÏÇ≠Ï†ú
 	HEADER_DG_DEC_MONARCH_MONEY = 168,
 
 	HEADER_DG_CHANGE_MONARCH_LORD_ACK = 169,
 	HEADER_DG_UPDATE_MONARCH_INFO	= 170,
-	HEADER_DG_BLOCK_COUNTRY_IP		= 171,		// ±§¥Îø™ IP-Block
-	HEADER_DG_BLOCK_EXCEPTION		= 172,		// ±§¥Îø™ IP-Block øπø‹ account
 
 	HEADER_DG_ACK_CHANGE_GUILD_MASTER = 173,
 
@@ -364,7 +343,7 @@ typedef struct SPlayerItem
 	DWORD	count;
 
 	DWORD	vnum;
-	LONG	alSockets[ITEM_SOCKET_MAX_NUM];	// º“ƒœπ¯»£
+	LONG	alSockets[ITEM_SOCKET_MAX_NUM];	// ÏÜåÏºìÎ≤àÌò∏
 
 	TPlayerItemAttribute    aAttr[ITEM_ATTRIBUTE_MAX_NUM];
 
@@ -441,7 +420,6 @@ typedef struct SPlayerTable
 
 	BYTE	skill_group;
 	LONG	lAlignment;
-	char	szMobile[MOBILE_MAX_LEN + 1];
 
 	WORD	stat_reset_count;
 
@@ -572,9 +550,9 @@ typedef struct SShopItemTable
 	DWORD		vnum;
 	BYTE		count;
 
-    TItemPos	pos;			// PC ªÛ¡°ø°∏∏ ¿ÃøÎ
-	DWORD		price;	// PC, shop_table_ex.txt ªÛ¡°ø°∏∏ ¿ÃøÎ
-	BYTE		display_pos; // PC, shop_table_ex.txt ªÛ¡°ø°∏∏ ¿ÃøÎ, ∫∏¿œ ¿ßƒ°.
+    TItemPos	pos;			// PC ÏÉÅÏ†êÏóêÎßå Ïù¥Ïö©
+	DWORD		price;	// PC, shop_table_ex.txt ÏÉÅÏ†êÏóêÎßå Ïù¥Ïö©
+	BYTE		display_pos; // PC, shop_table_ex.txt ÏÉÅÏ†êÏóêÎßå Ïù¥Ïö©, Î≥¥Ïùº ÏúÑÏπò.
 } TShopItemTable;
 
 typedef struct SShopTable
@@ -638,12 +616,12 @@ typedef struct SItemTable : public SEntityTable
 	BYTE	bSpecular;
 	BYTE	bGainSocketPct;
 
-	WORD	sAddonType; // ±‚∫ª º”º∫
+	WORD	sAddonType; // Í∏∞Î≥∏ ÏÜçÏÑ±
 
-	// æ∆∑° limit flagµÈ¿∫ realtimeø° √º≈© «“ ¿œ¿Ã ∏π∞Ì, æ∆¿Ã≈€ VNUM¥Á ∞Ì¡§µ» ∞™¿Œµ•,
-	// «ˆ¿Á ±∏¡∂¥Î∑Œ ∏≈π¯ æ∆¿Ã≈€∏∂¥Ÿ « ø‰«— ∞ÊøÏø° LIMIT_MAX_NUM±Ó¡ˆ ∑Á«¡µπ∏Èº≠ √º≈©«œ¥¬ ∫Œ«œ∞° ƒøº≠ πÃ∏Æ ¿˙¿Â «ÿ µ“.
-	char		cLimitRealTimeFirstUseIndex;		// æ∆¿Ã≈€ limit « µÂ∞™ ¡ﬂø°º≠ LIMIT_REAL_TIME_FIRST_USE «√∑°±◊¿« ¿ßƒ° (æ¯¿∏∏È -1)
-	char		cLimitTimerBasedOnWearIndex;		// æ∆¿Ã≈€ limit « µÂ∞™ ¡ﬂø°º≠ LIMIT_TIMER_BASED_ON_WEAR «√∑°±◊¿« ¿ßƒ° (æ¯¿∏∏È -1) 
+	// ÏïÑÎûò limit flagÎì§ÏùÄ realtimeÏóê Ï≤¥ÌÅ¨ Ìï† ÏùºÏù¥ ÎßéÍ≥†, ÏïÑÏù¥ÌÖú VNUMÎãπ Í≥†Ï†ïÎêú Í∞íÏù∏Îç∞,
+	// ÌòÑÏû¨ Íµ¨Ï°∞ÎåÄÎ°ú Îß§Î≤à ÏïÑÏù¥ÌÖúÎßàÎã§ ÌïÑÏöîÌïú Í≤ΩÏö∞Ïóê LIMIT_MAX_NUMÍπåÏßÄ Î£®ÌîÑÎèåÎ©¥ÏÑú Ï≤¥ÌÅ¨ÌïòÎäî Î∂ÄÌïòÍ∞Ä Ïª§ÏÑú ÎØ∏Î¶¨ Ï†ÄÏû• Ìï¥ Îë†.
+	char		cLimitRealTimeFirstUseIndex;		// ÏïÑÏù¥ÌÖú limit ÌïÑÎìúÍ∞í Ï§ëÏóêÏÑú LIMIT_REAL_TIME_FIRST_USE ÌîåÎûòÍ∑∏Ïùò ÏúÑÏπò (ÏóÜÏúºÎ©¥ -1)
+	char		cLimitTimerBasedOnWearIndex;		// ÏïÑÏù¥ÌÖú limit ÌïÑÎìúÍ∞í Ï§ëÏóêÏÑú LIMIT_TIMER_BASED_ON_WEAR ÌîåÎûòÍ∑∏Ïùò ÏúÑÏπò (ÏóÜÏúºÎ©¥ -1) 
 
 } TItemTable;
 
@@ -681,7 +659,7 @@ typedef struct SPlayerLoadPacket
 {
 	DWORD	account_id;
 	DWORD	player_id;
-	BYTE	account_index;	/* account ø°º≠¿« ¿ßƒ° */
+	BYTE	account_index;	/* account ÏóêÏÑúÏùò ÏúÑÏπò */
 } TPlayerLoadPacket;
 
 typedef struct SPlayerCreatePacket
@@ -758,9 +736,9 @@ typedef struct SEmpireSelectPacket
 typedef struct SPacketGDSetup
 {
 	char	szPublicIP[16];	// Public IP which listen to users
-	BYTE	bChannel;	// √§≥Œ
-	WORD	wListenPort;	// ≈¨∂Û¿Ãæ∆Æ∞° ¡¢º”«œ¥¬ ∆˜∆Æ π¯»£
-	WORD	wP2PPort;	// º≠πˆ≥¢∏Æ ø¨∞· Ω√≈∞¥¬ P2P ∆˜∆Æ π¯»£
+	BYTE	bChannel;	// Ï±ÑÎÑê
+	WORD	wListenPort;	// ÌÅ¥ÎùºÏù¥Ïñ∏Ìä∏Í∞Ä Ï†ëÏÜçÌïòÎäî Ìè¨Ìä∏ Î≤àÌò∏
+	WORD	wP2PPort;	// ÏÑúÎ≤ÑÎÅºÎ¶¨ Ïó∞Í≤∞ ÏãúÌÇ§Îäî P2P Ìè¨Ìä∏ Î≤àÌò∏
 	LONG	alMaps[MAP_ALLOW_MAX_LEN];
 	DWORD	dwLoginCount;
 	BYTE	bAuthServer;
@@ -851,14 +829,6 @@ typedef struct SPacketGDRemoveAffect
 	BYTE	bApplyOn;
 } TPacketGDRemoveAffect;
 
-typedef struct SPacketGDHighscore
-{
-	DWORD	dwPID;
-	LONG	lValue;
-	char	cDir;
-	char	szBoard[21];
-} TPacketGDHighscore;
-
 typedef struct SPacketPartyCreate
 {
 	DWORD	dwLeaderPID;
@@ -938,8 +908,8 @@ typedef struct SPacketGuildWar
 	LONG	lInitialScore;
 } TPacketGuildWar;
 
-// Game -> DB : ªÛ¥Î¿˚ ∫Ø»≠∞™
-// DB -> Game : ≈‰≈ªµ» √÷¡æ∞™
+// Game -> DB : ÏÉÅÎåÄÏ†Å Î≥ÄÌôîÍ∞í
+// DB -> Game : ÌÜ†ÌÉàÎêú ÏµúÏ¢ÖÍ∞í
 typedef struct SPacketGuildWarScore
 {
 	DWORD dwGuildGainPoint;
@@ -960,8 +930,8 @@ typedef struct SRefineTable
 	//DWORD result_vnum;
 	DWORD id;
 	BYTE material_count;
-	DWORD cost; // º“ø‰ ∫ÒøÎ
-	DWORD prob; // »Æ∑¸
+	DWORD cost; // ÏÜåÏöî ÎπÑÏö©
+	DWORD prob; // ÌôïÎ•†
 	TRefineMaterial materials[REFINE_MATERIAL_MAX_NUM];
 } TRefineTable;
 
@@ -997,14 +967,6 @@ typedef struct SPacketGuildLadderPoint
 	LONG lChange;
 } TPacketGuildLadderPoint;
 
-typedef struct SPacketGDSMS
-{
-	char szFrom[CHARACTER_NAME_MAX_LEN + 1];
-	char szTo[CHARACTER_NAME_MAX_LEN + 1];
-	char szMobile[MOBILE_MAX_LEN + 1];
-	char szMsg[SMS_MAX_LEN + 1];
-} TPacketGDSMS;
-
 typedef struct SPacketGuildUseSkill
 {
 	DWORD dwGuild;
@@ -1032,9 +994,7 @@ typedef struct SPacketGDAuthLogin
 	char	szLogin[LOGIN_MAX_LEN + 1];
 	char	szSocialID[SOCIAL_ID_MAX_LEN + 1];
 	DWORD	adwClientKey[4];
-	BYTE	bBillType;
-	DWORD	dwBillID;
-	DWORD		iPremiumTimes[PREMIUM_MAX_NUM];
+	DWORD	iPremiumTimes[PREMIUM_MAX_NUM];
 } TPacketGDAuthLogin;
 
 typedef struct SPacketGDLoginByKey
@@ -1046,14 +1006,14 @@ typedef struct SPacketGDLoginByKey
 } TPacketGDLoginByKey;
 
 /**
- * @version 05/06/08	Bang2ni - ¡ˆº”Ω√∞£ √ﬂ∞°
+ * @version 05/06/08	Bang2ni - ÏßÄÏÜçÏãúÍ∞Ñ Ï∂îÍ∞Ä
  */
 typedef struct SPacketGiveGuildPriv
 {
 	BYTE type;
 	DWORD value;
 	DWORD guild_id;
-	time_t duration_sec;	///< ¡ˆº”Ω√∞£
+	time_t duration_sec;	///< ÏßÄÏÜçÏãúÍ∞Ñ
 } TPacketGiveGuildPriv;
 typedef struct SPacketGiveEmpirePriv
 {
@@ -1088,7 +1048,7 @@ typedef struct SPacketDGChangeCharacterPriv
 } TPacketDGChangeCharacterPriv;
 
 /**
- * @version 05/06/08	Bang2ni - ¡ˆº”Ω√∞£ √ﬂ∞°
+ * @version 05/06/08	Bang2ni - ÏßÄÏÜçÏãúÍ∞Ñ Ï∂îÍ∞Ä
  */
 typedef struct SPacketDGChangeGuildPriv
 {
@@ -1096,7 +1056,7 @@ typedef struct SPacketDGChangeGuildPriv
 	DWORD value;
 	DWORD guild_id;
 	BYTE bLog;
-	time_t end_time_sec;	///< ¡ˆº”Ω√∞£
+	time_t end_time_sec;	///< ÏßÄÏÜçÏãúÍ∞Ñ
 } TPacketDGChangeGuildPriv;
 
 typedef struct SPacketDGChangeEmpirePriv
@@ -1146,26 +1106,6 @@ typedef struct SPacketSetEventFlag
 	LONG	lValue;
 } TPacketSetEventFlag;
 
-typedef struct SPacketBillingLogin
-{
-	DWORD	dwLoginKey;
-	BYTE	bLogin;
-} TPacketBillingLogin;
-
-typedef struct SPacketBillingRepair
-{
-	DWORD	dwLoginKey;
-	char	szLogin[LOGIN_MAX_LEN + 1];
-	char	szHost[MAX_HOST_LENGTH + 1];
-} TPacketBillingRepair;
-
-typedef struct SPacketBillingExpire
-{
-	char	szLogin[LOGIN_MAX_LEN + 1];
-	BYTE	bBillType;
-	DWORD	dwRemainSeconds;
-} TPacketBillingExpire;
-
 typedef struct SPacketLoginOnSetup
 {
 	DWORD   dwID;
@@ -1192,15 +1132,6 @@ typedef struct SPacketGDHammerOfTor
 	DWORD 	key;
 	DWORD	delay;
 } TPacketGDHammerOfTor;
-
-typedef struct SPacketGDVCard
-{
-	DWORD	dwID;
-	char	szSellCharacter[CHARACTER_NAME_MAX_LEN + 1];
-	char	szSellAccount[LOGIN_MAX_LEN + 1];
-	char	szBuyCharacter[CHARACTER_NAME_MAX_LEN + 1];
-	char	szBuyAccount[LOGIN_MAX_LEN + 1];
-} TPacketGDVCard;
 
 typedef struct SGuildReserve
 {
@@ -1277,27 +1208,27 @@ typedef struct
 	DWORD dwPID2;
 } TPacketWeddingEnd;
 
-/// ∞≥¿ŒªÛ¡° ∞°∞›¡§∫∏¿« «Ï¥ı. ∞°∫Ø ∆–≈∂¿∏∑Œ ¿Ã µ⁄ø° byCount ∏∏≈≠¿« TItemPriceInfo ∞° ø¬¥Ÿ.
+/// Í∞úÏù∏ÏÉÅÏ†ê Í∞ÄÍ≤©Ï†ïÎ≥¥Ïùò Ìó§Îçî. Í∞ÄÎ≥Ä Ìå®ÌÇ∑ÏúºÎ°ú Ïù¥ Îí§Ïóê byCount ÎßåÌÅºÏùò TItemPriceInfo Í∞Ä Ïò®Îã§.
 typedef struct SPacketMyshopPricelistHeader
 { 
-	DWORD	dwOwnerID;	///< ∞°∞›¡§∫∏∏¶ ∞°¡¯ «√∑π¿ÃæÓ ID 
-	BYTE	byCount;	///< ∞°∞›¡§∫∏ ∞πºˆ
+	DWORD	dwOwnerID;	///< Í∞ÄÍ≤©Ï†ïÎ≥¥Î•º Í∞ÄÏßÑ ÌîåÎ†àÏù¥Ïñ¥ ID 
+	BYTE	byCount;	///< Í∞ÄÍ≤©Ï†ïÎ≥¥ Í∞ØÏàò
 } TPacketMyshopPricelistHeader;
 
-/// ∞≥¿ŒªÛ¡°¿« ¥‹¿œ æ∆¿Ã≈€ø° ¥Î«— ∞°∞›¡§∫∏
+/// Í∞úÏù∏ÏÉÅÏ†êÏùò Îã®Ïùº ÏïÑÏù¥ÌÖúÏóê ÎåÄÌïú Í∞ÄÍ≤©Ï†ïÎ≥¥
 typedef struct SItemPriceInfo
 {
-	DWORD	dwVnum;		///< æ∆¿Ã≈€ vnum
-	DWORD	dwPrice;	///< ∞°∞›
+	DWORD	dwVnum;		///< ÏïÑÏù¥ÌÖú vnum
+	DWORD	dwPrice;	///< Í∞ÄÍ≤©
 } TItemPriceInfo;
 
-/// ∞≥¿ŒªÛ¡° æ∆¿Ã≈€ ∞°∞›¡§∫∏ ∏ÆΩ∫∆Æ ≈◊¿Ã∫Ì
+/// Í∞úÏù∏ÏÉÅÏ†ê ÏïÑÏù¥ÌÖú Í∞ÄÍ≤©Ï†ïÎ≥¥ Î¶¨Ïä§Ìä∏ ÌÖåÏù¥Î∏î
 typedef struct SItemPriceListTable
 {
-	DWORD	dwOwnerID;	///< ∞°∞›¡§∫∏∏¶ ∞°¡¯ «√∑π¿ÃæÓ ID
-	BYTE	byCount;	///< ∞°∞›¡§∫∏ ∏ÆΩ∫∆Æ¿« ∞πºˆ
+	DWORD	dwOwnerID;	///< Í∞ÄÍ≤©Ï†ïÎ≥¥Î•º Í∞ÄÏßÑ ÌîåÎ†àÏù¥Ïñ¥ ID
+	BYTE	byCount;	///< Í∞ÄÍ≤©Ï†ïÎ≥¥ Î¶¨Ïä§Ìä∏Ïùò Í∞ØÏàò
 
-	TItemPriceInfo	aPriceInfo[SHOP_PRICELIST_MAX_NUM];	///< ∞°∞›¡§∫∏ ∏ÆΩ∫∆Æ
+	TItemPriceInfo	aPriceInfo[SHOP_PRICELIST_MAX_NUM];	///< Í∞ÄÍ≤©Ï†ïÎ≥¥ Î¶¨Ïä§Ìä∏
 } TItemPriceListTable;
 
 typedef struct
@@ -1306,24 +1237,15 @@ typedef struct
 	LONG lDuration;
 } TPacketBlockChat;
 
-// PCBANG_IP_LIST
-typedef struct SPacketPCBangIP
-{
-	DWORD id;
-	DWORD ip;
-} TPacketPCBangIP;
-// END_OF_PCBANG_IP_LIST
-
-
 //ADMIN_MANAGER
 typedef struct TAdminInfo
 {
-	DWORD m_ID;				//∞Ì¿ØID
-	char m_szAccount[32];	//∞Ë¡§
-	char m_szName[32];		//ƒ≥∏Ø≈Õ¿Ã∏ß
-	char m_szContactIP[16];	//¡¢±Ÿæ∆¿Ã««
-	char m_szServerIP[16];  //º≠πˆæ∆¿Ã««
-	DWORD m_Authority;		//±««—
+	DWORD m_ID;				//Í≥†Ïú†ID
+	char m_szAccount[32];	//Í≥ÑÏ†ï
+	char m_szName[32];		//Ï∫êÎ¶≠ÌÑ∞Ïù¥Î¶Ñ
+	char m_szContactIP[16];	//Ï†ëÍ∑ºÏïÑÏù¥Ìîº
+	char m_szServerIP[16];  //ÏÑúÎ≤ÑÏïÑÏù¥Ìîº
+	DWORD m_Authority;		//Í∂åÌïú
 } tAdminInfo;
 //END_ADMIN_MANAGER
 
@@ -1344,20 +1266,20 @@ typedef struct SPacketReloadAdmin
 
 typedef struct TMonarchInfo
 {
-	DWORD pid[4];  // ±∫¡÷¿« PID
-	int64_t money[4];  // ±∫¡÷¿« ∫∞∞≥ µ∑	
-	char name[4][32];  // ±∫¡÷¿« ¿Ã∏ß	
-	char date[4][32];  // ±∫¡÷ µÓ∑œ ≥Ø¬•
+	DWORD pid[4];  // Íµ∞Ï£ºÏùò PID
+	int64_t money[4];  // Íµ∞Ï£ºÏùò Î≥ÑÍ∞ú Îèà	
+	char name[4][32];  // Íµ∞Ï£ºÏùò Ïù¥Î¶Ñ	
+	char date[4][32];  // Íµ∞Ï£º Îì±Î°ù ÎÇ†Ïßú
 } MonarchInfo;
 
 typedef struct TMonarchElectionInfo
 {
-	DWORD pid;  // ≈ı«• «—ªÁ∂˜ PID
-	DWORD selectedpid; // ≈ı«• ¥Á«— PID ( ±∫¡÷ ¬¸∞°¿⁄ )
-	char date[32]; // ≈ı«• ≥Ø¬•
+	DWORD pid;  // Ìà¨Ìëú ÌïúÏÇ¨Îûå PID
+	DWORD selectedpid; // Ìà¨Ìëú ÎãπÌïú PID ( Íµ∞Ï£º Ï∞∏Í∞ÄÏûê )
+	char date[32]; // Ìà¨Ìëú ÎÇ†Ïßú
 } MonarchElectionInfo;
 
-// ±∫¡÷ √‚∏∂¿⁄
+// Íµ∞Ï£º Ï∂úÎßàÏûê
 typedef struct tMonarchCandidacy
 {
 	DWORD pid;
@@ -1378,26 +1300,6 @@ typedef struct tChangeMonarchLordACK
 	char szName[32];
 	char szDate[32];
 } TPacketChangeMonarchLordACK;
-
-// Block Country Ip
-typedef struct tBlockCountryIp
-{
-	DWORD	ip_from;
-	DWORD	ip_to;
-} TPacketBlockCountryIp;
-
-enum EBlockExceptionCommand
-{
-	BLOCK_EXCEPTION_CMD_ADD = 1,
-	BLOCK_EXCEPTION_CMD_DEL = 2,
-};
-
-// Block Exception Account
-typedef struct tBlockException
-{
-	BYTE	cmd;	// 1 == add, 2 == delete
-	char	login[LOGIN_MAX_LEN + 1];
-}TPacketBlockException;
 
 typedef struct tChangeGuildMaster
 {
@@ -1429,14 +1331,14 @@ typedef struct tNeedLoginLogInfo
 	DWORD dwPlayerID;
 } TPacketNeedLoginLogInfo;
 
-//µ∂¿œ º±π∞ æÀ∏≤ ±‚¥… ≈◊Ω∫∆ÆøÎ ∆–≈∂ ¡§∫∏
+//ÎèÖÏùº ÏÑ†Î¨º ÏïåÎ¶º Í∏∞Îä• ÌÖåÏä§Ìä∏Ïö© Ìå®ÌÇ∑ Ï†ïÎ≥¥
 typedef struct tItemAwardInformer
 {
 	char	login[LOGIN_MAX_LEN + 1];
-	char	command[20];		//∏Ì∑…æÓ
-	DWORD	vnum;			//æ∆¿Ã≈€
+	char	command[20];		//Î™ÖÎ†πÏñ¥
+	DWORD	vnum;			//ÏïÑÏù¥ÌÖú
 } TPacketItemAwardInfromer;
-// º±π∞ æÀ∏≤ ±‚¥… ªË¡¶øÎ ∆–≈∂ ¡§∫∏
+// ÏÑ†Î¨º ÏïåÎ¶º Í∏∞Îä• ÏÇ≠Ï†úÏö© Ìå®ÌÇ∑ Ï†ïÎ≥¥
 typedef struct tDeleteAwardID
 {
 	DWORD dwID;

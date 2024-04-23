@@ -159,8 +159,8 @@ void CShop::SetShopItems(TShopItemTable * pTable, BYTE bItemCount)
 		if (item.pkItem)
 		{
 			item.vnum = pkItem->GetVnum();
-			item.count = pkItem->GetCount(); // PC º•¿« ∞ÊøÏ æ∆¿Ã≈€ ∞≥ºˆ¥¬ ¡¯¬• æ∆¿Ã≈€¿« ∞≥ºˆø©æﬂ «—¥Ÿ.
-			item.price = pTable->price; // ∞°∞›µµ ªÁøÎ¿⁄∞° ¡§«—¥Î∑Œ..
+			item.count = pkItem->GetCount(); // PC ÏÉµÏùò Í≤ΩÏö∞ ÏïÑÏù¥ÌÖú Í∞úÏàòÎäî ÏßÑÏßú ÏïÑÏù¥ÌÖúÏùò Í∞úÏàòÏó¨Ïïº ÌïúÎã§.
+			item.price = pTable->price; // Í∞ÄÍ≤©ÎèÑ ÏÇ¨Ïö©ÏûêÍ∞Ä Ï†ïÌïúÎåÄÎ°ú..
 			item.itemid	= pkItem->GetID();
 		}
 		else
@@ -243,7 +243,7 @@ int CShop::Buy(LPCHARACTER ch, BYTE pos)
 
 	LPITEM item;
 
-	if (m_pkPC) // ««ææ∞° øÓøµ«œ¥¬ º•¿∫ ««ææ∞° Ω«¡¶ æ∆¿Ã≈€¿ª ∞°¡ˆ∞Ì¿÷æÓæﬂ «—¥Ÿ.
+	if (m_pkPC) // ÌîºÏî®Í∞Ä Ïö¥ÏòÅÌïòÎäî ÏÉµÏùÄ ÌîºÏî®Í∞Ä Ïã§Ï†ú ÏïÑÏù¥ÌÖúÏùÑ Í∞ÄÏßÄÍ≥†ÏûàÏñ¥Ïïº ÌïúÎã§.
 		item = r_item.pkItem;
 	else
 		item = ITEM_MANAGER::instance().CreateItem(r_item.vnum, r_item.count);
@@ -255,7 +255,7 @@ int CShop::Buy(LPCHARACTER ch, BYTE pos)
 	{
 		if (quest::CQuestManager::instance().GetEventFlag("hivalue_item_sell") == 0)
 		{
-			//√‡∫π¿« ±∏ΩΩ && ∏∏≥‚«—√∂ ¿Ã∫•∆Æ 
+			//Ï∂ïÎ≥µÏùò Íµ¨Ïä¨ && ÎßåÎÖÑÌïúÏ≤† Ïù¥Î≤§Ìä∏ 
 			if (item->GetVnum() == 70024 || item->GetVnum() == 70035)
 			{
 				return SHOP_SUBHEADER_GC_END;
@@ -290,87 +290,60 @@ int CShop::Buy(LPCHARACTER ch, BYTE pos)
 
 	ch->PointChange(POINT_GOLD, -dwPrice, false);
 
-	//ºº±› ∞ËªÍ
+	//ÏÑ∏Í∏à Í≥ÑÏÇ∞
 	DWORD dwTax = 0;
 	int iVal = 0;
 
-	if (LC_IsYMIR() ||  LC_IsKorea())
-	{
-		if (0 < (iVal = quest::CQuestManager::instance().GetEventFlag("trade_tax")))
-		{
-			if (iVal > 100)
-				iVal = 100;
 
-			dwTax = dwPrice * iVal / 100;
-			dwPrice = dwPrice - dwTax;
-		}
-		else
-		{
-			iVal = 3;
-			dwTax = dwPrice * iVal / 100;
-			dwPrice = dwPrice - dwTax;			
-		}
+	iVal = quest::CQuestManager::instance().GetEventFlag("personal_shop");
+
+	if (0 < iVal)
+	{
+		if (iVal > 100)
+			iVal = 100;
+
+		dwTax = dwPrice * iVal / 100;
+		dwPrice = dwPrice - dwTax;
 	}
 	else
 	{
-		iVal = quest::CQuestManager::instance().GetEventFlag("personal_shop");
-
-		if (0 < iVal)
-		{
-			if (iVal > 100)
-				iVal = 100;
-
-			dwTax = dwPrice * iVal / 100;
-			dwPrice = dwPrice - dwTax;
-		}
-		else
-		{
-			iVal = 0;
-			dwTax = 0;
-		}
+		iVal = 0;
+		dwTax = 0;
 	}
 
-	// ªÛ¡°ø°º≠ ªÏ?? ºº±› 5%
+	// ÏÉÅÏ†êÏóêÏÑú ÏÇ¥?? ÏÑ∏Í∏à 5%
 	if (!m_pkPC) 
 	{
 		CMonarch::instance().SendtoDBAddMoney(dwTax, ch->GetEmpire(), ch);
 	}
 
-	// ±∫¡÷ Ω√Ω∫≈€ : ºº±› ¬°ºˆ
+	// Íµ∞Ï£º ÏãúÏä§ÌÖú : ÏÑ∏Í∏à ÏßïÏàò
 	if (m_pkPC)
 	{
 		m_pkPC->SyncQuickslot(QUICKSLOT_TYPE_ITEM, item->GetCell(), 255);
 
-		if (item->GetVnum() == 90008 || item->GetVnum() == 90009) // VCARD
+		char buf[512];
+
+		if (item->GetVnum() >= 80003 && item->GetVnum() <= 80007)
 		{
-			VCardUse(m_pkPC, ch, item);
-			item = NULL;
+			snprintf(buf, sizeof(buf), "%s FROM: %u TO: %u PRICE: %u", item->GetName(), ch->GetPlayerID(), m_pkPC->GetPlayerID(), dwPrice);
+			LogManager::instance().GoldBarLog(ch->GetPlayerID(), item->GetID(), SHOP_BUY, buf);
+			LogManager::instance().GoldBarLog(m_pkPC->GetPlayerID(), item->GetID(), SHOP_SELL, buf);
 		}
+
+		item->RemoveFromCharacter();
+		if (item->IsDragonSoul())
+			item->AddToCharacter(ch, TItemPos(DRAGON_SOUL_INVENTORY, iEmptyPos));
 		else
-		{
-			char buf[512];
+			item->AddToCharacter(ch, TItemPos(INVENTORY, iEmptyPos));
+		ITEM_MANAGER::instance().FlushDelayedSave(item);
 
-			if (item->GetVnum() >= 80003 && item->GetVnum() <= 80007)
-			{
-				snprintf(buf, sizeof(buf), "%s FROM: %u TO: %u PRICE: %u", item->GetName(), ch->GetPlayerID(), m_pkPC->GetPlayerID(), dwPrice);
-				LogManager::instance().GoldBarLog(ch->GetPlayerID(), item->GetID(), SHOP_BUY, buf);
-				LogManager::instance().GoldBarLog(m_pkPC->GetPlayerID(), item->GetID(), SHOP_SELL, buf);
-			}
-			
-			item->RemoveFromCharacter();
-			if (item->IsDragonSoul())
-				item->AddToCharacter(ch, TItemPos(DRAGON_SOUL_INVENTORY, iEmptyPos));
-			else
-				item->AddToCharacter(ch, TItemPos(INVENTORY, iEmptyPos));
-			ITEM_MANAGER::instance().FlushDelayedSave(item);
-			
 
-			snprintf(buf, sizeof(buf), "%s %u(%s) %u %u", item->GetName(), m_pkPC->GetPlayerID(), m_pkPC->GetName(), dwPrice, item->GetCount());
-			LogManager::instance().ItemLog(ch, item, "SHOP_BUY", buf);
+		snprintf(buf, sizeof(buf), "%s %u(%s) %u %u", item->GetName(), m_pkPC->GetPlayerID(), m_pkPC->GetName(), dwPrice, item->GetCount());
+		LogManager::instance().ItemLog(ch, item, "SHOP_BUY", buf);
 
-			snprintf(buf, sizeof(buf), "%s %u(%s) %u %u", item->GetName(), ch->GetPlayerID(), ch->GetName(), dwPrice, item->GetCount());
-			LogManager::instance().ItemLog(m_pkPC, item, "SHOP_SELL", buf);
-		}
+		snprintf(buf, sizeof(buf), "%s %u(%s) %u %u", item->GetName(), ch->GetPlayerID(), ch->GetName(), dwPrice, item->GetCount());
+		LogManager::instance().ItemLog(m_pkPC, item, "SHOP_SELL", buf);
 
 		r_item.pkItem = NULL;
 		BroadcastUpdateItem(pos);
@@ -378,7 +351,7 @@ int CShop::Buy(LPCHARACTER ch, BYTE pos)
 		m_pkPC->PointChange(POINT_GOLD, dwPrice, false);
 
 		if (iVal > 0)
-			m_pkPC->ChatPacket(CHAT_TYPE_INFO, LC_TEXT("∆«∏≈±›æ◊¿« %d %% ∞° ºº±›¿∏∑Œ ≥™∞°∞‘µÀ¥œ¥Ÿ"), iVal);
+			m_pkPC->ChatPacket(CHAT_TYPE_INFO, LC_TEXT("This sale will be taxed %d%%."), iVal);
 
 		CMonarch::instance().SendtoDBAddMoney(dwTax, m_pkPC->GetEmpire(), m_pkPC);
 	}
@@ -439,7 +412,7 @@ bool CShop::AddGuest(LPCHARACTER ch, DWORD owner_vid, bool bOtherEmpire)
 		//HIVALUE_ITEM_EVENT
 		if (quest::CQuestManager::instance().GetEventFlag("hivalue_item_sell") == 0)
 		{
-			//√‡∫π¿« ±∏ΩΩ && ∏∏≥‚«—√∂ ¿Ã∫•∆Æ 
+			//Ï∂ïÎ≥µÏùò Íµ¨Ïä¨ && ÎßåÎÖÑÌïúÏ≤† Ïù¥Î≤§Ìä∏ 
 			if (item.vnum == 70024 || item.vnum == 70035)
 			{				
 				continue;

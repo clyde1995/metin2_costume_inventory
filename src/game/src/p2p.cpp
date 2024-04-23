@@ -141,10 +141,7 @@ void P2P_MANAGER::Login(LPDESC d, const TPacketGGLogin * p)
 		UpdateP2P = true;
 		pkCCI = M2_NEW CCI;
 
-		if (false == LC_IsBrazil())
-			strlcpy(pkCCI->szName, p->szName, sizeof(pkCCI->szName));
-		else
-			trim_and_lower(p->szName, pkCCI->szName, sizeof(pkCCI->szName));
+		strlcpy(pkCCI->szName, p->szName, sizeof(pkCCI->szName));
 
 		pkCCI->dwPID = p->dwPID;
 		pkCCI->bEmpire = p->bEmpire;
@@ -173,7 +170,7 @@ void P2P_MANAGER::Login(LPDESC d, const TPacketGGLogin * p)
 	CGuildManager::instance().P2PLoginMember(pkCCI->dwPID);
 	CPartyManager::instance().P2PLogin(pkCCI->dwPID, pkCCI->szName);
 
-	// CCI°¡ »ý¼º½Ã¿¡¸¸ ¸Þ½ÅÀú¸¦ ¾÷µ¥ÀÌÆ®ÇÏ¸é µÈ´Ù.
+	// CCIê°€ ìƒì„±ì‹œì—ë§Œ ë©”ì‹ ì €ë¥¼ ì—…ë°ì´íŠ¸í•˜ë©´ ëœë‹¤.
 	if (UpdateP2P) {
 		std::string name(pkCCI->szName);
 	    MessengerManager::instance().P2PLogin(name);
@@ -231,19 +228,7 @@ CCI * P2P_MANAGER::FindByPID(DWORD pid)
 
 CCI * P2P_MANAGER::Find(const char * c_pszName)
 {
-	TCCIMap::const_iterator it;
-
-	if( false == LC_IsBrazil() )
-	{
-		it = m_map_pkCCI.find(c_pszName);
-	}
-	else
-	{
-		char szName[CHARACTER_NAME_MAX_LEN + 1];
-		trim_and_lower(c_pszName, szName, sizeof(szName));
-
-		it = m_map_pkCCI.find(szName);
-	}
+	TCCIMap::const_iterator it = m_map_pkCCI.find(c_pszName);
 
 	if (it == m_map_pkCCI.end())
 		return NULL;
