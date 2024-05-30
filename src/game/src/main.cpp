@@ -674,7 +674,7 @@ int start(int argc, char **argv)
 		}
 		else
 		{
-            SPDLOG_INFO("MasterAuth {}", (int) LC_GetLocalType());
+            SPDLOG_INFO("MasterAuth");
 		}
 	}	
 	/* game server to spam server */

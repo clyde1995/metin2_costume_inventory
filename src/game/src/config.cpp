@@ -81,9 +81,10 @@ static std::set<DWORD> s_set_dwProcessCRC;
 string g_stHostname = "";
 string g_table_postfix = "";
 
-string g_stQuestDir = "./quest";
-//string g_stQuestObjectDir = "./quest/object";
-string g_stDefaultQuestObjectDir = "./quest/object";
+string g_stBasePath = "data";
+string g_stMapPath = "data/map";
+string g_stQuestDir = "data/quest";
+string g_stDefaultQuestObjectDir = "data/quest/object";
 std::set<string> g_setQuestObjectDir;
 
 std::vector<std::string>	g_stAdminPageIP;
@@ -509,17 +510,15 @@ void config_init(const string& st_localeServiceName)
 
 	SPDLOG_INFO("CommonSQL connected");
 
-	// 로케일 정보를 가져오자 
-	// <경고> 쿼리문에 절대 조건문(WHERE) 달지 마세요. (다른 지역에서 문제가 생길수 있습니다)
+	// Initialize locale settings
 	{
-		char szQuery[512];
-		snprintf(szQuery, sizeof(szQuery), "SELECT mKey, mValue FROM locale");
+		std::string szQuery = "SELECT mKey, mValue FROM locale WHERE mKey = 'LANGUAGE'";
 
-		std::unique_ptr<SQLMsg> pMsg(AccountDB::instance().DirectQuery(szQuery));
+		std::unique_ptr<SQLMsg> pMsg(AccountDB::instance().DirectQuery(szQuery.c_str()));
 
 		if (pMsg->Get()->uiNumRows == 0)
 		{
-            SPDLOG_CRITICAL("COMMON_SQL: DirectQuery failed: {}", szQuery);
+            SPDLOG_CRITICAL("COMMON_SQL: LANGUAGE setting was not found in database!");
 			exit(EXIT_FAILURE);
 		}
 
@@ -528,7 +527,7 @@ void config_init(const string& st_localeServiceName)
 		while (NULL != (row = mysql_fetch_row(pMsg->Get()->pSQLResult)))
 		{
 			// 로케일 세팅
-			if (strcasecmp(row[0], "LOCALE") == 0)
+			if (strcasecmp(row[0], "LANGUAGE") == 0)
 			{
 				if (LocaleService_Init(row[1]) == false)
 				{

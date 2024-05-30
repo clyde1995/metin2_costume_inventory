@@ -75,8 +75,9 @@ extern std::string	g_stClientVersion;
 extern bool		g_bCheckClientVersion;
 extern void		CheckClientVersion();
 
+extern std::string g_stBasePath;
+extern std::string g_stMapPath;
 extern std::string	g_stQuestDir;
-//extern std::string	g_stQuestObjectDir;
 extern std::set<std::string> g_setQuestObjectDir;
 
 

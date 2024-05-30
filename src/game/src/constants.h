@@ -97,23 +97,16 @@ extern TBattleTypeStat		BattleTypeStats[BATTLE_TYPE_MAX_NUM];
 
 extern const DWORD		party_exp_distribute_table[PLAYER_MAX_LEVEL_CONST + 1];
 
-extern const DWORD		exp_table_euckr[PLAYER_EXP_TABLE_MAX + 1];
-extern const DWORD		exp_table_common[PLAYER_EXP_TABLE_MAX + 1];
-extern const DWORD		exp_table_newcibn[PLAYER_EXP_TABLE_MAX + 1];
-
-extern const DWORD*		exp_table;
+extern const DWORD		exp_table[PLAYER_EXP_TABLE_MAX + 1];
 
 extern const DWORD		guild_exp_table[GUILD_MAX_LEVEL + 1];
-extern const DWORD		guild_exp_table2[GUILD_MAX_LEVEL + 1];
 
 #define MAX_EXP_DELTA_OF_LEV	31
 #define PERCENT_LVDELTA(me, victim) aiPercentByDeltaLev[std::clamp<int>((victim + 15) - me, 0, MAX_EXP_DELTA_OF_LEV - 1)]
 #define PERCENT_LVDELTA_BOSS(me, victim) aiPercentByDeltaLevForBoss[std::clamp<int>((victim + 15) - me, 0, MAX_EXP_DELTA_OF_LEV - 1)]
 #define CALCULATE_VALUE_LVDELTA(me, victim, val) ((val * PERCENT_LVDELTA(me, victim)) / 100)
-extern const int		aiPercentByDeltaLev_euckr[MAX_EXP_DELTA_OF_LEV];
-extern const int		aiPercentByDeltaLevForBoss_euckr[MAX_EXP_DELTA_OF_LEV];
-extern const int *		aiPercentByDeltaLev;
-extern const int *		aiPercentByDeltaLevForBoss;
+extern const int		aiPercentByDeltaLev[MAX_EXP_DELTA_OF_LEV];
+extern const int		aiPercentByDeltaLevForBoss[MAX_EXP_DELTA_OF_LEV];
 
 #define ARROUND_COORD_MAX_NUM	161
 extern Coord			aArroundCoords[ARROUND_COORD_MAX_NUM];
@@ -144,7 +137,7 @@ extern const int aiSkillBookCountForLevelUp[10];
 extern const int aiGrandMasterSkillBookCountForLevelUp[10];
 extern const int aiGrandMasterSkillBookMinCount[10];
 extern const int aiGrandMasterSkillBookMaxCount[10];
-extern const int CHN_aiPartyBonusExpPercentByMemberCount[9];
+extern const int aiPartyBonusExpPercentByMemberCount[9];
 extern const int KOR_aiPartyBonusExpPercentByMemberCount[9];
 extern const int KOR_aiUniqueItemPartyBonusExpPercentByMemberCount[9];
 
@@ -152,8 +145,7 @@ typedef std::map<DWORD, TItemAttrTable> TItemAttrMap;
 extern TItemAttrMap g_map_itemAttr;
 extern TItemAttrMap g_map_itemRare;
 
-extern const int * aiChainLightningCountBySkillLevel;
-extern const int aiChainLightningCountBySkillLevel_euckr[SKILL_MAX_LEVEL + 1];
+extern const int aiChainLightningCountBySkillLevel[SKILL_MAX_LEVEL + 1];
 
 extern const char * c_apszEmpireNames[EMPIRE_MAX_NUM];
 extern const char * c_apszPrivNames[MAX_PRIV_NUM];

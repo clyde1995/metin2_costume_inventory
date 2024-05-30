@@ -513,7 +513,7 @@ namespace quest
 
 		{
 			char translateFileName[256];
-			snprintf(translateFileName, sizeof(translateFileName), "%s/translate.lua", LocaleService_GetBasePath().c_str());
+			snprintf(translateFileName, sizeof(translateFileName), "%s/translate_%s.lua", LocaleService_GetBasePath().c_str(), g_stLanguage.c_str());
 
 			int translateLoadingResult = lua_dofile(L, translateFileName);
 			SPDLOG_DEBUG("LoadTranslate({}), returns {}", translateFileName, translateLoadingResult);

@@ -1684,7 +1684,7 @@ int CParty::ComputePartyBonusExpPercent()
 		iBonusPartyExpFromItem = 30;
 	}
 
-	return iBonusPartyExpFromItem + CHN_aiPartyBonusExpPercentByMemberCount[iMemberCount];
+	return iBonusPartyExpFromItem + aiPartyBonusExpPercentByMemberCount[iMemberCount];
 	// END_OF_UPGRADE_PARTY_BONUS
 }
 
