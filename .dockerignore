@@ -16,3 +16,6 @@ gamefiles/data/quest/qc
 
 # Test folder
 test/
+
+# Built files
+build/

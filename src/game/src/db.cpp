@@ -284,9 +284,9 @@ void DBManager::AnalyzeReturnQuery(SQLMsg * pMsg)
 					MYSQL_ROW row = mysql_fetch_row(pMsg->Get()->pSQLResult);
 					int col = 0;
 
-					// PASSWORD('%s'), password, securitycode, social_id, id, status
-					char szEncrytPassword[45 + 1];
-					char szPassword[45 + 1];
+					// '%s', password, securitycode, social_id, id, status
+					char szPlainPassword[128 + 1];
+					char szHashedPassword[128 + 1];
 					char szMatrixCode[MATRIX_CODE_MAX_LEN + 1];
 					char szSocialID[SOCIAL_ID_MAX_LEN + 1];
 					char szStatus[ACCOUNT_STATUS_MAX_LEN + 1];
@@ -296,19 +296,19 @@ void DBManager::AnalyzeReturnQuery(SQLMsg * pMsg)
 					{ 
 						SPDLOG_ERROR("error column {}", col);
 						M2_DELETE(pinfo);
-					   	break; 
+						break; 
 					}
-					
-					strlcpy(szEncrytPassword, row[col++], sizeof(szEncrytPassword));
+
+					strlcpy(szPlainPassword, row[col++], sizeof(szPlainPassword));
 
 					if (!row[col]) 
 					{
-					   	SPDLOG_ERROR("error column {}", col);
+						SPDLOG_ERROR("error column {}", col);
 						M2_DELETE(pinfo);
-					   	break;
-				   	}
-				
-					strlcpy(szPassword, row[col++], sizeof(szPassword));
+						break;
+					}
+
+					strlcpy(szHashedPassword, row[col++], sizeof(szHashedPassword));
 
 					if (!row[col]) 
 					{
@@ -321,29 +321,29 @@ void DBManager::AnalyzeReturnQuery(SQLMsg * pMsg)
 					}
 
 					if (!row[col])
-				   	{ 
+					{ 
 						SPDLOG_ERROR("error column {}", col);
 						M2_DELETE(pinfo);
 						break;
-				   	}
+					}
 
 					strlcpy(szSocialID, row[col++], sizeof(szSocialID));
 
 					if (!row[col])
-				   	{
-					   	SPDLOG_ERROR("error column {}", col);
-						M2_DELETE(pinfo);
-					   	break;
-				   	}
-				
-					str_to_number(dwID, row[col++]);
-					
-					if (!row[col]) 
 					{
-					   	SPDLOG_ERROR("error column {}", col);
+						SPDLOG_ERROR("error column {}", col);
 						M2_DELETE(pinfo);
 						break;
-				   	}
+					}
+
+					str_to_number(dwID, row[col++]);
+
+					if (!row[col]) 
+					{
+						SPDLOG_ERROR("error column {}", col);
+						M2_DELETE(pinfo);
+						break;
+					}
 
 					strlcpy(szStatus, row[col++], sizeof(szStatus));
 
@@ -374,9 +374,9 @@ void DBManager::AnalyzeReturnQuery(SQLMsg * pMsg)
 					SPDLOG_DEBUG("Create_Time {} {}", retValue, szCreateDate);
 					SPDLOG_DEBUG("Block Time {} ", strncmp(szCreateDate, g_stBlockDate.c_str(), 8));
 
-					int nPasswordDiff = strcmp(szEncrytPassword, szPassword);
+					bool loginStatus = hash_secure_verify(szHashedPassword, szPlainPassword);
 
-					if (nPasswordDiff)
+					if (!loginStatus)
 					{
 						LoginFailure(d, "WRONGPWD");
 						SPDLOG_DEBUG("   WRONGPWD");
