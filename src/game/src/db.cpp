@@ -1,21 +1,19 @@
 #include "stdafx.h"
 #include <sstream>
 #include <common/length.h>
+#include <argon2.h>
 
 #include "db.h"
-
 #include "config.h"
 #include "desc_client.h"
 #include "desc_manager.h"
 #include "char.h"
 #include "char_manager.h"
 #include "item.h"
-#include "item_manager.h"
 #include "p2p.h"
 #include "matrix_card.h"
 #include "log.h"
 #include "login_data.h"
-#include "locale_service.h"
 #include "spam.h"
 
 extern std::string g_stBlockDate;
@@ -275,8 +273,8 @@ void DBManager::AnalyzeReturnQuery(SQLMsg * pMsg)
 
 				if (pMsg->Get()->uiNumRows == 0)
 				{
-                    SPDLOG_DEBUG("   NOID");
-                    LoginFailure(d, "NOID");
+                    SPDLOG_DEBUG("   WRONGCRD");
+                    LoginFailure(d, "WRONGCRD");
                     M2_DELETE(pinfo);
 				}
 				else
@@ -284,22 +282,12 @@ void DBManager::AnalyzeReturnQuery(SQLMsg * pMsg)
 					MYSQL_ROW row = mysql_fetch_row(pMsg->Get()->pSQLResult);
 					int col = 0;
 
-					// '%s', password, securitycode, social_id, id, status
-					char szPlainPassword[128 + 1];
+					// password, securitycode, social_id, id, status
 					char szHashedPassword[128 + 1];
 					char szMatrixCode[MATRIX_CODE_MAX_LEN + 1];
 					char szSocialID[SOCIAL_ID_MAX_LEN + 1];
 					char szStatus[ACCOUNT_STATUS_MAX_LEN + 1];
 					DWORD dwID = 0;
-
-					if (!row[col]) 
-					{ 
-						SPDLOG_ERROR("error column {}", col);
-						M2_DELETE(pinfo);
-						break; 
-					}
-
-					strlcpy(szPlainPassword, row[col++], sizeof(szPlainPassword));
 
 					if (!row[col]) 
 					{
@@ -374,12 +362,12 @@ void DBManager::AnalyzeReturnQuery(SQLMsg * pMsg)
 					SPDLOG_DEBUG("Create_Time {} {}", retValue, szCreateDate);
 					SPDLOG_DEBUG("Block Time {} ", strncmp(szCreateDate, g_stBlockDate.c_str(), 8));
 
-					bool loginStatus = hash_secure_verify(szHashedPassword, szPlainPassword);
+					bool loginStatus = argon2id_verify(szHashedPassword, pinfo->passwd, strlen(pinfo->passwd)) == ARGON2_OK;
 
 					if (!loginStatus)
 					{
-						LoginFailure(d, "WRONGPWD");
-						SPDLOG_DEBUG("   WRONGPWD");
+						LoginFailure(d, "WRONGCRD");
+						SPDLOG_DEBUG("   WRONGCRD");
 						M2_DELETE(pinfo);
 					}
 					else if (bNotAvail)
