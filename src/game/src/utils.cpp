@@ -1,4 +1,10 @@
+#include <argon2.h>
 #include "stdafx.h"
+
+bool hash_secure_verify(const char *hashed_pwd, const char *plain_pwd)
+{
+	return argon2id_verify(hashed_pwd, plain_pwd, strlen(plain_pwd)) == ARGON2_OK;
+}
 
 static int global_time_gap = 0;
 
