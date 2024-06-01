@@ -265,22 +265,17 @@ LEFT_TIME	Χρόνος που Απομένει
 LOGIN_CONNECT_FAILURE	Σφάλμα κατά τη σύνδεση.
 LOGIN_CONNECT_SUCCESS	Συνδέθηκες με τον σέρβερ.
 LOGIN_CONNETING	Σύνδεση με σέρβερ...
-LOGIN_FAILURE_ALREAY	Ο λογαριασμός είναι ήδη συνδεδεμένος.
-LOGIN_FAILURE_BE_SAME_KEY	Πρόβλημα εγγραφής.
+LOGIN_FAILURE_ALREADY	Ο λογαριασμός είναι ήδη συνδεδεμένος.
 LOGIN_FAILURE_BLOCK_ID	Ο λογαριασμός σου είναι τιμωρημένος.
 LOGIN_FAILURE_BLOCK_LOGIN	Παρακαλώ διαλέξτε έναν άλλο σέρβερ.
-LOGIN_FAILURE_NOBILL	Ο λογαριασμός σου δεν είχε χρόνο παιχνιδιού.
 LOGIN_FAILURE_NOT_AVAIL	Ο λογαριασμός σου δε μπορεί να χρησιμοποιηθεί.
-LOGIN_FAILURE_NOT_EXIST_ID	Λάθος λογαριασμός ή κωδικός.
 LOGIN_FAILURE_REPAIR_ID	Αποκαταστάθηκαν αντικείμενα για αυτόν το λογαριασμό.
 LOGIN_FAILURE_SAMELOGIN	Κάποιος συνδέθηκε με τον λογαριασμό σου.
 LOGIN_FAILURE_SHUTDOWN	Ο server δεν έχει ανοίξει ακόμη.
 LOGIN_FAILURE_TOO_MANY_USER	Δε μπορείς να συνδεθείς γιατί είναι πάρα πολλοί παίκτες συνδεδεμένοι.
 LOGIN_FAILURE_UNKNOWN	Δε μπόρεσες να εγγραφείς για άγνωστη αιτία.
 LOGIN_FAILURE_WEB_BLOCK	Έχετε αποκελιστεί από την Ιστοσελίδα. Παρακαλώ δείτε τα E-mail σας
-LOGIN_FAILURE_WRONG_MATRIX_CARD_NUMBER	Εισήγαγες λάθος αριθμό.
-LOGIN_FAILURE_WRONG_MATRIX_CARD_NUMBER_TRIPLE	Εισήγαγες λάθος αριθμό τρεις φορές. /n Η σύνδεσή σου θα τεθεί εκτός λειτουργίας.
-LOGIN_FAILURE_WRONG_PASSWORD	Λάθος λογαριασμός ή κωδικός.
+LOGIN_FAILURE_WRONG_CREDENTIALS	Λάθος λογαριασμός ή κωδικός.
 LOGIN_INPUT_ID	Εισήγαγε την ID.
 LOGIN_INPUT_PASSWORD	Εισήγαγε το συνθηματικό.
 LOGIN_PROCESSING	Γίνεται εγγραφή...

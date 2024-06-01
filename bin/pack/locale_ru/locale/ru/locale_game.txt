@@ -265,22 +265,17 @@ LEFT_TIME	Остав.время
 LOGIN_CONNECT_FAILURE	Ошибка при соединении с сервером.
 LOGIN_CONNECT_SUCCESS	Вы соединены с сервером.
 LOGIN_CONNETING	Происходит соединение с сервером...
-LOGIN_FAILURE_ALREAY	Ваша учётная запись  уже соединена.
-LOGIN_FAILURE_BE_SAME_KEY	Проблема с регистрацией
+LOGIN_FAILURE_ALREADY	Ваша учётная запись  уже соединена.
 LOGIN_FAILURE_BLOCK_ID	Учетная запись заблокирована.
 LOGIN_FAILURE_BLOCK_LOGIN	Выберите другой сервер!
-LOGIN_FAILURE_NOBILL	В вашей учётной записи нет игрового времени.
 LOGIN_FAILURE_NOT_AVAIL	Учётная запись недоступна.
-LOGIN_FAILURE_NOT_EXIST_ID	Неверное имя или пароль.
 LOGIN_FAILURE_REPAIR_ID	Предметы для данного учётной записи  сейчас восстанавливаются.
 LOGIN_FAILURE_SAMELOGIN	Кто-то зашел на ваш аккаунт.
 LOGIN_FAILURE_SHUTDOWN	Сервер пока ещё закрыт.
 LOGIN_FAILURE_TOO_MANY_USER	В соединении отказано. Сервер переполнен.
 LOGIN_FAILURE_UNKNOWN	Регистрация  не состоялась по неизвестным причинам.
 LOGIN_FAILURE_WEB_BLOCK	Вас заблокировали на сайте. Пожалуйста проверьте  свой Email.
-LOGIN_FAILURE_WRONG_MATRIX_CARD_NUMBER	Введён неверный номер.
-LOGIN_FAILURE_WRONG_MATRIX_CARD_NUMBER_TRIPLE	Неверный номер введён трижды. Связь будет прервана.
-LOGIN_FAILURE_WRONG_PASSWORD	Неправильное имя или пароль.
+LOGIN_FAILURE_WRONG_CREDENTIALS	Неправильное имя или пароль.
 LOGIN_INPUT_ID	Введите номер идентификации.
 LOGIN_INPUT_PASSWORD	Введите пароль.
 LOGIN_PROCESSING	Происходит регистрация...

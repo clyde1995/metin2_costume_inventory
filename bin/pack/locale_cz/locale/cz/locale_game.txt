@@ -265,22 +265,17 @@ LEFT_TIME	Zbývající èas
 LOGIN_CONNECT_FAILURE	Chyba pøi spojení se serverem.
 LOGIN_CONNECT_SUCCESS	Byl jsi pøipojen na server.
 LOGIN_CONNETING	Budeš pøipojen na server...
-LOGIN_FAILURE_ALREAY	Tvé konto je už pøipojeno.
-LOGIN_FAILURE_BE_SAME_KEY	Problém s pøihlášením
+LOGIN_FAILURE_ALREADY	Tvé konto je už pøipojeno.
 LOGIN_FAILURE_BLOCK_ID	Konto je zablokováno.
 LOGIN_FAILURE_BLOCK_LOGIN	Prosím, zvolte si nìkterý z jiných serverù!
-LOGIN_FAILURE_NOBILL	Konto nemá k dispozici žádnou hrací dobu.
 LOGIN_FAILURE_NOT_AVAIL	Konto není k dispozici.
-LOGIN_FAILURE_NOT_EXIST_ID	Konto neexistuje nebo je chybné heslo.
 LOGIN_FAILURE_REPAIR_ID	Právì se znovu zøizují pøedmìty pro toto konto.
 LOGIN_FAILURE_SAMELOGIN	Nìkdo se pøipojil na tvùj úèet.
 LOGIN_FAILURE_SHUTDOWN	Server zatím není pøístupný.
 LOGIN_FAILURE_TOO_MANY_USER	Nemohl jsi navázat spojení, protože právì hraje pøíliš mnoho hráèù.
 LOGIN_FAILURE_UNKNOWN	Z neznámých dùvodù jsi se nemohl pøihlásit.
 LOGIN_FAILURE_WEB_BLOCK	Byl jsi na webové stránce zablokován. Prosím zkontroluj si e-maily.
-LOGIN_FAILURE_WRONG_MATRIX_CARD_NUMBER	Zadal jsi špatné èíslo.
-LOGIN_FAILURE_WRONG_MATRIX_CARD_NUMBER_TRIPLE	Zadal jsi tøikrát špatné èíslo. Tvoje pøipojení bude pøerušeno.
-LOGIN_FAILURE_WRONG_PASSWORD	Chybné jméno nebo heslo.
+LOGIN_FAILURE_WRONG_CREDENTIALS	Chybné jméno nebo heslo.
 LOGIN_INPUT_ID	Zadej ID.
 LOGIN_INPUT_PASSWORD	Zadej heslo.
 LOGIN_PROCESSING	Pøihlášení probíhá...

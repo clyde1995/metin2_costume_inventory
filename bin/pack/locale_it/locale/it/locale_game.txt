@@ -265,22 +265,17 @@ LEFT_TIME	Tempo rimanente
 LOGIN_CONNECT_FAILURE	Errore di collegamento con il server.
 LOGIN_CONNECT_SUCCESS	Sei stato collegato al server.
 LOGIN_CONNETING	Stai per essere collegato al server.
-LOGIN_FAILURE_ALREAY	Il tuo account è già collegato.
-LOGIN_FAILURE_BE_SAME_KEY	Problema d'iscrizione
+LOGIN_FAILURE_ALREADY	Il tuo account è già collegato.
 LOGIN_FAILURE_BLOCK_ID	Il tuo account è bloccato.
 LOGIN_FAILURE_BLOCK_LOGIN	Sei pregato di scegliere un altro server!
-LOGIN_FAILURE_NOBILL	Il tuo account non ha tempo di gioco.
 LOGIN_FAILURE_NOT_AVAIL	L'account non è disponibile.
-LOGIN_FAILURE_NOT_EXIST_ID	Nome account o password errati.
 LOGIN_FAILURE_REPAIR_ID	Vengono rigenerati oggetti per l'account.
 LOGIN_FAILURE_SAMELOGIN	Qualcuno si è collegato al tuo account.
 LOGIN_FAILURE_SHUTDOWN	Il server non è ancora aperto.
 LOGIN_FAILURE_TOO_MANY_USER	Non sei riuscito a connetterti perchè ci sono troppi giocatori
 LOGIN_FAILURE_UNKNOWN	Non sei riuscito a connetterti per ragioni sconosciute.
 LOGIN_FAILURE_WEB_BLOCK	È stato bloccato sulla pagina web. Per favore controlli la sua e-mail
-LOGIN_FAILURE_WRONG_MATRIX_CARD_NUMBER	Hai inserito un numero sbagliato.
-LOGIN_FAILURE_WRONG_MATRIX_CARD_NUMBER_TRIPLE	Hai inserito per tre volte un numero sbagliato. La connessione è stata conclusa.
-LOGIN_FAILURE_WRONG_PASSWORD	Nome account o password errati.
+LOGIN_FAILURE_WRONG_CREDENTIALS	Nome account o password errati.
 LOGIN_INPUT_ID	Inserisci l'ID.
 LOGIN_INPUT_PASSWORD	Inserisci la password.
 LOGIN_PROCESSING	È in corso il login.

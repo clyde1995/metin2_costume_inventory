@@ -46,9 +46,7 @@ __IS_ARABIC		= "locale/ae" == app.GetLocalePath()
 __IS_CIBN10		= "locale/cibn10" == app.GetLocalePath()
 __IS_WE_KOREA	= "locale/we_korea" == app.GetLocalePath()
 __IS_TAIWAN		= "locale/taiwan" == app.GetLocalePath()
-__IS_JAPAN		= "locale/japan" == app.GetLocalePath()	
-LOGIN_FAILURE_WRONG_SOCIALID = "ASDF"
-LOGIN_FAILURE_SHUTDOWN_TIME = "ASDF"
+__IS_JAPAN		= "locale/japan" == app.GetLocalePath()
 
 if __IS_CANADA:
 	__IS_EUROPE = True
