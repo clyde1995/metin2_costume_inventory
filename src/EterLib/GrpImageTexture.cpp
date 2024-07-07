@@ -209,7 +209,8 @@ bool CGraphicImageTexture::CreateFromMemoryFile(UINT bufSize, const void * c_pvB
 
 	static CDXTCImage image;
 
-	if (image.LoadHeaderFromMemory((const BYTE *) c_pvBuf))	// DDS인가 확인
+	// Check whether the file is a DDS
+	if (image.LoadHeaderFromMemory((const BYTE *) c_pvBuf, bufSize))
 	{
 		return (CreateDDSTexture(image, (const BYTE *) c_pvBuf));
 	}
