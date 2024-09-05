@@ -28,6 +28,11 @@
 #include "threeway_war.h"
 #include "log.h"
 #include <common/VnumHelper.h>
+#include <cryptopp/cryptlib.h>
+#include <cryptopp/hmac.h>
+#include <cryptopp/sha.h>
+#include <cryptopp/hex.h>
+#include <cryptopp/filters.h>
 #ifdef __AUCTION__
 #include "auction_manager.h"
 #endif
@@ -2231,13 +2236,32 @@ ACMD(do_cube)
 
 ACMD(do_in_game_mall)
 {
-	char country_code[3];
-	country_code[0] = 'd'; country_code[1] = 'e'; country_code[2] = '\0';
+	// Build the URL
+	const auto expire_time = std::chrono::system_clock::now() + std::chrono::minutes(1);
+	const auto expire_timestamp = std::chrono::duration_cast<std::chrono::seconds>(expire_time.time_since_epoch()).count();
 
+	std::string url = fmt::format("{}/mall/auth?pid={}&sid={}&expires={}", g_strWebAppURL, ch->GetPlayerID(), g_server_id, expire_timestamp);
+
+	// Compute hex-encoded SHA-256 URL signature
+	std::string mac, encoded;
+	try {
+		CryptoPP::HMAC<CryptoPP::SHA256> hmac((CryptoPP::byte*) g_strWebAppKey.c_str(), g_strWebAppKey.size());
+		CryptoPP::StringSource ss(url, true, new CryptoPP::HashFilter(hmac, new CryptoPP::StringSink(mac)));
+
+		encoded.clear();
+		CryptoPP::StringSource(mac, true, new CryptoPP::HexEncoder(new CryptoPP::StringSink(encoded), false));
+	}
+	catch (const CryptoPP::Exception& e) {
+		SPDLOG_ERROR("Failed to create HMAC signature: {}", e.what());
+		return;
+	}
+
+	// Add the signature to the URL
+	url += fmt::format("&signature={}", encoded);
+
+	// Send the command to the player
 	char buf[512+1];
-
-	snprintf(buf, sizeof(buf), "mall http://%s/ishop?pid=%u&c=%s&sid=%d",
-			g_strWebMallURL.c_str(), ch->GetPlayerID(), country_code, g_server_id);
+	snprintf(buf, sizeof(buf), "mall %s", url.c_str());
 
 	ch->ChatPacket(CHAT_TYPE_COMMAND, buf);
 }

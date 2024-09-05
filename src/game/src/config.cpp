@@ -104,7 +104,8 @@ int VIEW_RANGE = 5000;
 int VIEW_BONUS_RANGE = 500;
 
 int g_server_id = 0;
-string g_strWebMallURL = "www.metin2.de";
+string g_strWebAppURL = "";
+string g_strWebAppKey = "";
 
 unsigned int g_uiSpamBlockDuration = 60 * 15; // 기본 15분
 unsigned int g_uiSpamBlockScore = 100; // 기본 100점
@@ -961,9 +962,14 @@ void config_init(const string& st_localeServiceName)
 			str_to_number(g_server_id, value_string);
 		}
 
-		TOKEN("mall_url")
+		TOKEN("web_app_url")
 		{
-			g_strWebMallURL = value_string;
+			g_strWebAppURL = value_string;
+		}
+
+		TOKEN("web_app_key")
+		{
+			g_strWebAppKey = value_string;
 		}
 
 		TOKEN("view_range")
@@ -1054,6 +1060,19 @@ void config_init(const string& st_localeServiceName)
 	if (g_stHostname.empty())
 	{
 		SPDLOG_CRITICAL("HOSTNAME must be configured.");
+		exit(EXIT_FAILURE);
+	}
+
+	// Validate web app configuration
+	if (g_strWebAppURL.empty())
+	{
+		SPDLOG_CRITICAL("WEB_APP_URL must be configured.");
+		exit(EXIT_FAILURE);
+	}
+
+	if (g_strWebAppKey.empty())
+	{
+		SPDLOG_CRITICAL("WEB_APP_KEY must be configured.");
 		exit(EXIT_FAILURE);
 	}
 

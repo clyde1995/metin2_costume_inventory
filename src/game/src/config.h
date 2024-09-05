@@ -90,7 +90,8 @@ extern int 	SPEEDHACK_LIMIT_BONUS;
 extern int g_iSyncHackLimitCount;
 
 extern int g_server_id;
-extern std::string g_strWebMallURL;
+extern std::string g_strWebAppURL;
+extern std::string g_strWebAppKey;
 
 extern int VIEW_RANGE;
 extern int VIEW_BONUS_RANGE;
