@@ -381,8 +381,8 @@ class CClientManager : public singleton<CClientManager>
    
     private:
 	int					m_looping;
-    event_base *            m_base;
-    evconnlistener *        m_listener;
+    event_base *            m_base = nullptr;
+    evconnlistener *        m_listener = nullptr;
 	TPeerList				m_peerList;
 
 	CPeer *					m_pkAuthPeer;
