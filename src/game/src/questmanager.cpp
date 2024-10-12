@@ -1676,7 +1676,7 @@ namespace quest
 
 	void CQuestManager::AddServerTimer(const std::string& name, DWORD arg, LPEVENT event)
 	{
-		SPDLOG_DEBUG("XXX AddServerTimer {} {} {}", name, arg, (void*) get_pointer(event));
+		SPDLOG_DEBUG("XXX AddServerTimer {} {} {}", name, arg, (void*) event.get());
 		if (m_mapServerTimer.find(make_pair(name, arg)) != m_mapServerTimer.end())
 		{
 			SPDLOG_ERROR("already registered server timer name:{} arg:{}", name, arg);

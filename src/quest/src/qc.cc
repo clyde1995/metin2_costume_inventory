@@ -20,18 +20,9 @@ extern "C" {
 #include <sstream>
 #include <utility>
 #include <vector>
-
-#ifndef __WIN32__
 #include <unistd.h>
-#else
-#include <boost/typeof/typeof.hpp>
-#define typeof(t) BOOST_TYPEOF(t)
-#include <direct.h>
-#define mkdir(path, mode) _mkdir(path)
-#endif
-#include <sys/types.h>
 #include <sys/stat.h>
-#include <errno.h>
+#include <cerrno>
 
 #include "crc32.h"
 

@@ -30,7 +30,7 @@ LPEVENT event_create_ex(TEVENTFUNC func, event_info_data* info, int when)
 #ifdef M2_USE_POOL
 	new_event = event_pool.Construct();
 #else
-	new_event = M2_NEW event;
+	new_event = std::make_shared<event>();
 #endif
 
 	assert(NULL != new_event);
@@ -136,7 +136,7 @@ int event_process(int pulse)
 		}
 		else
 		{
-			new_time = (the_event->func) (get_pointer(the_event), processing_time);
+			new_time = (the_event->func) (the_event, processing_time);
 			
 			if (new_time <= 0 || the_event->is_force_to_end)
 			{
@@ -200,18 +200,4 @@ void event_destroy(void)
 int event_count()
 {
 	return cxx_q.Size();
-}
-
-void intrusive_ptr_add_ref(EVENT* p) {
-	++(p->ref_count);
-}
-
-void intrusive_ptr_release(EVENT* p) {
-	if ( --(p->ref_count) == 0 ) {
-#ifdef M2_USE_POOL
-		event_pool.Destroy(p);
-#else
-		M2_DELETE(p);
-#endif
-	}
 }

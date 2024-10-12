@@ -165,7 +165,7 @@ namespace quest
 	{
 		RemoveTimer(name);
 		m_TimerMap.insert(make_pair(name, pEvent));
-		SPDLOG_DEBUG("QUEST add timer {} {}", (void*) get_pointer(pEvent), m_TimerMap.size());
+		SPDLOG_DEBUG("QUEST add timer {} {}", (void*) pEvent.get(), m_TimerMap.size());
 	}
 
 	void PC::RemoveTimerNotCancel(const string & name)
@@ -174,7 +174,7 @@ namespace quest
 
 		if (it != m_TimerMap.end())
 		{
-			SPDLOG_DEBUG("QUEST remove with no cancel {}", (void*) get_pointer(it->second));
+			SPDLOG_DEBUG("QUEST remove with no cancel {}", (void*) it->second.get());
 			m_TimerMap.erase(it);
 		}
 
@@ -187,7 +187,7 @@ namespace quest
 
 		if (it != m_TimerMap.end())
 		{
-			SPDLOG_DEBUG("QUEST remove timer {}", (void*) get_pointer(it->second));
+			SPDLOG_DEBUG("QUEST remove timer {}", (void*) it->second.get());
 			CancelTimerEvent(&it->second);
 			m_TimerMap.erase(it);
 		}

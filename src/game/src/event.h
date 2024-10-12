@@ -4,10 +4,9 @@
  *
  *      Author: 김한주 (aka. 비엽, Cronan), 송영진 (aka. myevan, 빗자루)
  */
-#ifndef __INC_LIBTHECORE_EVENT_H__
-#define __INC_LIBTHECORE_EVENT_H__
+#pragma once
 
-#include <boost/intrusive_ptr.hpp>
+#include <memory>
 
 #ifdef M2_USE_POOL
 #include "pool.h"
@@ -34,7 +33,7 @@ private:
 };
 	
 typedef struct event EVENT;
-typedef boost::intrusive_ptr<EVENT> LPEVENT;
+typedef std::shared_ptr<EVENT> LPEVENT;
 typedef int (*TEVENTFUNC) (LPEVENT event, int processing_time);
 
 #define EVENTFUNC(name)	int (name) (LPEVENT event, int processing_time)
@@ -63,9 +62,6 @@ struct event
 	size_t ref_count;
 };
 
-extern void intrusive_ptr_add_ref(EVENT* p);
-extern void intrusive_ptr_release(EVENT* p);
-
 template<class T> // T should be a subclass of event_info_data
 T* AllocEventInfo() {
 #ifdef M2_USE_POOL
@@ -89,5 +85,3 @@ extern void		event_set_verbose(int level);
 
 extern event_info_data* FindEventInfo(DWORD dwID);
 extern event_info_data*	event_info(LPEVENT event);
-
-#endif
