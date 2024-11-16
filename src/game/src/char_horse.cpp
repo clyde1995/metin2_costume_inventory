@@ -17,30 +17,25 @@ bool CHARACTER::StartRiding()
 {
 	if (IsDead() == true)
 	{
-		ChatPacket(CHAT_TYPE_INFO, LC_TEXT("¾²·¯Áø »óÅÂ¿¡¼­´Â ¸»¿¡ Å» ¼ö ¾ø½À´Ï´Ù."));
+		ChatPacket(CHAT_TYPE_INFO, LC_TEXT("You cannot ride a Horse while downed."));
 		return false;
 	}
 	
 	if (IsPolymorphed())
 	{
-		ChatPacket(CHAT_TYPE_INFO, LC_TEXT("º¯½Å »óÅÂ¿¡¼­´Â ¸»¿¡ Å» ¼ö ¾ø½À´Ï´Ù."));
+		ChatPacket(CHAT_TYPE_INFO, LC_TEXT("You cannot ride a Horse while you are transformed."));
 		return false;
 	}
 
-	// ÅÎ½Ãµµ ÀÔÀº »óÅÂÀÇ ¸» Å¸±â ±İÁö
+	// í„±ì‹œë„ ì…ì€ ìƒíƒœì˜ ë§ íƒ€ê¸° ê¸ˆì§€
 	LPITEM armor = GetWear(WEAR_BODY);
 
 	if (armor && (armor->GetVnum() >= 11901 && armor->GetVnum() <= 11904))
 	{
-		ChatPacket(CHAT_TYPE_INFO, LC_TEXT("¿¹º¹À» ÀÔÀº »óÅÂ¿¡¼­ ¸»À» Å» ¼ö ¾ø½À´Ï´Ù."));
+		ChatPacket(CHAT_TYPE_INFO, LC_TEXT("You cannot ride while you are wearing a Wedding Dress or a Tuxedo."));
 		return false;
 	}
 
-	if (LC_IsCanada() == true)
-	{
-		if (CArenaManager::instance().IsArenaMap(GetMapIndex()) == true)
-			return false;
-	}
 
 
 	DWORD dwMountVnum = m_chHorse ? m_chHorse->GetRaceNum() : GetMyHorseVnum();
@@ -48,16 +43,16 @@ bool CHARACTER::StartRiding()
 	if (false == CHorseRider::StartRiding())
 	{
 		if (GetHorseLevel() <= 0)
-			ChatPacket(CHAT_TYPE_INFO, LC_TEXT("¸»À» ¼ÒÀ¯ÇÏ°í ÀÖÁö ¾Ê½À´Ï´Ù."));
+			ChatPacket(CHAT_TYPE_INFO, LC_TEXT("You do not have a Horse."));
 		else if (GetHorseHealth() <= 0)
-			ChatPacket(CHAT_TYPE_INFO, LC_TEXT("¸»ÀÌ Á×¾îÀÖ´Â »óÅÂ ÀÔ´Ï´Ù."));
+			ChatPacket(CHAT_TYPE_INFO, LC_TEXT("Your Horse is dead."));
 		else if (GetHorseStamina() <= 0)
-			ChatPacket(CHAT_TYPE_INFO, LC_TEXT("¸»ÀÇ ½ºÅ×¹Ì³Ê°¡ ºÎÁ·ÇÏ¿© ¸»À» Å» ¼ö ¾ø½À´Ï´Ù."));
+			ChatPacket(CHAT_TYPE_INFO, LC_TEXT("Your Horse's endurance is too low."));
 
 		return false;
 	}
 
-	// ¼ÒÈ¯ÇÑ ¸» ¾ø¾Ö°í
+	// ì†Œí™˜í•œ ë§ ì—†ì• ê³ 
 	HorseSummon(false);
 
 	MountVnum(dwMountVnum);
@@ -78,7 +73,7 @@ bool CHARACTER::StopRiding()
 			DWORD dwOldVnum = GetMountVnum();
 			MountVnum(0);
 
-			// [NOTE] ¸»¿¡¼­ ³»¸± ¶© ÀÚ±â°¡ ÅÀ´ø°É ¼ÒÈ¯ÇÏµµ·Ï ¼öÁ¤
+			// [NOTE] ë§ì—ì„œ ë‚´ë¦´ ë• ìê¸°ê°€ íƒ”ë˜ê±¸ ì†Œí™˜í•˜ë„ë¡ ìˆ˜ì •
 			HorseSummon(true, false, dwOldVnum);
 		}
 		else
@@ -139,14 +134,14 @@ void CHARACTER::HorseSummon(bool bSummon, bool bFromFar, DWORD dwVnum, const cha
 {
 	if ( bSummon )
 	{
-		//NOTE : summonÇß´Âµ¥ ÀÌ¹Ì horse°¡ ÀÖÀ¸¸é ¾Æ¹«°Íµµ ¾ÈÇÑ´Ù.
+		//NOTE : summoní–ˆëŠ”ë° ì´ë¯¸ horseê°€ ìˆìœ¼ë©´ ì•„ë¬´ê²ƒë„ ì•ˆí•œë‹¤.
 		if( m_chHorse != NULL )
 			return;
 
 		if (GetHorseLevel() <= 0)
 			return;
 
-		// ¹«¾ğ°¡¸¦ Å¸°í ÀÖ´Ù¸é ½ÇÆĞ
+		// ë¬´ì–¸ê°€ë¥¼ íƒ€ê³  ìˆë‹¤ë©´ ì‹¤íŒ¨
 		if (IsRiding())
 			return;
 
@@ -177,16 +172,16 @@ void CHARACTER::HorseSummon(bool bSummon, bool bFromFar, DWORD dwVnum, const cha
 
 		if (!m_chHorse)
 		{
-			ChatPacket(CHAT_TYPE_INFO, LC_TEXT("¸» ¼ÒÈ¯¿¡ ½ÇÆĞÇÏ¿´½À´Ï´Ù."));
+			ChatPacket(CHAT_TYPE_INFO, LC_TEXT("Calling the Horse has failed."));
 			return;
 		}
 
 		if (GetHorseHealth() <= 0)
 		{
-			// Á×Àº°ÅÃ³·³ ÀÖ°Ô ÇÏ´Â Ã³¸®
+			// ì£½ì€ê±°ì²˜ëŸ¼ ìˆê²Œ í•˜ëŠ” ì²˜ë¦¬
 			m_chHorse->SetPosition(POS_DEAD);
 
-			// ÀÏÁ¤½Ã°£ÀÖ´Ù »ç¶óÁö°Ô ÇÏÀÚ.
+			// ì¼ì •ì‹œê°„ìˆë‹¤ ì‚¬ë¼ì§€ê²Œ í•˜ì.
 			char_event_info* info = AllocEventInfo<char_event_info>();
 			info->ch = this;
 			m_chHorse->m_pkDeadEvent = event_create(horse_dead_event, info, PASSES_PER_SEC(60));
@@ -203,7 +198,7 @@ void CHARACTER::HorseSummon(bool bSummon, bool bFromFar, DWORD dwVnum, const cha
 		else
 		{
 			m_chHorse->m_stName = GetName();
-			m_chHorse->m_stName += LC_TEXT("´ÔÀÇ ¸»");
+			m_chHorse->m_stName += LC_TEXT("'s Horse");
 		}
 
 		if (!m_chHorse->Show(GetMapIndex(), x, y, GetZ()))
@@ -239,7 +234,7 @@ void CHARACTER::HorseSummon(bool bSummon, bool bFromFar, DWORD dwVnum, const cha
 		}
 		else
 		{
-			// ¸Ö¾îÁö¸é¼­ »ç¶óÁö´Â Ã³¸® ÇÏ±â
+			// ë©€ì–´ì§€ë©´ì„œ ì‚¬ë¼ì§€ëŠ” ì²˜ë¦¬ í•˜ê¸°
 			chHorse->SetNowWalking(false);
 			float fx, fy;
 			chHorse->SetRotation(GetDegreeFromPositionXY(chHorse->GetX(), chHorse->GetY(), GetX(), GetY())+180);
@@ -310,7 +305,7 @@ void CHARACTER::SendHorseInfo()
 3: 70% < ~ <= 100%
 2: 30% < ~ <= 70%
 1:  0% < ~ <= 30%
-0: »ç¸Á
+0: ì‚¬ë§
 
 STM
 
@@ -343,8 +338,8 @@ STM
 		{
 			ChatPacket(CHAT_TYPE_COMMAND, "horse_state %d %d %d", GetHorseLevel(), iHealthGrade, iStaminaGrade);
 
-			// FIX : Å¬¶óÀÌ¾ğÆ®¿¡ "¸» »óÅÂ ¹öÇÁ" ¾ÆÀÌÄÜÀ» Ç¥½ÃÇÏÁö ¾ÊÀ» ¸ñÀûÀ¸·Î ÇÔ¼ö ÃÊÀÔ¿¡ returnÇÔÀ¸·Î½á ¾Æ·¡ ÄÚµå¸¦ ¹«½ÃÇÑ´Ù¸é
-			// ¸»À» ¹«ÇÑ´ë·Î ¼ÒÈ¯ÇÏ´Â ¹«½Ã¹«½ÃÇÑ ¹ö±×°¡ »ı±è.. Á¤È®ÇÑ ¿øÀÎÀº ÆÄ¾Ç ¾ÈÇØºÁ¼­ ¸ğ¸§.
+			// FIX : í´ë¼ì´ì–¸íŠ¸ì— "ë§ ìƒíƒœ ë²„í”„" ì•„ì´ì½˜ì„ í‘œì‹œí•˜ì§€ ì•Šì„ ëª©ì ìœ¼ë¡œ í•¨ìˆ˜ ì´ˆì…ì— returní•¨ìœ¼ë¡œì¨ ì•„ë˜ ì½”ë“œë¥¼ ë¬´ì‹œí•œë‹¤ë©´
+			// ë§ì„ ë¬´í•œëŒ€ë¡œ ì†Œí™˜í•˜ëŠ” ë¬´ì‹œë¬´ì‹œí•œ ë²„ê·¸ê°€ ìƒê¹€.. ì •í™•í•œ ì›ì¸ì€ íŒŒì•… ì•ˆí•´ë´ì„œ ëª¨ë¦„.
 			m_bSendHorseLevel = GetHorseLevel();
 			m_bSendHorseHealthGrade = iHealthGrade;
 			m_bSendHorseStaminaGrade = iStaminaGrade;
@@ -366,7 +361,7 @@ bool CHARACTER::CanUseHorseSkill()
 			if (GetMountVnum() >= 20209 && GetMountVnum() <= 20212)
 				return true;
 
-			//¶ó¸¶´Ü Èæ¸¶
+			//ë¼ë§ˆë‹¨ í‘ë§ˆ
 			if (CMobVnumHelper::IsRamadanBlackHorse(GetMountVnum()))
 				return true;
 		}

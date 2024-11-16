@@ -35,7 +35,7 @@ class CExchange
 		bool		CheckSpace();
 
 	private:
-		CExchange *	m_pCompany;	// »ó´ë¹æÀÇ CExchange Æ÷ÀÎÅÍ
+		CExchange *	m_pCompany;	// ìƒëŒ€ë°©ì˜ CExchange í¬ì¸í„°
 
 		LPCHARACTER	m_pOwner;
 

@@ -228,8 +228,6 @@ guild.get_name
 guild.war_bet
 guild.is_bet
 guild.get_warp_war_list
-highscore.register
-highscore.show
 mob.spawn
 mob.spawn_group
 q.setstate
@@ -335,8 +333,6 @@ guild.get_reserve_war_table
 guild.get_name
 guild.war_bet
 guild.is_bet
-highscore.register
-highscore.show
 mob.spawn
 mob.spawn_group
 q.setstate

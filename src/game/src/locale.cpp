@@ -20,7 +20,7 @@ void locale_add(const char **strings)
 
 const char * locale_find(const char *string)
 {
-	if (0 == g_iUseLocale || LC_IsKorea() || LC_IsWE_Korea())
+	if (0 == g_iUseLocale)
 	{
 		return (string);
 	}
@@ -48,7 +48,7 @@ const char *quote_find_end(const char *string)
 	{
 		if (quote && *tmp == '\\' && *(tmp + 1))
 		{
-			// \ ´ÙÀ½ ¹®ÀÚ°¡ " ¸é ½ºÅµÇÑ´Ù.
+			// \ ë‹¤ìŒ ë¬¸ìê°€ " ë©´ ìŠ¤í‚µí•œë‹¤.
 			switch (*(tmp + 1))
 			{
 				case '"':

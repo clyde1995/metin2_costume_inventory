@@ -200,35 +200,6 @@ namespace quest
 		}
 	}
 
-	int highscore_show(lua_State* L)
-	{
-		CQuestManager & q = CQuestManager::instance();
-		const char * pszBoardName = lua_tostring(L, 1);
-		DWORD mypid = q.GetCurrentCharacterPtr()->GetPlayerID();
-		bool bOrder = (int) lua_tonumber(L, 2) != 0 ? true : false;
-
-		DBManager::instance().ReturnQuery(QID_HIGHSCORE_SHOW, mypid, NULL, 
-				"SELECT h.pid, p.name, h.value FROM highscore%s as h, player%s as p WHERE h.board = '%s' AND h.pid = p.id ORDER BY h.value %s LIMIT 10",
-				get_table_postfix(), get_table_postfix(), pszBoardName, bOrder ? "DESC" : "");
-		return 0;
-	}
-
-	int highscore_register(lua_State* L)
-	{
-		CQuestManager & q = CQuestManager::instance();
-
-		THighscoreRegisterQueryInfo * qi = M2_NEW THighscoreRegisterQueryInfo;
-
-		strlcpy(qi->szBoard, lua_tostring(L, 1), sizeof(qi->szBoard));
-		qi->dwPID = q.GetCurrentCharacterPtr()->GetPlayerID();
-		qi->iValue = (int) lua_tonumber(L, 2);
-		qi->bOrder = (int) lua_tonumber(L, 3);
-
-		DBManager::instance().ReturnQuery(QID_HIGHSCORE_REGISTER, qi->dwPID, qi, 
-				"SELECT value FROM highscore%s WHERE board='%s' AND pid=%u", get_table_postfix(), qi->szBoard, qi->dwPID);
-		return 1;
-	}
-
 	// 
 	// "member" Lua functions
 	//
@@ -443,7 +414,7 @@ namespace quest
 	}
 
 	/**
-	 * @version 05/06/08	Bang2ni - __get_guildid_byname ½ºÅ©¸³Æ® ÇÔ¼ö µî·Ï
+	 * @version 05/06/08	Bang2ni - __get_guildid_byname ìŠ¤í¬ë¦½íŠ¸ í•¨ìˆ˜ ë“±ë¡
 	 */
 	bool CQuestManager::InitializeLua()
 	{
@@ -497,17 +468,6 @@ namespace quest
 		}
 
 		{
-			luaL_reg highscore_functions[] = 
-			{
-				{ "register",			highscore_register	},
-				{ "show",			highscore_show		},
-				{ NULL,				NULL			}
-			};
-
-			AddLuaFunctionTable("highscore", highscore_functions);
-		}
-
-		{
 			luaL_reg mob_functions[] =
 			{
 				{ "spawn",			mob_spawn		},
@@ -550,10 +510,10 @@ namespace quest
 			}
 		}
 
-		if (LC_IsEurope())
+
 		{
 			char translateFileName[256];
-			snprintf(translateFileName, sizeof(translateFileName), "%s/translate.lua", LocaleService_GetBasePath().c_str());
+			snprintf(translateFileName, sizeof(translateFileName), "%s/translate_%s.lua", LocaleService_GetBasePath().c_str(), g_stLanguage.c_str());
 
 			int translateLoadingResult = lua_dofile(L, translateFileName);
 			SPDLOG_DEBUG("LoadTranslate({}), returns {}", translateFileName, translateLoadingResult);
@@ -566,14 +526,7 @@ namespace quest
 
 		{
 			char questLocaleFileName[256];
-			if (LC_IsEurope())
-			{
-				snprintf(questLocaleFileName, sizeof(questLocaleFileName), "%s/locale.lua", g_stQuestDir.c_str());
-			}
-			else
-			{
-				snprintf(questLocaleFileName, sizeof(questLocaleFileName), "%s/locale_%s.lua", g_stQuestDir.c_str(), g_stLocale.c_str());
-			}
+			snprintf(questLocaleFileName, sizeof(questLocaleFileName), "%s/locale.lua", g_stQuestDir.c_str());
 
 			int questLocaleLoadingResult = lua_dofile(L, questLocaleFileName);
 			SPDLOG_DEBUG("LoadQuestLocale({}), returns {}", questLocaleFileName, questLocaleLoadingResult);
@@ -688,7 +641,7 @@ namespace quest
 
 		if (chReply)
 		{
-			// ½Ã°£ Áö³ª¸é ¾Ë¾Æ¼­ ´İÈû
+			// ì‹œê°„ ì§€ë‚˜ë©´ ì•Œì•„ì„œ ë‹«í˜
 		}
 
 		if (chWait)
@@ -708,12 +661,12 @@ namespace quest
 
 		SPDLOG_DEBUG("GotoConfirmState vid {} msg '{}', timeout {}", dwVID, szMsg, iTimeout);
 
-		// 1. »ó´ë¹æ¿¡°Ô È®ÀÎÃ¢ ¶ç¿ò
-		// 2. ³ª¿¡°Ô È®ÀÎ ±â´Ù¸°´Ù°í Ç¥½ÃÇÏ´Â Ã¢ ¶ç¿ò
-		// 3. Å¸ÀÓ¾Æ¿ô ¼³Á¤ (Å¸ÀÓ¾Æ¿ô µÇ¸é »ó´ë¹æ Ã¢ ´İ°í ³ª¿¡°Ôµµ Ã¢ ´İÀ¸¶ó°í º¸³¿)
+		// 1. ìƒëŒ€ë°©ì—ê²Œ í™•ì¸ì°½ ë„ì›€
+		// 2. ë‚˜ì—ê²Œ í™•ì¸ ê¸°ë‹¤ë¦°ë‹¤ê³  í‘œì‹œí•˜ëŠ” ì°½ ë„ì›€
+		// 3. íƒ€ì„ì•„ì›ƒ ì„¤ì • (íƒ€ì„ì•„ì›ƒ ë˜ë©´ ìƒëŒ€ë°© ì°½ ë‹«ê³  ë‚˜ì—ê²Œë„ ì°½ ë‹«ìœ¼ë¼ê³  ë³´ëƒ„)
 
 		// 1
-		// »ó´ë¹æÀÌ ¾ø´Â °æ¿ì´Â ±×³É »ó´ë¹æ¿¡°Ô º¸³»Áö ¾Ê´Â´Ù. Å¸ÀÓ¾Æ¿ô¿¡ ÀÇÇØ¼­ ³Ñ¾î°¡°ÔµÊ
+		// ìƒëŒ€ë°©ì´ ì—†ëŠ” ê²½ìš°ëŠ” ê·¸ëƒ¥ ìƒëŒ€ë°©ì—ê²Œ ë³´ë‚´ì§€ ì•ŠëŠ”ë‹¤. íƒ€ì„ì•„ì›ƒì— ì˜í•´ì„œ ë„˜ì–´ê°€ê²Œë¨
 		LPCHARACTER ch = CHARACTER_MANAGER::instance().Find(dwVID);
 		if (ch && ch->IsPC())
 		{
@@ -749,7 +702,7 @@ namespace quest
 		AddScript("[INPUT]");
 		SendScript();
 
-		// ½Ã°£ Á¦ÇÑÀ» °Ë
+		// ì‹œê°„ ì œí•œì„ ê²€
 		//event_create(input_timeout_event, dwEI, PASSES_PER_SEC(iTimeout));
 	}
 

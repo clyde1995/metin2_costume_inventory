@@ -1,6 +1,5 @@
 #include "stdafx.h"
 
-#include <common/billing.h>
 #include <common/building.h>
 #include <common/VnumHelper.h>
 #include "../../libgame/include/grid.h"
@@ -17,7 +16,6 @@
 #include "ItemAwardManager.h"
 #include "Marriage.h"
 #include "Monarch.h"
-#include "BlockCountry.h"
 #include "ItemIDRangeManager.h"
 #include "Cache.h"
 #ifdef __AUCTION__
@@ -248,7 +246,7 @@ bool CClientManager::Initialize()
 
 	LoadEventFlag();
 
-	// database character-setÀ» °­Á¦·Î ¸ÂÃã
+	// database character-setì„ ê°•ì œë¡œ ë§ì¶¤
 	if (g_stLocale == "big5" || g_stLocale == "sjis")
 	    CDBManager::instance().QueryLocaleSet();
 
@@ -261,7 +259,7 @@ void CClientManager::MainLoop()
 
 	SPDLOG_DEBUG("ClientManager pointer is {}", (void*) this);
 
-	// ¸ŞÀÎ·çÇÁ
+	// ë©”ì¸ë£¨í”„
 	while (!m_bShutdowned)
 	{
 		while ((tmp = CDBManager::instance().PopResult()))
@@ -275,7 +273,7 @@ void CClientManager::MainLoop()
     }
 
 	//
-	// ¸ŞÀÎ·çÇÁ Á¾·áÃ³¸®
+	// ë©”ì¸ë£¨í”„ ì¢…ë£Œì²˜ë¦¬
 	//
 	SPDLOG_DEBUG("MainLoop exited, Starting cache flushing");
 
@@ -283,7 +281,7 @@ void CClientManager::MainLoop()
 
 	itertype(m_map_playerCache) it = m_map_playerCache.begin();
 
-	//ÇÃ·¹ÀÌ¾î Å×ÀÌºí Ä³½¬ ÇÃ·¯½¬	
+	//í”Œë ˆì´ì–´ í…Œì´ë¸” ìºì‰¬ í”ŒëŸ¬ì‰¬	
 	while (it != m_map_playerCache.end())
 	{
 		CPlayerTableCache * c = (it++)->second;
@@ -295,7 +293,7 @@ void CClientManager::MainLoop()
 
 	
 	itertype(m_map_itemCache) it2 = m_map_itemCache.begin();
-	//¾ÆÀÌÅÛ ÇÃ·¯½¬
+	//ì•„ì´í…œ í”ŒëŸ¬ì‰¬
 	while (it2 != m_map_itemCache.end())
 	{
 		CItemCache * c = (it2++)->second;
@@ -307,7 +305,7 @@ void CClientManager::MainLoop()
 
 	// MYSHOP_PRICE_LIST
 	//
-	// °³ÀÎ»óÁ¡ ¾ÆÀÌÅÛ °¡°İ ¸®½ºÆ® Flush
+	// ê°œì¸ìƒì  ì•„ì´í…œ ê°€ê²© ë¦¬ìŠ¤íŠ¸ Flush
 	//
 	for (itertype(m_mapItemPriceListCache) itPriceList = m_mapItemPriceListCache.begin(); itPriceList != m_mapItemPriceListCache.end(); ++itPriceList)
 	{
@@ -327,7 +325,7 @@ void CClientManager::Quit()
 
 void CClientManager::QUERY_BOOT(CPeer* peer, TPacketGDBoot * p)
 {
-	const BYTE bPacketVersion = 6; // BOOT ÆĞÅ¶ÀÌ ¹Ù²ğ¶§¸¶´Ù ¹øÈ£¸¦ ¿Ã¸®µµ·Ï ÇÑ´Ù.
+	const BYTE bPacketVersion = 6; // BOOT íŒ¨í‚·ì´ ë°”ë€”ë•Œë§ˆë‹¤ ë²ˆí˜¸ë¥¼ ì˜¬ë¦¬ë„ë¡ í•œë‹¤.
 
 	std::vector<tAdminInfo> vAdmin;
 	std::vector<std::string> vHost;
@@ -584,9 +582,9 @@ void CClientManager::RESULT_SAFEBOX_LOAD(CPeer * pkPeer, SQLMsg * msg)
 	ClientHandleInfo * pi = (ClientHandleInfo *) qi->pvData;
 	DWORD dwHandle = pi->dwHandle;
 
-	// ¿©±â¿¡¼­ »ç¿ëÇÏ´Â account_index´Â Äõ¸® ¼ø¼­¸¦ ¸»ÇÑ´Ù.
-	// Ã¹¹øÂ° ÆĞ½º¿öµå ¾Ë¾Æ³»±â À§ÇØ ÇÏ´Â Äõ¸®°¡ 0
-	// µÎ¹øÂ° ½ÇÁ¦ µ¥ÀÌÅÍ¸¦ ¾ò¾î³õ´Â Äõ¸®°¡ 1
+	// ì—¬ê¸°ì—ì„œ ì‚¬ìš©í•˜ëŠ” account_indexëŠ” ì¿¼ë¦¬ ìˆœì„œë¥¼ ë§í•œë‹¤.
+	// ì²«ë²ˆì§¸ íŒ¨ìŠ¤ì›Œë“œ ì•Œì•„ë‚´ê¸° ìœ„í•´ í•˜ëŠ” ì¿¼ë¦¬ê°€ 0
+	// ë‘ë²ˆì§¸ ì‹¤ì œ ë°ì´í„°ë¥¼ ì–»ì–´ë†“ëŠ” ì¿¼ë¦¬ê°€ 1
 
 	if (pi->account_index == 0)
 	{
@@ -611,7 +609,7 @@ void CClientManager::RESULT_SAFEBOX_LOAD(CPeer * pkPeer, SQLMsg * msg)
 		{
 			MYSQL_ROW row = mysql_fetch_row(res->pSQLResult);
 
-			// ºñ¹Ğ¹øÈ£°¡ Æ²¸®¸é..
+			// ë¹„ë°€ë²ˆí˜¸ê°€ í‹€ë¦¬ë©´..
 			if (((!row[2] || !*row[2]) && strcmp("000000", szSafeboxPassword)) ||
 				((row[2] && *row[2]) && strcmp(row[2], szSafeboxPassword)))
 			{
@@ -677,8 +675,8 @@ void CClientManager::RESULT_SAFEBOX_LOAD(CPeer * pkPeer, SQLMsg * msg)
 		}
 
 
-		// Äõ¸®¿¡ ¿¡·¯°¡ ÀÖ¾úÀ¸¹Ç·Î ÀÀ´äÇÒ °æ¿ì Ã¢°í°¡ ºñ¾îÀÖ´Â °Í Ã³·³
-		// º¸ÀÌ±â ¶§¹®¿¡ Ã¢°í°¡ ¾Æ¾ê ¾È¿­¸®´Â°Ô ³ªÀ½
+		// ì¿¼ë¦¬ì— ì—ëŸ¬ê°€ ìˆì—ˆìœ¼ë¯€ë¡œ ì‘ë‹µí•  ê²½ìš° ì°½ê³ ê°€ ë¹„ì–´ìˆëŠ” ê²ƒ ì²˜ëŸ¼
+		// ë³´ì´ê¸° ë•Œë¬¸ì— ì°½ê³ ê°€ ì•„ì–˜ ì•ˆì—´ë¦¬ëŠ”ê²Œ ë‚˜ìŒ
 		if (!msg->Get()->pSQLResult)
 		{
 			SPDLOG_ERROR("null safebox result");
@@ -787,8 +785,8 @@ void CClientManager::RESULT_SAFEBOX_LOAD(CPeer * pkPeer, SQLMsg * msg)
 						{
 							case 72723: case 72724: case 72725: case 72726:
 							case 72727: case 72728: case 72729: case 72730:
-							// ¹«½Ã¹«½ÃÇÏÁö¸¸ ÀÌÀü¿¡ ÇÏ´ø °É °íÄ¡±â´Â ¹«¼·°í...
-							// ±×·¡¼­ ±×³É ÇÏµå ÄÚµù. ¼±¹° »óÀÚ¿ë ÀÚµ¿¹°¾à ¾ÆÀÌÅÛµé.
+							// ë¬´ì‹œë¬´ì‹œí•˜ì§€ë§Œ ì´ì „ì— í•˜ë˜ ê±¸ ê³ ì¹˜ê¸°ëŠ” ë¬´ì„­ê³ ...
+							// ê·¸ë˜ì„œ ê·¸ëƒ¥ í•˜ë“œ ì½”ë”©. ì„ ë¬¼ ìƒììš© ìë™ë¬¼ì•½ ì•„ì´í…œë“¤.
 							case 76004: case 76005: case 76021: case 76022:
 							case 79012: case 79013:
 								if (pItemAward->dwSocket2 == 0)
@@ -900,7 +898,7 @@ void CClientManager::RESULT_SAFEBOX_LOAD(CPeer * pkPeer, SQLMsg * msg)
 void CClientManager::QUERY_SAFEBOX_CHANGE_SIZE(CPeer * pkPeer, DWORD dwHandle, TSafeboxChangeSizePacket * p)
 {
 	ClientHandleInfo * pi = new ClientHandleInfo(dwHandle);
-	pi->account_index = p->bSize;	// account_index¸¦ »çÀÌÁî·Î ÀÓ½Ã·Î »ç¿ë
+	pi->account_index = p->bSize;	// account_indexë¥¼ ì‚¬ì´ì¦ˆë¡œ ì„ì‹œë¡œ ì‚¬ìš©
 
 	char szQuery[QUERY_MAX_LEN];
 
@@ -988,7 +986,7 @@ void CClientManager::RESULT_PRICELIST_LOAD(CPeer* peer, SQLMsg* pMsg)
 	TItemPricelistReqInfo* pReqInfo = (TItemPricelistReqInfo*)static_cast<CQueryInfo*>(pMsg->pvUserData)->pvData;
 
 	//
-	// DB ¿¡¼­ ·ÎµåÇÑ Á¤º¸¸¦ Cache ¿¡ ÀúÀå
+	// DB ì—ì„œ ë¡œë“œí•œ ì •ë³´ë¥¼ Cache ì— ì €ì¥
 	//
 
 	TItemPriceListTable table;
@@ -1007,7 +1005,7 @@ void CClientManager::RESULT_PRICELIST_LOAD(CPeer* peer, SQLMsg* pMsg)
 	PutItemPriceListCache(&table);
 
 	//
-	// ·ÎµåÇÑ µ¥ÀÌÅÍ¸¦ Game server ¿¡ Àü¼Û
+	// ë¡œë“œí•œ ë°ì´í„°ë¥¼ Game server ì— ì „ì†¡
 	//
 
 	TPacketMyshopPricelistHeader header;
@@ -1031,7 +1029,7 @@ void CClientManager::RESULT_PRICELIST_LOAD_FOR_UPDATE(SQLMsg* pMsg)
 	TItemPriceListTable* pUpdateTable = (TItemPriceListTable*)static_cast<CQueryInfo*>(pMsg->pvUserData)->pvData;
 
 	//
-	// DB ¿¡¼­ ·ÎµåÇÑ Á¤º¸¸¦ Cache ¿¡ ÀúÀå
+	// DB ì—ì„œ ë¡œë“œí•œ ì •ë³´ë¥¼ Cache ì— ì €ì¥
 	//
 
 	TItemPriceListTable table;
@@ -1093,18 +1091,18 @@ void CClientManager::QUERY_EMPIRE_SELECT(CPeer * pkPeer, DWORD dwHandle, TEmpire
 			UINT g_start_map[4] =
 			{
 				0,  // reserved
-				1,  // ½Å¼ö±¹
-				21, // ÃµÁ¶±¹
-				41  // Áø³ë±¹
+				1,  // ì‹ ìˆ˜êµ­
+				21, // ì²œì¡°êµ­
+				41  // ì§„ë…¸êµ­
 			};
 
 			// FIXME share with game
 			DWORD g_start_position[4][2]=
 			{
 				{      0,      0 },
-				{ 469300, 964200 }, // ½Å¼ö±¹
-				{  55700, 157900 }, // ÃµÁ¶±¹
-				{ 969600, 278400 }  // Áø³ë±¹
+				{ 469300, 964200 }, // ì‹ ìˆ˜êµ­
+				{  55700, 157900 }, // ì²œì¡°êµ­
+				{ 969600, 278400 }  // ì§„ë…¸êµ­
 			};
 
 			for (int i = 0; i < 3; ++i)
@@ -1144,7 +1142,6 @@ void CClientManager::QUERY_SETUP(CPeer * peer, DWORD dwHandle, const char * c_pD
 		SPDLOG_DEBUG("AUTH_PEER ptr {}", (void*) peer);
 
 		m_pkAuthPeer = peer;
-		SendAllLoginToBilling();
 		return;
 	}
 
@@ -1155,7 +1152,7 @@ void CClientManager::QUERY_SETUP(CPeer * peer, DWORD dwHandle, const char * c_pD
 	peer->SetMaps(p->alMaps);
 
 	//
-	// ¾î¶² ¸ÊÀÌ ¾î¶² ¼­¹ö¿¡ ÀÖ´ÂÁö º¸³»±â
+	// ì–´ë–¤ ë§µì´ ì–´ë–¤ ì„œë²„ì— ìˆëŠ”ì§€ ë³´ë‚´ê¸°
 	//
 	TMapLocation kMapLocations;
 
@@ -1262,7 +1259,7 @@ void CClientManager::QUERY_SETUP(CPeer * peer, DWORD dwHandle, const char * c_pD
 	peer->Encode(&vec_kMapLocations[0], sizeof(TMapLocation) * vec_kMapLocations.size());
 
 	//
-	// ¼Â¾÷ : Á¢¼ÓÇÑ ÇÇ¾î¿¡ ´Ù¸¥ ÇÇ¾îµéÀÌ Á¢¼ÓÇÏ°Ô ¸¸µç´Ù. (P2P ÄÁ³Ø¼Ç »ı¼º)
+	// ì…‹ì—… : ì ‘ì†í•œ í”¼ì–´ì— ë‹¤ë¥¸ í”¼ì–´ë“¤ì´ ì ‘ì†í•˜ê²Œ ë§Œë“ ë‹¤. (P2P ì»¨ë„¥ì…˜ ìƒì„±)
 	// 
 	SPDLOG_DEBUG("SETUP: channel {} listen {} p2p {} count {}", peer->GetChannel(), p->wListenPort, p->wP2PPort, bMapCount);
 
@@ -1278,7 +1275,7 @@ void CClientManager::QUERY_SETUP(CPeer * peer, DWORD dwHandle, const char * c_pD
 		if (tmp == peer)
 			continue;
 
-		// Ã¤³ÎÀÌ 0ÀÌ¶ó¸é ¾ÆÁ÷ SETUP ÆĞÅ¶ÀÌ ¿ÀÁö ¾ÊÀº ÇÇ¾î ¶Ç´Â auth¶ó°í °£ÁÖÇÒ ¼ö ÀÖÀ½
+		// ì±„ë„ì´ 0ì´ë¼ë©´ ì•„ì§ SETUP íŒ¨í‚·ì´ ì˜¤ì§€ ì•Šì€ í”¼ì–´ ë˜ëŠ” authë¼ê³  ê°„ì£¼í•  ìˆ˜ ìˆìŒ
 		if (0 == tmp->GetChannel())
 			continue;
 
@@ -1287,10 +1284,9 @@ void CClientManager::QUERY_SETUP(CPeer * peer, DWORD dwHandle, const char * c_pD
 	}
 
 	//
-	// ·Î±×ÀÎ ¹× ºô¸µÁ¤º¸ º¸³»±â
+	// Log in the player
 	//
-	TPacketLoginOnSetup * pck = (TPacketLoginOnSetup *) c_pData;;
-	std::vector<TPacketBillingRepair> vec_repair;
+	TPacketLoginOnSetup * pck = (TPacketLoginOnSetup *) c_pData;
 
 	for (DWORD c = 0; c < p->dwLoginCount; ++c, ++pck)
 	{
@@ -1313,27 +1309,9 @@ void CClientManager::QUERY_SETUP(CPeer * peer, DWORD dwHandle, const char * c_pD
 		{
 			SPDLOG_DEBUG("SETUP: login {} {} login_key {} host {}", pck->dwID, pck->szLogin, pck->dwLoginKey, pck->szHost);
 			pkLD->SetPlay(true);
-
-			if (m_pkAuthPeer)
-			{
-				TPacketBillingRepair pck_repair;
-				pck_repair.dwLoginKey = pkLD->GetKey();
-				strlcpy(pck_repair.szLogin, pck->szLogin, sizeof(pck_repair.szLogin));
-				strlcpy(pck_repair.szHost, pck->szHost, sizeof(pck_repair.szHost));
-				vec_repair.push_back(pck_repair);
-			}
 		}
 		else
 			SPDLOG_DEBUG("SETUP: login_fail {} {} login_key {}", pck->dwID, pck->szLogin, pck->dwLoginKey);
-	}
-
-	if (m_pkAuthPeer && !vec_repair.empty())
-	{
-		SPDLOG_DEBUG("REPAIR size {}", vec_repair.size());
-
-		m_pkAuthPeer->EncodeHeader(HEADER_DG_BILLING_REPAIR, 0, sizeof(DWORD) + sizeof(TPacketBillingRepair) * vec_repair.size());
-		m_pkAuthPeer->EncodeDWORD(vec_repair.size());
-		m_pkAuthPeer->Encode(&vec_repair[0], sizeof(TPacketBillingRepair) * vec_repair.size());
 	}
 
 	SendPartyOnSetup(peer);
@@ -1359,8 +1337,8 @@ void CClientManager::QUERY_ITEM_SAVE(CPeer * pkPeer, const char * c_pData)
 {
 	TPlayerItem * p = (TPlayerItem *) c_pData;
 
-	// Ã¢°í¸é Ä³½¬ÇÏÁö ¾Ê°í, Ä³½¬¿¡ ÀÖ´ø °Íµµ »©¹ö·Á¾ß ÇÑ´Ù.
-	// auctionÀº ÀÌ ·çÆ®¸¦ Å¸Áö ¾Ê¾Æ¾ß ÇÑ´Ù. EnrollInAuctionÀ» Å¸¾ßÇÑ´Ù.
+	// ì°½ê³ ë©´ ìºì‰¬í•˜ì§€ ì•Šê³ , ìºì‰¬ì— ìˆë˜ ê²ƒë„ ë¹¼ë²„ë ¤ì•¼ í•œë‹¤.
+	// auctionì€ ì´ ë£¨íŠ¸ë¥¼ íƒ€ì§€ ì•Šì•„ì•¼ í•œë‹¤. EnrollInAuctionì„ íƒ€ì•¼í•œë‹¤.
 
 	if (p->window == SAFEBOX || p->window == MALL)
 	{
@@ -1495,7 +1473,7 @@ void CClientManager::PutItemCache(TPlayerItem * pNew, bool bSkipQuery)
 
 	c = GetItemCache(pNew->id);
 	
-	// ¾ÆÀÌÅÛ »õ·Î »ı¼º
+	// ì•„ì´í…œ ìƒˆë¡œ ìƒì„±
 	if (!c)
 	{
         SPDLOG_TRACE("ITEM_CACHE: PutItemCache ==> New CItemCache id{} vnum{} new owner{}", pNew->id, pNew->vnum, pNew->owner);
@@ -1503,15 +1481,15 @@ void CClientManager::PutItemCache(TPlayerItem * pNew, bool bSkipQuery)
 		c = new CItemCache;
 		m_map_itemCache.insert(TItemCacheMap::value_type(pNew->id, c));
 	}
-	// ÀÖÀ»½Ã
+	// ìˆì„ì‹œ
 	else
 	{
         SPDLOG_TRACE("ITEM_CACHE: PutItemCache ==> Have Cache");
 
-		// ¼ÒÀ¯ÀÚ°¡ Æ²¸®¸é
+		// ì†Œìœ ìê°€ í‹€ë¦¬ë©´
 		if (pNew->owner != c->Get()->owner)
 		{
-			// ÀÌ¹Ì ÀÌ ¾ÆÀÌÅÛÀ» °¡Áö°í ÀÖ¾ú´ø À¯Àú·Î ºÎÅÍ ¾ÆÀÌÅÛÀ» »èÁ¦ÇÑ´Ù.
+			// ì´ë¯¸ ì´ ì•„ì´í…œì„ ê°€ì§€ê³  ìˆì—ˆë˜ ìœ ì €ë¡œ ë¶€í„° ì•„ì´í…œì„ ì‚­ì œí•œë‹¤.
 			TItemCacheSetPtrMap::iterator it = m_map_pkItemCacheSetPtr.find(c->Get()->owner);
 
 			if (it != m_map_pkItemCacheSetPtr.end())
@@ -1522,7 +1500,7 @@ void CClientManager::PutItemCache(TPlayerItem * pNew, bool bSkipQuery)
 		}
 	}
 
-	// »õ·Î¿î Á¤º¸ ¾÷µ¥ÀÌÆ® 
+	// ìƒˆë¡œìš´ ì •ë³´ ì—…ë°ì´íŠ¸ 
 	c->Put(pNew, bSkipQuery);
 	
 	TItemCacheSetPtrMap::iterator it = m_map_pkItemCacheSetPtr.find(c->Get()->owner);
@@ -1534,8 +1512,8 @@ void CClientManager::PutItemCache(TPlayerItem * pNew, bool bSkipQuery)
 	}
 	else
 	{
-		// ÇöÀç ¼ÒÀ¯ÀÚ°¡ ¾øÀ¸¹Ç·Î ¹Ù·Î ÀúÀåÇØ¾ß ´ÙÀ½ Á¢¼ÓÀÌ ¿Ã ¶§ SQL¿¡ Äõ¸®ÇÏ¿©
-		// ¹ŞÀ» ¼ö ÀÖÀ¸¹Ç·Î ¹Ù·Î ÀúÀåÇÑ´Ù.
+		// í˜„ì¬ ì†Œìœ ìê°€ ì—†ìœ¼ë¯€ë¡œ ë°”ë¡œ ì €ì¥í•´ì•¼ ë‹¤ìŒ ì ‘ì†ì´ ì˜¬ ë•Œ SQLì— ì¿¼ë¦¬í•˜ì—¬
+		// ë°›ì„ ìˆ˜ ìˆìœ¼ë¯€ë¡œ ë°”ë¡œ ì €ì¥í•œë‹¤.
         SPDLOG_TRACE("ITEM_CACHE: direct save {} id {}", c->Get()->owner, c->Get()->id);
 
 		c->OnFlush();
@@ -1591,7 +1569,7 @@ void CClientManager::UpdatePlayerCache()
 
 			c->Flush();
 
-			// Item Cacheµµ ¾÷µ¥ÀÌÆ®
+			// Item Cacheë„ ì—…ë°ì´íŠ¸
 			UpdateItemCacheSet(c->Get()->id);
 		}
 		else if (c->CheckFlushTimeout())
@@ -1617,7 +1595,7 @@ void CClientManager::UpdateItemCache()
 	{
 		CItemCache * c = (it++)->second;
 
-		// ¾ÆÀÌÅÛÀº Flush¸¸ ÇÑ´Ù.
+		// ì•„ì´í…œì€ Flushë§Œ í•œë‹¤.
 		if (c->CheckFlushTimeout())
 		{
 			SPDLOG_TRACE("UpdateItemCache ==> Flush() vnum {} id owner {}", c->Get()->vnum, c->Get()->id, c->Get()->owner);
@@ -1662,7 +1640,7 @@ void CClientManager::QUERY_ITEM_DESTROY(CPeer * pkPeer, const char * c_pData)
 
         SPDLOG_TRACE("HEADER_GD_ITEM_DESTROY: PID {} ID {}", dwPID, dwID);
 
-		if (dwPID == 0) // ¾Æ¹«µµ °¡Áø »ç¶÷ÀÌ ¾ø¾ú´Ù¸é, ºñµ¿±â Äõ¸®
+		if (dwPID == 0) // ì•„ë¬´ë„ ê°€ì§„ ì‚¬ëŒì´ ì—†ì—ˆë‹¤ë©´, ë¹„ë™ê¸° ì¿¼ë¦¬
 			CDBManager::instance().AsyncQuery(szQuery);
 		else
 			CDBManager::instance().ReturnQuery(szQuery, QID_ITEM_DESTROY, pkPeer->GetHandle(), NULL);
@@ -1685,22 +1663,6 @@ void CClientManager::QUERY_FLUSH_CACHE(CPeer * pkPeer, const char * c_pData)
 
 	m_map_playerCache.erase(dwPID);
 	delete pkCache;
-}
-
-void CClientManager::QUERY_SMS(CPeer * pkPeer, TPacketGDSMS * pack)
-{
-	char szQuery[QUERY_MAX_LEN];
-
-	char szMsg[256+1];
-	//unsigned int len = CDBManager::instance().EscapeString(szMsg, pack->szMsg, strlen(pack->szMsg), SQL_ACCOUNT);
-	unsigned int len = CDBManager::instance().EscapeString(szMsg, pack->szMsg, strlen(pack->szMsg));
-	szMsg[len] = '\0';
-
-	snprintf(szQuery, sizeof(szQuery),
-			"INSERT INTO sms_pool (server, sender, receiver, mobile, msg) VALUES(%d, '%s', '%s', '%s', '%s')",
-			(m_iPlayerIDStart + 2) / 3, pack->szFrom, pack->szTo, pack->szMobile, szMsg);
-
-	CDBManager::instance().AsyncQuery(szQuery);
 }
 
 void CClientManager::QUERY_RELOAD_PROTO()
@@ -1740,7 +1702,7 @@ void CClientManager::QUERY_RELOAD_PROTO()
 
 // ADD_GUILD_PRIV_TIME
 /**
- * @version	05/06/08 Bang2ni - Áö¼Ó½Ã°£ Ãß°¡
+ * @version	05/06/08 Bang2ni - ì§€ì†ì‹œê°„ ì¶”ê°€
  */
 void CClientManager::AddGuildPriv(TPacketGiveGuildPriv* p)
 {
@@ -1844,8 +1806,6 @@ void CClientManager::QUERY_AUTH_LOGIN(CPeer * pkPeer, DWORD dwHandle, TPacketGDA
 
 		pkLD->SetKey(p->dwLoginKey);
 		pkLD->SetClientKey(p->adwClientKey);
-		pkLD->SetBillType(p->bBillType);
-		pkLD->SetBillID(p->dwBillID);
 		pkLD->SetPremium(p->iPremiumTimes);
 
 		TAccountTable & r = pkLD->GetAccountRef();
@@ -1868,109 +1828,6 @@ void CClientManager::QUERY_AUTH_LOGIN(CPeer * pkPeer, DWORD dwHandle, TPacketGDA
 	}
 }
 
-void CClientManager::BillingExpire(TPacketBillingExpire * p)
-{
-	char key[LOGIN_MAX_LEN + 1];
-	trim_and_lower(p->szLogin, key, sizeof(key));
-
-	switch (p->bBillType)
-	{
-		case BILLING_IP_TIME:
-		case BILLING_IP_DAY:
-			{
-				DWORD dwIPID = 0;
-				str_to_number(dwIPID, p->szLogin);
-
-				TLogonAccountMap::iterator it = m_map_kLogonAccount.begin();
-
-				while (it != m_map_kLogonAccount.end())
-				{
-					CLoginData * pkLD = (it++)->second;
-
-					if (pkLD->GetBillID() == dwIPID)
-					{
-						CPeer * pkPeer = GetPeer(pkLD->GetConnectedPeerHandle());
-
-						if (pkPeer)
-						{
-							strlcpy(p->szLogin, pkLD->GetAccountRef().login, sizeof(p->szLogin));
-							pkPeer->EncodeHeader(HEADER_DG_BILLING_EXPIRE, 0, sizeof(TPacketBillingExpire));
-							pkPeer->Encode(p, sizeof(TPacketBillingExpire));
-						}
-					}
-				}
-			}
-			break;
-
-		case BILLING_TIME:
-		case BILLING_DAY:
-			{
-				TLogonAccountMap::iterator it = m_map_kLogonAccount.find(key);
-
-				if (it != m_map_kLogonAccount.end())
-				{
-					CLoginData * pkLD = it->second;
-
-					CPeer * pkPeer = GetPeer(pkLD->GetConnectedPeerHandle());
-
-					if (pkPeer)
-					{
-						pkPeer->EncodeHeader(HEADER_DG_BILLING_EXPIRE, 0, sizeof(TPacketBillingExpire));
-						pkPeer->Encode(p, sizeof(TPacketBillingExpire));
-					}
-				}
-			}
-			break;
-	}
-}
-
-void CClientManager::BillingCheck(const char * data)
-{
-	if (!m_pkAuthPeer)
-		return;
-
-	time_t curTime = GetCurrentTime();
-
-	DWORD dwCount = *(DWORD *) data;
-	data += sizeof(DWORD);
-
-	std::vector<DWORD> vec;
-
-	SPDLOG_DEBUG("BillingCheck: size {}", dwCount);
-
-	for (DWORD i = 0; i < dwCount; ++i)
-	{
-		DWORD dwKey = *(DWORD *) data;
-		data += sizeof(DWORD);
-
-		SPDLOG_DEBUG("BillingCheck: {}", dwKey);
-
-		TLoginDataByLoginKey::iterator it = m_map_pkLoginData.find(dwKey);
-
-		if (it == m_map_pkLoginData.end())
-		{
-			SPDLOG_DEBUG("BillingCheck: key not exist: {}", dwKey);
-			vec.push_back(dwKey);
-		}
-		else
-		{
-			CLoginData * pkLD = it->second;
-
-			if (!pkLD->IsPlay() && curTime - pkLD->GetLastPlayTime() > 180)
-			{
-				SPDLOG_DEBUG("BillingCheck: not login: {}", dwKey);
-				vec.push_back(dwKey);
-			}
-		}
-	}
-
-	m_pkAuthPeer->EncodeHeader(HEADER_DG_BILLING_CHECK, 0, sizeof(DWORD) + sizeof(DWORD) * vec.size());
-	m_pkAuthPeer->EncodeDWORD(vec.size());
-
-	if (!vec.empty())
-		m_pkAuthPeer->Encode(&vec[0], sizeof(DWORD) * vec.size());
-}
-
 void CClientManager::GuildDepositMoney(TPacketGDGuildMoney* p)
 {
 	CGuildManager::instance().DepositMoney(p->dwGuild, p->iGold);
@@ -1989,51 +1846,6 @@ void CClientManager::GuildWithdrawMoneyGiveReply(TPacketGDGuildMoneyWithdrawGive
 void CClientManager::GuildWarBet(TPacketGDGuildWarBet * p)
 {
 	CGuildManager::instance().Bet(p->dwWarID, p->szLogin, p->dwGold, p->dwGuild);
-}
-
-void CClientManager::SendAllLoginToBilling()
-{
-	if (!m_pkAuthPeer)
-		return;
-
-	std::vector<TPacketBillingRepair> vec;
-	TPacketBillingRepair p;
-
-	TLogonAccountMap::iterator it = m_map_kLogonAccount.begin();
-
-	while (it != m_map_kLogonAccount.end())
-	{
-		CLoginData * pkLD = (it++)->second;
-
-		p.dwLoginKey = pkLD->GetKey();
-		strlcpy(p.szLogin, pkLD->GetAccountRef().login, sizeof(p.szLogin));
-		strlcpy(p.szHost, pkLD->GetIP(), sizeof(p.szHost));
-		SPDLOG_DEBUG("SendAllLoginToBilling {} {}", pkLD->GetAccountRef().login, pkLD->GetIP());
-		vec.push_back(p);
-	}
-
-	if (!vec.empty())
-	{
-		m_pkAuthPeer->EncodeHeader(HEADER_DG_BILLING_REPAIR, 0, sizeof(DWORD) + sizeof(TPacketBillingRepair) * vec.size());
-		m_pkAuthPeer->EncodeDWORD(vec.size());
-		m_pkAuthPeer->Encode(&vec[0], sizeof(TPacketBillingRepair) * vec.size());
-	}
-}
-
-void CClientManager::SendLoginToBilling(CLoginData * pkLD, bool bLogin)
-{
-	if (!m_pkAuthPeer)
-		return;
-
-	TPacketBillingLogin p;
-
-	p.dwLoginKey = pkLD->GetKey();
-	p.bLogin = bLogin ? 1 : 0;
-
-	DWORD dwCount = 1;
-	m_pkAuthPeer->EncodeHeader(HEADER_DG_BILLING_LOGIN, 0, sizeof(DWORD) + sizeof(TPacketBillingLogin));
-	m_pkAuthPeer->EncodeDWORD(dwCount);
-	m_pkAuthPeer->Encode(&p, sizeof(TPacketBillingLogin));
 }
 
 void CClientManager::CreateObject(TPacketGDCreateObject * p)
@@ -2125,28 +1937,6 @@ void CClientManager::UpdateLand(DWORD * pdw)
 		ForwardPacket(HEADER_DG_UPDATE_LAND, p, sizeof(building::TLand));
 }
 
-void CClientManager::VCard(TPacketGDVCard * p)
-{
-	SPDLOG_DEBUG("VCARD: {} {} {} {} {}",
-			p->dwID, p->szSellCharacter, p->szSellAccount, p->szBuyCharacter, p->szBuyAccount);
-
-	m_queue_vcard.push(*p);
-}
-
-void CClientManager::VCardProcess()
-{
-	if (!m_pkAuthPeer)
-		return;
-
-	while (!m_queue_vcard.empty())
-	{
-		m_pkAuthPeer->EncodeHeader(HEADER_DG_VCARD, 0, sizeof(TPacketGDVCard));
-		m_pkAuthPeer->Encode(&m_queue_vcard.front(), sizeof(TPacketGDVCard));
-
-		m_queue_vcard.pop();
-	}
-}
-
 // BLOCK_CHAT
 void CClientManager::BlockChat(TPacketBlockChat* p)
 {
@@ -2220,8 +2010,8 @@ void CClientManager::WeddingEnd(TPacketWeddingEnd * p)
 }
 
 //
-// Ä³½Ã¿¡ °¡°İÁ¤º¸°¡ ÀÖÀ¸¸é Ä³½Ã¸¦ ¾÷µ¥ÀÌÆ® ÇÏ°í Ä³½Ã¿¡ °¡°İÁ¤º¸°¡ ¾ø´Ù¸é
-// ¿ì¼± ±âÁ¸ÀÇ µ¥ÀÌÅÍ¸¦ ·ÎµåÇÑ µÚ¿¡ ±âÁ¸ÀÇ Á¤º¸·Î Ä³½Ã¸¦ ¸¸µé°í »õ·Î ¹ŞÀº °¡°İÁ¤º¸¸¦ ¾÷µ¥ÀÌÆ® ÇÑ´Ù.
+// ìºì‹œì— ê°€ê²©ì •ë³´ê°€ ìˆìœ¼ë©´ ìºì‹œë¥¼ ì—…ë°ì´íŠ¸ í•˜ê³  ìºì‹œì— ê°€ê²©ì •ë³´ê°€ ì—†ë‹¤ë©´
+// ìš°ì„  ê¸°ì¡´ì˜ ë°ì´í„°ë¥¼ ë¡œë“œí•œ ë’¤ì— ê¸°ì¡´ì˜ ì •ë³´ë¡œ ìºì‹œë¥¼ ë§Œë“¤ê³  ìƒˆë¡œ ë°›ì€ ê°€ê²©ì •ë³´ë¥¼ ì—…ë°ì´íŠ¸ í•œë‹¤.
 //
 void CClientManager::MyshopPricelistUpdate(const TPacketMyshopPricelistHeader* pPacket)
 {
@@ -2262,7 +2052,7 @@ void CClientManager::MyshopPricelistUpdate(const TPacketMyshopPricelistHeader* p
 }
 
 // MYSHOP_PRICE_LIST
-// Ä³½ÃµÈ °¡°İÁ¤º¸°¡ ÀÖÀ¸¸é Ä³½Ã¸¦ ÀĞ¾î ¹Ù·Î Àü¼ÛÇÏ°í Ä³½Ã¿¡ Á¤º¸°¡ ¾øÀ¸¸é DB ¿¡ Äõ¸®¸¦ ÇÑ´Ù.
+// ìºì‹œëœ ê°€ê²©ì •ë³´ê°€ ìˆìœ¼ë©´ ìºì‹œë¥¼ ì½ì–´ ë°”ë¡œ ì „ì†¡í•˜ê³  ìºì‹œì— ì •ë³´ê°€ ì—†ìœ¼ë©´ DB ì— ì¿¼ë¦¬ë¥¼ í•œë‹¤.
 //
 void CClientManager::MyshopPricelistRequest(CPeer* peer, DWORD dwHandle, DWORD dwPlayerID)
 {
@@ -2476,10 +2266,6 @@ void CClientManager::ProcessPackets(CPeer * peer)
 				QUERY_REMOVE_AFFECT(peer, (TPacketGDRemoveAffect *) data);
 				break;
 
-			case HEADER_GD_HIGHSCORE_REGISTER:
-				QUERY_HIGHSCORE_REGISTER(peer, (TPacketGDHighscore *) data);
-				break;
-
 			case HEADER_GD_PARTY_CREATE:
 				QUERY_PARTY_CREATE(peer, (TPacketPartyCreate*) data);
 				break;
@@ -2510,10 +2296,6 @@ void CClientManager::ProcessPackets(CPeer * peer)
 
 			case HEADER_GD_CHANGE_NAME:
 				QUERY_CHANGE_NAME(peer, dwHandle, (TPacketGDChangeName *) data);
-				break;
-
-			case HEADER_GD_SMS:
-				QUERY_SMS(peer, (TPacketGDSMS *) data);
 				break;
 
 			case HEADER_GD_AUTH_LOGIN:
@@ -2556,14 +2338,6 @@ void CClientManager::ProcessPackets(CPeer * peer)
 				SetEventFlag((TPacketSetEventFlag*) data);
 				break;
 
-			case HEADER_GD_BILLING_EXPIRE:
-				BillingExpire((TPacketBillingExpire *) data);
-				break;
-
-			case HEADER_GD_BILLING_CHECK:
-				BillingCheck(data);
-				break;
-
 			case HEADER_GD_CREATE_OBJECT:
 				CreateObject((TPacketGDCreateObject *) data);
 				break;
@@ -2574,10 +2348,6 @@ void CClientManager::ProcessPackets(CPeer * peer)
 
 			case HEADER_GD_UPDATE_LAND:
 				UpdateLand((DWORD *) data);
-				break;
-
-			case HEADER_GD_VCARD:
-				VCard((TPacketGDVCard *) data);
 				break;
 
 			case HEADER_GD_MARRIAGE_ADD:
@@ -2655,32 +2425,21 @@ void CClientManager::ProcessPackets(CPeer * peer)
 				ComeToVote(peer, dwHandle, data);
 				break;
 
-			case HEADER_GD_RMCANDIDACY:		//< ÈÄº¸ Á¦°Å (¿î¿µÀÚ)
+			case HEADER_GD_RMCANDIDACY:		//< í›„ë³´ ì œê±° (ìš´ì˜ì)
 				RMCandidacy(peer, dwHandle, data);
 				break;
 
-			case HEADER_GD_SETMONARCH:		///<±ºÁÖ¼³Á¤ (¿î¿µÀÚ)
+			case HEADER_GD_SETMONARCH:		///<êµ°ì£¼ì„¤ì • (ìš´ì˜ì)
 				SetMonarch(peer, dwHandle, data);
 				break;
 
-			case HEADER_GD_RMMONARCH:		///<±ºÁÖ»èÁ¦
+			case HEADER_GD_RMMONARCH:		///<êµ°ì£¼ì‚­ì œ
 				RMMonarch(peer, dwHandle, data);
 				break;
 			//END_MONARCH
 
 			case HEADER_GD_CHANGE_MONARCH_LORD :
 				ChangeMonarchLord(peer, dwHandle, (TPacketChangeMonarchLord*)data);
-				break;
-
-			case HEADER_GD_BLOCK_COUNTRY_IP:
-				SPDLOG_DEBUG("HEADER_GD_BLOCK_COUNTRY_IP received");
-				CBlockCountry::instance().SendBlockedCountryIp(peer);
-				CBlockCountry::instance().SendBlockException(peer);
-				break;
-
-			case HEADER_GD_BLOCK_EXCEPTION:
-				SPDLOG_DEBUG("HEADER_GD_BLOCK_EXCEPTION received");
-				BlockException((TPacketBlockException*) data);
 				break;
 
 			case HEADER_GD_REQ_SPARE_ITEM_ID_RANGE :
@@ -2818,7 +2577,6 @@ void CClientManager::RemovePeer(CPeer * pPeer)
 				if (pkLD->IsPlay())
 				{
 					pkLD->SetPlay(false);
-					SendLoginToBilling(pkLD, false);
 				}
 
 				if (pkLD->IsDeleted())
@@ -2864,9 +2622,9 @@ CPeer * CClientManager::GetAnyPeer()
 	return m_peerList.front();
 }
 
-// DB ¸Å´ÏÀú·Î ºÎÅÍ ¹ŞÀº °á°ú¸¦ Ã³¸®ÇÑ´Ù.
+// DB ë§¤ë‹ˆì €ë¡œ ë¶€í„° ë°›ì€ ê²°ê³¼ë¥¼ ì²˜ë¦¬í•œë‹¤.
 //
-// @version	05/06/10 Bang2ni - °¡°İÁ¤º¸ °ü·Ã Äõ¸®(QID_ITEMPRICE_XXX) Ãß°¡
+// @version	05/06/10 Bang2ni - ê°€ê²©ì •ë³´ ê´€ë ¨ ì¿¼ë¦¬(QID_ITEMPRICE_XXX) ì¶”ê°€
 int CClientManager::AnalyzeQueryResult(SQLMsg * msg)
 {
 	CQueryInfo * qi = (CQueryInfo *) msg->pvUserData;
@@ -2934,11 +2692,6 @@ int CClientManager::AnalyzeQueryResult(SQLMsg * msg)
 			RESULT_SAFEBOX_CHANGE_PASSWORD_SECOND(peer, msg);
 			break;
 
-		case QID_HIGHSCORE_REGISTER:
-			SPDLOG_DEBUG("QUERY_RESULT: HEADER_GD_HIGHSCORE_REGISTER {}", (void*) msg);
-			RESULT_HIGHSCORE_REGISTER(peer, msg);
-			break;
-
 		case QID_SAFEBOX_SAVE:
 		case QID_ITEM_SAVE:
 		case QID_ITEM_DESTROY:
@@ -2984,7 +2737,7 @@ void UsageLog()
 	char        *time_s;
 	struct tm   lt;
 
-	int         avg = g_dwUsageAvg / 3600; // 60 ÃÊ * 60 ºĞ
+	int         avg = g_dwUsageAvg / 3600; // 60 ì´ˆ * 60 ë¶„
 
 	fp = fopen("usage.txt", "a+");
 
@@ -3017,7 +2770,7 @@ int CClientManager::Process()
 		++thecore_heart->pulse;
 
 		/*
-		//30ºĞ¸¶´Ù º¯°æ
+		//30ë¶„ë§ˆë‹¤ ë³€ê²½
 		if (((thecore_pulse() % (60 * 30 * 10)) == 0))
 		{
 			g_iPlayerCacheFlushSeconds = std::max(60, rand() % 180);
@@ -3095,11 +2848,11 @@ int CClientManager::Process()
 			m_iCacheFlushCount = 0;
 
 
-			//ÇÃ·¹ÀÌ¾î ÇÃ·¯½¬
+			//í”Œë ˆì´ì–´ í”ŒëŸ¬ì‰¬
 			UpdatePlayerCache();
-			//¾ÆÀÌÅÛ ÇÃ·¯½¬
+			//ì•„ì´í…œ í”ŒëŸ¬ì‰¬
 			UpdateItemCache();
-			//·Î±×¾Æ¿ô½Ã Ã³¸®- Ä³½¬¼Â ÇÃ·¯½¬
+			//ë¡œê·¸ì•„ì›ƒì‹œ ì²˜ë¦¬- ìºì‰¬ì…‹ í”ŒëŸ¬ì‰¬
 			UpdateLogoutPlayer();
 
 			// MYSHOP_PRICE_LIST
@@ -3169,13 +2922,13 @@ int CClientManager::Process()
             /////////////////////////////////////////////////////////////////
         }
 
-        if (!(thecore_heart->pulse % (thecore_heart->passes_per_sec * 60)))    // 60ÃÊ¿¡ ÇÑ¹ø
+        if (!(thecore_heart->pulse % (thecore_heart->passes_per_sec * 60)))    // 60ì´ˆì— í•œë²ˆ
         {
-            // À¯´ÏÅ© ¾ÆÀÌÅÛÀ» À§ÇÑ ½Ã°£À» º¸³½´Ù.
+            // ìœ ë‹ˆí¬ ì•„ì´í…œì„ ìœ„í•œ ì‹œê°„ì„ ë³´ë‚¸ë‹¤.
             CClientManager::instance().SendTime();
         }
 
-        if (!(thecore_heart->pulse % (thecore_heart->passes_per_sec * 3600)))    // ÇÑ½Ã°£¿¡ ÇÑ¹ø
+        if (!(thecore_heart->pulse % (thecore_heart->passes_per_sec * 3600)))    // í•œì‹œê°„ì— í•œë²ˆ
         {
             CMoneyLog::instance().Save();
 		}
@@ -3184,13 +2937,12 @@ int CClientManager::Process()
     // Process network events
     event_base_loop(m_base, EVLOOP_NONBLOCK);
 
-	VCardProcess();
 	return 1;
 }
 
 DWORD CClientManager::GetUserCount()
 {
-	// ´Ü¼øÈ÷ ·Î±×ÀÎ Ä«¿îÆ®¸¦ ¼¾´Ù.. --;
+	// ë‹¨ìˆœíˆ ë¡œê·¸ì¸ ì¹´ìš´íŠ¸ë¥¼ ì„¼ë‹¤.. --;
 	return m_map_kLogonAccount.size();
 }
 
@@ -3250,7 +3002,7 @@ bool CClientManager::InitializeNowItemID()
 {
 	DWORD dwMin, dwMax;
 
-	//¾ÆÀÌÅÛ ID¸¦ ÃÊ±âÈ­ ÇÑ´Ù.
+	//ì•„ì´í…œ IDë¥¼ ì´ˆê¸°í™” í•œë‹¤.
 	if (!CConfig::instance().GetTwoValue("ITEM_ID_RANGE", &dwMin, &dwMax))
 	{
 		SPDLOG_ERROR("conf.txt: Cannot find ITEM_ID_RANGE [start_item_id] [end_item_id]");
@@ -3680,7 +3432,7 @@ bool CClientManager::InitializeLocalization()
 
 bool CClientManager::__GetAdminInfo(const char *szIP, std::vector<tAdminInfo> & rAdminVec)
 {
-	//szIP == NULL ÀÏ°æ¿ì  ¸ğµç¼­¹ö¿¡ ¿î¿µÀÚ ±ÇÇÑÀ» °®´Â´Ù.
+	//szIP == NULL ì¼ê²½ìš°  ëª¨ë“ ì„œë²„ì— ìš´ì˜ì ê¶Œí•œì„ ê°–ëŠ”ë‹¤.
 	char szQuery[512];
 	snprintf(szQuery, sizeof(szQuery),
 			"SELECT mID,mAccount,mName,mContactIP,mServerIP,mAuthority FROM gmlist WHERE mServerIP='ALL' or mServerIP='%s'",
@@ -4190,50 +3942,13 @@ void CClientManager::ChangeMonarchLord(CPeer * peer, DWORD dwHandle, TPacketChan
 	delete pMsg;
 }
 
-void CClientManager::BlockException(TPacketBlockException *data)
-{
-	SPDLOG_DEBUG("[BLOCK_EXCEPTION] CMD({}) login({})", data->cmd, data->login);
-
-	// save sql
-	{
-		char buf[1024];
-
-		switch (data->cmd)
-		{
-			case BLOCK_EXCEPTION_CMD_ADD:
-				snprintf(buf, sizeof(buf), "INSERT INTO block_exception VALUES('%s')", data->login);
-				CDBManager::instance().AsyncQuery(buf, SQL_ACCOUNT);
-				CBlockCountry::instance().AddBlockException(data->login);
-				break;
-			case BLOCK_EXCEPTION_CMD_DEL:
-				snprintf(buf, sizeof(buf), "DELETE FROM block_exception VALUES('%s')", data->login);
-				CDBManager::instance().AsyncQuery(buf, SQL_ACCOUNT);
-				CBlockCountry::instance().DelBlockException(data->login);
-				break;
-			default:
-				return;
-		}
-
-	}
-	
-	for (itertype(m_peerList) it = m_peerList.begin(); it != m_peerList.end(); ++it)
-	{
-		CPeer	*peer = *it;
-
-		if (!peer->GetChannel())
-			continue;
-
-		CBlockCountry::instance().SendBlockExceptionOne(peer, data->login, data->cmd);
-	}
-}
-
 void CClientManager::SendSpareItemIDRange(CPeer* peer)
 {
 	peer->SendSpareItemIDRange();
 }
 
 //
-// Login Key¸¸ ¸Ê¿¡¼­ Áö¿î´Ù.
+// Login Keyë§Œ ë§µì—ì„œ ì§€ìš´ë‹¤.
 // 
 void CClientManager::DeleteLoginKey(TPacketDC *data)
 {
@@ -4346,7 +4061,7 @@ void CClientManager::EnrollInAuction (CPeer * peer, DWORD owner_id, AuctionEnrol
 		SPDLOG_ERROR("Player id {} doesn't have item {}.", owner_id, data->get_item_id());
 		return;
 	}
-	// ÇöÀç ½Ã°¢ + 24½Ã°£ ÈÄ.
+	// í˜„ì¬ ì‹œê° + 24ì‹œê°„ í›„.
 	time_t expired_time = time(0) + 24 * 60 * 60;
 	TAuctionItemInfo auctioned_item_info (item->vnum, data->get_bid_price(), 
 		data->get_impur_price(), owner_id, "", expired_time, data->get_item_id(), 0, data->get_empire());
@@ -4365,7 +4080,7 @@ void CClientManager::EnrollInAuction (CPeer * peer, DWORD owner_id, AuctionEnrol
 	}
 	else
 	{
-		// ¾ÆÀÌÅÛ ÄÉ½Ã¸¦ Auction¿¡ µî·Ï ÇßÀ¸´Ï ClientManager¿¡¼­´Â »«´Ù.
+		// ì•„ì´í…œ ì¼€ì‹œë¥¼ Auctionì— ë“±ë¡ í–ˆìœ¼ë‹ˆ ClientManagerì—ì„œëŠ” ëº€ë‹¤.
 		TItemCacheSetPtrMap::iterator it = m_map_pkItemCacheSetPtr.find(item->owner);
 
 		if (it != m_map_pkItemCacheSetPtr.end())
@@ -4418,7 +4133,7 @@ void CClientManager::EnrollInSale (CPeer * peer, DWORD owner_id, AuctionEnrollSa
 		SPDLOG_ERROR("Player id {} doesn't have item {}.", owner_id, data->get_item_id());
 		return;
 	}
-	// ÇöÀç ½Ã°¢ + 24½Ã°£ ÈÄ.
+	// í˜„ì¬ ì‹œê° + 24ì‹œê°„ í›„.
 	time_t expired_time = time(0) + 24 * 60 * 60;
 	TSaleItemInfo sold_item_info (item->vnum, data->get_sale_price(), 
 		owner_id, player->name, data->get_item_id(), data->get_wisher_id());
@@ -4437,7 +4152,7 @@ void CClientManager::EnrollInSale (CPeer * peer, DWORD owner_id, AuctionEnrollSa
 	}
 	else
 	{
-		// ¾ÆÀÌÅÛ ÄÉ½Ã¸¦ Auction¿¡ µî·Ï ÇßÀ¸´Ï ClientManager¿¡¼­´Â »«´Ù.
+		// ì•„ì´í…œ ì¼€ì‹œë¥¼ Auctionì— ë“±ë¡ í–ˆìœ¼ë‹ˆ ClientManagerì—ì„œëŠ” ëº€ë‹¤.
 		TItemCacheSetPtrMap::iterator it = m_map_pkItemCacheSetPtr.find(item->owner);
 
 		if (it != m_map_pkItemCacheSetPtr.end())
@@ -4477,7 +4192,7 @@ void CClientManager::EnrollInWish (CPeer * peer, DWORD wisher_id, AuctionEnrollW
 	CPlayerTableCache* player_cache = it->second;
 	TPlayerTable* player = player_cache->Get(false);
 
-	// ÇöÀç ½Ã°¢ + 24½Ã°£ ÈÄ.
+	// í˜„ì¬ ì‹œê° + 24ì‹œê°„ í›„.
 	time_t expired_time = time(0) + 24 * 60 * 60;
 	TWishItemInfo wished_item_info (data->get_item_num(), data->get_wish_price(), wisher_id, player->name, expired_time, data->get_empire());
 
@@ -4844,11 +4559,11 @@ void CClientManager::AuctionDeleteSaleItem (CPeer * peer, DWORD actor_id, DWORD 
 	AuctionManager::instance().DeleteSaleItem (actor_id, item_id);
 }
 
-// ReBid´Â ÀÌÀü ÀÔÂû±İ¾×¿¡ ´õÇØ¼­ ÀÔÂûÇÑ´Ù.
-// ReBid¿¡¼± data->bid_price°¡ ÀÌÀü ÀÔÂû°¡¿¡ ´õÇØÁ®¼­
-// ±× ±İ¾×À¸·Î rebidÇÏ´Â °Í.
-// ÀÌ·¸°Ô ÇÑ ÀÌÀ¯´Â rebid¿¡ ½ÇÆĞ ÇßÀ» ¶§,
-// À¯ÀúÀÇ È£ÁÖ¸Ó´Ï¿¡¼­ »« µ·À» µ¹·ÁÁÖ±â ÆíÇÏ°Ô ÇÏ±â À§ÇÔÀÌ´Ù.
+// ReBidëŠ” ì´ì „ ì…ì°°ê¸ˆì•¡ì— ë”í•´ì„œ ì…ì°°í•œë‹¤.
+// ReBidì—ì„  data->bid_priceê°€ ì´ì „ ì…ì°°ê°€ì— ë”í•´ì ¸ì„œ
+// ê·¸ ê¸ˆì•¡ìœ¼ë¡œ rebidí•˜ëŠ” ê²ƒ.
+// ì´ë ‡ê²Œ í•œ ì´ìœ ëŠ” rebidì— ì‹¤íŒ¨ í–ˆì„ ë•Œ,
+// ìœ ì €ì˜ í˜¸ì£¼ë¨¸ë‹ˆì—ì„œ ëº€ ëˆì„ ëŒë ¤ì£¼ê¸° í¸í•˜ê²Œ í•˜ê¸° ìœ„í•¨ì´ë‹¤.
 
 void CClientManager::AuctionReBid (CPeer * peer, DWORD bidder_id, AuctionBidInfo* data)
 {
@@ -4873,14 +4588,14 @@ void CClientManager::AuctionReBid (CPeer * peer, DWORD bidder_id, AuctionBidInfo
 	{
 		SPDLOG_DEBUG("ReBid Success. bidder_id item_id {} {}", bidder_id, data->get_item_id());
 	}
-	// ÀÌ°Ç FAILÀÌ ¶°¼­´Â ¾ÈµÅ.
-	// FAILÀÌ ¶ã ¼ö°¡ ¾ø´Â°Ô, MyBid¿¡ ÀÖ´Â bidder_id¿¡ ´ëÇÑ ÄÁÅÙÃ÷´Â bidder_id¸¸ÀÌ Á¢±Ù ÇÒ ¼ö ÀÖ°Åµç?
-	// ±×·¯¹Ç·Î ´Ù¸¥ °ÍÀÌ ´Ù Á¤»óÀûÀ¸·Î ÀÛµ¿ÇÑ´Ù°í °¡Á¤ ÇÑ´Ù¸é
-	// ÇÑ °ÔÀÓ ¼­¹ö ³»¿¡¼­ bidder_id·Î MyBid¸¦ ¼öÁ¤ÇÑ´Ù ÇÒ Áö¶óµµ, ±×°Ç µ¿±âÈ­ ¹®Á¦°¡ ¾ø¾î.
-	// ´Ù¸¥ °ÔÀÓ ¼­¹ö¿¡ ¶È°°Àº bidder_id¸¦ °¡Áø ³ğÀÌ ÀÖÀ» ¼ö°¡ ¾øÀ¸´Ï±î.
-	// ±×·¯¹Ç·Î ±× °ÔÀÓ ¼­¹ö¿¡¼­ BidCancel ¸í·ÉÀ» db¿¡ ³¯·È´Ù´Â °ÍÀº,
-	// ÀÌ¹Ì ±× ºÎºĞ¿¡ ´ëÇØ¼­´Â °Ë»ç°¡ ¿Ïº®ÇÏ´Ù´Â °ÍÀÌ¾ß.
-	// ±×·¡µµ È¤½Ã³ª ½Í¾î¼­, µğ¹ö±ëÀ» À§ÇØ fail ÄÚµå¸¦ ³²°ÜµĞ´Ù.
+	// ì´ê±´ FAILì´ ë– ì„œëŠ” ì•ˆë¼.
+	// FAILì´ ëœ° ìˆ˜ê°€ ì—†ëŠ”ê²Œ, MyBidì— ìˆëŠ” bidder_idì— ëŒ€í•œ ì»¨í…ì¸ ëŠ” bidder_idë§Œì´ ì ‘ê·¼ í•  ìˆ˜ ìˆê±°ë“ ?
+	// ê·¸ëŸ¬ë¯€ë¡œ ë‹¤ë¥¸ ê²ƒì´ ë‹¤ ì •ìƒì ìœ¼ë¡œ ì‘ë™í•œë‹¤ê³  ê°€ì • í•œë‹¤ë©´
+	// í•œ ê²Œì„ ì„œë²„ ë‚´ì—ì„œ bidder_idë¡œ MyBidë¥¼ ìˆ˜ì •í•œë‹¤ í•  ì§€ë¼ë„, ê·¸ê±´ ë™ê¸°í™” ë¬¸ì œê°€ ì—†ì–´.
+	// ë‹¤ë¥¸ ê²Œì„ ì„œë²„ì— ë˜‘ê°™ì€ bidder_idë¥¼ ê°€ì§„ ë†ˆì´ ìˆì„ ìˆ˜ê°€ ì—†ìœ¼ë‹ˆê¹Œ.
+	// ê·¸ëŸ¬ë¯€ë¡œ ê·¸ ê²Œì„ ì„œë²„ì—ì„œ BidCancel ëª…ë ¹ì„ dbì— ë‚ ë ¸ë‹¤ëŠ” ê²ƒì€,
+	// ì´ë¯¸ ê·¸ ë¶€ë¶„ì— ëŒ€í•´ì„œëŠ” ê²€ì‚¬ê°€ ì™„ë²½í•˜ë‹¤ëŠ” ê²ƒì´ì•¼.
+	// ê·¸ë˜ë„ í˜¹ì‹œë‚˜ ì‹¶ì–´ì„œ, ë””ë²„ê¹…ì„ ìœ„í•´ fail ì½”ë“œë¥¼ ë‚¨ê²¨ë‘”ë‹¤.
 	if (result <= AUCTION_FAIL)
 	{
 		TPacketDGResultAuction enroll_result;
@@ -4915,14 +4630,14 @@ void CClientManager::AuctionBidCancel (CPeer * peer, DWORD bidder_id, DWORD item
 {
 	AuctionResult result = AuctionManager::instance().BidCancel (bidder_id, item_id);
 	
-	// ÀÌ°Ç FAILÀÌ ¶°¼­´Â ¾ÈµÅ.
-	// FAILÀÌ ¶ã ¼ö°¡ ¾ø´Â°Ô, MyBid¿¡ ÀÖ´Â bidder_id¿¡ ´ëÇÑ ÄÁÅÙÃ÷´Â bidder_id¸¸ÀÌ Á¢±Ù ÇÒ ¼ö ÀÖ°Åµç?
-	// ±×·¯¹Ç·Î ´Ù¸¥ °ÍÀÌ ´Ù Á¤»óÀûÀ¸·Î ÀÛµ¿ÇÑ´Ù°í °¡Á¤ ÇÑ´Ù¸é
-	// ÇÑ °ÔÀÓ ¼­¹ö ³»¿¡¼­ bidder_id·Î MyBid¸¦ ¼öÁ¤ÇÑ´Ù ÇÒ Áö¶óµµ, ±×°Ç µ¿±âÈ­ ¹®Á¦°¡ ¾ø¾î.
-	// ´Ù¸¥ °ÔÀÓ ¼­¹ö¿¡ ¶È°°Àº bidder_id¸¦ °¡Áø ³ğÀÌ ÀÖÀ» ¼ö°¡ ¾øÀ¸´Ï±î.
-	// ±×·¯¹Ç·Î ±× °ÔÀÓ ¼­¹ö¿¡¼­ BidCancel ¸í·ÉÀ» db¿¡ ³¯·È´Ù´Â °ÍÀº,
-	// ÀÌ¹Ì ±× ºÎºĞ¿¡ ´ëÇØ¼­´Â °Ë»ç°¡ ¿Ïº®ÇÏ´Ù´Â °ÍÀÌ¾ß.
-	// ±×·¡µµ È¤½Ã³ª ½Í¾î¼­, µğ¹ö±ëÀ» À§ÇØ fail ÄÚµå¸¦ ³²°ÜµĞ´Ù.
+	// ì´ê±´ FAILì´ ë– ì„œëŠ” ì•ˆë¼.
+	// FAILì´ ëœ° ìˆ˜ê°€ ì—†ëŠ”ê²Œ, MyBidì— ìˆëŠ” bidder_idì— ëŒ€í•œ ì»¨í…ì¸ ëŠ” bidder_idë§Œì´ ì ‘ê·¼ í•  ìˆ˜ ìˆê±°ë“ ?
+	// ê·¸ëŸ¬ë¯€ë¡œ ë‹¤ë¥¸ ê²ƒì´ ë‹¤ ì •ìƒì ìœ¼ë¡œ ì‘ë™í•œë‹¤ê³  ê°€ì • í•œë‹¤ë©´
+	// í•œ ê²Œì„ ì„œë²„ ë‚´ì—ì„œ bidder_idë¡œ MyBidë¥¼ ìˆ˜ì •í•œë‹¤ í•  ì§€ë¼ë„, ê·¸ê±´ ë™ê¸°í™” ë¬¸ì œê°€ ì—†ì–´.
+	// ë‹¤ë¥¸ ê²Œì„ ì„œë²„ì— ë˜‘ê°™ì€ bidder_idë¥¼ ê°€ì§„ ë†ˆì´ ìˆì„ ìˆ˜ê°€ ì—†ìœ¼ë‹ˆê¹Œ.
+	// ê·¸ëŸ¬ë¯€ë¡œ ê·¸ ê²Œì„ ì„œë²„ì—ì„œ BidCancel ëª…ë ¹ì„ dbì— ë‚ ë ¸ë‹¤ëŠ” ê²ƒì€,
+	// ì´ë¯¸ ê·¸ ë¶€ë¶„ì— ëŒ€í•´ì„œëŠ” ê²€ì‚¬ê°€ ì™„ë²½í•˜ë‹¤ëŠ” ê²ƒì´ì•¼.
+	// ê·¸ë˜ë„ í˜¹ì‹œë‚˜ ì‹¶ì–´ì„œ, ë””ë²„ê¹…ì„ ìœ„í•´ fail ì½”ë“œë¥¼ ë‚¨ê²¨ë‘”ë‹¤.
 	if (result <= AUCTION_FAIL)
 	{
 		TPacketDGResultAuction enroll_result;

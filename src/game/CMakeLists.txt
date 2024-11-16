@@ -20,23 +20,23 @@ endif()
 # Treat char variables as signed, especially useful for ARM builds
 target_compile_options(${PROJECT_NAME} PUBLIC -fsigned-char)
 
-# Find dependencies
+# Find and link dependencies
 
 #
 # vcpkg dependencies
 #
 
-# MySQL
-find_package(unofficial-libmysql REQUIRED)
-target_link_libraries(${PROJECT_NAME} unofficial::libmysql::libmysql)
+# MariaDB
+find_package(unofficial-libmariadb REQUIRED)
+target_link_libraries(${PROJECT_NAME} unofficial::libmariadb)
+
+# Argon2
+find_package(unofficial-argon2 CONFIG REQUIRED)
+target_link_libraries(${PROJECT_NAME} unofficial::argon2::libargon2)
 
 # Crypto++
 find_package(cryptopp CONFIG REQUIRED)
-target_link_libraries (${PROJECT_NAME} cryptopp::cryptopp)
-
-# Boost
-find_package(Boost REQUIRED)
-target_link_libraries (${PROJECT_NAME} Boost::boost)
+target_link_libraries(${PROJECT_NAME} cryptopp::cryptopp)
 
 # Libevent
 find_package(Libevent CONFIG REQUIRED)

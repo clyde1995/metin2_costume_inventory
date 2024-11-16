@@ -3,7 +3,7 @@
 
 #include "char.h"
 
-enum EBattleTypes       // ªÛ¥ÎπÊ ±‚¡ÿ
+enum EBattleTypes       // ÏÉÅÎåÄÎ∞© Í∏∞Ï§Ä
 {
 	BATTLE_NONE,
 	BATTLE_DAMAGE,
@@ -30,7 +30,7 @@ extern void	NormalAttackAffect(LPCHARACTER pkAttacker, LPCHARACTER pkVictim);
 
 extern int battle_hit(LPCHARACTER ch, LPCHARACTER victim);
 
-// ∆Øº∫ ∞¯∞›
+// ÌäπÏÑ± Í≥µÍ≤©
 inline void AttackAffect(LPCHARACTER pkAttacker,
 		LPCHARACTER pkVictim,
 		BYTE att_point,

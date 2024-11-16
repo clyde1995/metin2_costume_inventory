@@ -69,7 +69,7 @@ bool CShopEx::AddGuest(LPCHARACTER ch,DWORD owner_vid, bool bOtherEmpire)
 	
 	pack2.owner_vid = owner_vid;
 	pack2.shop_tab_count = m_vec_shopTabs.size();
-	char temp[8096]; // ÃÖ´ë 1728 * 3
+	char temp[8096]; // ìµœëŒ€ 1728 * 3
 	char* buf = &temp[0];
 	size_t size = 0;
 	for (itertype(m_vec_shopTabs) it = m_vec_shopTabs.begin(); it != m_vec_shopTabs.end(); it++)
@@ -218,18 +218,8 @@ int CShopEx::Buy(LPCHARACTER ch, BYTE pos)
 	if (item)
 		SPDLOG_DEBUG("ShopEx: BUY: name {} {}(x {}):{} price {}", ch->GetName(), item->GetName(), item->GetCount(), item->GetID(), dwPrice);
 
-	if (LC_IsBrazil())
-	{
-		ch->SaveReal();
-		db_clientdesc->DBPacketHeader(HEADER_GD_FLUSH_CACHE, 0, sizeof(DWORD));
-		DWORD pid = ch->GetPlayerID();
-		db_clientdesc->Packet(&pid, sizeof(DWORD));
-	}
-	else
-	{
-		ch->Save();
-	}
+	ch->Save();
 
-    return (SHOP_SUBHEADER_GC_OK);
+  return (SHOP_SUBHEADER_GC_OK);
 }
 

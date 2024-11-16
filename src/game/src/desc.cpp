@@ -48,11 +48,6 @@ void DescWriteHandler(bufferevent *bev, void *ctx) {
         evbuffer *output = bufferevent_get_output(bev);
         size_t buf_size = evbuffer_get_length(output);
     }
-    else if (g_TeenDesc==d)
-    {
-        evbuffer *output = bufferevent_get_output(bev);
-        size_t buf_size = evbuffer_get_length(output);
-    }
 }
 
 void DescEventHandler(bufferevent *bev, short events, void *ctx) {
@@ -120,8 +115,6 @@ void DESC::Initialize()
 	m_bCRCMagicCubeIdx = 0;
 	m_dwProcCRC = 0;
 	m_dwFileCRC = 0;
-
-	m_dwBillingExpireSecond = 0;
 
 	m_outtime = 0;
 	m_playtime = 0;
@@ -318,12 +311,12 @@ void DESC::Packet(const void * c_pvData, int iSize)
 {
 	assert(iSize > 0);
 
-	if (m_iPhase == PHASE_CLOSE) // ²÷´Â »óÅÂ¸é º¸³»Áö ¾Ê´Â´Ù.
+	if (m_iPhase == PHASE_CLOSE) // ëŠëŠ” ìƒíƒœë©´ ë³´ë‚´ì§€ ì•ŠëŠ”ë‹¤.
 		return;
 
 	if (m_stRelayName.length() != 0)
 	{
-		// Relay ÆÐÅ¶Àº ¾ÏÈ£È­ÇÏÁö ¾Ê´Â´Ù.
+		// Relay íŒ¨í‚·ì€ ì•”í˜¸í™”í•˜ì§€ ì•ŠëŠ”ë‹¤.
 		TPacketGGRelay p;
 
 		p.bHeader = HEADER_GG_RELAY;
@@ -369,7 +362,7 @@ void DESC::SetPhase(int _phase)
 	switch (m_iPhase)
 	{
 		case PHASE_CLOSE:
-			// ¸Þ½ÅÀú°¡ Ä³¸¯ÅÍ´ÜÀ§°¡ µÇ¸é¼­ »èÁ¦
+			// ë©”ì‹ ì €ê°€ ìºë¦­í„°ë‹¨ìœ„ê°€ ë˜ë©´ì„œ ì‚­ì œ
 			//MessengerManager::instance().Logout(GetAccountTable().login);
 			m_pInputProcessor = &m_inputClose;
 			break;
@@ -379,8 +372,8 @@ void DESC::SetPhase(int _phase)
 			break;
 
 		case PHASE_SELECT:
-			// ¸Þ½ÅÀú°¡ Ä³¸¯ÅÍ´ÜÀ§°¡ µÇ¸é¼­ »èÁ¦
-			//MessengerManager::instance().Logout(GetAccountTable().login); // ÀÇµµÀûÀ¸·Î break ¾È°Ë
+			// ë©”ì‹ ì €ê°€ ìºë¦­í„°ë‹¨ìœ„ê°€ ë˜ë©´ì„œ ì‚­ì œ
+			//MessengerManager::instance().Logout(GetAccountTable().login); // ì˜ë„ì ìœ¼ë¡œ break ì•ˆê²€
 		case PHASE_LOGIN:
 		case PHASE_LOADING:
 			m_pInputProcessor = &m_inputLogin;
@@ -552,7 +545,7 @@ void DESC::DisconnectOfSameLogin()
 		if (m_pkDisconnectEvent)
 			return;
 
-		GetCharacter()->ChatPacket(CHAT_TYPE_INFO, LC_TEXT("´Ù¸¥ ÄÄÇ»ÅÍ¿¡¼­ ·Î±×ÀÎ ÇÏ¿© Á¢¼ÓÀ» Á¾·á ÇÕ´Ï´Ù."));
+		GetCharacter()->ChatPacket(CHAT_TYPE_INFO, LC_TEXT("Someone has logged into your account. You will be disconnected from the server."));
 		DelayedDisconnect(5);
 	}
 	else
@@ -723,16 +716,6 @@ void DESC::AssembleCRCMagicCube(BYTE bProcPiece, BYTE bFilePiece)
 		m_dwFileCRC = 0;
 		m_bCRCMagicCubeIdx = 0;
 	}
-}
-
-void DESC::SetBillingExpireSecond(DWORD dwSec)
-{
-	m_dwBillingExpireSecond = dwSec;
-}
-
-DWORD DESC::GetBillingExpireSecond()
-{
-	return m_dwBillingExpireSecond;
 }
 
 void DESC::push_seq(BYTE hdr, BYTE seq)

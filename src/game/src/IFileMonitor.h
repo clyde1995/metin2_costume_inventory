@@ -1,7 +1,6 @@
 #ifndef IFILEMONITOR_INCLUDED
 #define IFILEMONITOR_INCLUDED
 
-//#include <boost/function.hpp>
 #include <unordered_map>
 
 enum eFileUpdatedOptions

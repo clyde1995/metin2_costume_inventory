@@ -23,65 +23,65 @@ struct emotion_type_s
 	int	flag;
 	float	extra_delay;
 } emotion_types[] = {
-	{ "≈∞Ω∫",	"french_kiss",	NEED_PC | OTHER_SEX_ONLY | BOTH_DISARM,		2.0f },
-	{ "ª«ª«",	"kiss",		NEED_PC | OTHER_SEX_ONLY | BOTH_DISARM,		1.5f },
-	{ "µ˚±Õ",	"slap",		NEED_PC | SELF_DISARM,				1.5f },
-	{ "π⁄ºˆ",	"clap",		0,						1.0f },
-	{ "øÕ",		"cheer1",	0,						1.0f },
-	{ "∏∏ºº",	"cheer2",	0,						1.0f },
+	{ "\xC5\xB0\xBD\xBA",	"french_kiss",	NEED_PC | OTHER_SEX_ONLY | BOTH_DISARM,		2.0f },
+	{ "\xBB\xC7\xBB\xC7",	"kiss",		NEED_PC | OTHER_SEX_ONLY | BOTH_DISARM,		1.5f },
+	{ "\xB5\xFB\xB1\xCD",	"slap",		NEED_PC | SELF_DISARM,				1.5f },
+	{ "\xB9\xDA\xBC\xF6",	"clap",		0,						1.0f },
+	{ "\xBF\xCD",		"cheer1",	0,						1.0f },
+	{ "\xB8\xB8\xBC\xBC",	"cheer2",	0,						1.0f },
 	
 	// DANCE
-	{ "¥ÌΩ∫1",	"dance1",	0,						1.0f },
-	{ "¥ÌΩ∫2",	"dance2",	0,						1.0f },
-	{ "¥ÌΩ∫3",	"dance3",	0,						1.0f },
-	{ "¥ÌΩ∫4",	"dance4",	0,						1.0f },
-	{ "¥ÌΩ∫5",	"dance5",	0,						1.0f },
-	{ "¥ÌΩ∫6",	"dance6",	0,						1.0f },
+	{ "\xB4\xED\xBD\xBA\1",	"dance1",	0,						1.0f },
+	{ "\xB4\xED\xBD\xBA\2",	"dance2",	0,						1.0f },
+	{ "\xB4\xED\xBD\xBA\3",	"dance3",	0,						1.0f },
+	{ "\xB4\xED\xBD\xBA\4",	"dance4",	0,						1.0f },
+	{ "\xB4\xED\xBD\xBA\5",	"dance5",	0,						1.0f },
+	{ "\xB4\xED\xBD\xBA\6",	"dance6",	0,						1.0f },
 	// END_OF_DANCE
-	{ "√‡«œ",	"congratulation",	0,				1.0f	},
-	{ "øÎº≠",	"forgive",			0,				1.0f	},
-	{ "»≠≥≤",	"angry",			0,				1.0f	},
-	{ "¿Ø»§",	"attractive",		0,				1.0f	},
-	{ "ΩΩ«ƒ",	"sad",				0,				1.0f	},
-	{ "∫Í≤Ù",	"shy",				0,				1.0f	},
-	{ "¿¿ø¯",	"cheerup",			0,				1.0f	},
-	{ "¡˙≈ı",	"banter",			0,				1.0f	},
-	{ "±‚ª›",	"joy",				0,				1.0f	},
+	{ "\xC3\xE0\xC7\xCF",	"congratulation",	0,				1.0f	},
+	{ "\xBF\xEB\xBC\xAD",	"forgive",			0,				1.0f	},
+	{ "\xC8\xAD\xB3\xB2",	"angry",			0,				1.0f	},
+	{ "\xC0\xAF\xC8\xA4",	"attractive",		0,				1.0f	},
+	{ "\xBD\xBD\xC7\xC4",	"sad",				0,				1.0f	},
+	{ "\xBA\xEA\xB2\xF4",	"shy",				0,				1.0f	},
+	{ "\xC0\xC0\xBF\xF8",	"cheerup",			0,				1.0f	},
+	{ "\xC1\xFA\xC5\xF5",	"banter",			0,				1.0f	},
+	{ "\xB1\xE2\xBB\xDD",	"joy",				0,				1.0f	},
 	{ "\n",	"\n",		0,						0.0f },
 	/*
-	//{ "≈∞Ω∫",		NEED_PC | OTHER_SEX_ONLY | BOTH_DISARM,		MOTION_ACTION_FRENCH_KISS,	 1.0f },
-	{ "ª«ª«",		NEED_PC | OTHER_SEX_ONLY | BOTH_DISARM,		MOTION_ACTION_KISS,		 1.0f },
-	{ "≤∏æ»±‚",		NEED_PC | OTHER_SEX_ONLY | BOTH_DISARM,		MOTION_ACTION_SHORT_HUG,	 1.0f },
-	{ "∆˜øÀ",		NEED_PC | OTHER_SEX_ONLY | BOTH_DISARM,		MOTION_ACTION_LONG_HUG,		 1.0f },
-	{ "æÓ±˙µøπ´",	NEED_PC | SELF_DISARM,				MOTION_ACTION_PUT_ARMS_SHOULDER, 0.0f },
-	{ "∆»¬Ø",		NEED_PC	| WOMAN_ONLY | SELF_DISARM,		MOTION_ACTION_FOLD_ARM,		 0.0f },
-	{ "µ˚±Õ",		NEED_PC | SELF_DISARM,				MOTION_ACTION_SLAP,		 1.5f },
+	//{ "\xC5\xB0\xBD\xBA",		NEED_PC | OTHER_SEX_ONLY | BOTH_DISARM,		MOTION_ACTION_FRENCH_KISS,	 1.0f },
+	{ "\xBB\xC7\xBB\xC7",		NEED_PC | OTHER_SEX_ONLY | BOTH_DISARM,		MOTION_ACTION_KISS,		 1.0f },
+	{ "\xB2\xB8\xBE\xC8\xB1\xE2",		NEED_PC | OTHER_SEX_ONLY | BOTH_DISARM,		MOTION_ACTION_SHORT_HUG,	 1.0f },
+	{ "\xC6\xF7\xBF\xCB",		NEED_PC | OTHER_SEX_ONLY | BOTH_DISARM,		MOTION_ACTION_LONG_HUG,		 1.0f },
+	{ "\xBE\xEE\xB1\xFA\xB5\xBF\xB9\xAB",	NEED_PC | SELF_DISARM,				MOTION_ACTION_PUT_ARMS_SHOULDER, 0.0f },
+	{ "\xC6\xC8\xC2\xAF",		NEED_PC	| WOMAN_ONLY | SELF_DISARM,		MOTION_ACTION_FOLD_ARM,		 0.0f },
+	{ "\xB5\xFB\xB1\xCD",		NEED_PC | SELF_DISARM,				MOTION_ACTION_SLAP,		 1.5f },
 
-	{ "»÷∆ƒ∂˜",		0,						MOTION_ACTION_CHEER_01,		 0.0f },
-	{ "∏∏ºº",		0,						MOTION_ACTION_CHEER_02,		 0.0f },
-	{ "π⁄ºˆ",		0,						MOTION_ACTION_CHEER_03,		 0.0f },
+	{ "\xC8\xD6\xC6\xC4\xB6\xF7",		0,						MOTION_ACTION_CHEER_01,		 0.0f },
+	{ "\xB8\xB8\xBC\xBC",		0,						MOTION_ACTION_CHEER_02,		 0.0f },
+	{ "\xB9\xDA\xBC\xF6",		0,						MOTION_ACTION_CHEER_03,		 0.0f },
 
-	{ "»£»£",		0,						MOTION_ACTION_LAUGH_01,		 0.0f },
-	{ "≈±≈±",		0,						MOTION_ACTION_LAUGH_02,		 0.0f },
-	{ "øÏ«œ«œ",		0,						MOTION_ACTION_LAUGH_03,		 0.0f },
+	{ "\xC8\xA3\xC8\xA3",		0,						MOTION_ACTION_LAUGH_01,		 0.0f },
+	{ "\xC5\xB1\xC5\xB1",		0,						MOTION_ACTION_LAUGH_02,		 0.0f },
+	{ "\xBF\xEC\xC7\xCF\xC7\xCF",		0,						MOTION_ACTION_LAUGH_03,		 0.0f },
 
-	{ "æ˚æ˚",		0,						MOTION_ACTION_CRY_01,		 0.0f },
-	{ "»Ê»Ê",		0,						MOTION_ACTION_CRY_02,		 0.0f },
+	{ "\xBE\xFB\xBE\xFB",		0,						MOTION_ACTION_CRY_01,		 0.0f },
+	{ "\xC8\xE6\xC8\xE6",		0,						MOTION_ACTION_CRY_02,		 0.0f },
 
-	{ "¿ŒªÁ",		0,						MOTION_ACTION_GREETING_01,	0.0f },
-	{ "πŸ¿Ã",		0,						MOTION_ACTION_GREETING_02,	0.0f },
-	{ "¡§¡ﬂ¿ŒªÁ",	0,						MOTION_ACTION_GREETING_03,	0.0f },
+	{ "\xC0\xCE\xBB\xE7",		0,						MOTION_ACTION_GREETING_01,	0.0f },
+	{ "\xB9\xD9\xC0\xCC",		0,						MOTION_ACTION_GREETING_02,	0.0f },
+	{ "\xC1\xA4\xC1\xDF\xC0\xCE\xBB\xE7",	0,						MOTION_ACTION_GREETING_03,	0.0f },
 
-	{ "∫Ò≥≠",		0,						MOTION_ACTION_INSULT_01,	0.0f },
-	{ "∏øÂ",		SELF_DISARM,					MOTION_ACTION_INSULT_02,	0.0f },
-	{ "øÏ¿°",		0,						MOTION_ACTION_INSULT_03,	0.0f },
+	{ "\xBA\xF1\xB3\xAD",		0,						MOTION_ACTION_INSULT_01,	0.0f },
+	{ "\xB8\xF0\xBF\xE5",		SELF_DISARM,					MOTION_ACTION_INSULT_02,	0.0f },
+	{ "\xBF\xEC\xC0\xA1",		0,						MOTION_ACTION_INSULT_03,	0.0f },
 
-	{ "∞ºøÏ∂◊",		0,						MOTION_ACTION_ETC_01,		0.0f },
-	{ "≤Ù¥ˆ≤Ù¥ˆ",	0,						MOTION_ACTION_ETC_02,		0.0f },
-	{ "µµ∏Æµµ∏Æ",	0,						MOTION_ACTION_ETC_03,		0.0f },
-	{ "±‹¿˚±‹¿˚",	0,						MOTION_ACTION_ETC_04,		0.0f },
-	{ "∆°",		0,						MOTION_ACTION_ETC_05,		0.0f },
-	{ "ª◊",		0,						MOTION_ACTION_ETC_06,		0.0f },
+	{ "\xB0\xBC\xBF\xEC\xB6\xD7",		0,						MOTION_ACTION_ETC_01,		0.0f },
+	{ "\xB2\xF4\xB4\xF6\xB2\xF4\xB4\xF6",	0,						MOTION_ACTION_ETC_02,		0.0f },
+	{ "\xB5\xB5\xB8\xAE\xB5\xB5\xB8\xAE",	0,						MOTION_ACTION_ETC_03,		0.0f },
+	{ "\xB1\xDC\xC0\xFB\xB1\xDC\xC0\xFB",	0,						MOTION_ACTION_ETC_04,		0.0f },
+	{ "\xC6\xA1",		0,						MOTION_ACTION_ETC_05,		0.0f },
+	{ "\xBB\xD7",		0,						MOTION_ACTION_ETC_06,		0.0f },
 	 */
 };
 
@@ -92,7 +92,7 @@ ACMD(do_emotion_allow)
 {
 	if ( ch->GetArena() )
 	{
-		ch->ChatPacket(CHAT_TYPE_INFO, LC_TEXT("¥Î∑√¿Âø°º≠ ªÁøÎ«œΩ« ºˆ æ¯Ω¿¥œ¥Ÿ."));
+		ch->ChatPacket(CHAT_TYPE_INFO, LC_TEXT("You cannot use this in the duel arena."));
 		return;
 	}
 
@@ -108,11 +108,11 @@ ACMD(do_emotion_allow)
 
 bool CHARACTER_CanEmotion(CHARACTER& rch)
 {
-	// ∞·»•Ωƒ ∏ ø°º≠¥¬ ªÁøÎ«“ ºˆ ¿÷¥Ÿ.
+	// Í≤∞ÌòºÏãù ÎßµÏóêÏÑúÎäî ÏÇ¨Ïö©Ìï† Ïàò ÏûàÎã§.
 	if (marriage::WeddingManager::instance().IsWeddingMap(rch.GetMapIndex()))
 		return true;
 
-	// ø≠¡§¿« ∞°∏È ¬¯øÎΩ√ ªÁøÎ«“ ºˆ ¿÷¥Ÿ.
+	// Ïó¥Ï†ïÏùò Í∞ÄÎ©¥ Ï∞©Ïö©Ïãú ÏÇ¨Ïö©Ìï† Ïàò ÏûàÎã§.
 	if (rch.IsEquipUniqueItem(UNIQUE_ITEM_EMOTION_MASK))
 		return true;
 
@@ -128,7 +128,7 @@ ACMD(do_emotion)
 	{
 		if (ch->IsRiding())
 		{
-			ch->ChatPacket(CHAT_TYPE_INFO, LC_TEXT("∏ª¿ª ≈∫ ªÛ≈¬ø°º≠ ∞®¡§«•«ˆ¿ª «“ ºˆ æ¯Ω¿¥œ¥Ÿ."));
+			ch->ChatPacket(CHAT_TYPE_INFO, LC_TEXT("You cannot express emotions whilst riding a horse."));
 			return;
 		}
 	}
@@ -150,13 +150,13 @@ ACMD(do_emotion)
 
 	if (!CHARACTER_CanEmotion(*ch))
 	{
-		ch->ChatPacket(CHAT_TYPE_INFO, LC_TEXT("ø≠¡§¿« ∞°∏È¿ª ¬¯øÎΩ√ø°∏∏ «“ ºˆ ¿÷Ω¿¥œ¥Ÿ."));
+		ch->ChatPacket(CHAT_TYPE_INFO, LC_TEXT("You can do this when you wear an Emotion Mask."));
 		return;
 	}
 
 	if (IS_SET(emotion_types[i].flag, WOMAN_ONLY) && SEX_MALE==GET_SEX(ch))
 	{
-		ch->ChatPacket(CHAT_TYPE_INFO, LC_TEXT("ø©¿⁄∏∏ «“ ºˆ ¿÷Ω¿¥œ¥Ÿ."));
+		ch->ChatPacket(CHAT_TYPE_INFO, LC_TEXT("Only women can do this."));
 		return;
 	}
 
@@ -172,7 +172,7 @@ ACMD(do_emotion)
 	{
 		if (!victim)
 		{
-			ch->ChatPacket(CHAT_TYPE_INFO, LC_TEXT("±◊∑± ªÁ∂˜¿Ã æ¯Ω¿¥œ¥Ÿ."));
+			ch->ChatPacket(CHAT_TYPE_INFO, LC_TEXT("This person does not exist."));
 			return;
 		}
 	}
@@ -184,7 +184,7 @@ ACMD(do_emotion)
 
 		if (victim->IsRiding())
 		{
-			ch->ChatPacket(CHAT_TYPE_INFO, LC_TEXT("∏ª¿ª ≈∫ ªÛ¥ÎøÕ ∞®¡§«•«ˆ¿ª «“ ºˆ æ¯Ω¿¥œ¥Ÿ."));
+			ch->ChatPacket(CHAT_TYPE_INFO, LC_TEXT("You cannot use emotions with a player who is riding on a Horse."));
 			return;
 		}
 
@@ -192,13 +192,13 @@ ACMD(do_emotion)
 
 		if (distance < 10)
 		{
-			ch->ChatPacket(CHAT_TYPE_INFO, LC_TEXT("≥ π´ ∞°±Ó¿Ã ¿÷Ω¿¥œ¥Ÿ."));
+			ch->ChatPacket(CHAT_TYPE_INFO, LC_TEXT("You are too near."));
 			return;
 		}
 
 		if (distance > 500)
 		{
-			ch->ChatPacket(CHAT_TYPE_INFO, LC_TEXT("≥ π´ ∏÷∏Æ ¿÷Ω¿¥œ¥Ÿ"));
+			ch->ChatPacket(CHAT_TYPE_INFO, LC_TEXT("You are too far away."));
 			return;
 		}
 
@@ -206,7 +206,7 @@ ACMD(do_emotion)
 		{
 			if (GET_SEX(ch)==GET_SEX(victim))
 			{
-				ch->ChatPacket(CHAT_TYPE_INFO, LC_TEXT("¿Ãº∫∞£ø°∏∏ «“ ºˆ ¿÷Ω¿¥œ¥Ÿ."));
+				ch->ChatPacket(CHAT_TYPE_INFO, LC_TEXT("This action can only be done with another gender."));
 				return;
 			}
 		}
@@ -223,13 +223,13 @@ ACMD(do_emotion)
 
 					if (0 == other || other != victim->GetPlayerID())
 					{
-						ch->ChatPacket(CHAT_TYPE_INFO, LC_TEXT("¿Ã «‡µø¿∫ ªÛ»£µø¿« «œø° ∞°¥… «’¥œ¥Ÿ."));
+						ch->ChatPacket(CHAT_TYPE_INFO, LC_TEXT("You need your fellow player's approval for this."));
 						return;
 					}
 				}
 				else
 				{
-					ch->ChatPacket(CHAT_TYPE_INFO, LC_TEXT("¿Ã «‡µø¿∫ ªÛ»£µø¿« «œø° ∞°¥… «’¥œ¥Ÿ."));
+					ch->ChatPacket(CHAT_TYPE_INFO, LC_TEXT("You need your fellow player's approval for this."));
 					return;
 				}
 			}
@@ -246,7 +246,7 @@ ACMD(do_emotion)
 	if (len < 0 || len >= (int) sizeof(chatbuf))
 		len = sizeof(chatbuf) - 1;
 
-	++len;  // \0 πÆ¿⁄ ∆˜«‘
+	++len;  // \0 Î¨∏Ïûê Ìè¨Ìï®
 
 	TPacketGCChat pack_chat;
 	pack_chat.header = HEADER_GC_CHAT;

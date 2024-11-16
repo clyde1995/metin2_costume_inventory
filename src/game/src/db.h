@@ -14,36 +14,13 @@ enum
 enum
 {
 	QID_SAFEBOX_SIZE,
-	QID_DB_STRING,
 	QID_AUTH_LOGIN,
 	QID_LOTTO,
-	QID_HIGHSCORE_REGISTER,
-	QID_HIGHSCORE_SHOW,
-	QID_BILLING_GET_TIME,
-	QID_BILLING_CHECK,
 
 	// BLOCK_CHAT
 	QID_BLOCK_CHAT_LIST,
 	// END_OF_BLOCK_CHAT
-
-	// PCBANG_IP_LIST
-	QID_PCBANG_IP_LIST_CHECK,
-	QID_PCBANG_IP_LIST_SELECT,
-	// END_OF_PCBANG_IP_LIST
-
-	// PROTECT_CHILD_FOR_NEWCIBN
-	QID_PROTECT_CHILD,
-	// END_PROTECT_CHILD_FOR_NEWCIBN
 };
-
-typedef struct SUseTime
-{
-	DWORD	dwLoginKey;
-	char        szLogin[LOGIN_MAX_LEN+1];
-	BYTE        bBillType;
-	DWORD       dwUseSec;
-	char        szIP[MAX_HOST_LENGTH+1];
-} TUseTime;
 
 class CQueryInfo
 {
@@ -93,34 +70,20 @@ class DBManager : public singleton<DBManager>
 
 		void			SendMoneyLog(BYTE type, DWORD vnum, int gold);
 
-		void			LoginPrepare(BYTE bBillType, DWORD dwBillID, int lRemainSecs, LPDESC d, DWORD * pdwClientKey, int * paiPremiumTimes = NULL);
+		void			LoginPrepare(LPDESC d, DWORD * pdwClientKey, int * paiPremiumTimes = NULL);
 		void			SendAuthLogin(LPDESC d);
 		void			SendLoginPing(const char * c_pszLogin);
 
 		void			InsertLoginData(CLoginData * pkLD);
 		void			DeleteLoginData(CLoginData * pkLD);
 		CLoginData *		GetLoginData(DWORD dwKey);
-		void			SetBilling(DWORD dwKey, bool bOn, bool bSkipPush = false);
-		void			PushBilling(CLoginData * pkLD);
-		void			FlushBilling(bool bForce=false);
-		void			CheckBilling();
-
-		void			StopAllBilling(); // 20050503.ipkn.DB-AUTH ¡¢º” ¡æ∑·Ω√ ∫Ù∏µ ≈◊¿Ã∫Ì ∏µŒ ¡ˆøÏ±‚ (¿Áø¨∞·Ω√ ∫π±∏«‘)
 
 		DWORD			CountQuery()		{ return m_sql.CountQuery(); }
 		DWORD			CountQueryResult()	{ return m_sql.CountResult(); }
 		void			ResetQueryResult()	{ m_sql.ResetQueryFinished(); }
 
-		// BLOCK EXCEPTION
-		void			RequestBlockException(const char *login, int cmd);
-		// BLOCK EXCEPTION
-
-		void			LoadDBString();
-		const std::string &	GetDBString(const std::string& key);
-		const std::vector<std::string> & GetGreetMessage();
-
-		template<class Functor> void FuncQuery(Functor f, const char * c_pszFormat, ...); // ∞·∞˙∏¶ f¿Œ¿⁄∑Œ »£√‚«‘ (SQLMsg *) æÀæ∆º≠ «ÿ¡¶µ 
-		template<class Functor> void FuncAfterQuery(Functor f, const char * c_pszFormat, ...); // ≥°≥™∞Ì ≥™∏È f∞° »£√‚µ  void			f(void) «¸≈¬
+		template<class Functor> void FuncQuery(Functor f, const char * c_pszFormat, ...); // Í≤∞Í≥ºÎ•º fÏù∏ÏûêÎ°ú Ìò∏Ï∂úÌï® (SQLMsg *) ÏïåÏïÑÏÑú Ìï¥Ï†úÎê®
+		template<class Functor> void FuncAfterQuery(Functor f, const char * c_pszFormat, ...); // ÎÅùÎÇòÍ≥† ÎÇòÎ©¥ fÍ∞Ä Ìò∏Ï∂úÎê® void			f(void) ÌòïÌÉú
 
 		size_t EscapeString(char* dst, size_t dstSize, const char *src, size_t srcSize);
 
@@ -131,11 +94,7 @@ class DBManager : public singleton<DBManager>
 		CAsyncSQL				m_sql_direct;
 		bool					m_bIsConnect;
 
-		std::map<std::string, std::string>	m_map_dbstring;
-		std::vector<std::string>		m_vec_GreetMessage;
 		std::map<DWORD, CLoginData *>		m_map_pkLoginData;
-		std::map<std::string, CLoginData *>	mapLDBilling;
-		std::vector<TUseTime>			m_vec_kUseTime;
 };
 
 template <class Functor> void DBManager::FuncQuery(Functor f, const char* c_pszFormat, ...)
@@ -173,16 +132,6 @@ template <class Functor> void DBManager::FuncAfterQuery(Functor f, const char* c
 }
 
 ////////////////////////////////////////////////////////////////
-typedef struct SHighscoreRegisterQueryInfo
-{
-	char    szBoard[20+1]; 
-	DWORD   dwPID;
-	int     iValue;
-	bool    bOrder;
-} THighscoreRegisterQueryInfo;
-
-extern void SendBillingExpire(const char * c_pszLogin, BYTE bBillType, int iSecs, CLoginData * pkLD);
-extern void VCardUse(LPCHARACTER CardOwner, LPCHARACTER CardTaker, LPITEM item);
 
 
 // ACCOUNT_DB

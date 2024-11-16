@@ -32,7 +32,6 @@
 #include "BattleArena.h"
 #include "xmas_event.h"
 #include "log.h"
-#include "pcbang.h"
 #include "threeway_war.h"
 #include "unique_item.h"
 #include "DragonSoul.h"
@@ -81,52 +80,6 @@ void Command_ApplyAffect(LPCHARACTER ch, const char* argument, const char* affec
 	ch->ChatPacket(CHAT_TYPE_INFO, "%s %s", arg1, affectName);
 }
 // END_OF_ADD_COMMAND_SLOW_STUN
-
-ACMD(do_pcbang_update)
-{
-	char arg1[256];
-	one_argument(argument, arg1, sizeof(arg1));
-
-	unsigned int PCBangID = 0;
-
-	if (*arg1 == '\0')
-		PCBangID = 0;
-	else
-		str_to_number(PCBangID, arg1);
-
-	if (PCBangID == 0)
-	{
-		CPCBangManager::instance().RequestUpdateIPList(0);
-		ch->ChatPacket(CHAT_TYPE_INFO, "PCBang Info Update For All");
-	}
-	else
-	{
-		CPCBangManager::instance().RequestUpdateIPList(PCBangID);
-		ch->ChatPacket(CHAT_TYPE_INFO, "PCBang Info Update For %u", PCBangID);
-	}
-
-	TPacketPCBangUpdate packet;
-	packet.bHeader = HEADER_GG_PCBANG_UPDATE;
-	packet.ulPCBangID = PCBangID;
-
-	P2P_MANAGER::instance().Send(&packet, sizeof(TPacketPCBangUpdate));
-
-}
-
-ACMD(do_pcbang_check)
-{
-	char arg1[256];
-	one_argument(argument, arg1, sizeof(arg1));
-
-	if (CPCBangManager::instance().IsPCBangIP(arg1) == true)
-	{
-		ch->ChatPacket(CHAT_TYPE_INFO, "%s is a PCBang IP", arg1);
-	}
-	else
-	{
-		ch->ChatPacket(CHAT_TYPE_INFO, "%s is not a PCBang IP", arg1);
-	}
-}
 
 ACMD(do_stun)
 {
@@ -308,44 +261,44 @@ bool CHARACTER_GoToName(LPCHARACTER ch, BYTE empire, int mapIndex, const char* g
 
 /*
    = {
-   { "A1|¿µ¾ÈÀ¾¼º",		0, 1,  4693, 9642 },
-   { "A3|ÀÚ¾çÇö",		0, 3,  3608, 8776 },
+   { "A1|\xBF\xB5\xBE\xC8\xC0\xBE\xBC\xBA",		0, 1,  4693, 9642 },
+   { "A3|\xC0\xDA\xBE\xE7\xC7\xF6",		0, 3,  3608, 8776 },
 
-   { "B1|Á¶¾ÈÀ¾¼º",		0, 21,  557, 1579 },
-   { "B3|º¹Á¤Çö",		0, 23, 1385, 2349 },
+   { "B1|\xC1\xB6\xBE\xC8\xC0\xBE\xBC\xBA",		0, 21,  557, 1579 },
+   { "B3|\xBA\xB9\xC1\xA4\xC7\xF6",		0, 23, 1385, 2349 },
 
-   { "C1|Æò¹«À¾¼º",		0, 41, 9696, 2784 },
-   { "C3|¹Ú¶óÇö",		0, 43, 8731, 2426 },
+   { "C1|\xC6\xF2\xB9\xAB\xC0\xBE\xBC\xBA",		0, 41, 9696, 2784 },
+   { "C3|\xB9\xDA\xB6\xF3\xC7\xF6",		0, 43, 8731, 2426 },
 
 // Snow
-{ "Snow|¼­ÇÑ»ê",		1, 61, 4342, 2906 },
-{ "Snow|¼­ÇÑ»ê",		2, 61, 3752, 1749 },
-{ "Snow|¼­ÇÑ»ê",		3, 61, 4918, 1736 },
+{ "Snow|\xBC\xAD\xC7\xD1\xBB\xEA",		1, 61, 4342, 2906 },
+{ "Snow|\xBC\xAD\xC7\xD1\xBB\xEA",		2, 61, 3752, 1749 },
+{ "Snow|\xBC\xAD\xC7\xD1\xBB\xEA",		3, 61, 4918, 1736 },
 
 // Flame
-{ "Flame|µµ¿°È­Áö|È­¿°",	1, 62, 5994, 7563 },
-{ "Flame|µµ¿°È­Áö|È­¿°",	2, 62, 5978, 6222 },
-{ "Flame|µµ¿°È­Áö|È­¿°",	3, 62, 7307, 6898 },
+{ "Flame|\xB5\xB5\xBF\xB0\xC8\xAD\xC1\xF6|\xC8\xAD\xBF\xB0",	1, 62, 5994, 7563 },
+{ "Flame|\xB5\xB5\xBF\xB0\xC8\xAD\xC1\xF6|\xC8\xAD\xBF\xB0",	2, 62, 5978, 6222 },
+{ "Flame|\xB5\xB5\xBF\xB0\xC8\xAD\xC1\xF6|\xC8\xAD\xBF\xB0",	3, 62, 7307, 6898 },
 
 // Desert
-{ "Desert|¿µºñ»ç¸·|»ç¸·",	1, 63, 2178, 6272 },
-{ "Desert|¿µºñ»ç¸·|»ç¸·",	2, 63, 2219, 5027 },
-{ "Desert|¿µºñ»ç¸·|»ç¸·",	3, 63, 3440, 5025 },
+{ "Desert|\xBF\xB5\xBA\xF1\xBB\xE7\xB8\xB7|\xBB\xE7\xB8\xB7",	1, 63, 2178, 6272 },
+{ "Desert|\xBF\xB5\xBA\xF1\xBB\xE7\xB8\xB7|\xBB\xE7\xB8\xB7",	2, 63, 2219, 5027 },
+{ "Desert|\xBF\xB5\xBA\xF1\xBB\xE7\xB8\xB7|\xBB\xE7\xB8\xB7",	3, 63, 3440, 5025 },
 
 // Threeway
-{ "Three|½Â·æ°î",		1, 64, 4021, 6739 },
-{ "Three|½Â·æ°î",		2, 64, 2704, 7399 },
-{ "Three|½Â·æ°î",		3, 64, 3213, 8080 },
+{ "Three|\xBD\xC2\xB7\xE6\xB0\xEE",		1, 64, 4021, 6739 },
+{ "Three|\xBD\xC2\xB7\xE6\xB0\xEE",		2, 64, 2704, 7399 },
+{ "Three|\xBD\xC2\xB7\xE6\xB0\xEE",		3, 64, 3213, 8080 },
 
-// ¹Ğ±³»ç¿ø
-{ "Milgyo|¹Ğ±³»ç¿ø",	1, 65, 5536, 1436 },
-{ "Milgyo|¹Ğ±³»ç¿ø",	2, 65, 5536, 1436 },
-{ "Milgyo|¹Ğ±³»ç¿ø",	3, 65, 5536, 1436 },
+// ë°€êµì‚¬ì›
+{ "Milgyo|\xB9\xD0\xB1\xB3\xBB\xE7\xBF\xF8",	1, 65, 5536, 1436 },
+{ "Milgyo|\xB9\xD0\xB1\xB3\xBB\xE7\xBF\xF8",	2, 65, 5536, 1436 },
+{ "Milgyo|\xB9\xD0\xB1\xB3\xBB\xE7\xBF\xF8",	3, 65, 5536, 1436 },
 
-// »ç±ÍÅ¸¿öÀÔ±¸
-{ "»ç±ÍÅ¸¿öÀÔ±¸",		1, 65, 5905, 1108 },
-{ "»ç±ÍÅ¸¿öÀÔ±¸",		2, 65, 5905, 1108 },
-{ "»ç±ÍÅ¸¿öÀÔ±¸",		3, 65, 5905, 1108 },
+// ì‚¬ê·€íƒ€ì›Œì…êµ¬
+{ "\xBB\xE7\xB1\xCD\xC5\xB8\xBF\xF6\xC0\xD4\xB1\xB8",		1, 65, 5905, 1108 },
+{ "\xBB\xE7\xB1\xCD\xC5\xB8\xBF\xF6\xC0\xD4\xB1\xB8",		2, 65, 5905, 1108 },
+{ "\xBB\xE7\xB1\xCD\xC5\xB8\xBF\xF6\xC0\xD4\xB1\xB8",		3, 65, 5905, 1108 },
 
 { NULL,			0,  0,    0,    0 },
 };
@@ -547,7 +500,7 @@ ACMD(do_item)
 				M2_DESTROY_ITEM(item);
 				if (!ch->DragonSoul_IsQualified())
 				{
-					ch->ChatPacket(CHAT_TYPE_INFO, "ÀÎº¥ÀÌ È°¼ºÈ­ µÇÁö ¾ÊÀ½.");
+					ch->ChatPacket(CHAT_TYPE_INFO, "Before you open the Cor Draconis, you have to complete the Dragon Stone quest and activate the Dragon Stone Alchemy.");
 				}
 				else
 					ch->ChatPacket(CHAT_TYPE_INFO, "Not enough inventory space.");
@@ -888,7 +841,7 @@ struct FuncPurge
 
 		int iDist = DISTANCE_APPROX(pkChr->GetX() - m_pkGM->GetX(), pkChr->GetY() - m_pkGM->GetY());
 
-		if (!m_bAll && iDist >= 1000)	// 10¹ÌÅÍ ÀÌ»ó¿¡ ÀÖ´Â °ÍµéÀº purge ÇÏÁö ¾Ê´Â´Ù.
+		if (!m_bAll && iDist >= 1000)	// 10ë¯¸í„° ì´ìƒì— ìˆëŠ” ê²ƒë“¤ì€ purge í•˜ì§€ ì•ŠëŠ”ë‹¤.
 			return;
 
 		SPDLOG_DEBUG("PURGE: {} {}", pkChr->GetName(), iDist);
@@ -1262,7 +1215,7 @@ ACMD(do_monarch_notice)
 	}
 	else
 	{
-		ch->ChatPacket(CHAT_TYPE_INFO, LC_TEXT("±ºÁÖ¸¸ÀÌ »ç¿ë °¡´ÉÇÑ ±â´ÉÀÔ´Ï´Ù"));
+		ch->ChatPacket(CHAT_TYPE_INFO, LC_TEXT("This function can only be used by the emperor."));
 	}
 }
 
@@ -1602,12 +1555,12 @@ ACMD(do_makeguild)
 
 	if (!check_name(cp.name))
 	{
-		ch->ChatPacket(CHAT_TYPE_INFO, LC_TEXT("ÀûÇÕÇÏÁö ¾ÊÀº ±æµå ÀÌ¸§ ÀÔ´Ï´Ù."));
+		ch->ChatPacket(CHAT_TYPE_INFO, LC_TEXT("This guild name is invalid."));
 		return;
 	}
 
 	gm.CreateGuild(cp);
-	ch->ChatPacket(CHAT_TYPE_INFO, LC_TEXT("(%s) ±æµå°¡ »ı¼ºµÇ¾ú½À´Ï´Ù. [ÀÓ½Ã]"), cp.name);
+	ch->ChatPacket(CHAT_TYPE_INFO, LC_TEXT("(%s) guild has been created. [Temporary]"), cp.name);
 }
 
 ACMD(do_deleteguild)
@@ -1812,7 +1765,7 @@ LPCHARACTER chHori, chForge, chLib, chTemple, chTraining, chTree, chPortal, chBa
 
 ACMD(do_b1)
 {
-	//È£¸®º´ 478 579
+	//í˜¸ë¦¬ë³‘ 478 579
 	chHori = CHARACTER_MANAGER::instance().SpawnMobRange(14017, ch->GetMapIndex(), 304222, 742858, 304222, 742858, true, false);
 	chHori->AddAffect(AFFECT_DUNGEON_UNIQUE, POINT_NONE, 0, AFF_BUILDING_CONSTRUCTION_SMALL, 65535, 0, true);
 	chHori->AddAffect(AFFECT_DUNGEON_UNIQUE, POINT_NONE, 0, AFF_DUNGEON_UNIQUE, 65535, 0, true);
@@ -1859,25 +1812,25 @@ ACMD(do_b2)
 
 ACMD(do_b3)
 {
-	// Æ÷Áö 492 547
+	// í¬ì§€ 492 547
 	chForge = CHARACTER_MANAGER::instance().SpawnMobRange(14003, ch->GetMapIndex(), 307500, 746300, 307500, 746300, true, false);
 	chForge->AddAffect(AFFECT_DUNGEON_UNIQUE, POINT_NONE, 0, AFF_DUNGEON_UNIQUE, 65535, 0, true);
-	//³ôÀºÅ¾ 509 589 -> µµ¼­°ü
+	//ë†’ì€íƒ‘ 509 589 -> ë„ì„œê´€
 	chLib = CHARACTER_MANAGER::instance().SpawnMobRange(14007, ch->GetMapIndex(), 307900, 744500, 307900, 744500, true, false);
 	chLib->AddAffect(AFFECT_DUNGEON_UNIQUE, POINT_NONE, 0, AFF_DUNGEON_UNIQUE, 65535, 0, true);
-	//¿åÁ¶ 513 606 -> ÈûÀÇ½ÅÀü
+	//ìš•ì¡° 513 606 -> í˜ì˜ì‹ ì „
 	chTemple = CHARACTER_MANAGER::instance().SpawnMobRange(14004, ch->GetMapIndex(), 307700, 741600, 307700, 741600, true, false);
 	chTemple->AddAffect(AFFECT_DUNGEON_UNIQUE, POINT_NONE, 0, AFF_DUNGEON_UNIQUE, 65535, 0, true);
-	//±ÇÅõÀå 490 625
+	//ê¶Œíˆ¬ì¥ 490 625
 	chTraining= CHARACTER_MANAGER::instance().SpawnMobRange(14010, ch->GetMapIndex(), 307100, 739500, 307100, 739500, true, false);
 	chTraining->AddAffect(AFFECT_DUNGEON_UNIQUE, POINT_NONE, 0, AFF_DUNGEON_UNIQUE, 65535, 0, true);
-	//³ª¹« 466 614
+	//ë‚˜ë¬´ 466 614
 	chTree= CHARACTER_MANAGER::instance().SpawnMobRange(14013, ch->GetMapIndex(), 300800, 741600, 300800, 741600, true, false);
 	chTree->AddAffect(AFFECT_DUNGEON_UNIQUE, POINT_NONE, 0, AFF_DUNGEON_UNIQUE, 65535, 0, true);
-	//Æ÷Å» 439 615
+	//í¬íƒˆ 439 615
 	chPortal= CHARACTER_MANAGER::instance().SpawnMobRange(14001, ch->GetMapIndex(), 300900, 744500, 300900, 744500, true, false);
 	chPortal->AddAffect(AFFECT_DUNGEON_UNIQUE, POINT_NONE, 0, AFF_DUNGEON_UNIQUE, 65535, 0, true);
-	// ±¸½½ 436 600
+	// êµ¬ìŠ¬ 436 600
 	chBall = CHARACTER_MANAGER::instance().SpawnMobRange(14012, ch->GetMapIndex(), 302500, 746600, 302500, 746600, true, false);
 	chBall->AddAffect(AFFECT_DUNGEON_UNIQUE, POINT_NONE, 0, AFF_DUNGEON_UNIQUE, 65535, 0, true);
 }
@@ -2099,11 +2052,6 @@ ACMD(do_reload)
 				db_clientdesc->DBPacket(HEADER_GD_RELOAD_PROTO, 0, NULL, 0);
 				break;
 
-			case 's':
-				ch->ChatPacket(CHAT_TYPE_INFO, "Reloading notice string.");
-				DBManager::instance().LoadDBString();
-				break;
-
 			case 'q':
 				ch->ChatPacket(CHAT_TYPE_INFO, "Reloading quest.");
 				quest::CQuestManager::instance().Reload();
@@ -2121,7 +2069,7 @@ ACMD(do_reload)
 				break;
 				//END_RELOAD_ADMIN
 			case 'c':	// cube
-				// ·ÎÄÃ ÇÁ·Î¼¼½º¸¸ °»»êÇÑ´Ù.
+				// ë¡œì»¬ í”„ë¡œì„¸ìŠ¤ë§Œ ê°±ì‚°í•œë‹¤.
 				Cube_init ();
 				break;
 		}
@@ -2133,9 +2081,6 @@ ACMD(do_reload)
 
 		ch->ChatPacket(CHAT_TYPE_INFO, "Reloading prototype tables,");
 		db_clientdesc->DBPacket(HEADER_GD_RELOAD_PROTO, 0, NULL, 0);
-
-		ch->ChatPacket(CHAT_TYPE_INFO, "Reloading notice string.");
-		DBManager::instance().LoadDBString();    
 	}
 }
 
@@ -2165,7 +2110,7 @@ ACMD(do_level)
 
 ACMD(do_gwlist)
 {
-	ch->ChatPacket(CHAT_TYPE_NOTICE, LC_TEXT("ÇöÀç ÀüÀïÁßÀÎ ±æµå ÀÔ´Ï´Ù"));
+	ch->ChatPacket(CHAT_TYPE_NOTICE, LC_TEXT("This guild is at war."));
 	CGuildManager::instance().ShowGuildWarList(ch);
 }
 
@@ -2223,7 +2168,7 @@ ACMD(do_guild_state)
 	}
 	else
 	{
-		ch->ChatPacket(CHAT_TYPE_INFO, LC_TEXT("%s: Á¸ÀçÇÏÁö ¾Ê´Â ±æµå ÀÔ´Ï´Ù."), arg1);
+		ch->ChatPacket(CHAT_TYPE_INFO, LC_TEXT("%s: This guild does not exist."), arg1);
 	}
 }
 
@@ -2245,7 +2190,7 @@ struct FuncWeaken
 
 		int iDist = DISTANCE_APPROX(pkChr->GetX() - m_pkGM->GetX(), pkChr->GetY() - m_pkGM->GetY());
 
-		if (!m_bAll && iDist >= 1000)	// 10¹ÌÅÍ ÀÌ»ó¿¡ ÀÖ´Â °ÍµéÀº purge ÇÏÁö ¾Ê´Â´Ù.
+		if (!m_bAll && iDist >= 1000)	// 10ë¯¸í„° ì´ìƒì— ìˆëŠ” ê²ƒë“¤ì€ purge í•˜ì§€ ì•ŠëŠ”ë‹¤.
 			return;
 
 		if (pkChr->IsNPC())
@@ -2527,7 +2472,7 @@ ACMD(do_priv_empire)
 	if (duration < 0)
 		goto USAGE;
 
-	// ½Ã°£ ´ÜÀ§·Î º¯°æ
+	// ì‹œê°„ ë‹¨ìœ„ë¡œ ë³€ê²½
 	duration = duration * (60*60);
 
 	SPDLOG_DEBUG("_give_empire_privileage(empire={}, type={}, value={}, duration={}) by command",
@@ -2631,10 +2576,10 @@ ACMD(do_xmas)
 // BLOCK_CHAT
 ACMD(do_block_chat_list)
 {
-	// GMÀÌ ¾Æ´Ï°Å³ª block_chat_privilege°¡ ¾ø´Â »ç¶÷Àº ¸í·É¾î »ç¿ë ºÒ°¡
+	// GMì´ ì•„ë‹ˆê±°ë‚˜ block_chat_privilegeê°€ ì—†ëŠ” ì‚¬ëŒì€ ëª…ë ¹ì–´ ì‚¬ìš© ë¶ˆê°€
 	if (!ch || (ch->GetGMLevel() < GM_HIGH_WIZARD && ch->GetQuestFlag("chat_privilege.block") <= 0))
 	{
-		ch->ChatPacket(CHAT_TYPE_INFO, LC_TEXT("±×·± ¸í·É¾î´Â ¾ø½À´Ï´Ù"));
+		ch->ChatPacket(CHAT_TYPE_INFO, LC_TEXT("This command does not exist."));
 		return;
 	}
 
@@ -2697,10 +2642,10 @@ ACMD(do_vote_block_chat)
 
 ACMD(do_block_chat)
 {
-	// GMÀÌ ¾Æ´Ï°Å³ª block_chat_privilege°¡ ¾ø´Â »ç¶÷Àº ¸í·É¾î »ç¿ë ºÒ°¡
+	// GMì´ ì•„ë‹ˆê±°ë‚˜ block_chat_privilegeê°€ ì—†ëŠ” ì‚¬ëŒì€ ëª…ë ¹ì–´ ì‚¬ìš© ë¶ˆê°€
 	if (ch && (ch->GetGMLevel() < GM_HIGH_WIZARD && ch->GetQuestFlag("chat_privilege.block") <= 0))
 	{
-		ch->ChatPacket(CHAT_TYPE_INFO, LC_TEXT("±×·± ¸í·É¾î´Â ¾ø½À´Ï´Ù"));
+		ch->ChatPacket(CHAT_TYPE_INFO, LC_TEXT("This command does not exist."));
 		return;
 	}
 
@@ -2722,8 +2667,8 @@ ACMD(do_block_chat)
 	{
 		if (ch)
 		{
-			ch->ChatPacket(CHAT_TYPE_INFO, "Àß¸øµÈ Çü½ÄÀÇ ½Ã°£ÀÔ´Ï´Ù. h, m, s¸¦ ºÙ¿©¼­ ÁöÁ¤ÇØ ÁÖ½Ê½Ã¿À.");
-			ch->ChatPacket(CHAT_TYPE_INFO, "¿¹) 10s, 10m, 1m 30s");
+			ch->ChatPacket(CHAT_TYPE_INFO, "The time is incorrectly formatted. Please specify it with an h, m, or s.");
+			ch->ChatPacket(CHAT_TYPE_INFO, "Example) 10s, 10m, 1m 30s");
 		}
 		return;
 	}
@@ -2776,8 +2721,8 @@ ACMD(do_build)
 
 	CLand * pkLand = CManager::instance().FindLand(ch->GetMapIndex(), ch->GetX(), ch->GetY());
 
-	// NOTE: Á¶°Ç Ã¼Å©µéÀº Å¬¶óÀÌ¾ğÆ®¿Í ¼­¹ö°¡ ÇÔ²² ÇÏ±â ¶§¹®¿¡ ¹®Á¦°¡ ÀÖÀ» ¶§´Â
-	//       ¸Ş¼¼Áö¸¦ Àü¼ÛÇÏÁö ¾Ê°í ¿¡·¯¸¦ Ãâ·ÂÇÑ´Ù.
+	// NOTE: ì¡°ê±´ ì²´í¬ë“¤ì€ í´ë¼ì´ì–¸íŠ¸ì™€ ì„œë²„ê°€ í•¨ê»˜ í•˜ê¸° ë•Œë¬¸ì— ë¬¸ì œê°€ ìˆì„ ë•ŒëŠ”
+	//       ë©”ì„¸ì§€ë¥¼ ì „ì†¡í•˜ì§€ ì•Šê³  ì—ëŸ¬ë¥¼ ì¶œë ¥í•œë‹¤.
 	if (!pkLand)
 	{
 		SPDLOG_ERROR("{} trying to build on not buildable area.", ch->GetName());
@@ -2790,17 +2735,17 @@ ACMD(do_build)
 		return;
 	}
 
-	// °Ç¼³ ±ÇÇÑ Ã¼Å©
+	// ê±´ì„¤ ê¶Œí•œ ì²´í¬
 	if (GMLevel == GM_PLAYER)
 	{
-		// ÇÃ·¹ÀÌ¾î°¡ ÁıÀ» ÁöÀ» ¶§´Â ¶¥ÀÌ ³»²«Áö È®ÀÎÇØ¾ß ÇÑ´Ù.
+		// í”Œë ˆì´ì–´ê°€ ì§‘ì„ ì§€ì„ ë•ŒëŠ” ë•…ì´ ë‚´ê»€ì§€ í™•ì¸í•´ì•¼ í•œë‹¤.
 		if ((!ch->GetGuild() || ch->GetGuild()->GetID() != pkLand->GetOwner()))
 		{
 			SPDLOG_ERROR("{} trying to build on not owned land.", ch->GetName());
 			return;
 		}
 
-		// ³»°¡ ±æ¸¶ÀÎ°¡?
+		// ë‚´ê°€ ê¸¸ë§ˆì¸ê°€?
 		if (ch->GetGuild()->GetMasterPID() != ch->GetPlayerID())
 		{
 			SPDLOG_ERROR("{} trying to build while not the guild master.", ch->GetName());
@@ -2831,7 +2776,7 @@ ACMD(do_build)
 				const TObjectProto * t = CManager::instance().GetObjectProto(dwVnum);
 				if (!t)
 				{
-					ch->ChatPacket(CHAT_TYPE_INFO, LC_TEXT("Á¸ÀçÇÏÁö ¾Ê´Â °Ç¹°ÀÔ´Ï´Ù."));
+					ch->ChatPacket(CHAT_TYPE_INFO, LC_TEXT("The building does not exist."));
 					return;
 				}
 
@@ -2841,21 +2786,21 @@ ACMD(do_build)
 				{
 					if (pkLand->FindObjectByGroup(t->dwGroupVnum))
 					{
-						ch->ChatPacket(CHAT_TYPE_INFO, LC_TEXT("°°ÀÌ ÁöÀ» ¼ö ¾ø´Â Á¾·ùÀÇ °Ç¹°ÀÌ Áö¾îÁ® ÀÖ½À´Ï´Ù."));
+						ch->ChatPacket(CHAT_TYPE_INFO, LC_TEXT("This type of building can only be erected once."));
 						return;
 					}
 				}
 
-				// °Ç¹° Á¾¼Ó¼º Ã¼Å© (ÀÌ °Ç¹°ÀÌ Áö¾îÁ® ÀÖ¾î¾ßÇÔ)
+				// ê±´ë¬¼ ì¢…ì†ì„± ì²´í¬ (ì´ ê±´ë¬¼ì´ ì§€ì–´ì ¸ ìˆì–´ì•¼í•¨)
 				if (t->dwDependOnGroupVnum)
 				{
 					//		const TObjectProto * dependent = CManager::instance().GetObjectProto(dwVnum);
 					//		if (dependent)
 					{
-						// Áö¾îÁ®ÀÖ´Â°¡?
+						// ì§€ì–´ì ¸ìˆëŠ”ê°€?
 						if (!pkLand->FindObjectByGroup(t->dwDependOnGroupVnum))
 						{
-							ch->ChatPacket(CHAT_TYPE_INFO, LC_TEXT("°Ç¼³¿¡ ÇÊ¿äÇÑ °Ç¹°ÀÌ Áö¾îÁ® ÀÖÁö ¾Ê½À´Ï´Ù."));
+							ch->ChatPacket(CHAT_TYPE_INFO, LC_TEXT("The Main Building has to be erected first."));
 							return;
 						}
 					}
@@ -2863,21 +2808,21 @@ ACMD(do_build)
 
 				if (test_server || GMLevel == GM_PLAYER)
 				{
-					// GMÀÌ ¾Æ´Ò°æ¿ì¸¸ (Å×¼·¿¡¼­´Â GMµµ ¼Ò¸ğ)
-					// °Ç¼³ ºñ¿ë Ã¼Å©
+					// GMì´ ì•„ë‹ê²½ìš°ë§Œ (í…Œì„­ì—ì„œëŠ” GMë„ ì†Œëª¨)
+					// ê±´ì„¤ ë¹„ìš© ì²´í¬
 					if (t->dwPrice > BUILDING_MAX_PRICE)
 					{
-						ch->ChatPacket(CHAT_TYPE_INFO, LC_TEXT("°Ç¹° ºñ¿ë Á¤º¸ ÀÌ»óÀ¸·Î °Ç¼³ ÀÛ¾÷¿¡ ½ÇÆĞÇß½À´Ï´Ù."));
+						ch->ChatPacket(CHAT_TYPE_INFO, LC_TEXT("Building failed because of incorrect pricing."));
 						return;
 					}
 
 					if (ch->GetGold() < (int)t->dwPrice)
 					{
-						ch->ChatPacket(CHAT_TYPE_INFO, LC_TEXT("°Ç¼³ ºñ¿ëÀÌ ºÎÁ·ÇÕ´Ï´Ù."));
+						ch->ChatPacket(CHAT_TYPE_INFO, LC_TEXT("Your guild does not have enough Yang to erect this building."));
 						return;
 					}
 
-					// ¾ÆÀÌÅÛ ÀÚÀç °³¼ö Ã¼Å©
+					// ì•„ì´í…œ ìì¬ ê°œìˆ˜ ì²´í¬
 
 					int i;
 					for (i = 0; i < OBJECT_MATERIAL_MAX_NUM; ++i)
@@ -2890,7 +2835,7 @@ ACMD(do_build)
 
 						if ((int) dwItemCount > ch->CountSpecifyItem(dwItemVnum))
 						{
-							ch->ChatPacket(CHAT_TYPE_INFO, LC_TEXT("ÀÚÀç°¡ ºÎÁ·ÇÏ¿© °Ç¼³ÇÒ ¼ö ¾ø½À´Ï´Ù."));
+							ch->ChatPacket(CHAT_TYPE_INFO, LC_TEXT("You do not have enough resources to build a building."));
 							return;
 						}
 					}
@@ -2899,11 +2844,11 @@ ACMD(do_build)
 				float x_rot = atof(arg4);
 				float y_rot = atof(arg5);
 				float z_rot = atof(arg6);
-				// 20050811.myevan.°Ç¹° È¸Àü ±â´É ºÀÀÎ ÇØÁ¦
+				// 20050811.myevan.ê±´ë¬¼ íšŒì „ ê¸°ëŠ¥ ë´‰ì¸ í•´ì œ
 				/*
 				   if (x_rot != 0.0f || y_rot != 0.0f || z_rot != 0.0f)
 				   {
-				   ch->ChatPacket(CHAT_TYPE_INFO, "°Ç¹° È¸Àü ±â´ÉÀº ¾ÆÁ÷ Á¦°øµÇÁö ¾Ê½À´Ï´Ù");
+				   ch->ChatPacket(CHAT_TYPE_INFO, "Rotating buildings is not yet available");
 				   return;
 				   }
 				 */
@@ -2924,17 +2869,17 @@ ACMD(do_build)
 				if (!isSuccess)
 				{
 					if (test_server)
-						ch->ChatPacket(CHAT_TYPE_INFO, LC_TEXT("°Ç¹°À» ÁöÀ» ¼ö ¾ø´Â À§Ä¡ÀÔ´Ï´Ù."));
+						ch->ChatPacket(CHAT_TYPE_INFO, LC_TEXT("You cannot erect a building at this place."));
 					return;
 				}
 
 				if (test_server || GMLevel == GM_PLAYER)
-					// °Ç¼³ Àç·á ¼Ò¸ğÇÏ±â (Å×¼·¿¡¼­´Â GMµµ ¼Ò¸ğ)
+					// ê±´ì„¤ ì¬ë£Œ ì†Œëª¨í•˜ê¸° (í…Œì„­ì—ì„œëŠ” GMë„ ì†Œëª¨)
 				{
-					// °Ç¼³ ºñ¿ë ¼Ò¸ğ
+					// ê±´ì„¤ ë¹„ìš© ì†Œëª¨
 					ch->PointChange(POINT_GOLD, -t->dwPrice);
 
-					// ¾ÆÀÌÅÛ ÀÚÀç »ç¿ëÇÏ±â 
+					// ì•„ì´í…œ ìì¬ ì‚¬ìš©í•˜ê¸° 
 					{
 						int i;
 						for (i = 0; i < OBJECT_MATERIAL_MAX_NUM; ++i)
@@ -3013,8 +2958,8 @@ ACMD(do_build)
 			break;
 
 		case 'W' :
-			// ´ãÀå ¼¼¿ì±â
-			// build (w)all ´ãÀå¹øÈ£ ´ãÀåÅ©±â ´ë¹®µ¿ ´ë¹®¼­ ´ë¹®³² ´ë¹®ºÏ
+			// ë‹´ì¥ ì„¸ìš°ê¸°
+			// build (w)all ë‹´ì¥ë²ˆí˜¸ ë‹´ì¥í¬ê¸° ëŒ€ë¬¸ë™ ëŒ€ë¬¸ì„œ ëŒ€ë¬¸ë‚¨ ëŒ€ë¬¸ë¶
 
 			if (GMLevel >  GM_PLAYER) 
 			{
@@ -3048,8 +2993,8 @@ ACMD(do_build)
 			break;
 
 		case 'E' :
-			// ´ãÀå Áö¿ì±â
-			// build (e)rase ´ãÀå¼ÂID
+			// ë‹´ì¥ ì§€ìš°ê¸°
+			// build (e)rase ë‹´ì¥ì…‹ID
 			if (GMLevel > GM_PLAYER) 
 			{
 				one_argument(line, arg1, sizeof(arg1));
@@ -3106,7 +3051,7 @@ ACMD(do_horse_level)
 
 	if (NULL == victim)
 	{
-		ch->ChatPacket(CHAT_TYPE_INFO, LC_TEXT("Á¸ÀçÇÏÁö ¾Ê´Â Ä³¸¯ÅÍ ÀÔ´Ï´Ù."));
+		ch->ChatPacket(CHAT_TYPE_INFO, LC_TEXT("This character does not exist."));
 		return;
 	}
 
@@ -3290,17 +3235,17 @@ ACMD(do_end_duel)
 	LPCHARACTER pChar = CHARACTER_MANAGER::instance().FindPC(szName);
 	if (pChar == NULL)
 	{
-		ch->ChatPacket(CHAT_TYPE_INFO, LC_TEXT("Á¸ÀçÇÏÁö ¾Ê´Â Ä³¸¯ÅÍ ÀÔ´Ï´Ù."));
+		ch->ChatPacket(CHAT_TYPE_INFO, LC_TEXT("This character does not exist."));
 		return;
 	}
 
 	if (CArenaManager::instance().EndDuel(pChar->GetPlayerID()) == false)
 	{
-		ch->ChatPacket(CHAT_TYPE_INFO, LC_TEXT("´ë·Ã °­Á¦ Á¾·á ½ÇÆĞ"));
+		ch->ChatPacket(CHAT_TYPE_INFO, LC_TEXT("Duel has not been successfully cancelled."));
 	}
 	else
 	{
-		ch->ChatPacket(CHAT_TYPE_INFO, LC_TEXT("´ë·Ã °­Á¦ Á¾·á ¼º°ø"));
+		ch->ChatPacket(CHAT_TYPE_INFO, LC_TEXT("Duel cancelled successfully."));
 	}
 }
 
@@ -3322,17 +3267,8 @@ ACMD(do_duel)
 	if (set > 5) set = 5;
 
 	if (!str_to_number(minute, szMinute))
-	{
-		// Ä³³ª´Ù´Â ±âº» 10ºĞ.
-		if (LC_IsCanada() == true)
-		{
-			minute = 10;
-		}
-		else
-		{
-			minute = 5;
-		}
-	}
+		minute = 5;
+
 	if (minute < 5)
 		minute = 5;
 
@@ -3356,7 +3292,7 @@ ACMD(do_duel)
 			}
 			else
 			{
-				pChar1->ChatPacket(CHAT_TYPE_INFO, LC_TEXT("<ÆÄÆ¼> ÆÄÆ¼¿¡¼­ ³ª°¡¼Ì½À´Ï´Ù."));
+				pChar1->ChatPacket(CHAT_TYPE_INFO, LC_TEXT("[Group] You have left the group."));
 				pParty->Quit(pChar1->GetPlayerID());
 			}
 		}
@@ -3370,23 +3306,23 @@ ACMD(do_duel)
 			}
 			else
 			{
-				pChar2->ChatPacket(CHAT_TYPE_INFO, LC_TEXT("<ÆÄÆ¼> ÆÄÆ¼¿¡¼­ ³ª°¡¼Ì½À´Ï´Ù."));
+				pChar2->ChatPacket(CHAT_TYPE_INFO, LC_TEXT("[Group] You have left the group."));
 				pParty->Quit(pChar2->GetPlayerID());
 			}
 		}
 		
 		if (CArenaManager::instance().StartDuel(pChar1, pChar2, set, minute) == true)
 		{
-			ch->ChatPacket(CHAT_TYPE_INFO, LC_TEXT("´ë·ÃÀÌ ¼º°øÀûÀ¸·Î ½ÃÀÛ µÇ¾ú½À´Ï´Ù."));
+			ch->ChatPacket(CHAT_TYPE_INFO, LC_TEXT("The duel has been successfully started."));
 		}
 		else
 		{
-			ch->ChatPacket(CHAT_TYPE_INFO, LC_TEXT("´ë·Ã ½ÃÀÛ¿¡ ¹®Á¦°¡ ÀÖ½À´Ï´Ù."));
+			ch->ChatPacket(CHAT_TYPE_INFO, LC_TEXT("There is a problem with initiating the duel."));
 		}
 	}
 	else
 	{
-		ch->ChatPacket(CHAT_TYPE_INFO, LC_TEXT("´ë·ÃÀÚ°¡ ¾ø½À´Ï´Ù."));
+		ch->ChatPacket(CHAT_TYPE_INFO, LC_TEXT("There are no combatants."));
 	}
 }
 
@@ -3401,7 +3337,7 @@ ACMD(do_stat_plus_amount)
 
 	if (ch->IsPolymorphed())
 	{
-		ch->ChatPacket(CHAT_TYPE_INFO, LC_TEXT("µĞ°© Áß¿¡´Â ´É·ÂÀ» ¿Ã¸± ¼ö ¾ø½À´Ï´Ù."));
+		ch->ChatPacket(CHAT_TYPE_INFO, LC_TEXT("You cannot change your status while you are transformed."));
 		return;
 	}
 
@@ -3409,7 +3345,7 @@ ACMD(do_stat_plus_amount)
 
 	if (nRemainPoint <= 0)
 	{
-		ch->ChatPacket(CHAT_TYPE_INFO, LC_TEXT("³²Àº ½ºÅÈ Æ÷ÀÎÆ®°¡ ¾ø½À´Ï´Ù."));
+		ch->ChatPacket(CHAT_TYPE_INFO, LC_TEXT("No status points left."));
 		return;
 	}
 
@@ -3418,40 +3354,40 @@ ACMD(do_stat_plus_amount)
 
 	if (nRemainPoint < nPoint)
 	{
-		ch->ChatPacket(CHAT_TYPE_INFO, LC_TEXT("³²Àº ½ºÅÈ Æ÷ÀÎÆ®°¡ Àû½À´Ï´Ù."));
+		ch->ChatPacket(CHAT_TYPE_INFO, LC_TEXT("Remaining status points are too low."));
 		return;
 	}
 
 	if (nPoint < 0)
 	{
-		ch->ChatPacket(CHAT_TYPE_INFO, LC_TEXT("°ªÀ» Àß¸ø ÀÔ·ÂÇÏ¿´½À´Ï´Ù."));
+		ch->ChatPacket(CHAT_TYPE_INFO, LC_TEXT("You entered an incorrect value."));
 		return;
 	}
 	
 	switch (subcmd)
 	{
-		case POINT_HT : // Ã¼·Â
+		case POINT_HT : // ì²´ë ¥
 			if (nPoint + ch->GetPoint(POINT_HT) > 90)
 			{
 				nPoint = 90 - ch->GetPoint(POINT_HT);
 			}
 			break;
 
-		case POINT_IQ : // Áö´É
+		case POINT_IQ : // ì§€ëŠ¥
 			if (nPoint + ch->GetPoint(POINT_IQ) > 90)
 			{
 				nPoint = 90 - ch->GetPoint(POINT_IQ);
 			}
 			break;
 			
-		case POINT_ST : // ±Ù·Â
+		case POINT_ST : // ê·¼ë ¥
 			if (nPoint + ch->GetPoint(POINT_ST) > 90)
 			{
 				nPoint = 90 - ch->GetPoint(POINT_ST);
 			}
 			break;
 			
-		case POINT_DX : // ¹ÎÃ¸
+		case POINT_DX : // ë¯¼ì²©
 			if (nPoint + ch->GetPoint(POINT_DX) > 90)
 			{
 				nPoint = 90 - ch->GetPoint(POINT_DX);
@@ -3459,7 +3395,7 @@ ACMD(do_stat_plus_amount)
 			break;
 
 		default :
-			ch->ChatPacket(CHAT_TYPE_INFO, LC_TEXT("¸í·É¾îÀÇ ¼­ºê Ä¿¸Çµå°¡ Àß¸ø µÇ¾ú½À´Ï´Ù."));
+			ch->ChatPacket(CHAT_TYPE_INFO, LC_TEXT("Suborder or the Order is incorrect."));
 			return;
 			break;
 	}
@@ -3492,7 +3428,7 @@ ACMD(do_break_marriage)
 	str_to_number(pids.pid1, arg1);
 	str_to_number(pids.pid2, arg2);
 	
-	ch->ChatPacket(CHAT_TYPE_INFO, LC_TEXT("ÇÃ·¹ÀÌ¾î %d ¿Í ÇÃ·¹ÀÌ¾î  %d¸¦ ÆÄÈ¥½ÃÅµ´Ï´Ù.."), pids.pid1, pids.pid2);
+	ch->ChatPacket(CHAT_TYPE_INFO, LC_TEXT("Broken contract between player %d and player %d."), pids.pid1, pids.pid2);
 	db_clientdesc->DBPacket(HEADER_GD_BREAK_MARRIAGE, 0, &pids, sizeof(pids));
 }
 
@@ -3526,8 +3462,8 @@ struct FCountInMap
 
 ACMD(do_threeway_war_info)
 {
-	ch->ChatPacket(CHAT_TYPE_INFO, LC_TEXT("°¢Á¦±¹ ÁøÇà Á¤º¸"));
-	ch->ChatPacket(CHAT_TYPE_INFO, LC_TEXT("¼±ÅÃ ¸Ê Á¤º¸ ¼ºÁö %d Åë·Î %d %d %d"), GetSungziMapIndex(), GetPassMapIndex(1), GetPassMapIndex(2), GetPassMapIndex(3)); 
+	ch->ChatPacket(CHAT_TYPE_INFO, LC_TEXT("Information for the Kingdoms"));
+	ch->ChatPacket(CHAT_TYPE_INFO, LC_TEXT("Choose the Map Information of the Holy Land %d Entrance %d %d %d"), GetSungziMapIndex(), GetPassMapIndex(1), GetPassMapIndex(2), GetPassMapIndex(3)); 
 	ch->ChatPacket(CHAT_TYPE_INFO, "ThreewayPhase %d", CThreeWayWar::instance().GetRegenFlag());
 
 	for (int n = 1; n < 4; ++n)
@@ -3550,7 +3486,7 @@ ACMD(do_threeway_war_info)
 
 ACMD(do_threeway_war_myinfo)
 {
-	ch->ChatPacket(CHAT_TYPE_INFO, LC_TEXT("³ªÀÇ »ï°Å¸® ÁøÇàÁ¤º¸"));
+	ch->ChatPacket(CHAT_TYPE_INFO, LC_TEXT("Information about the status of the kingdom battle"));
 	ch->ChatPacket(CHAT_TYPE_INFO, "Deadcount %d",
 			CThreeWayWar::instance().GetReviveTokenForPlayer(ch->GetPlayerID()));
 }
@@ -3632,7 +3568,7 @@ ACMD(do_check_monarch_money)
 	str_to_number(empire, arg1);
 	int NationMoney = CMonarch::instance().GetMoney(empire);
 
-	ch->ChatPacket(CHAT_TYPE_INFO, "±¹°í: %d ¿ø", NationMoney);
+	ch->ChatPacket(CHAT_TYPE_INFO, "Treasury: %d Yang", NationMoney);
 }
 
 ACMD(do_reset_subskill)
@@ -3911,13 +3847,13 @@ ACMD(do_set_stat)
 	{
 		if (tch->IsPolymorphed())
 		{
-			ch->ChatPacket(CHAT_TYPE_INFO, LC_TEXT("µĞ°© Áß¿¡´Â ´É·ÂÀ» ¿Ã¸± ¼ö ¾ø½À´Ï´Ù."));
+			ch->ChatPacket(CHAT_TYPE_INFO, LC_TEXT("You cannot change your status while you are transformed."));
 			return;
 		}
 
 		if (subcmd != POINT_HT && subcmd != POINT_IQ && subcmd != POINT_ST && subcmd != POINT_DX)
 		{
-			ch->ChatPacket(CHAT_TYPE_INFO, LC_TEXT("¸í·É¾îÀÇ ¼­ºê Ä¿¸Çµå°¡ Àß¸ø µÇ¾ú½À´Ï´Ù."));
+			ch->ChatPacket(CHAT_TYPE_INFO, LC_TEXT("Suborder or the Order is incorrect."));
 			return;
 		}
 		int nRemainPoint = tch->GetPoint(POINT_STAT);
@@ -3971,7 +3907,7 @@ ACMD(do_set_stat)
 
 		if (nRemainPoint < nChangeAmount)
 		{
-			ch->ChatPacket(CHAT_TYPE_INFO, LC_TEXT("³²Àº ½ºÅÈ Æ÷ÀÎÆ®°¡ Àû½À´Ï´Ù."));
+			ch->ChatPacket(CHAT_TYPE_INFO, LC_TEXT("Remaining status points are too low."));
 			return;
 		}
 
@@ -4208,8 +4144,8 @@ ACMD (do_attr_full_set)
 	case JOB_SURA:
 	case JOB_SHAMAN:
 		{
-			// ¹«»ç ¸ö»§ ¼ÂÆÃ.
-			// ÀÌ°Í¸¸ ³ª¿Í ÀÖ¾î¼­ ÀÓ½Ã·Î ¸ğµç Á÷±º ´Ù ÀÌ·± ¼Ó¼º µû¸§.
+			// ë¬´ì‚¬ ëª¸ë¹µ ì…‹íŒ….
+			// ì´ê²ƒë§Œ ë‚˜ì™€ ìˆì–´ì„œ ì„ì‹œë¡œ ëª¨ë“  ì§êµ° ë‹¤ ì´ëŸ° ì†ì„± ë”°ë¦„.
 			item = ch->GetWear(WEAR_HEAD);
 			if (item != NULL)
 			{
@@ -4316,7 +4252,7 @@ ACMD (do_use_item)
 	}
 	else
 	{
-		ch->ChatPacket(CHAT_TYPE_INFO, "¾ÆÀÌÅÛÀÌ ¾ø¾î¼­ Âø¿ëÇÒ ¼ö ¾ø¾î.");
+		ch->ChatPacket(CHAT_TYPE_INFO, "I can't wear it because I don't have the item.");
 	}
 }
 

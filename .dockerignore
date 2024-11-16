@@ -2,6 +2,10 @@
 cmake-build-debug/
 cmake-build-release/
 
+# IDE folders
+.vscode/
+.idea/
+
 # Dockerfile (in order to allow changes without rebuilding)
 Dockerfile
 
@@ -10,9 +14,12 @@ Dockerfile
 .gitkeep
 
 # Compiled quests
-gamefiles/locale/english/quest/object/
-gamefiles/locale/english/quest/pre_qc/
-gamefiles/locale/english/quest/qc
+gamefiles/data/quest/object/
+gamefiles/data/quest/pre_qc/
+gamefiles/data/quest/qc
 
 # Test folder
 test/
+
+# Built files
+build/

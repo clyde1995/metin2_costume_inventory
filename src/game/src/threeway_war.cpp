@@ -269,24 +269,9 @@ int GetKillValue(int level)
 	int iMinLevelFor2Point, iMaxLevelFor2Point;
 	int iMinLevelFor3Point, iMaxLevelFor3Point;
 
-	if (LC_IsBrazil() == true)
-	{
-		iMinLevelFor1Point = 35; iMaxLevelFor1Point = 50;
-		iMinLevelFor2Point = 51; iMaxLevelFor2Point = 70;
-		iMinLevelFor3Point = 71; iMaxLevelFor3Point = 99;
-	}
-	else if (LC_IsYMIR() == false)
-	{
-		iMinLevelFor1Point = 30; iMaxLevelFor1Point = 39;
-		iMinLevelFor2Point = 40; iMaxLevelFor2Point = 49;
-		iMinLevelFor3Point = 50; iMaxLevelFor3Point = 99;
-	}
-	else
-	{
-		iMinLevelFor1Point = 50; iMaxLevelFor1Point = 59;
-		iMinLevelFor2Point = 60; iMaxLevelFor2Point = 69;
-		iMinLevelFor3Point = 70; iMaxLevelFor3Point = 99;
-	}
+	iMinLevelFor1Point = 50; iMaxLevelFor1Point = 59;
+	iMinLevelFor2Point = 60; iMaxLevelFor2Point = 69;
+	iMinLevelFor3Point = 70; iMaxLevelFor3Point = 99;	
 
 	if (iMinLevelFor1Point <= level && level <= iMaxLevelFor1Point)
 	{
@@ -323,13 +308,13 @@ void CThreeWayWar::onDead(LPCHARACTER pChar, LPCHARACTER pkKiller)
 	if (NULL == pkKiller || true != pkKiller->IsPC())
 		return;
 
-	// °°Àº Á¦±¹Àº °è»êÇÏÁö ¾ÊÀ½
+	// ê°™ì€ ì œêµ­ì€ ê³„ì‚°í•˜ì§€ ì•ŠìŒ
 	if (pChar->GetEmpire() == pkKiller->GetEmpire())
 		return;
 
 	int nKillScore = GetKillScore(pkKiller->GetEmpire());
 
-	// Á¦±¹ Å³ ½ºÄÚ¾î°¡ -1ÀÏ°æ¿ì´Â Å»¶ô±¹°¡ÀÌ±â¶§¹®¿¡ Á¡¼ö Ã¼Å©¸¦ ÇÏ¸é ¾ÈµÈ´Ù.
+	// ì œêµ­ í‚¬ ìŠ¤ì½”ì–´ê°€ -1ì¼ê²½ìš°ëŠ” íƒˆë½êµ­ê°€ì´ê¸°ë•Œë¬¸ì— ì ìˆ˜ ì²´í¬ë¥¼ í•˜ë©´ ì•ˆëœë‹¤.
 	if (nKillScore >= 0)
 	{
 		nKillScore += GetKillValue(pChar->GetLevel());
@@ -340,7 +325,7 @@ void CThreeWayWar::onDead(LPCHARACTER pChar, LPCHARACTER pkKiller)
 	{
 		char szBuf[64 + 1];
 
-		snprintf(szBuf, sizeof(szBuf), LC_TEXT("ÇöÀç ½ºÄÚ¾î ½Å¼ö±¹:%d ÃµÁ¶±¹:%d Áø³ë±¹:%d"),
+		snprintf(szBuf, sizeof(szBuf), LC_TEXT("Current score: Shinsoo %d, Chunjo %d, Jinno %d"),
 				GetKillScore(1), GetKillScore(2), GetKillScore(3));
 
 		SendNoticeMap(szBuf, GetSungziMapIndex(), false);
@@ -366,7 +351,7 @@ void CThreeWayWar::onDead(LPCHARACTER pChar, LPCHARACTER pkKiller)
 			return;
 
 		//----------------------
-		//Ä«¿îÆ® ÃÊ±âÈ­ 
+		//ì¹´ìš´íŠ¸ ì´ˆê¸°í™” 
 		//----------------------
 		SetKillScore(1, 0);
 		SetKillScore(2, 0);
@@ -376,7 +361,7 @@ void CThreeWayWar::onDead(LPCHARACTER pChar, LPCHARACTER pkKiller)
 		quest::warp_all_to_map_my_empire_event_info * info;
 
 		//----------------------
-		//Å»¶ô±¹°¡ ÅğÀå ½ÃÅ°±â : ¼ºÁö¿¡¼­ 
+		//íƒˆë½êµ­ê°€ í‡´ì¥ ì‹œí‚¤ê¸° : ì„±ì§€ì—ì„œ 
 		//----------------------
 		info = AllocEventInfo<quest::warp_all_to_map_my_empire_event_info>();
 
@@ -389,7 +374,7 @@ void CThreeWayWar::onDead(LPCHARACTER pChar, LPCHARACTER pkKiller)
 		event_create(quest::warp_all_to_map_my_empire_event, info, PASSES_PER_SEC(10));
 
 		//----------------------
-		//Å»¶ô±¹°¡ ÅğÀå ½ÃÅ°±â : Åë·Î¿¡¼­ 
+		//íƒˆë½êµ­ê°€ í‡´ì¥ ì‹œí‚¤ê¸° : í†µë¡œì—ì„œ 
 		//----------------------
 		info = AllocEventInfo<quest::warp_all_to_map_my_empire_event_info>();
 
@@ -402,30 +387,30 @@ void CThreeWayWar::onDead(LPCHARACTER pChar, LPCHARACTER pkKiller)
 		event_create(quest::warp_all_to_map_my_empire_event, info, PASSES_PER_SEC(10));
 
 		//----------------------
-		//¼ºÁö¿¡ ÆÃ±â´Â ±¹°¡¿¡ ´ëÇÑ ÀÌ¾ß±â¸¦ ¸¶¿ÕÀÌ ÇÔ!
+		//ì„±ì§€ì— íŒ…ê¸°ëŠ” êµ­ê°€ì— ëŒ€í•œ ì´ì•¼ê¸°ë¥¼ ë§ˆì™•ì´ í•¨!
 		//----------------------
 		const std::string Nation(EMPIRE_NAME(bLoseEmpire));
 		const std::string Script(
-				LC_TEXT("¼ºÁöÀÇ ¸¶¿Õ: ³ÊÈñ ") +
+				LC_TEXT("The devil of the hallowed place: [ENTER][ENTER]") +
 				Nation +
-				LC_TEXT("³à¼®µéÀº ÀÌ°÷ ¼ºÁö¿¡ ÀÖÀ» ÀÚ°İÀ» ÀÒ¾ú´Ù. ¸ğµÎ ¼ºÁö¿¡¼­ ¹°·¯³ª°Å¶ó~~[ENTER][ENTER] 10ÃÊ ÈÄ¿¡ ¸ğµÎ ¸¶À»·Î ÀÌµ¿ÇÏ°Ô µË´Ï´Ù. ") +
+				LC_TEXT(", you don't have any right to be here! The members of your kingdom will leave this hallowed ground in 10 seconds.") +
 				"[ENTER][DONE]"
 				);
 
 		CHARACTER_MANAGER::instance().SendScriptToMap(pChar->GetMapIndex(), Script);
 
 		//----------------------
-		// °øÁö ÇÑ¹æ ³¯·ÁÁÜ.
+		// ê³µì§€ í•œë°© ë‚ ë ¤ì¤Œ.
 		//----------------------
 		char szNotice[512+1];
-		snprintf(szNotice, sizeof(szNotice), LC_TEXT("»ï°Å¸® ÀüÅõ¿¡¼­ %s ±¹°¡°¡ °¡Àå¸ÕÀú Å»¶ôÀ» ÇÏ¿´½À´Ï´Ù"), Nation.c_str());
+		snprintf(szNotice, sizeof(szNotice), LC_TEXT("%s has been defeated and drops out of the Kingdom Battle."), Nation.c_str());
 		BroadcastNotice(szNotice);
 
 		snprintf(szNotice, sizeof(szNotice), "First Step: %s exclusion", Nation.c_str());
 		LogManager::instance().CharLog(0, 0, 0, 0, "THREEWAY", szNotice, NULL);
 
 		//----------------------
-		// ¸÷À» ¸®Á¨ÇÑ´Ù.
+		// ëª¹ì„ ë¦¬ì  í•œë‹¤.
 		//----------------------
 		regen_mob_event_info* regen_info = AllocEventInfo<regen_mob_event_info>();
 
@@ -464,7 +449,7 @@ void CThreeWayWar::onDead(LPCHARACTER pChar, LPCHARACTER pkKiller)
 				quest::warp_all_to_map_my_empire_event_info * info;
 
 				//----------------------
-				//Å»¶ô±¹°¡ ÅğÀå ½ÃÅ°±â : ¼ºÁö¿¡¼­ 
+				//íƒˆë½êµ­ê°€ í‡´ì¥ ì‹œí‚¤ê¸° : ì„±ì§€ì—ì„œ 
 				//----------------------
 				info = AllocEventInfo<quest::warp_all_to_map_my_empire_event_info>();
 
@@ -477,7 +462,7 @@ void CThreeWayWar::onDead(LPCHARACTER pChar, LPCHARACTER pkKiller)
 				event_create(quest::warp_all_to_map_my_empire_event, info, PASSES_PER_SEC(5));
 
 				//----------------------
-				//Å»¶ô±¹°¡ ÅğÀå ½ÃÅ°±â : Åë·Î¿¡¼­ 
+				//íƒˆë½êµ­ê°€ í‡´ì¥ ì‹œí‚¤ê¸° : í†µë¡œì—ì„œ 
 				//----------------------
 				info = AllocEventInfo<quest::warp_all_to_map_my_empire_event_info>();
 
@@ -492,17 +477,17 @@ void CThreeWayWar::onDead(LPCHARACTER pChar, LPCHARACTER pkKiller)
 		}
 
 		//------------------------------
-		// ÃÖÁ¾ ½ºÄÚ¾î Ç¥½Ã 
+		// ìµœì¢… ìŠ¤ì½”ì–´ í‘œì‹œ 
 		//------------------------------
 		{
 			char szBuf[64 + 1];
-			snprintf(szBuf, sizeof(szBuf), LC_TEXT("ÇöÀç ½ºÄÚ¾î ½Å¼ö±¹:%d ÃµÁ¶±¹:%d Áø³ë±¹:%d"),
+			snprintf(szBuf, sizeof(szBuf), LC_TEXT("Current score: Shinsoo %d, Chunjo %d, Jinno %d"),
 					GetKillScore(1), GetKillScore(2), GetKillScore(3));
 
 			SendNoticeMap(szBuf, GetSungziMapIndex(), false);
 		}
 
-		// ¸Ş¼¼Áö¸¦ ¶ç¿öÁØ´Ù.
+		// ë©”ì„¸ì§€ë¥¼ ë„ì›Œì¤€ë‹¤.
 		LPSECTREE_MAP pSecMap = SECTREE_MANAGER::instance().GetMap(pChar->GetMapIndex());
 
 		if (NULL != pSecMap)
@@ -510,7 +495,7 @@ void CThreeWayWar::onDead(LPCHARACTER pChar, LPCHARACTER pkKiller)
 			const std::string EmpireName(EMPIRE_NAME(nVictoryEmpireIndex));
 			const std::string Script(
 					EmpireName +
-					LC_TEXT(". ³ÊÈñ°¡ ¼ºÁöÀÇ ¼öÈ£ÀÚ¸¦ Àâ°Ô µÈ´Ù¸é ³ÊÈñ´Â ¼ºÁöÀÇ ÁÖÀÎÀÌ µÈ´Ù.[ENTER][ENTER] ") +
+					LC_TEXT("If you defeat the Guard of the Holy Place, you will become the owner of it.") +
 					"[ENTER][DONE]");
 
 			struct packet_script pack_script;
@@ -534,7 +519,7 @@ void CThreeWayWar::onDead(LPCHARACTER pChar, LPCHARACTER pkKiller)
 		}
 
 		//------------------------------
-		// ¸¶Áö¸· º¸»ó : Áø±¸¹ÌÈ£ ¼ÒÈ¯ 
+		// ë§ˆì§€ë§‰ ë³´ìƒ : ì§„êµ¬ë¯¸í˜¸ ì†Œí™˜ 
 		//-----------------------------	
 		for (int n = 0; n < quest::CQuestManager::instance().GetEventFlag("threeway_war_boss_count");)
 		{

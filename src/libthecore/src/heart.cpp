@@ -1,8 +1,8 @@
 /*
  *    Filename: heart.c
- * Description: fps ¿¡ ÇÑ¹ø¾¿ È£ÃâµÇ´Â "½ÉÀå" ÀÌ´Ù.
+ * Description: fps ì— í•œë²ˆì”© í˜¸ì¶œë˜ëŠ” "ì‹¬ìž¥" ì´ë‹¤.
  *
- *      Author: ºñ¿± aka. Cronan
+ *      Author: ë¹„ì—½ aka. Cronan
  */
 #define __LIBTHECORE__
 #include "stdafx.h"
@@ -57,8 +57,8 @@ int heart_idle(LPHEART ht)
 	missed_pulse += process_time.tv_usec / ht->opt_time.tv_usec;
     }
 
-	// ¹Ùºü¼­ pulseµµ ³õÃÆ´Âµ¥ Àß ½Ã°£ÀÌ ¾îµø¾î...
-	// ÆÞ½º fps ¾îÂ÷ÇÇ Æ²¾îÁ®ÀÖ´Âµ¥, Á¤È®È÷ ¸ÂÃß´Â °Ç Áß¿äÇÏÁö ¾Ê¾Æ.
+	// ë°”ë¹ ì„œ pulseë„ ë†“ì³¤ëŠ”ë° ìž˜ ì‹œê°„ì´ ì–´ë”¨ì–´...
+	// íŽ„ìŠ¤ fps ì–´ì°¨í”¼ í‹€ì–´ì ¸ìžˆëŠ”ë°, ì •í™•ížˆ ë§žì¶”ëŠ” ê±´ ì¤‘ìš”í•˜ì§€ ì•Šì•„.
 	if (missed_pulse > 0)
 	{
 		gettimeofday(&ht->last_time, (struct timezone *) 0);

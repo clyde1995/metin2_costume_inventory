@@ -20,23 +20,19 @@ endif()
 # Treat char variables as signed, especially useful for ARM builds
 target_compile_options(${PROJECT_NAME} PUBLIC -fsigned-char)
 
-# Find dependencies
+# Find and link dependencies
 
 #
 # vcpkg dependencies
 #
 
-# Boost
-find_package(Boost COMPONENTS system REQUIRED)
-target_link_libraries (${PROJECT_NAME} PRIVATE Boost::boost Boost::system)
-
 # Libevent
 find_package(Libevent CONFIG REQUIRED)
-target_link_libraries(${PROJECT_NAME} PRIVATE libevent::core libevent::extra libevent::pthreads)
+target_link_libraries(${PROJECT_NAME} libevent::core libevent::extra libevent::pthreads)
 
 # effolkronium/random
 find_package(effolkronium_random CONFIG REQUIRED)
-target_link_libraries(${PROJECT_NAME} PRIVATE effolkronium_random)
+target_link_libraries(${PROJECT_NAME} effolkronium_random)
 
 #
 # System-provided dependencies
@@ -45,9 +41,9 @@ target_link_libraries(${PROJECT_NAME} PRIVATE effolkronium_random)
 # Pthreads
 set(THREADS_PREFER_PTHREAD_FLAG ON)
 find_package(Threads REQUIRED)
-target_link_libraries(${PROJECT_NAME} PRIVATE Threads::Threads)
+target_link_libraries(${PROJECT_NAME} Threads::Threads)
 
 # LibBSD
-target_link_libraries(${PROJECT_NAME} PRIVATE bsd)
+target_link_libraries(${PROJECT_NAME} bsd)
 
-target_link_libraries(${PROJECT_NAME} PRIVATE libpoly libsql libthecore)
+target_link_libraries(${PROJECT_NAME} libpoly libsql libthecore)

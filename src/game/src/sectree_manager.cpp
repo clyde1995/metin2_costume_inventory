@@ -76,67 +76,6 @@ LPSECTREE SECTREE_MAP::Find(DWORD x, DWORD y)
 
 void SECTREE_MAP::Build()
 {
-    // Å¬¶óÀÌ¾ğÆ®¿¡°Ô ¹İ°æ 150m Ä³¸¯ÅÍÀÇ Á¤º¸¸¦ ÁÖ±âÀ§ÇØ
-    // 3x3Ä­ -> 5x5 Ä­À¸·Î ÁÖº¯sectree È®´ë(ÇÑ±¹)
-    if (LC_IsYMIR() || LC_IsKorea())
-    {
-#define NEIGHBOR_LENGTH		5
-#define NUM_OF_NEIGHBORS	(NEIGHBOR_LENGTH * NEIGHBOR_LENGTH - 1)
-	int	width = NEIGHBOR_LENGTH / 2;
-	struct neighbor_coord_s
-	{
-		int x;
-		int y;
-	} neighbor_coord[NUM_OF_NEIGHBORS];
-
-	{
-	    int i = 0;
-	    for (int x = -width; x <= width; ++x)
-	    {
-		for (int y = -width; y <= width; ++y)
-		{
-		    if (x == 0 && y == 0)
-			continue;
-
-		    neighbor_coord[i].x = x * SECTREE_SIZE;
-		    neighbor_coord[i].y = y * SECTREE_SIZE;
-		    ++i;
-		}
-	    }
-	}
-
-	//
-	// ¸ğµç sectree¿¡ ´ëÇØ ÁÖÀ§ sectreeµé ¸®½ºÆ®¸¦ ¸¸µç´Ù.
-	//
-	MapType::iterator it = map_.begin();
-
-	while (it != map_.end())
-	{
-		LPSECTREE tree = it->second;
-
-		tree->m_neighbor_list.push_back(tree); // ÀÚ½ÅÀ» ³Ö´Â´Ù.
-
-		SPDLOG_TRACE("{}x{}", (int) tree->m_id.coord.x, (int) tree->m_id.coord.y);
-
-		int x = tree->m_id.coord.x * SECTREE_SIZE;
-		int y = tree->m_id.coord.y * SECTREE_SIZE;
-
-		for (DWORD i = 0; i < NUM_OF_NEIGHBORS; ++i)
-		{
-			LPSECTREE tree2 = Find(x + neighbor_coord[i].x, y + neighbor_coord[i].y);
-
-			if (tree2)
-			{
-				SPDLOG_TRACE("   {} {}x{}", i, (int) tree2->m_id.coord.x, (int) tree2->m_id.coord.y);
-				tree->m_neighbor_list.push_back(tree2);
-			}
-		}
-
-		++it;
-	}
-    }
-    else
-    {
 	struct neighbor_coord_s
 	{
 		int x;
@@ -153,7 +92,7 @@ void SECTREE_MAP::Build()
 	};
 
 	//
-	// ¸ğµç sectree¿¡ ´ëÇØ ÁÖÀ§ sectreeµé ¸®½ºÆ®¸¦ ¸¸µç´Ù.
+	// ëª¨ë“  sectreeì— ëŒ€í•´ ì£¼ìœ„ sectreeë“¤ ë¦¬ìŠ¤íŠ¸ë¥¼ ë§Œë“ ë‹¤.
 	//
 	MapType::iterator it = map_.begin();
 
@@ -161,7 +100,7 @@ void SECTREE_MAP::Build()
 	{
 		LPSECTREE tree = it->second;
 
-		tree->m_neighbor_list.push_back(tree); // ÀÚ½ÅÀ» ³Ö´Â´Ù.
+		tree->m_neighbor_list.push_back(tree); // ìì‹ ì„ ë„£ëŠ”ë‹¤.
 
 		SPDLOG_TRACE("{}x{}", (int) tree->m_id.coord.x, (int) tree->m_id.coord.y);
 
@@ -181,7 +120,6 @@ void SECTREE_MAP::Build()
 
 		++it;
 	}
-    }
 }
 
 SECTREE_MANAGER::SECTREE_MANAGER()
@@ -230,7 +168,7 @@ LPSECTREE SECTREE_MANAGER::Get(DWORD dwIndex, DWORD x, DWORD y)
 }
 
 // -----------------------------------------------------------------------------
-// Setting.txt ·Î ºÎÅÍ SECTREE ¸¸µé±â
+// Setting.txt ë¡œ ë¶€í„° SECTREE ë§Œë“¤ê¸°
 // -----------------------------------------------------------------------------
 int SECTREE_MANAGER::LoadSettingFile(int lMapIndex, const char * c_pszSettingFileName, TMapSetting & r_setting)
 {
@@ -365,10 +303,10 @@ void SECTREE_MANAGER::LoadDungeon(int iIndex, const char * c_pszFileName)
 }
 
 // Fix me
-// ÇöÀç Town.txt¿¡¼­ x, y¸¦ ±×³É ¹Ş°í, ±×°É ÀÌ ÄÚµå ³»¿¡¼­ base ÁÂÇ¥¸¦ ´õÇØÁÖ±â ¶§¹®¿¡
-// ´Ù¸¥ ¸Ê¿¡ ÀÖ´Â Å¸¿îÀ¸·Î Àı´ë ÀÌµ¿ÇÒ ¼ö ¾ø°Ô µÇ¾îÀÖ´Ù.
-// ¾Õ¿¡ mapÀÌ¶ó°Å³ª, ±âÅ¸ ´Ù¸¥ ½Äº°ÀÚ°¡ ÀÖÀ¸¸é,
-// ´Ù¸¥ ¸ÊÀÇ Å¸¿îÀ¸·Îµµ ÀÌµ¿ÇÒ ¼ö ÀÖ°Ô ÇÏÀÚ.
+// í˜„ì¬ Town.txtì—ì„œ x, yë¥¼ ê·¸ëƒ¥ ë°›ê³ , ê·¸ê±¸ ì´ ì½”ë“œ ë‚´ì—ì„œ base ì¢Œí‘œë¥¼ ë”í•´ì£¼ê¸° ë•Œë¬¸ì—
+// ë‹¤ë¥¸ ë§µì— ìˆëŠ” íƒ€ìš´ìœ¼ë¡œ ì ˆëŒ€ ì´ë™í•  ìˆ˜ ì—†ê²Œ ë˜ì–´ìˆë‹¤.
+// ì•ì— mapì´ë¼ê±°ë‚˜, ê¸°íƒ€ ë‹¤ë¥¸ ì‹ë³„ìê°€ ìˆìœ¼ë©´,
+// ë‹¤ë¥¸ ë§µì˜ íƒ€ìš´ìœ¼ë¡œë„ ì´ë™í•  ìˆ˜ ìˆê²Œ í•˜ì.
 // by rtsummit
 bool SECTREE_MANAGER::LoadMapRegion(const char * c_pszFileName, TMapSetting & r_setting, const char * c_pszMapName)
 {
@@ -472,7 +410,7 @@ bool SECTREE_MANAGER::LoadAttribute(LPSECTREE_MAP pkMapSectree, const char * c_p
 	for (int y = 0; y < iHeight; ++y)
 		for (int x = 0; x < iWidth; ++x)
 		{
-			// UNION À¸·Î ÁÂÇ¥¸¦ ÇÕÃÄ¸¸µç DWORD°ªÀ» ¾ÆÀÌµğ·Î »ç¿ëÇÑ´Ù.
+			// UNION ìœ¼ë¡œ ì¢Œí‘œë¥¼ í•©ì³ë§Œë“  DWORDê°’ì„ ì•„ì´ë””ë¡œ ì‚¬ìš©í•œë‹¤.
 			SECTREEID id;
 			id.coord.x = (r_setting.iBaseX / SECTREE_SIZE) + x;
 			id.coord.y = (r_setting.iBaseY / SECTREE_SIZE) + y;
@@ -543,7 +481,7 @@ bool SECTREE_MANAGER::GetRecallPositionByEmpire(int iMapIndex, BYTE bEmpire, PIX
 {
 	std::vector<TMapRegion>::iterator it = m_vec_mapRegion.begin();
 
-	// 10000À» ³Ñ´Â ¸ÊÀº ÀÎ½ºÅÏ½º ´øÀü¿¡¸¸ ÇÑÁ¤µÇ¾îÀÖ´Ù.
+	// 10000ì„ ë„˜ëŠ” ë§µì€ ì¸ìŠ¤í„´ìŠ¤ ë˜ì „ì—ë§Œ í•œì •ë˜ì–´ìˆë‹¤.
 	if (iMapIndex >= 10000)
 	{
 		iMapIndex /= 10000;
@@ -677,7 +615,7 @@ const TMapRegion * SECTREE_MANAGER::FindRegionByPartialName(const char* szMapNam
 		//if (rRegion.index == lMapIndex)
 		//return &rRegion;
 		if (rRegion.strMapName.find(szMapName))
-			return &rRegion; // Ä³½Ì ÇØ¼­ ºü¸£°Ô ÇÏÀÚ
+			return &rRegion; // ìºì‹± í•´ì„œ ë¹ ë¥´ê²Œ í•˜ì
 	}
 
 	return NULL;
@@ -768,7 +706,7 @@ int SECTREE_MANAGER::Build(const char * c_pszListFileName, const char* c_pszMapB
 
         SPDLOG_TRACE("[BUILD] Build {} {} {} ",c_pszMapBasePath, szMapName, iIndex );
 
-		// ¸ÕÀú ÀÌ ¼­¹ö¿¡¼­ ÀÌ ¸ÊÀÇ ¸ó½ºÅÍ¸¦ ½ºÆùÇØ¾ß ÇÏ´Â°¡ È®ÀÎ ÇÑ´Ù.
+		// ë¨¼ì € ì´ ì„œë²„ì—ì„œ ì´ ë§µì˜ ëª¬ìŠ¤í„°ë¥¼ ìŠ¤í°í•´ì•¼ í•˜ëŠ”ê°€ í™•ì¸ í•œë‹¤.
 		if (map_allow_find(iIndex))
 		{
 			LPSECTREE_MAP pkMapSectree = BuildSectreeFromSetting(setting);
@@ -967,7 +905,7 @@ bool SECTREE_MANAGER::GetRandomLocation(int lMapIndex, PIXEL_POSITION & r_pos, D
 
 int SECTREE_MANAGER::CreatePrivateMap(int lMapIndex)
 {
-	if (lMapIndex >= 10000) // 10000¹ø ÀÌ»óÀÇ ¸ÊÀº ¾ø´Ù. (È¤Àº ÀÌ¹Ì private ÀÌ´Ù)
+	if (lMapIndex >= 10000) // 10000ë²ˆ ì´ìƒì˜ ë§µì€ ì—†ë‹¤. (í˜¹ì€ ì´ë¯¸ private ì´ë‹¤)
 		return 0;
 
 	LPSECTREE_MAP pkMapSectree = GetMap(lMapIndex);
@@ -1077,7 +1015,7 @@ struct FDestroyPrivateMapEntity
 
 void SECTREE_MANAGER::DestroyPrivateMap(int lMapIndex)
 {
-	if (lMapIndex < 10000) // private map Àº ÀÎµ¦½º°¡ 10000 ÀÌ»ó ÀÌ´Ù.
+	if (lMapIndex < 10000) // private map ì€ ì¸ë±ìŠ¤ê°€ 10000 ì´ìƒ ì´ë‹¤.
 		return;
 
 	LPSECTREE_MAP pkMapSectree = GetMap(lMapIndex);
@@ -1085,11 +1023,11 @@ void SECTREE_MANAGER::DestroyPrivateMap(int lMapIndex)
 	if (!pkMapSectree)
 		return;
 
-	// ÀÌ ¸Ê À§¿¡ ÇöÀç Á¸ÀçÇÏ´Â °ÍµéÀ» ÀüºÎ ¾ø¾Ø´Ù.
+	// ì´ ë§µ ìœ„ì— í˜„ì¬ ì¡´ì¬í•˜ëŠ” ê²ƒë“¤ì„ ì „ë¶€ ì—†ì•¤ë‹¤.
 	// WARNING:
-	// ÀÌ ¸Ê¿¡ ÀÖÁö¸¸ ¾î¶² Sectree¿¡µµ Á¸ÀçÇÏÁö ¾ÊÀ» ¼ö ÀÖÀ½
-	// µû¶ó¼­ ¿©±â¼­ delete ÇÒ ¼ö ¾øÀ¸¹Ç·Î Æ÷ÀÎÅÍ°¡ ±úÁú ¼ö ÀÖÀ¸´Ï
-	// º°µµ Ã³¸®¸¦ ÇØ¾ßÇÔ
+	// ì´ ë§µì— ìˆì§€ë§Œ ì–´ë–¤ Sectreeì—ë„ ì¡´ì¬í•˜ì§€ ì•Šì„ ìˆ˜ ìˆìŒ
+	// ë”°ë¼ì„œ ì—¬ê¸°ì„œ delete í•  ìˆ˜ ì—†ìœ¼ë¯€ë¡œ í¬ì¸í„°ê°€ ê¹¨ì§ˆ ìˆ˜ ìˆìœ¼ë‹ˆ
+	// ë³„ë„ ì²˜ë¦¬ë¥¼ í•´ì•¼í•¨
 	FDestroyPrivateMapEntity f;
 	pkMapSectree->for_each(f);
 
@@ -1105,7 +1043,7 @@ TAreaMap& SECTREE_MANAGER::GetDungeonArea(int lMapIndex)
 
 	if (it == m_map_pkArea.end())
 	{
-		return m_map_pkArea[-1]; // ÀÓ½Ã·Î ºó Area¸¦ ¸®ÅÏ
+		return m_map_pkArea[-1]; // ì„ì‹œë¡œ ë¹ˆ Areaë¥¼ ë¦¬í„´
 	}
 	return it->second;
 }
@@ -1128,7 +1066,7 @@ void SECTREE_MANAGER::SendNPCPosition(LPCHARACTER ch)
 
 	TNPCPosition np;
 
-	// TODO m_mapNPCPosition[lMapIndex] ¸¦ º¸³»ÁÖ¼¼¿ä
+	// TODO m_mapNPCPosition[lMapIndex] ë¥¼ ë³´ë‚´ì£¼ì„¸ìš”
 	itertype(m_mapNPCPosition[lMapIndex]) it;
 
 	for (it = m_mapNPCPosition[lMapIndex].begin(); it != m_mapNPCPosition[lMapIndex].end(); ++it)
@@ -1361,7 +1299,7 @@ bool SECTREE_MANAGER::ForAttrRegion(int lMapIndex, int lStartX, int lStartY, int
 	}
 
 	//
-	// ¿µ¿ªÀÇ ÁÂÇ¥¸¦ Cell ÀÇ Å©±â¿¡ ¸ÂÃç È®ÀåÇÑ´Ù.
+	// ì˜ì—­ì˜ ì¢Œí‘œë¥¼ Cell ì˜ í¬ê¸°ì— ë§ì¶° í™•ì¥í•œë‹¤.
 	//
 
 	lStartX	-= lStartX % CELL_SIZE;
@@ -1370,7 +1308,7 @@ bool SECTREE_MANAGER::ForAttrRegion(int lMapIndex, int lStartX, int lStartY, int
 	lEndY	+= lEndY % CELL_SIZE;
 
 	//
-	// Cell ÁÂÇ¥¸¦ ±¸ÇÑ´Ù.
+	// Cell ì¢Œí‘œë¥¼ êµ¬í•œë‹¤.
 	// 
 
 	int lCX = lStartX / CELL_SIZE;

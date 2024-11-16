@@ -2,9 +2,9 @@
 #ifndef __INC_METIN2_DB_DBMANAGER_H__
 #define __INC_METIN2_DB_DBMANAGER_H__
 
-// µðºñ Ä¿³Ø¼Ç Å¬·¡½ºÀÇ ¸ñÀûÀº...  µðºñ¿¡ Á¢¼ÓÇØ¼­ Äõ¸®º¸³»°í °á°ú ¹Þ¾Æ¿À´Â
-// ¸ðµç ÀÏµéÀ» Ã³¸®ÇÑ´Ù.
-//                             ÄÚµå by ²¿ºØ ÈÄ·Î±×·¡¸Ó ¾Æ³ë¾Æ~ = _=)b
+// ë””ë¹„ ì»¤ë„¥ì…˜ í´ëž˜ìŠ¤ì˜ ëª©ì ì€...  ë””ë¹„ì— ì ‘ì†í•´ì„œ ì¿¼ë¦¬ë³´ë‚´ê³  ê²°ê³¼ ë°›ì•„ì˜¤ëŠ”
+// ëª¨ë“  ì¼ë“¤ì„ ì²˜ë¦¬í•œë‹¤.
+//                             ì½”ë“œ by ê¼¬ë¶• í›„ë¡œê·¸ëž˜ë¨¸ ì•„ë…¸ì•„~ = _=)b
 #include <libsql/include/CAsyncSQL.h>
 
 #define SQL_SAFE_LENGTH(size)	(size * 2 + 1)
@@ -23,7 +23,6 @@ enum eSQL_SLOT
     SQL_PLAYER,
     SQL_ACCOUNT,
 	SQL_COMMON,
-	SQL_HOTBACKUP,
     SQL_MAX_NUM,
 };
 

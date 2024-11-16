@@ -1,8 +1,6 @@
+#pragma once
 
-#ifndef __INC_METIN_II_UTILS_H__
-#define __INC_METIN_II_UTILS_H__
-
-#include <math.h>
+#include <cmath>
 
 #define IS_SET(flag, bit)		((flag) & (bit))
 #define SET_BIT(var, bit)		((var) |= (bit))
@@ -64,5 +62,5 @@ extern int parse_time_str(const char* str);
 
 extern bool WildCaseCmp(const char *w, const char *s);
 
-#endif /* __INC_METIN_II_UTILS_H__ */
-
+extern bool ichar_equals(char a, char b);
+extern bool iequals(const std::string& a, const std::string& b);

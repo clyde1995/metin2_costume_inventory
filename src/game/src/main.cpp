@@ -49,7 +49,6 @@
 #include "BattleArena.h"
 #include "over9refine.h"
 #include "horsename_manager.h"
-#include "pcbang.h"
 #include "MarkManager.h"
 #include "spam.h"
 #include "panama.h"
@@ -86,10 +85,10 @@ void WriteMallocMessage(const char* p1, const char* p2, const char* p3, const ch
 #endif
 
 // TRAFFIC_PROFILER
-static const DWORD	TRAFFIC_PROFILE_FLUSH_CYCLE = 3600;	///< TrafficProfiler ¿« Flush cycle. 1Ω√∞£ ∞£∞›
+static const DWORD	TRAFFIC_PROFILE_FLUSH_CYCLE = 3600;	///< TrafficProfiler Ïùò Flush cycle. 1ÏãúÍ∞Ñ Í∞ÑÍ≤©
 // END_OF_TRAFFIC_PROFILER
 
-// ∞‘¿”∞˙ ø¨∞·µ«¥¬ º“ƒœ
+// Í≤åÏûÑÍ≥º Ïó∞Í≤∞ÎêòÎäî ÏÜåÏºì
 volatile int	num_events_called = 0;
 int             max_bytes_written = 0;
 int             current_bytes_written = 0;
@@ -166,11 +165,11 @@ void ShutdownOnFatalError()
 		{
 			char buf[256];
 
-			strlcpy(buf, LC_TEXT("º≠πˆø° ƒ°∏Ì¿˚¿Œ ø¿∑˘∞° πﬂª˝«œø© ¿⁄µø¿∏∑Œ ¿Á∫Œ∆√µÀ¥œ¥Ÿ."), sizeof(buf));
+			strlcpy(buf, LC_TEXT("A critical server error has occurred. The server will restart automatically."), sizeof(buf));
 			SendNotice(buf);
-			strlcpy(buf, LC_TEXT("10√ »ƒ ¿⁄µø¿∏∑Œ ¡¢º”¿Ã ¡æ∑·µ«∏Á,"), sizeof(buf));
+			strlcpy(buf, LC_TEXT("You will be disconnected automatically in 10 seconds."), sizeof(buf));
 			SendNotice(buf);
-			strlcpy(buf, LC_TEXT("5∫– »ƒø° ¡§ªÛ¿˚¿∏∑Œ ¡¢º”«œΩ«ºˆ ¿÷Ω¿¥œ¥Ÿ."), sizeof(buf));
+			strlcpy(buf, LC_TEXT("You can connect again after 5 minutes."), sizeof(buf));
 			SendNotice(buf);
 		}
 
@@ -227,7 +226,7 @@ void heartbeat(LPHEART ht, int pulse)
 
 	t = get_dword_time();
 
-	// 1√ ∏∂¥Ÿ
+	// 1Ï¥àÎßàÎã§
 	if (!(pulse % ht->passes_per_sec))
 	{
 		if (!g_bAuthServer)
@@ -239,11 +238,6 @@ void heartbeat(LPHEART ht, int pulse)
 		else
 		{
 			DESC_MANAGER::instance().ProcessExpiredLoginKey();
-			DBManager::instance().FlushBilling();
-			/*
-			   if (!(pulse % (ht->passes_per_sec * 600)))
-			   DBManager::instance().CheckBilling();
-			 */
 		}
 
 		{
@@ -279,14 +273,14 @@ void heartbeat(LPHEART ht, int pulse)
 	}
 
 	//
-	// 25 PPS(Pulse per second) ∂Û∞Ì ∞°¡§«“ ∂ß
+	// 25 PPS(Pulse per second) ÎùºÍ≥† Í∞ÄÏ†ïÌï† Îïå
 	//
 
-	// æ‡ 1.16√ ∏∂¥Ÿ
+	// ÏïΩ 1.16Ï¥àÎßàÎã§
 	if (!(pulse % (passes_per_sec + 4)))
 		CHARACTER_MANAGER::instance().ProcessDelayedSave();
 
-	// æ‡ 5.08√ ∏∂¥Ÿ
+	// ÏïΩ 5.08Ï¥àÎßàÎã§
 	if (!(pulse % (passes_per_sec * 5 + 2)))
 	{
 		ITEM_MANAGER::instance().Update();
@@ -366,7 +360,6 @@ int main(int argc, char **argv)
 	COXEventManager OXEvent_manager;
 	CMonarch		Monarch;
 	CHorseNameManager horsename_manager;
-	CPCBangManager pcbang_manager;
 
 	DESC_MANAGER	desc_manager;
 
@@ -431,8 +424,6 @@ int main(int argc, char **argv)
 
 	if (g_bAuthServer)
 	{
-		DBManager::instance().FlushBilling(true);
-
 		int iLimit = DBManager::instance().CountQuery() / 50;
 		int i = 0;
 
@@ -683,15 +674,12 @@ int start(int argc, char **argv)
 		}
 		else
 		{
-            SPDLOG_INFO("MasterAuth {}", (int) LC_GetLocalType());
+            SPDLOG_INFO("MasterAuth");
 		}
-	}
-	/* game server to teen server */
+	}	
+	/* game server to spam server */
 	else
 	{
-		if (teen_addr[0] && teen_port)
-			g_TeenDesc = DESC_MANAGER::instance().CreateConnectionDesc(ev_base, dns_base, teen_addr, teen_port, PHASE_TEEN, true);
-
 		extern unsigned int g_uiSpamBlockDuration;
 		extern unsigned int g_uiSpamBlockScore;
 		extern unsigned int g_uiSpamReloadCycle;
@@ -723,12 +711,12 @@ void destroy()
 
     if (p2p_listener) {
         evconnlistener_free(p2p_listener);
-        tcp_listener = nullptr;
+		p2p_listener = nullptr;
     }
 
     if (dns_base) {
         evdns_base_free(dns_base, 0);
-        ev_base = nullptr;
+		dns_base = nullptr;
     }
 
     if (ev_base) {
@@ -849,7 +837,7 @@ int io_loop(event_base * base)
 	LPDESC	d;
 	int		num_events, event_idx;
 
-	DESC_MANAGER::instance().DestroyClosed(); // PHASE_CLOSE¿Œ ¡¢º”µÈ¿ª ≤˜æÓ¡ÿ¥Ÿ.
+	DESC_MANAGER::instance().DestroyClosed(); // PHASE_CLOSEÏù∏ Ï†ëÏÜçÎì§ÏùÑ ÎÅäÏñ¥Ï§ÄÎã§.
 	DESC_MANAGER::instance().TryConnect();
 
     // Process network events

@@ -26,20 +26,16 @@
 #include "building.h"
 #include "login_sim.h"
 #include "wedding.h"
-#include "login_data.h"
 #include "unique_item.h"
 
 #include "monarch.h"
-#include "affect.h"
 #include "castle.h"
-#include "block_country.h"
 #include "motion.h"
 
 
 #include "log.h"
 
 #include "horsename_manager.h"
-#include "pcbang.h"
 #include "gm.h"
 #include "panama.h"
 #include "map_location.h"
@@ -135,7 +131,7 @@ void CInputDB::LoginSuccess(DWORD dwHandle, const char *data)
 		return;
 	}
 
-	if (strcmp(pTab->status, "OK")) // OK∞° æ∆¥œ∏È
+	if (strcmp(pTab->status, "OK")) // OKÍ∞Ä ÏïÑÎãàÎ©¥
 	{
 		SPDLOG_DEBUG("CInputDB::LoginSuccess - status[{}] is not OK [{}]", pTab->status, pTab->login);
 
@@ -158,7 +154,7 @@ void CInputDB::LoginSuccess(DWORD dwHandle, const char *data)
 
 	d->BindAccountTable(pTab);
 
-	if (!bFound) // ƒ≥∏Ø≈Õ∞° æ¯¿∏∏È ∑£¥˝«— ¡¶±π¿∏∑Œ ∫∏≥Ω¥Ÿ.. -_-
+	if (!bFound) // Ï∫êÎ¶≠ÌÑ∞Í∞Ä ÏóÜÏúºÎ©¥ ÎûúÎç§Ìïú Ï†úÍµ≠ÏúºÎ°ú Î≥¥ÎÇ∏Îã§.. -_-
 	{
 		TPacketGCEmpire pe;
 		pe.bHeader = HEADER_GC_EMPIRE;
@@ -231,7 +227,7 @@ void CInputDB::PlayerCreateSuccess(LPDESC d, const char * data)
 
 	d->Packet(&pack, sizeof(TPacketGCPlayerCreateSuccess));
 
-	// ±‚∫ª π´±‚øÕ ±Õ»Ø∫Œ∏¶ ¡ˆ±ﬁ
+	// Í∏∞Î≥∏ Î¨¥Í∏∞ÏôÄ Í∑ÄÌôòÎ∂ÄÎ•º ÏßÄÍ∏â
 	TPlayerItem t;
 	memset(&t, 0, sizeof(t));
 
@@ -241,10 +237,10 @@ void CInputDB::PlayerCreateSuccess(LPDESC d, const char * data)
 		t.count	= 1;
 		t.owner	= r_Tab.players[pPacketDB->bAccountCharacterIndex].dwID;
 
-		//π´ªÁ: ¿⁄¿Œ∞©+3,√∂∆Ì≈ı±∏+3,±›∆ÌΩ≈πﬂ+3,≥≤∏∏µµ+3,πÈ±›∏Ò∞…¿Ã+3, »Ê¥‹±Õ∞…¿Ã+3, º“ªÍ∫Œ+3, ø¿∞¢∆–+3, »Ê¥‹∆»¬Ó+3 
-		//¿⁄∞¥£∫øµ∏∞+3,ø¨»ØµŒ∞«+3,±›∆ÌΩ≈πﬂ+3,∏∂æ»µµ+3,»≠æ»±√+3,ø¡∏Ò∞…¿Ã+3, ø¡±Õ∞…¿Ã+3, ø¿∞¢∆–+3, »Ê¥‹∆»¬Ó+3 
-		//ºˆ∂Û£∫¿ΩæÁ∞©+3,æ÷»Ò≈ı±∏+3,±›∆ÌΩ≈πﬂ+3,≥≤∏∏µµ+3,¡¯¡÷∏Ò∞…¿Ã+3, πÈ±›±Õ∞…¿Ã+3, ø¿∞¢∆–+3, »Ê¥‹∆»¬Ó+3
-		//π´¥Á£∫º≠√µ¿«+3,≈¬¿ª∏+3,±›∆ÌΩ≈πﬂ+3,¿⁄∏∞º±+3,∏≈»≠∑…+3,¡¯¡÷∏Ò∞…¿Ã+3, πÈ±›±Õ∞…¿Ã+3, ø¿∞¢∆–+3, »Ê¥‹∆»¬Ó+3
+		//Î¨¥ÏÇ¨: ÏûêÏù∏Í∞ë+3,Ï≤†Ìé∏Ìà¨Íµ¨+3,Í∏àÌé∏Ïã†Î∞ú+3,ÎÇ®ÎßåÎèÑ+3,Î∞±Í∏àÎ™©Í±∏Ïù¥+3, ÌùëÎã®Í∑ÄÍ±∏Ïù¥+3, ÏÜåÏÇ∞Î∂Ä+3, Ïò§Í∞ÅÌå®+3, ÌùëÎã®ÌåîÏ∞å+3 
+		//ÏûêÍ∞ùÔºöÏòÅÎ¶∞+3,Ïó∞ÌôòÎëêÍ±¥+3,Í∏àÌé∏Ïã†Î∞ú+3,ÎßàÏïàÎèÑ+3,ÌôîÏïàÍ∂Å+3,Ïò•Î™©Í±∏Ïù¥+3, Ïò•Í∑ÄÍ±∏Ïù¥+3, Ïò§Í∞ÅÌå®+3, ÌùëÎã®ÌåîÏ∞å+3 
+		//ÏàòÎùºÔºöÏùåÏñëÍ∞ë+3,Ïï†Ìù¨Ìà¨Íµ¨+3,Í∏àÌé∏Ïã†Î∞ú+3,ÎÇ®ÎßåÎèÑ+3,ÏßÑÏ£ºÎ™©Í±∏Ïù¥+3, Î∞±Í∏àÍ∑ÄÍ±∏Ïù¥+3, Ïò§Í∞ÅÌå®+3, ÌùëÎã®ÌåîÏ∞å+3
+		//Î¨¥ÎãπÔºöÏÑúÏ≤úÏùò+3,ÌÉúÏùÑÎ™®+3,Í∏àÌé∏Ïã†Î∞ú+3,ÏûêÎ¶∞ÏÑ†+3,Îß§ÌôîÎ†π+3,ÏßÑÏ£ºÎ™©Í±∏Ïù¥+3, Î∞±Í∏àÍ∑ÄÍ±∏Ïù¥+3, Ïò§Í∞ÅÌå®+3, ÌùëÎã®ÌåîÏ∞å+3
 
 		struct SInitialItem
 		{
@@ -347,7 +343,7 @@ void CInputDB::PlayerLoad(LPDESC d, const char * data)
 	{
 		lMapIndex = SECTREE_MANAGER::instance().GetMapIndex(pTab->x, pTab->y);
 
-		if (lMapIndex == 0) // ¡¬«•∏¶ √£¿ª ºˆ æ¯¥Ÿ.
+		if (lMapIndex == 0) // Ï¢åÌëúÎ•º Ï∞æÏùÑ Ïàò ÏóÜÎã§.
 		{
 			lMapIndex = EMPIRE_START_MAP(d->GetAccountTable().bEmpire);
 			pos.x = EMPIRE_START_X(d->GetAccountTable().bEmpire);
@@ -361,11 +357,11 @@ void CInputDB::PlayerLoad(LPDESC d, const char * data)
 	}
 	pTab->lMapIndex = lMapIndex;
 
-	// Private ∏ ø° ¿÷æ˙¥¬µ•, Private ∏ ¿Ã ªÁ∂Û¡¯ ªÛ≈¬∂Û∏È √‚±∏∑Œ µπæ∆∞°æﬂ «—¥Ÿ.
+	// Private ÎßµÏóê ÏûàÏóàÎäîÎç∞, Private ÎßµÏù¥ ÏÇ¨ÎùºÏßÑ ÏÉÅÌÉúÎùºÎ©¥ Ï∂úÍµ¨Î°ú ÎèåÏïÑÍ∞ÄÏïº ÌïúÎã§.
 	// ----
-	// ±Ÿµ• √‚±∏∑Œ µπæ∆∞°æﬂ «—¥Ÿ∏Èº≠... ø÷ √‚±∏∞° æ∆¥œ∂Û private map ªÛø° ¥Î¿¿µ«¥¬ pulic map¿« ¿ßƒ°∏¶ √£≥ƒ∞Ì...
-	// ø™ªÁ∏¶ ∏∏£¥œ... ∂« «œµÂƒ⁄µ˘ «—¥Ÿ.
-	// æ∆±Õµø±º¿Ã∏È, √‚±∏∑Œ...
+	// Í∑ºÎç∞ Ï∂úÍµ¨Î°ú ÎèåÏïÑÍ∞ÄÏïº ÌïúÎã§Î©¥ÏÑú... Ïôú Ï∂úÍµ¨Í∞Ä ÏïÑÎãàÎùº private map ÏÉÅÏóê ÎåÄÏùëÎêòÎäî pulic mapÏùò ÏúÑÏπòÎ•º Ï∞æÎÉêÍ≥†...
+	// Ïó≠ÏÇ¨Î•º Î™®Î•¥Îãà... Îòê ÌïòÎìúÏΩîÎî© ÌïúÎã§.
+	// ÏïÑÍ∑ÄÎèôÍµ¥Ïù¥Î©¥, Ï∂úÍµ¨Î°ú...
 	// by rtsummit
 	if (!SECTREE_MANAGER::instance().GetValidLocation(pTab->lMapIndex, pTab->x, pTab->y, lMapIndex, pos, d->GetEmpire()))
 	{
@@ -416,17 +412,6 @@ void CInputDB::PlayerLoad(LPDESC d, const char * data)
 		snprintf(buf, sizeof(buf), "%s %d %d %d %d",
 				ch->GetDesc()->GetHostName(), ch->GetGold(), g_bChannel, ch->GetMapIndex(), ch->GetAlignment());
 		LogManager::instance().CharLog(ch, 0, "LOGIN", buf);
-
-		if (LC_IsYMIR() || LC_IsKorea() || LC_IsBrazil() || LC_IsJapan())
-		{
-			LogManager::instance().LoginLog(true, 
-					ch->GetDesc()->GetAccountTable().id, ch->GetPlayerID(), ch->GetLevel(), ch->GetJob(), ch->GetRealPoint(POINT_PLAYTIME));
-
-			if (LC_IsBrazil() != true )
-			{
-				ch->SetPCBang(CPCBangManager::instance().IsPCBangIP(ch->GetDesc()->GetHostName()));
-			}
-		}
 	}
 
 	d->SetPhase(PHASE_LOADING);
@@ -479,11 +464,11 @@ void CInputDB::Boot(const char* data)
 {
 	signal_timer_disable();
 
-	// ∆–≈∂ ªÁ¿Ã¡Ó √º≈©
+	// Ìå®ÌÇ∑ ÏÇ¨Ïù¥Ï¶à Ï≤¥ÌÅ¨
 	DWORD dwPacketSize = decode_4bytes(data);
 	data += 4;
 
-	// ∆–≈∂ πˆ¿¸ √º≈©
+	// Ìå®ÌÇ∑ Î≤ÑÏ†Ñ Ï≤¥ÌÅ¨
 	BYTE bVersion = decode_byte(data);
 	data += 1;
 
@@ -802,7 +787,7 @@ void CInputDB::Boot(const char* data)
 	data += size * sizeof(TItemIDRangeTable);
 
 	//ADMIN_MANAGER
-	//∞¸∏Æ¿⁄ µÓ∑œ
+	//Í¥ÄÎ¶¨Ïûê Îì±Î°ù
 	int ChunkSize = decode_2bytes(data );
 	data += 2;
 	int HostSize = decode_2bytes(data );
@@ -998,16 +983,8 @@ void CInputDB::Boot(const char* data)
 		CMobManager::instance().DumpRegenCount("mob_count");
 	}
 
-	CPCBangManager::instance().RequestUpdateIPList(0);
-
 	// castle_boot
 	castle_boot();
-
-	// request blocked_country_ip
-	{
-		db_clientdesc->DBPacket(HEADER_GD_BLOCK_COUNTRY_IP, 0, NULL, 0);
-		SPDLOG_TRACE("<sent HEADER_GD_BLOCK_COUNTRY_IP>");
-	}
 }
 
 EVENTINFO(quest_login_event_info)
@@ -1157,7 +1134,7 @@ void CInputDB::SafeboxLoad(LPDESC d, const char * c_pData)
 	//PREVENT_TRADE_WINDOW
 	if (ch->GetShopOwner() || ch->GetExchange() || ch->GetMyShop() || ch->IsCubeOpen() )
 	{
-		d->GetCharacter()->ChatPacket(CHAT_TYPE_INFO, LC_TEXT("¥Ÿ∏•∞≈∑°√¢¿Ã ø≠∏∞ªÛ≈¬ø°º≠¥¬ √¢∞Ì∏¶ ø≠ºˆ∞° æ¯Ω¿¥œ¥Ÿ." ) );
+		d->GetCharacter()->ChatPacket(CHAT_TYPE_INFO, LC_TEXT("You cannot open a Storeroom while another window is open." ) );
 		d->GetCharacter()->CancelSafeboxLoad();
 		return;
 	}
@@ -1170,7 +1147,7 @@ void CInputDB::SafeboxLoad(LPDESC d, const char * c_pData)
 	// END_OF_ADD_PREMIUM
 
 	//if (d->GetCharacter()->IsEquipUniqueItem(UNIQUE_ITEM_SAFEBOX_EXPAND))
-	//bSize = 3; // √¢∞Ì»Æ¿Â±«
+	//bSize = 3; // Ï∞ΩÍ≥†ÌôïÏû•Í∂å
 
 	//d->GetCharacter()->LoadSafebox(p->bSize * SAFEBOX_PAGE_SIZE, p->dwGold, p->wItemCount, (TPlayerItem *) (c_pData + sizeof(TSafeboxTable)));
 	d->GetCharacter()->LoadSafebox(bSize * SAFEBOX_PAGE_SIZE, p->dwGold, p->wItemCount, (TPlayerItem *) (c_pData + sizeof(TSafeboxTable)));
@@ -1190,7 +1167,7 @@ void CInputDB::SafeboxChangeSize(LPDESC d, const char * c_pData)
 }
 
 //
-// @version	05/06/20 Bang2ni - ReqSafeboxLoad ¿« √Îº“
+// @version	05/06/20 Bang2ni - ReqSafeboxLoad Ïùò Ï∑®ÏÜå
 //
 void CInputDB::SafeboxWrongPassword(LPDESC d)
 {
@@ -1218,11 +1195,11 @@ void CInputDB::SafeboxChangePasswordAnswer(LPDESC d, const char* c_pData)
 	TSafeboxChangePasswordPacketAnswer* p = (TSafeboxChangePasswordPacketAnswer*) c_pData;
 	if (p->flag)
 	{
-		d->GetCharacter()->ChatPacket(CHAT_TYPE_INFO, LC_TEXT("<√¢∞Ì> √¢∞Ì ∫Òπ–π¯»£∞° ∫Ø∞Êµ«æ˙Ω¿¥œ¥Ÿ."));
+		d->GetCharacter()->ChatPacket(CHAT_TYPE_INFO, LC_TEXT("[Storeroom] Storeroom password has been changed."));
 	}
 	else
 	{
-		d->GetCharacter()->ChatPacket(CHAT_TYPE_INFO, LC_TEXT("<√¢∞Ì> ±‚¡∏ ∫Òπ–π¯»£∞° ∆≤∑»Ω¿¥œ¥Ÿ."));
+		d->GetCharacter()->ChatPacket(CHAT_TYPE_INFO, LC_TEXT("[Storeroom] You have entered the wrong password."));
 	}
 }
 
@@ -1250,7 +1227,7 @@ void CInputDB::LoginAlready(LPDESC d, const char * c_pData)
 	if (!d)
 		return;
 
-	// INTERNATIONAL_VERSION ¿ÃπÃ ¡¢º”¡ﬂ¿Ã∏È ¡¢º” ≤˜¿Ω
+	// INTERNATIONAL_VERSION Ïù¥ÎØ∏ Ï†ëÏÜçÏ§ëÏù¥Î©¥ Ï†ëÏÜç ÎÅäÏùå
 	{ 
 		TPacketDGLoginAlready * p = (TPacketDGLoginAlready *) c_pData;
 
@@ -1705,7 +1682,7 @@ void CInputDB::ReloadProto(const char * c_pData)
 
 	CMotionManager::instance().Build();
 
-	CHARACTER_MANAGER::instance().for_each_pc(std::mem_fun(&CHARACTER::ComputePoints));
+	CHARACTER_MANAGER::instance().for_each_pc([](auto& pc) { pc->ComputePoints(); });
 }
 
 void CInputDB::GuildSkillUsableChange(const char* c_pData)
@@ -1730,11 +1707,11 @@ void CInputDB::AuthLogin(LPDESC d, const char * c_pData)
 
 	if (bResult)
 	{
-		// Panama æœ»£»≠ ∆—ø° « ø‰«— ≈∞ ∫∏≥ª±‚
+		// Panama ÏïîÌò∏Ìôî Ìå©Ïóê ÌïÑÏöîÌïú ÌÇ§ Î≥¥ÎÇ¥Í∏∞
 		SendPanamaList(d);
 		ptoc.dwLoginKey = d->GetLoginKey();
 
-		//NOTE: AuthSucess∫∏¥Ÿ ∏’¿˙ ∫∏≥ªæﬂ¡ˆ æ»±◊∑Ø∏È PHASE Close∞° µ«º≠ ∫∏≥ª¡ˆ¡ˆ æ ¥¬¥Ÿ.-_-
+		//NOTE: AuthSucessÎ≥¥Îã§ Î®ºÏ†Ä Î≥¥ÎÇ¥ÏïºÏßÄ ÏïàÍ∑∏Îü¨Î©¥ PHASE CloseÍ∞Ä ÎêòÏÑú Î≥¥ÎÇ¥ÏßÄÏßÄ ÏïäÎäîÎã§.-_-
 		//Send Client Package CryptKey
 		{
 			DESC_MANAGER::instance().SendClientPackageCryptKey(d);
@@ -1762,7 +1739,7 @@ void CInputDB::ChangeEmpirePriv(const char* c_pData)
 }
 
 /**
- * @version 05/06/08	Bang2ni - ¡ˆº”Ω√∞£ √ﬂ∞°
+ * @version 05/06/08	Bang2ni - ÏßÄÏÜçÏãúÍ∞Ñ Ï∂îÍ∞Ä
  */
 void CInputDB::ChangeGuildPriv(const char* c_pData)
 {
@@ -1838,90 +1815,6 @@ void CInputDB::UpdateLand(const char * c_pData)
 	CManager::instance().UpdateLand((TLand *) c_pData);
 }
 
-////////////////////////////////////////////////////////////////////
-// Billing
-////////////////////////////////////////////////////////////////////
-void CInputDB::BillingRepair(const char * c_pData)
-{
-	DWORD dwCount = *(DWORD *) c_pData;
-	c_pData += sizeof(DWORD);
-
-	TPacketBillingRepair * p = (TPacketBillingRepair *) c_pData;
-
-	for (DWORD i = 0; i < dwCount; ++i, ++p)
-	{
-		CLoginData * pkLD = M2_NEW CLoginData;
-
-		pkLD->SetKey(p->dwLoginKey);
-		pkLD->SetLogin(p->szLogin);
-		pkLD->SetIP(p->szHost);
-
-		SPDLOG_INFO("BILLING: REPAIR {} host {}", p->szLogin, p->szHost);
-	}
-}
-
-void CInputDB::BillingExpire(const char * c_pData)
-{
-	TPacketBillingExpire * p = (TPacketBillingExpire *) c_pData;
-
-	LPDESC d = DESC_MANAGER::instance().FindByLoginName(p->szLogin);
-
-	if (!d)
-		return;
-
-	LPCHARACTER ch = d->GetCharacter();
-
-	if (p->dwRemainSeconds <= 60)
-	{
-		int i = std::max<int>(5, p->dwRemainSeconds);
-		SPDLOG_INFO("BILLING_EXPIRE: {} {}", p->szLogin, p->dwRemainSeconds);
-		d->DelayedDisconnect(i);
-	}
-	else
-	{
-		if ((p->dwRemainSeconds - d->GetBillingExpireSecond()) > 60)
-		{
-			d->SetBillingExpireSecond(p->dwRemainSeconds);
-
-			if (ch)
-				ch->ChatPacket(CHAT_TYPE_INFO, LC_TEXT("∞·¿Á±‚∞£¿Ã %d∫– »ƒ ∏∏∑· µÀ¥œ¥Ÿ."), (p->dwRemainSeconds / 60));
-		}
-	}
-}
-
-void CInputDB::BillingLogin(const char * c_pData)
-{
-	if (NULL == c_pData)
-		return;
-
-	TPacketBillingLogin * p;
-
-	DWORD dwCount = *(DWORD *) c_pData;
-	c_pData += sizeof(DWORD);
-
-	p = (TPacketBillingLogin *) c_pData;
-
-	for (DWORD i = 0; i < dwCount; ++i, ++p)
-	{
-		DBManager::instance().SetBilling(p->dwLoginKey, p->bLogin);
-	}
-}
-
-void CInputDB::BillingCheck(const char * c_pData)
-{
-	DWORD size = *(DWORD *) c_pData;
-	c_pData += sizeof(DWORD);
-
-	for (DWORD i = 0; i < size; ++i)
-	{
-		DWORD dwKey = *(DWORD *) c_pData;
-		c_pData += sizeof(DWORD);
-
-		SPDLOG_INFO("BILLING: NOT_LOGIN {}", dwKey);
-		DBManager::instance().SetBilling(dwKey, 0, true);
-	}
-}
-
 void CInputDB::Notice(const char * c_pData)
 {
 	extern void SendNotice(const char * c_pszBuf);
@@ -1933,61 +1826,6 @@ void CInputDB::Notice(const char * c_pData)
 
 	//SendNotice(LC_TEXT(szBuf));
 	SendNotice(szBuf);
-}
-
-void CInputDB::VCard(const char * c_pData)
-{
-	TPacketGDVCard * p = (TPacketGDVCard *) c_pData;
-
-	SPDLOG_DEBUG("VCARD: {} {} {} {} {}", p->dwID, p->szSellCharacter, p->szSellAccount, p->szBuyCharacter, p->szBuyAccount);
-
-	std::unique_ptr<SQLMsg> pmsg(DBManager::instance().DirectQuery("SELECT sell_account, buy_account, time FROM vcard WHERE id=%u", p->dwID));
-	if (pmsg->Get()->uiNumRows != 1)
-	{
-		SPDLOG_ERROR("VCARD_FAIL: no data");
-		return;
-	}
-
-	MYSQL_ROW row = mysql_fetch_row(pmsg->Get()->pSQLResult);
-
-	if (strcmp(row[0], p->szSellAccount))
-	{
-        SPDLOG_ERROR("VCARD_FAIL: sell account differ {}", row[0]);
-		return;
-	}
-
-	if (!row[1] || *row[1])
-	{
-        SPDLOG_ERROR("VCARD_FAIL: buy account already exist");
-		return;
-	}
-
-	int time = 0;
-	str_to_number(time, row[2]);
-
-	if (!row[2] || time < 0)
-	{
-        SPDLOG_ERROR("VCARD_FAIL: time null");
-		return;
-	}
-
-	std::unique_ptr<SQLMsg> pmsg1(DBManager::instance().DirectQuery("UPDATE GameTime SET LimitTime=LimitTime+%d WHERE UserID='%s'", time, p->szBuyAccount));
-
-	if (pmsg1->Get()->uiAffectedRows == 0 || pmsg1->Get()->uiAffectedRows == (uint32_t)-1)
-	{
-        SPDLOG_ERROR("VCARD_FAIL: cannot modify GameTime table");
-		return;
-	}
-
-	std::unique_ptr<SQLMsg> pmsg2(DBManager::instance().DirectQuery("UPDATE vcard,GameTime SET sell_pid='%s', buy_pid='%s', buy_account='%s', sell_time=NOW(), new_time=GameTime.LimitTime WHERE vcard.id=%u AND GameTime.UserID='%s'", p->szSellCharacter, p->szBuyCharacter, p->szBuyAccount, p->dwID, p->szBuyAccount));
-
-	if (pmsg2->Get()->uiAffectedRows == 0 || pmsg2->Get()->uiAffectedRows == (uint32_t)-1)
-	{
-        SPDLOG_ERROR("VCARD_FAIL: cannot modify vcard table");
-		return;
-	}
-
-	SPDLOG_DEBUG("VCARD_SUCCESS: {} {}", p->szBuyAccount, p->szBuyCharacter);
 }
 
 void CInputDB::GuildWarReserveAdd(TGuildWarReserve * p)
@@ -2101,7 +1939,7 @@ void CInputDB::ReloadAdmin(const char * c_pData )
 
 ////////////////////////////////////////////////////////////////////
 // Analyze
-// @version	05/06/10 Bang2ni - æ∆¿Ã≈€ ∞°∞›¡§∫∏ ∏ÆΩ∫∆Æ ∆–≈∂(HEADER_DG_MYSHOP_PRICELIST_RES) √≥∏Æ∑Á∆æ √ﬂ∞°.
+// @version	05/06/10 Bang2ni - ÏïÑÏù¥ÌÖú Í∞ÄÍ≤©Ï†ïÎ≥¥ Î¶¨Ïä§Ìä∏ Ìå®ÌÇ∑(HEADER_DG_MYSHOP_PRICELIST_RES) Ï≤òÎ¶¨Î£®Ìã¥ Ï∂îÍ∞Ä.
 ////////////////////////////////////////////////////////////////////
 int CInputDB::Analyze(LPDESC d, BYTE bHeader, const char * c_pData)
 {
@@ -2116,11 +1954,11 @@ int CInputDB::Analyze(LPDESC d, BYTE bHeader, const char * c_pData)
 		break;
 
 	case HEADER_DG_LOGIN_NOT_EXIST:
-		LoginFailure(DESC_MANAGER::instance().FindByHandle(m_dwHandle), "NOID");
+		LoginFailure(DESC_MANAGER::instance().FindByHandle(m_dwHandle), "WRONGCRD");
 		break;
 
 	case HEADER_DG_LOGIN_WRONG_PASSWD:
-		LoginFailure(DESC_MANAGER::instance().FindByHandle(m_dwHandle), "WRONGPWD");
+		LoginFailure(DESC_MANAGER::instance().FindByHandle(m_dwHandle), "WRONGCRD");
 		break;
 
 	case HEADER_DG_LOGIN_ALREADY:
@@ -2318,26 +2156,6 @@ int CInputDB::Analyze(LPDESC d, BYTE bHeader, const char * c_pData)
 		SetEventFlag(c_pData);
 		break;
 
-	case HEADER_DG_BILLING_REPAIR:
-		BillingRepair(c_pData);
-		break;
-
-	case HEADER_DG_BILLING_EXPIRE:
-		BillingExpire(c_pData);
-		break;
-
-	case HEADER_DG_BILLING_LOGIN:
-		BillingLogin(c_pData);
-		break;
-
-	case HEADER_DG_BILLING_CHECK:
-		BillingCheck(c_pData);
-		break;
-
-	case HEADER_DG_VCARD:
-		VCard(c_pData);
-		break;
-
 	case HEADER_DG_CREATE_OBJECT:
 		CreateObject(c_pData);
 		break;
@@ -2426,13 +2244,6 @@ int CInputDB::Analyze(LPDESC d, BYTE bHeader, const char * c_pData)
 		UpdateMonarchInfo((TMonarchInfo*)c_pData);
 		break;
 
-	case HEADER_DG_BLOCK_COUNTRY_IP:
-		this->AddBlockCountryIp((TPacketBlockCountryIp *) c_pData);
-		break;
-	case HEADER_DG_BLOCK_EXCEPTION:
-		this->BlockException((TPacketBlockException *) c_pData);
-		break;
-
 	case HEADER_DG_ACK_CHANGE_GUILD_MASTER :
 		this->GuildChangeMaster((TPacketChangeGuildMaster*) c_pData);
 		break;	
@@ -2450,7 +2261,7 @@ int CInputDB::Analyze(LPDESC d, BYTE bHeader, const char * c_pData)
 	case HEADER_DG_NEED_LOGIN_LOG:
 		DetailLog( (TPacketNeedLoginLogInfo*) c_pData );
 		break;
-	// µ∂¿œ º±π∞ ±‚¥… ≈◊Ω∫∆Æ
+	// ÎèÖÏùº ÏÑ†Î¨º Í∏∞Îä• ÌÖåÏä§Ìä∏
 	case HEADER_DG_ITEMAWARD_INFORMER:
 		ItemAwardInformer((TPacketItemAwardInfromer*) c_pData);
 		break;
@@ -2530,7 +2341,7 @@ void CInputDB::AddMonarchMoney(LPDESC d, const char * data )
 	if (ch)
 	{
 		if (Random::get(1, 100) > 95)
-			ch->ChatPacket(CHAT_TYPE_INFO, LC_TEXT("«ˆ¿Á %s ±π∞Ìø°¥¬ %u ¿« µ∑¿Ã ¿÷Ω¿¥œ¥Ÿ"), EMPIRE_NAME(Empire), CMonarch::instance().GetMoney(Empire));
+			ch->ChatPacket(CHAT_TYPE_INFO, LC_TEXT("There is currently %u Yang in the %s treasury"), EMPIRE_NAME(Empire), CMonarch::instance().GetMoney(Empire));
 	}
 }
 	
@@ -2550,7 +2361,7 @@ void CInputDB::DecMonarchMoney(LPDESC d, const char * data)
 
 	if (ch)
 	{
-		ch->ChatPacket(CHAT_TYPE_INFO, LC_TEXT("«ˆ¿Á %s ±π∞Ìø°¥¬ %d ¿« µ∑¿Ã ¿÷Ω¿¥œ¥Ÿ"), EMPIRE_NAME(Empire), CMonarch::instance().GetMoney(Empire));
+		ch->ChatPacket(CHAT_TYPE_INFO, LC_TEXT("%s still has %d Yang available."), EMPIRE_NAME(Empire), CMonarch::instance().GetMoney(Empire));
 	}
 }
 
@@ -2571,14 +2382,14 @@ void CInputDB::TakeMonarchMoney(LPDESC d, const char * data)
 			return;
 
 		LPCHARACTER ch = d->GetCharacter();
-		ch->ChatPacket(CHAT_TYPE_INFO, LC_TEXT("±π∞Ìø° µ∑¿Ã ∫Œ¡∑«œ∞≈≥™ µ∑¿ª ∞°¡Æø√ºˆ æ¯¥¬ ªÛ»≤¿‘¥œ¥Ÿ"));
+		ch->ChatPacket(CHAT_TYPE_INFO, LC_TEXT("You do not have enough Yang."));
 	}
 }
 
 void CInputDB::ChangeMonarchLord(TPacketChangeMonarchLordACK* info)
 {
 	char notice[256];
-	snprintf(notice, sizeof(notice), LC_TEXT("%s¿« ±∫¡÷∞° %s ¥‘¿∏∑Œ ±≥√ºµ«æ˙Ω¿¥œ¥Ÿ."), EMPIRE_NAME(info->bEmpire), info->szName);
+	snprintf(notice, sizeof(notice), LC_TEXT("The emperor of %s has changed to %s."), EMPIRE_NAME(info->bEmpire), info->szName);
 	SendNotice(notice);
 }
 
@@ -2588,16 +2399,6 @@ void CInputDB::UpdateMonarchInfo(TMonarchInfo* info)
 	SPDLOG_INFO("MONARCH INFO UPDATED");
 }
 
-void CInputDB::AddBlockCountryIp(TPacketBlockCountryIp * data)
-{
-	add_blocked_country_ip(data);
-}
-
-void CInputDB::BlockException(TPacketBlockException *data)
-{
-	block_exception(data);
-}
-
 void CInputDB::GuildChangeMaster(TPacketChangeGuildMaster* p)
 {
 	CGuildManager::instance().ChangeMaster(p->dwGuildID);
@@ -2605,20 +2406,17 @@ void CInputDB::GuildChangeMaster(TPacketChangeGuildMaster* p)
 
 void CInputDB::DetailLog(const TPacketNeedLoginLogInfo* info)
 {
-	if (true == LC_IsEurope() || true == LC_IsYMIR() || true == LC_IsKorea() )
-	{
-		LPCHARACTER pChar = CHARACTER_MANAGER::instance().FindByPID( info->dwPlayerID );
+	LPCHARACTER pChar = CHARACTER_MANAGER::instance().FindByPID( info->dwPlayerID );
 
-		if (NULL != pChar)
-		{
-			LogManager::instance().DetailLoginLog(true, pChar);
-		}
+	if (NULL != pChar)
+	{
+		LogManager::instance().DetailLoginLog(true, pChar);
 	}
 }
 
 void CInputDB::ItemAwardInformer(TPacketItemAwardInfromer *data)
 {	
-	LPDESC d = DESC_MANAGER::instance().FindByLoginName(data->login);	//login¡§∫∏
+	LPDESC d = DESC_MANAGER::instance().FindByLoginName(data->login);	//loginÏ†ïÎ≥¥
 	
 	if(d == NULL)
 		return;
@@ -2627,12 +2425,12 @@ void CInputDB::ItemAwardInformer(TPacketItemAwardInfromer *data)
 		if (d->GetCharacter())
 		{
 			LPCHARACTER ch = d->GetCharacter();	
-			ch->SetItemAward_vnum(data->vnum);	// ch ø° ¿”Ω√ ¿˙¿Â«ÿ≥˘¥Ÿ∞° QuestLoad «‘ºˆø°º≠ √≥∏Æ
+			ch->SetItemAward_vnum(data->vnum);	// ch Ïóê ÏûÑÏãú Ï†ÄÏû•Ìï¥ÎÜ®Îã§Í∞Ä QuestLoad Ìï®ÏàòÏóêÏÑú Ï≤òÎ¶¨
 			ch->SetItemAward_cmd(data->command);		
 
-			if(d->IsPhase(PHASE_GAME))			//∞‘¿”∆‰¿Ã¡Ó¿œ∂ß
+			if(d->IsPhase(PHASE_GAME))			//Í≤åÏûÑÌéòÏù¥Ï¶àÏùºÎïå
 			{
-				quest::CQuestManager::instance().ItemInformer(ch->GetPlayerID(),ch->GetItemAward_vnum());	//questmanager »£√‚
+				quest::CQuestManager::instance().ItemInformer(ch->GetPlayerID(),ch->GetItemAward_vnum());	//questmanager Ìò∏Ï∂ú
 			}
 		}
 	}

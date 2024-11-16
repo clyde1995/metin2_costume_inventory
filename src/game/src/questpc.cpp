@@ -165,7 +165,7 @@ namespace quest
 	{
 		RemoveTimer(name);
 		m_TimerMap.insert(make_pair(name, pEvent));
-		SPDLOG_DEBUG("QUEST add timer {} {}", (void*) get_pointer(pEvent), m_TimerMap.size());
+		SPDLOG_DEBUG("QUEST add timer {} {}", (void*) pEvent.get(), m_TimerMap.size());
 	}
 
 	void PC::RemoveTimerNotCancel(const string & name)
@@ -174,7 +174,7 @@ namespace quest
 
 		if (it != m_TimerMap.end())
 		{
-			SPDLOG_DEBUG("QUEST remove with no cancel {}", (void*) get_pointer(it->second));
+			SPDLOG_DEBUG("QUEST remove with no cancel {}", (void*) it->second.get());
 			m_TimerMap.erase(it);
 		}
 
@@ -187,7 +187,7 @@ namespace quest
 
 		if (it != m_TimerMap.end())
 		{
-			SPDLOG_DEBUG("QUEST remove timer {}", (void*) get_pointer(it->second));
+			SPDLOG_DEBUG("QUEST remove timer {}", (void*) it->second.get());
 			CancelTimerEvent(&it->second);
 			m_TimerMap.erase(it);
 		}
@@ -307,10 +307,10 @@ namespace quest
 		{
 			LPCHARACTER npc = CQuestManager::instance().GetCurrentNPCCharacterPtr();
 			LPCHARACTER ch = CQuestManager::instance().GetCurrentCharacterPtr();
-			// npc ÀÖ¾ú´ø °æ¿ì
+			// npc ìžˆì—ˆë˜ ê²½ìš°
 			if (npc && !npc->IsPC())
 			{
-				// ±× ¿£ÇÇ¾¾°¡ ³ª¿¡°Ô ¶ôÀÎ °æ¿ì
+				// ê·¸ ì—”í”¼ì”¨ê°€ ë‚˜ì—ê²Œ ë½ì¸ ê²½ìš°
 				if (ch->GetPlayerID() == npc->GetQuestNPCID())
 				{
 					npc->SetQuestNPCID(0);
@@ -623,7 +623,7 @@ namespace quest
 	{
 		if (m_bIsGivenReward)
 		{
-			ch->ChatPacket(CHAT_TYPE_INFO, LC_TEXT("<Äù½ºÆ®> ÀÌÀü¿¡ °°Àº º¸»óÀ» ¹ÞÀº ÀûÀÌ ÀÖ¾î ´Ù½Ã ¹ÞÁö ¾Ê½À´Ï´Ù."));
+			ch->ChatPacket(CHAT_TYPE_INFO, LC_TEXT("[Quest] You have already received your reward."));
 			m_bIsGivenReward = false;
 		}
 
