@@ -1682,7 +1682,7 @@ void CInputDB::ReloadProto(const char * c_pData)
 
 	CMotionManager::instance().Build();
 
-	CHARACTER_MANAGER::instance().for_each_pc(std::mem_fun(&CHARACTER::ComputePoints));
+	CHARACTER_MANAGER::instance().for_each_pc([](auto& pc) { pc->ComputePoints(); });
 }
 
 void CInputDB::GuildSkillUsableChange(const char* c_pData)

@@ -284,7 +284,7 @@ int CGuildManager::GetRank(CGuild* g)
 	return rank;
 }
 
-struct FGuildCompare : public std::binary_function<CGuild*, CGuild*, bool>
+struct FGuildCompare
 {
 	bool operator () (CGuild* g1, CGuild* g2) const
 	{
@@ -942,16 +942,13 @@ std::vector<CGuildWarReserveForGame *> & CGuildManager::GetReserveWarRef()
 
 void CGuildManager::ChangeMaster(DWORD dwGID)
 {
-	TGuildMap::iterator iter = m_mapGuild.find(dwGID);
+	auto iter = m_mapGuild.find(dwGID);
 
-	if ( iter != m_mapGuild.end() )
-	{
+	if (iter != m_mapGuild.end())
 		iter->second->Load(dwGID);
-	}
 
 	// 업데이트된 정보 보내주기
-	DBManager::instance().FuncQuery(std::bind1st(std::mem_fun(&CGuild::SendGuildDataUpdateToAllMember), iter->second), 
+	DBManager::instance().FuncQuery([iter](auto const& msg) { iter->second->SendGuildDataUpdateToAllMember(msg); },
 			"SELECT 1");
-
 }
 

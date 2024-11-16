@@ -1009,7 +1009,8 @@ void CHARACTER::ItemDropPenalty(LPCHARACTER pkKiller)
 
 		if (!vec_bSlots.empty())
 		{
-			random_shuffle(vec_bSlots.begin(), vec_bSlots.end());
+            unsigned seed = std::chrono::system_clock::now().time_since_epoch().count();
+			std::shuffle(vec_bSlots.begin(), vec_bSlots.end(), std::default_random_engine(seed));
 
 			int iQty = std::min<int>(vec_bSlots.size(), r.iInventoryQty);
 
@@ -1041,7 +1042,9 @@ void CHARACTER::ItemDropPenalty(LPCHARACTER pkKiller)
 
 		if (!vec_bSlots.empty())
 		{
-			random_shuffle(vec_bSlots.begin(), vec_bSlots.end());
+            unsigned seed = std::chrono::system_clock::now().time_since_epoch().count();
+            std::shuffle(vec_bSlots.begin(), vec_bSlots.end(), std::default_random_engine(seed));
+
 			int iQty;
 
 			if (isDropAllEquipments)

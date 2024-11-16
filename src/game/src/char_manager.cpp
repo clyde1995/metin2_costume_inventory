@@ -663,7 +663,7 @@ void CHARACTER_MANAGER::Update(int iPulse)
 			else
 			{
 				//for_each(v.begin(), v.end(), mem_fun(&CFSM::Update));
-				for_each(v.begin(), v.end(), bind2nd(mem_fun(&CHARACTER::UpdateCharacter), iPulse));
+                for (auto& ch : v) ch->UpdateCharacter(iPulse);
 			}
 		}
 
@@ -678,7 +678,7 @@ void CHARACTER_MANAGER::Update(int iPulse)
 			v.reserve(m_set_pkChrState.size());
 			transform(m_set_pkChrState.begin(), m_set_pkChrState.end(), back_inserter(v), identity<CHARACTER_SET::value_type>());
 
-			for_each(v.begin(), v.end(), bind2nd(mem_fun(&CHARACTER::UpdateStateMachine), iPulse));
+			for (auto& ch : v) ch->UpdateStateMachine(iPulse);
 		}
 	}
 
@@ -688,8 +688,7 @@ void CHARACTER_MANAGER::Update(int iPulse)
 
 		if (CHARACTER_MANAGER::instance().GetCharactersByRaceNum(xmas::MOB_SANTA_VNUM, i))
 		{
-			for_each(i.begin(), i.end(),
-					bind2nd(mem_fun(&CHARACTER::UpdateStateMachine), iPulse));
+			for (auto& ch : i) ch->UpdateStateMachine(iPulse);
 		}
 	}
 
