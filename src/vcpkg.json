@@ -18,6 +18,10 @@
     {
       "name": "python2",
       "version>=": "2.7.18#3"
+    },
+    {
+      "name": "directxsdk",
+      "version>=": "jun10"
     }
   ]
 }

@@ -265,22 +265,17 @@ LEFT_TIME	Kalan Süre
 LOGIN_CONNECT_FAILURE	Sunucuya baðlanýrken hata
 LOGIN_CONNECT_SUCCESS	Sunucuya baðlandýn.
 LOGIN_CONNETING	Sunucuya baðlanýyorsun...
-LOGIN_FAILURE_ALREAY	Hesap zaten baðlý.
-LOGIN_FAILURE_BE_SAME_KEY	Kayýt problemi
+LOGIN_FAILURE_ALREADY	Hesap zaten baðlý.
 LOGIN_FAILURE_BLOCK_ID	Hesabýnýz engellendi!
 LOGIN_FAILURE_BLOCK_LOGIN	Lütfen baþka server seç!
-LOGIN_FAILURE_NOBILL	Hesabýnýzýn oyun süresi yok.
 LOGIN_FAILURE_NOT_AVAIL	Hesabýnýz kullanýlamaz.
-LOGIN_FAILURE_NOT_EXIST_ID	Hesap ismi veya þifre yanlýþ.
 LOGIN_FAILURE_REPAIR_ID	Bu hesap için, nesneler yüklendi.
 LOGIN_FAILURE_SAMELOGIN	Biri senin hesabýnla giriþ yaptý.
 LOGIN_FAILURE_SHUTDOWN	Sunucu henüz açýlmadý.
 LOGIN_FAILURE_TOO_MANY_USER	Çok fazla kullanýcý baðlý olduðu için baðlanamazsýnýz.
 LOGIN_FAILURE_UNKNOWN	Bilinmeyen bir nedenle kaydolamadýnýz.
 LOGIN_FAILURE_WEB_BLOCK	Web sitesine eriþiminiz engellendi. Lütfen E-Postanýzý kontrol ediniz.
-LOGIN_FAILURE_WRONG_MATRIX_CARD_NUMBER	Yanlýþ numara girdiniz.
-LOGIN_FAILURE_WRONG_MATRIX_CARD_NUMBER_TRIPLE	3 kere yanlýþ numara girdiniz. Baðlantýnýz kesildi.
-LOGIN_FAILURE_WRONG_PASSWORD	Hesap ismi veya þifre yanlýþ.
+LOGIN_FAILURE_WRONG_CREDENTIALS	Hesap ismi veya þifre yanlýþ.
 LOGIN_INPUT_ID	ID nizi yazýn.
 LOGIN_INPUT_PASSWORD	Þifreyi gir.
 LOGIN_PROCESSING	Giriþ iþlemi yapýlýyor...

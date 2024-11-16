@@ -32,7 +32,7 @@
 
 ///////////////////////////////////////////////////////////////////////  
 //	Include Files
-#include <SpeedTreeRT.h>
+#include <speedtree/SpeedTreeRT.h>
 #include "SpeedTreeWrapper.h"
 
 #include <vector>
@@ -52,7 +52,7 @@
 ///////////////////////////////////////////////////////////////////////  
 //	class CSpeedTreeForest declaration
 
-class CSpeedTreeForest
+class CSpeedTreeForest : public CSingleton<CSpeedTreeForest>
 {
 	public:
 		typedef std::map<DWORD, CSpeedTreeWrapper *> TTreeMap;
@@ -71,8 +71,6 @@ class CSpeedTreeForest
 		CSpeedTreeWrapper *			CreateInstance(float x, float y, float z, DWORD dwTreeCRC, const char * c_pszTreeName);
 		void						DeleteInstance(CSpeedTreeWrapper * pTree);
 
-		//void						SetLodLimits(void);
-
 		void						UpdateSystem(float fCurrentTime);
 
 		void						Clear();
@@ -90,8 +88,10 @@ class CSpeedTreeForest
 		
 		// overridden by specific graphics API
 		virtual	void				UploadWindMatrix(unsigned int uiLocation, const float* pMatrix) const = 0;
-		virtual void				Render(unsigned long ulRenderBitVector) = 0;
-		
+		virtual void				Render(unsigned long ulRenderBitVector = Forest_RenderAll) = 0;
+		virtual bool				SetRenderingDevice() = 0;
+		virtual	void				UpdateCompundMatrix(const D3DXVECTOR3& c_rEyeVec, const D3DXMATRIX& c_rmatView, const D3DXMATRIX& c_rmatProj) = 0;
+
 	protected:
 		TTreeMap					m_pMainTreeMap;
 

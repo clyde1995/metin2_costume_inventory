@@ -350,7 +350,6 @@ class SelectCharacterWindow(ui.Window):
 	def SameLoginDisconnect(self):
 		self.stream.popupWindow.Close()
 		self.stream.popupWindow.Open(localeInfo.LOGIN_FAILURE_SAMELOGIN, self.ExitSelect, localeInfo.UI_OK)
-        #self.stream.popupWindow.Open(localeInfo.LOGIN_FAILURE_ALREAY, app.Exit, localeInfo.UI_OK)
         
 	def MakeCharacter(self, index, id, name, race, form, hair):
 		if 0 == id:

@@ -114,9 +114,7 @@ class CDXTCImage
 		
 		XDDPIXELFORMAT		m_xddPixelFormat;
 
-		bool LoadFromFile(const char * filename);		// true if success
-		bool LoadFromMemory(const BYTE * c_pbMap);
-		bool LoadHeaderFromMemory(const BYTE * c_pbMap);
+		bool LoadHeaderFromMemory(const BYTE * c_pbMap, int iSize);
 		bool Copy(int miplevel, BYTE * pbDest, long lDestPitch);
 
 		void Decompress(int miplevel, DWORD * pdwDest);
@@ -128,16 +126,6 @@ class CDXTCImage
 		VOID DecodePixelFormat(CHAR* strPixelFormat, XDDPIXELFORMAT* pddpf);
 
 		void Unextract(BYTE * pbDest, int iWidth, int iHeight, int iPitch);
-		/*
-		struct TimingInfo;			// defined in Image_DXTC.cpp
-		void RunTimingSession();	// run a few methods & time the code
-
-		// must use dxt5 texture
-		void Time_Decomp5_01(int ntimes, TimingInfo * info);
-		void Time_Decomp5_02(int ntimes, TimingInfo * info);
-		void Time_Decomp5_03(int ntimes, TimingInfo * info);
-		void Time_Decomp5_04(int ntimes, TimingInfo * info);
-		*/
 };
 
 #endif // #ifndef AFX_IMAGE_DXTC_H__4B89D8D0_7857_11D4_9630_00A0C996DE3D__INCLUDED_

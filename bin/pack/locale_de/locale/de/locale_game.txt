@@ -236,21 +236,16 @@ LEFT_TIME	Verbl. Zeit
 LOGIN_CONNECT_FAILURE	Fehler beim Verbinden mit dem Server.
 LOGIN_CONNECT_SUCCESS	Verbindung zum Server hergestellt.
 LOGIN_CONNETING	Du wirst mit dem Server verbunden...
-LOGIN_FAILURE_ALREAY	Dein Konto ist bereits verbunden.
-LOGIN_FAILURE_BE_SAME_KEY	Anmeldeproblem
+LOGIN_FAILURE_ALREADY	Dein Konto ist bereits verbunden.
 LOGIN_FAILURE_BLOCK_ID	Das Konto ist gesperrt.
 LOGIN_FAILURE_BLOCK_LOGIN	Bitte wähle einen anderen Server!
-LOGIN_FAILURE_NOBILL	Das Konto verfügt über keine Spielzeit.
 LOGIN_FAILURE_NOT_AVAIL	Das Konto ist nicht verfügbar.
-LOGIN_FAILURE_NOT_EXIST_ID	Accountname oder Passwort falsch.
 LOGIN_FAILURE_REPAIR_ID	Für das Konto werden gerade Gegenstände wiederhergestellt.
 LOGIN_FAILURE_SHUTDOWN	Der Server ist noch nicht offen.
 LOGIN_FAILURE_TOO_MANY_USER	Du konntest keine Verbindung herstellen, da es zu viele Spieler gibt.
 LOGIN_FAILURE_UNKNOWN	Du konntest dich aus unbekannten Gründen nicht anmelden.
 LOGIN_FAILURE_WEB_BLOCK	Du wurdest auf der Webseite geblockt. Bitte überprüfe deine E-Mails.
-LOGIN_FAILURE_WRONG_MATRIX_CARD_NUMBER	Du hast eine falsche Nr. eingegeben.
-LOGIN_FAILURE_WRONG_MATRIX_CARD_NUMBER_TRIPLE	Du hast dreimal eine falsche Nr. eingegeben. Deine Verbindung wird beendet.
-LOGIN_FAILURE_WRONG_PASSWORD	Accountname oder Passwort falsch.
+LOGIN_FAILURE_WRONG_CREDENTIALS	Accountname oder Passwort falsch.
 LOGIN_INPUT_ID	Gib die ID ein.
 LOGIN_INPUT_PASSWORD	Gib das Kennwort ein.
 LOGIN_PROCESSING	Anmeldevorgang läuft...

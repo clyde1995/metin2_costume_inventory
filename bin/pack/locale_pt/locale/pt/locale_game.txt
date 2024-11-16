@@ -265,22 +265,17 @@ LEFT_TIME	Tempo Restante
 LOGIN_CONNECT_FAILURE	Ocorreu um erro enquanto te ligavas ao Servidor.
 LOGIN_CONNECT_SUCCESS	Estás ligado ao Servidor.
 LOGIN_CONNETING	Vais ser ligado ao Servidor...
-LOGIN_FAILURE_ALREAY	A tua conta já está ligada.
-LOGIN_FAILURE_BE_SAME_KEY	Problema de registo.
+LOGIN_FAILURE_ALREADY	A tua conta já está ligada.
 LOGIN_FAILURE_BLOCK_ID	A tua conta está bloqueada.
 LOGIN_FAILURE_BLOCK_LOGIN	Por favor escolhe um dos outros Servidores!
-LOGIN_FAILURE_NOBILL	A tua conta não tinha tempo de jogo.
 LOGIN_FAILURE_NOT_AVAIL	A tua conta não pode ser usada.
-LOGIN_FAILURE_NOT_EXIST_ID	O nome da conta ou a palavra-passe está/ão incorrecta(s).
 LOGIN_FAILURE_REPAIR_ID	Foram restaurados Itens a esta conta.
 LOGIN_FAILURE_SAMELOGIN	Alguém se ligou à tua conta.
 LOGIN_FAILURE_SHUTDOWN	O Servidor ainda não está aberto.
 LOGIN_FAILURE_TOO_MANY_USER	Não te podes ligar ao Servidor porque estão muitos jogadores ligados.
 LOGIN_FAILURE_UNKNOWN	Não te foi possível registar por razões desconhecidas.
 LOGIN_FAILURE_WEB_BLOCK	Foste bloqueado no site, por favor verifica os teus E-mails.
-LOGIN_FAILURE_WRONG_MATRIX_CARD_NUMBER	Inseriste um número errado.
-LOGIN_FAILURE_WRONG_MATRIX_CARD_NUMBER_TRIPLE	Inseriste um número errado três vezes. /n A tua ligação vai ser anulada.
-LOGIN_FAILURE_WRONG_PASSWORD	O nome da conta ou a palavra-passe está/ão incorrecta(s).
+LOGIN_FAILURE_WRONG_CREDENTIALS	O nome da conta ou a palavra-passe está/ão incorrecta(s).
 LOGIN_INPUT_ID	Insere o ID.
 LOGIN_INPUT_PASSWORD	Insere a palavra-passe.
 LOGIN_PROCESSING	Processo de Login em progresso...

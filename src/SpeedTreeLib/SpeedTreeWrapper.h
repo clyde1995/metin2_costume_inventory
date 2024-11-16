@@ -29,17 +29,16 @@
 //
 
 #pragma once
-#pragma warning (disable : 4786)
 
-///////////////////////////////////////////////////////////////////////  
+///////////////////////////////////////////////////////////////////////
 //	Include files
 
 #include "SpeedTreeMaterial.h"
-#include <SpeedTreeRT.h>
+#include <speedtree/SpeedTreeRT.h>
 
-#include <d3d8.h>
-#include <d3d8types.h>
-#include <d3dx8.h>
+#include <d3d9.h>
+#include <d3d9types.h>
+#include <directxsdk/d3dx9.h>
 #include <vector>
 
 #include "../eterLib/GrpObjectInstance.h"
@@ -57,13 +56,12 @@
 #define SAFE_RELEASE(p)      { if (p) { (p)->Release(); (p) = NULL; } }
 #endif
 
-///////////////////////////////////////////////////////////////////////  
+///////////////////////////////////////////////////////////////////////
 //	class CSpeedTreeWrapper declaration
-#pragma warning(push)
-#pragma warning(disable:4100)
 
 class CSpeedTreeWrapper : public CGraphicObjectInstance
 {
+public:
 	enum
 	{
 		ID = TREE_OBJECT
@@ -72,13 +70,15 @@ class CSpeedTreeWrapper : public CGraphicObjectInstance
 	
 	// Collision Data
 protected:
-	virtual void OnUpdateCollisionData(const CStaticCollisionDataVector * pscdVector);
-	virtual void OnUpdateHeighInstance(CAttributeInstance * pAttributeInstance) {}
-	virtual bool OnGetObjectHeight(float fX, float fY, float * pfHeight) { return false; }
+	UINT GetCollisionObjectCount();
+	void GetCollisionObject(UINT nIndex, CSpeedTreeRT::ECollisionObjectType& eType, float* pPosition, float* pDimensions);
+	virtual void OnUpdateCollisionData(const CStaticCollisionDataVector* pscdVector);
+	virtual void OnUpdateHeighInstance(CAttributeInstance* pAttributeInstance) {}
+	virtual bool OnGetObjectHeight(float fX, float fY, float* pfHeight) { return false; }
 	// Bounding Sphere
 public:
 	virtual bool GetBoundingSphere(D3DXVECTOR3 & v3Center, float & fRadius);
-	
+
 public:
 	static bool					ms_bSelfShadowOn;
 
@@ -86,62 +86,47 @@ public:
 	// methods from CGraphicObjectInstance
 	virtual void				SetPosition(float x, float y, float z);
 	virtual void				CalculateBBox();
-
-	virtual void				OnRender(); // Render 시에 메소드, 그러나 프리뷰나 특수한 경우에만 직접 Render 콜을 부르며 
-											// 그 이외에는 RenderBranches, RenderFronds 등의 메소드를 CSpeedTreeForest에서 호출한다.
+	virtual void				OnRender();
+	virtual void				OnRenderPCBlocker();
 	virtual void				OnBlendRender() {}
 	virtual void				OnRenderToShadowMap() {}
 	virtual void				OnRenderShadow() {}
-	virtual void				OnRenderPCBlocker();
 
 public:
 	CSpeedTreeWrapper();
 	virtual	~CSpeedTreeWrapper();
-	
-	const float *				GetPosition();
-	static void					SetVertexShaders(DWORD dwBranchVertexShader, DWORD dwLeafVertexShader);
 
-	// geometry 
-	bool                        LoadTree(const char * pszSptFile, const BYTE * c_pbBlock = NULL, unsigned int uiBlockSize = 0, unsigned int nSeed = 1, float fSize = -1.0f, float fSizeVariance = -1.0f);
-	const float *				GetBoundingBox(void) const						{ return m_afBoundingBox; }
-	void						GetTreeSize(float & r_fSize, float & r_fVariance);
-	UINT						GetCollisionObjectCount();
-	void						GetCollisionObject(unsigned int nIndex, CSpeedTreeRT::ECollisionObjectType& eType, float* pPosition, float* pDimensions);
+	// geometry
+	bool                        LoadTree(const char* pszSptFile, const BYTE* c_pbBlock, unsigned int uiBlockSize, unsigned int nSeed = 1, float fSize = -1.0f, float fSizeVariance = -1.0f);
+	const float* GetBoundingBox(void) const { return m_afBoundingBox; }
 
 	// rendering
 	void						SetupBranchForTreeType(void) const;
 	void						SetupFrondForTreeType(void) const;
 	void						SetupLeafForTreeType(void) const;
 	void						EndLeafForTreeType(void);
-	
-#ifdef WRAPPER_USE_GPU_LEAF_PLACEMENT
-	void						UploadLeafTables(unsigned int uiLocation) const;
-#endif
-	
 	void						RenderBranches(void) const;
-	void                        RenderFronds(void) const;
+	void						RenderFronds(void) const;
 	void						RenderLeaves(void) const;
 	void						RenderBillboards(void) const;
-	
+
 	// instancing
-	CSpeedTreeWrapper **		GetInstances(unsigned int& nCount);
-	CSpeedTreeWrapper *			InstanceOf(void) const							{ return m_pInstanceOf; }
-	CSpeedTreeWrapper * 		MakeInstance();								
-	void						DeleteInstance(CSpeedTreeWrapper * pInstance);
-	CSpeedTreeRT *				GetSpeedTree(void) const						{ return m_pSpeedTree; }
-	
-	// lighting																	
+	CSpeedTreeWrapper** GetInstances(unsigned int& nCount);
+	CSpeedTreeWrapper* InstanceOf(void) const { return m_pInstanceOf; }
+	CSpeedTreeWrapper* MakeInstance(void);
+	void						DeleteInstance(CSpeedTreeWrapper* pInstance);
+	CSpeedTreeRT* GetSpeedTree(void) const { return m_pSpeedTree; }
+
+	// lighting
 	const CSpeedTreeMaterial &	GetBranchMaterial(void) const					{ return m_cBranchMaterial; }
 	const CSpeedTreeMaterial &	GetFrondMaterial(void) const					{ return m_cFrondMaterial; }
 	const CSpeedTreeMaterial &	GetLeafMaterial(void) const						{ return m_cLeafMaterial; }
 	float                       GetLeafLightingAdjustment(void) const			{ return m_pSpeedTree->GetLeafLightingAdjustment( ); }
-	
-	// wind																		
-	void						SetWindStrength(float fStrength)				{ m_pSpeedTree->SetWindStrength(fStrength); }
+
+	// wind
 	void						Advance(void);
-	
+
 	// utility
-	LPDIRECT3DTEXTURE8			GetBranchTexture(void) const;
 	void						CleanUpMemory(void);
 	
 private:
@@ -166,20 +151,21 @@ private:
 	CSpeedTreeRT::SGeometry*		m_pGeometryCache;				// cache for pulling geometry from SpeedTree avoids lots of reallocation
 
 	// branch buffers
-	LPDIRECT3DVERTEXBUFFER8			m_pBranchVertexBuffer;			// branch vertex buffer
+	LPDIRECT3DVERTEXBUFFER9			m_pBranchVertexBuffer;			// branch vertex buffer
 	unsigned int					m_unBranchVertexCount;			// number of vertices in branches
-	LPDIRECT3DINDEXBUFFER8			m_pBranchIndexBuffer;			// branch index buffer
+	LPDIRECT3DINDEXBUFFER9			m_pBranchIndexBuffer;			// branch index buffer
 	unsigned short*					m_pBranchIndexCounts;			// number of indexes per branch LOD level
-	
+
 	// frond buffers
-	LPDIRECT3DVERTEXBUFFER8			m_pFrondVertexBuffer;			// frond vertex buffer
+	LPDIRECT3DVERTEXBUFFER9			m_pFrondVertexBuffer;			// frond vertex buffer
 	unsigned int					m_unFrondVertexCount;			// number of vertices in frond
-	LPDIRECT3DINDEXBUFFER8			m_pFrondIndexBuffer;			// frond index buffer
-	unsigned short*					m_pFrondIndexCounts;			// number of indexes per frond LOD level
-	
+	unsigned int					m_unNumFrondLods;
+	LPDIRECT3DINDEXBUFFER9*			m_pFrondIndexBuffers;
+	unsigned short*					m_pFrondIndexCounts;
+
 	// leaf buffers
 	unsigned short					m_usNumLeafLods;				// the number of leaf LODs
-	LPDIRECT3DVERTEXBUFFER8*		m_pLeafVertexBuffer;			// leaf vertex buffer
+	LPDIRECT3DVERTEXBUFFER9*		m_pLeafVertexBuffer;			// leaf vertex buffer
 	bool*							m_pLeavesUpdatedByCpu;			// stores which LOD's have been updated already per frame
 	
 	// tree properties
@@ -196,8 +182,8 @@ private:
 	CGraphicImageInstance			m_ShadowImageInstance;			// shadow texture object (used if shadows are enabled)
 	CGraphicImageInstance			m_CompositeImageInstance;
 
-	static DWORD					ms_dwBranchVertexShader;
-	static DWORD					ms_dwLeafVertexShader;
-};
+	static  unsigned int					m_unNumWrappersActive;
 
-#pragma warning(pop)
+	static LPDIRECT3DVERTEXSHADER9					ms_lpBranchVertexShader;
+	static LPDIRECT3DVERTEXSHADER9					ms_lpLeafVertexShader;
+};

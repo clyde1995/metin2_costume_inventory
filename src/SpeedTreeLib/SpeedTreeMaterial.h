@@ -30,14 +30,15 @@
 #pragma once
 
 
-///////////////////////////////////////////////////////////////////////  
+///////////////////////////////////////////////////////////////////////
 //	Include Files
 
-#include <d3d8.h>
-#include <d3d8types.h>
-#include <d3dx8.h>
+#include <d3d9.h>
+#include <d3d9types.h>
+#include <directxsdk/d3dx9.h>
+#include "../eterLib/StateManager.h"
 
-///////////////////////////////////////////////////////////////////////  
+///////////////////////////////////////////////////////////////////////
 //	class CSpeedTreeMaterial declaration/definiton
 
 class CSpeedTreeMaterial
@@ -45,10 +46,10 @@ class CSpeedTreeMaterial
 	public:
 		CSpeedTreeMaterial()
 		{
-			m_cMaterial.Ambient.r = m_cMaterial.Diffuse.r = m_cMaterial.Specular.r = m_cMaterial.Emissive.r = 1.0f;
-			m_cMaterial.Ambient.g = m_cMaterial.Diffuse.g = m_cMaterial.Specular.g = m_cMaterial.Emissive.g = 1.0f;
-			m_cMaterial.Ambient.b = m_cMaterial.Diffuse.b = m_cMaterial.Specular.b = m_cMaterial.Emissive.b = 1.0f;
-			m_cMaterial.Ambient.a = m_cMaterial.Diffuse.a = m_cMaterial.Specular.a = m_cMaterial.Emissive.a = 1.0f;
+			m_cMaterial.Ambient.r = m_cMaterial.Diffuse.r = m_cMaterial.Specular.r = m_cMaterial.Emissive.r = 3.0f;
+			m_cMaterial.Ambient.g = m_cMaterial.Diffuse.g = m_cMaterial.Specular.g = m_cMaterial.Emissive.g = 3.0f;
+			m_cMaterial.Ambient.b = m_cMaterial.Diffuse.b = m_cMaterial.Specular.b = m_cMaterial.Emissive.b = 3.0f;
+			m_cMaterial.Ambient.a = m_cMaterial.Diffuse.a = m_cMaterial.Specular.a = m_cMaterial.Emissive.a = 3.0f;
 			m_cMaterial.Power = 5.0f;
 		}
 		
@@ -68,12 +69,11 @@ class CSpeedTreeMaterial
 
 			m_cMaterial.Power = pMaterialArray[12];
 		}
-		
-		D3DMATERIAL8 * Get()
+
+		void Activate(const LPDIRECT3DDEVICE9& pDx) const
 		{
-			return &m_cMaterial;
+			STATEMANAGER.SetMaterial(&m_cMaterial);
 		}
-		
-	private:
-		D3DMATERIAL8 m_cMaterial;	// the material object
+
+		D3DMATERIAL9 m_cMaterial;	// the material object
 };

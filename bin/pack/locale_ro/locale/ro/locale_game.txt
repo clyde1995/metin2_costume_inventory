@@ -265,22 +265,17 @@ LEFT_TIME	Timp rãmas
 LOGIN_CONNECT_FAILURE	Eroare la conectarea la server.
 LOGIN_CONNECT_SUCCESS	Ai fost conectat la server.
 LOGIN_CONNETING	Vei fi conectat la server...
-LOGIN_FAILURE_ALREAY	Contul tãu este deja conectat.
-LOGIN_FAILURE_BE_SAME_KEY	Problemã la login
+LOGIN_FAILURE_ALREADY	Contul tãu este deja conectat.
 LOGIN_FAILURE_BLOCK_ID	Contul este blocat.
 LOGIN_FAILURE_BLOCK_LOGIN	Alege alt server!
-LOGIN_FAILURE_NOBILL	Contul nu deþine timp de joc.
 LOGIN_FAILURE_NOT_AVAIL	Contul este inaccesibil.
-LOGIN_FAILURE_NOT_EXIST_ID	Nume contului sau parola sunt greºite.
 LOGIN_FAILURE_REPAIR_ID	Pentru acest cont sunt refãcute obiectele.
 LOGIN_FAILURE_SAMELOGIN	Cineva s-a conectat la contul tau.
 LOGIN_FAILURE_SHUTDOWN	Serverul nu este încã deschis.
 LOGIN_FAILURE_TOO_MANY_USER	Conectarea nu s-a realizat pentru ca existã prea mulþi jucãtori.
 LOGIN_FAILURE_UNKNOWN	Login a eºuat din motive necunoscute.
 LOGIN_FAILURE_WEB_BLOCK	Ai fost blocat pe website. Verificã-þi mailurile.
-LOGIN_FAILURE_WRONG_MATRIX_CARD_NUMBER	Ai introdus un numãr greºit.
-LOGIN_FAILURE_WRONG_MATRIX_CARD_NUMBER_TRIPLE	Ai introdus de 3 ori un numãr greºit. Conectarea va fi închisã.
-LOGIN_FAILURE_WRONG_PASSWORD	Nume sau parola greºitã.
+LOGIN_FAILURE_WRONG_CREDENTIALS	Nume sau parola greºitã.
 LOGIN_INPUT_ID	Introdu ID-ul.
 LOGIN_INPUT_PASSWORD	Introdu parola.
 LOGIN_PROCESSING	Conectarea ruleazã ...

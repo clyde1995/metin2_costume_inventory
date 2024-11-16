@@ -236,21 +236,16 @@ LEFT_TIME	Temps restant
 LOGIN_CONNECT_FAILURE	Erreur lors de la connection au serveur
 LOGIN_CONNECT_SUCCESS	Connexion au serveur en cours.
 LOGIN_CONNETING	Connexion au serveur en cours.
-LOGIN_FAILURE_ALREAY	Votre compte est déjà connecté.
-LOGIN_FAILURE_BE_SAME_KEY	Problème
+LOGIN_FAILURE_ALREADY	Votre compte est déjà connecté.
 LOGIN_FAILURE_BLOCK_ID	Votre compte est banni
 LOGIN_FAILURE_BLOCK_LOGIN	Veuillez choisir un autre serveur !
-LOGIN_FAILURE_NOBILL	Votre compte n'a pas de temps de jeu.
 LOGIN_FAILURE_NOT_AVAIL	Votre compte ne peut pas être utilisé.
-LOGIN_FAILURE_NOT_EXIST_ID	Compte ou mot de passe incorrect
 LOGIN_FAILURE_REPAIR_ID	Sur ce compte, les objets ont été restaurés
 LOGIN_FAILURE_SHUTDOWN	Le serveur n'est pour le moment pas ouvert
 LOGIN_FAILURE_TOO_MANY_USER	Vous ne pouvez pas vous connecter car trop de joueurs sont actuellement en ligne.
 LOGIN_FAILURE_UNKNOWN	Vous ne pouvez pas vous enregistrer vous des raisons inconnues.
 LOGIN_FAILURE_WEB_BLOCK	Vous avez été bloqué sur ce site. Veuillez consulter vos mails.
-LOGIN_FAILURE_WRONG_MATRIX_CARD_NUMBER	Vous avez entré un mauvais numéro.
-LOGIN_FAILURE_WRONG_MATRIX_CARD_NUMBER_TRIPLE	Vous avez entré un mauvais numéro trois fois. La connexion va être perdue.
-LOGIN_FAILURE_WRONG_PASSWORD	Compte ou mot de passe incorrect
+LOGIN_FAILURE_WRONG_CREDENTIALS	Compte ou mot de passe incorrect
 LOGIN_INPUT_ID	Entrez le nom du compte
 LOGIN_INPUT_PASSWORD	Entrez le mot de passe
 LOGIN_PROCESSING	Connexion au compte en cours

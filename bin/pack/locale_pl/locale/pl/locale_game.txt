@@ -265,22 +265,17 @@ LEFT_TIME	Pozosta³y Czas
 LOGIN_CONNECT_FAILURE	B³¹d podczas ³¹czenia siê z serwerem.
 LOGIN_CONNECT_SUCCESS	Zosta³eœ po³¹czony z serwerem.
 LOGIN_CONNETING	Zostaniesz po³¹czony z serwerem...
-LOGIN_FAILURE_ALREAY	Twoje konto jest ju¿ po³¹czone.
-LOGIN_FAILURE_BE_SAME_KEY	Problem z rejestracj¹.
+LOGIN_FAILURE_ALREADY	Twoje konto jest ju¿ po³¹czone.
 LOGIN_FAILURE_BLOCK_ID	Twoje konto jest zablokowane.
 LOGIN_FAILURE_BLOCK_LOGIN	Serwer Zamkniêty - proszê wybraæ inny!
-LOGIN_FAILURE_NOBILL	Twoje konto nie ma czasu gry.
 LOGIN_FAILURE_NOT_AVAIL	Twoje konto nie mo¿e byæ u¿yte.
-LOGIN_FAILURE_NOT_EXIST_ID	Nieprawid³owa nazwa konta lub has³o.
 LOGIN_FAILURE_REPAIR_ID	Przedmioty zosta³y przywrócone dla tego konta.
 LOGIN_FAILURE_SAMELOGIN	Ktoœ po³¹czy³ siê z Twoim kontem.
 LOGIN_FAILURE_SHUTDOWN	Serwer nie jest jeszcze otwarty.
 LOGIN_FAILURE_TOO_MANY_USER	Nie mo¿esz siê po³¹czyæ, poniewa¿ za du¿o graczy jest online.
 LOGIN_FAILURE_UNKNOWN	Nie mo¿esz siê zarejestrowaæ z nieznanych powodów.
 LOGIN_FAILURE_WEB_BLOCK	Twoje konto zosta³o zablokowane na stronie www. Proszê sprawdziæ swoj¹ pocztê e-mail.
-LOGIN_FAILURE_WRONG_MATRIX_CARD_NUMBER	Wpisa³eœ nieprawid³owy numer.
-LOGIN_FAILURE_WRONG_MATRIX_CARD_NUMBER_TRIPLE	Wybra³eœ z³y numer trzy razy. /n Twoje po³¹czenie zostanie zerwane.
-LOGIN_FAILURE_WRONG_PASSWORD	Nieprawid³owa nazwa konta lub has³o.
+LOGIN_FAILURE_WRONG_CREDENTIALS	Nieprawid³owa nazwa konta lub has³o.
 LOGIN_INPUT_ID	Podaj swoje ID.
 LOGIN_INPUT_PASSWORD	Wpisz swoje has³o.
 LOGIN_PROCESSING	Logowanie...

@@ -265,22 +265,17 @@ LEFT_TIME	Overgebleven Tijd
 LOGIN_CONNECT_FAILURE	Fout bij de server verbinding.	
 LOGIN_CONNECT_SUCCESS	Je  bent verbonden met de server
 LOGIN_CONNETING	Je wordt verbonden met de server...
-LOGIN_FAILURE_ALREAY	Je account is al verbonden.	
-LOGIN_FAILURE_BE_SAME_KEY	Registratie probleem.	
+LOGIN_FAILURE_ALREADY	Je account is al verbonden.	
 LOGIN_FAILURE_BLOCK_ID	Je account is geband.	
 LOGIN_FAILURE_BLOCK_LOGIN	kies een van de andere servers!
-LOGIN_FAILURE_NOBILL	Je account heeft geen speeltijd.	
 LOGIN_FAILURE_NOT_AVAIL	Je account kan niet worden gebruikt.	
-LOGIN_FAILURE_NOT_EXIST_ID	Account naam of wachtwoord is incorrect
 LOGIN_FAILURE_REPAIR_ID	Voorwerpen zijn hersteld voor dit account.	
 LOGIN_FAILURE_SAMELOGIN	Iemand heeft zich met jouw account verbonden.
 LOGIN_FAILURE_SHUTDOWN	De server is nog niet open.	
 LOGIN_FAILURE_TOO_MANY_USER	Je kan niet verbonden worden want er zijn teveel spelers online.	
 LOGIN_FAILURE_UNKNOWN	Je kon niet registreren voor onbekende redenen.	
 LOGIN_FAILURE_WEB_BLOCK	Je bent geblokkerd bij de website. Controleer je e-mails alstublieft.
-LOGIN_FAILURE_WRONG_MATRIX_CARD_NUMBER	Je hebt een verkeerd nummer ingevoerd.	
-LOGIN_FAILURE_WRONG_MATRIX_CARD_NUMBER_TRIPLE	Je hebt drie keer een verkeerd nummer ingevoerd. /n Je verbinding wordt verbroken.	
-LOGIN_FAILURE_WRONG_PASSWORD	Account naam of wachtwoord is incorrect.
+LOGIN_FAILURE_WRONG_CREDENTIALS	Account naam of wachtwoord is incorrect.
 LOGIN_INPUT_ID	Voer ID in.	
 LOGIN_INPUT_PASSWORD	Voer wachtwoord in.	
 LOGIN_PROCESSING	Login proces is gestart.
