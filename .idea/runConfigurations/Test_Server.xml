@@ -1,0 +1,8 @@
+<component name="ProjectRunConfigurationManager">
+  <configuration default="false" name="Test Server" type="CompoundRunConfigurationType">
+    <toRun name="auth" type="CMakeRunConfiguration" />
+    <toRun name="db" type="CMakeRunConfiguration" />
+    <toRun name="game" type="CMakeRunConfiguration" />
+    <method v="2" />
+  </configuration>
+</component>
