@@ -38,14 +38,17 @@ class CPeer : public CPeerBase
 	DWORD	GetUserCount();
 	void	SetUserCount(DWORD dwCount);
 
-	void	SetPublicIP(const char * ip)	{ m_stPublicIP = ip; }
-	const char * GetPublicIP()		{ return m_stPublicIP.c_str(); }
-
 	void	SetChannel(BYTE bChannel)	{ m_bChannel = bChannel; }
 	BYTE	GetChannel()			{ return m_bChannel; }
 
+    void	SetPublicIP(const char * ip)	{ m_stPublicIP = ip; }
+    const char * GetPublicIP()		{ return m_stPublicIP.c_str(); }
+
 	void	SetListenPort(WORD wPort) { m_wListenPort = wPort; }
 	WORD	GetListenPort() { return m_wListenPort; }
+
+    void	SetInternalIP(const char * ip)	{ m_stInternalIP = ip; }
+    const char * GetInternalIP()		{ return m_stInternalIP.c_str(); }
 
 	void	SetP2PPort(WORD wPort);
 	WORD	GetP2PPort() { return m_wP2PPort; }
@@ -72,6 +75,7 @@ class CPeer : public CPeerBase
 	TItemIDRangeTable m_itemSpareRange;
 
 	std::string m_stPublicIP;
+	std::string m_stInternalIP;
 };
 
 #endif

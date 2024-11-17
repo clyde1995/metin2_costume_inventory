@@ -158,7 +158,7 @@ void CLIENT_DESC::SetPhase(int iPhase)
 						TPacketGDBoot p;
 						p.dwItemIDRange[0] = 0;
 						p.dwItemIDRange[1] = 0;
-						memcpy(p.szIP, g_szPublicIP, 16);
+						memcpy(p.szIP, g_szPublicIP.c_str(), 16);
 						DBPacket(HEADER_GD_BOOT, 0, &p, sizeof(p));
 					}
 				}
@@ -168,7 +168,8 @@ void CLIENT_DESC::SetPhase(int iPhase)
 				TPacketGDSetup p;
 
 				memset(&p, 0, sizeof(p));
-				strlcpy(p.szPublicIP, g_szPublicIP, sizeof(p.szPublicIP));
+				strlcpy(p.szPublicIP, g_szPublicIP.c_str(), sizeof(p.szPublicIP));
+				strlcpy(p.szInternalIP, g_szInternalIP.c_str(), sizeof(p.szInternalIP));
 
 				if (!g_bAuthServer)
 				{

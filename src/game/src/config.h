@@ -9,12 +9,12 @@ enum
 
 void config_init(const std::string& st_localeServiceName); // default "" is CONFIG
 
-extern char g_szPublicBindIP[16];
-extern char g_szPublicIP[16];
+extern std::string g_szPublicBindIP;
+extern std::string g_szPublicIP;
 extern WORD mother_port;
 
-extern char g_szInternalBindIP[16];
-extern char g_szInternalIP[16];
+extern std::string g_szInternalBindIP;
+extern std::string g_szInternalIP;
 extern WORD p2p_port;
 
 extern char db_addr[ADDRESS_MAX_LEN + 1];

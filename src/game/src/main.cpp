@@ -513,9 +513,9 @@ int start(int argc, char **argv)
 		switch (ch)
 		{
 			case 'I': // IP
-				strlcpy(g_szPublicIP, optarg, sizeof(g_szPublicIP));
+				g_szPublicIP = std::string(optarg);
 
-				printf("IP %s\n", g_szPublicIP);
+				printf("IP %s\n", g_szPublicIP.c_str());
 
 				break;
 
@@ -596,11 +596,11 @@ int start(int argc, char **argv)
     // Initialize the network stack
 
     // Check if the public and internal IP addresses were configured
-    if (g_szInternalIP[0] == '0') {
-        SPDLOG_CRITICAL("Public IP address could not be automatically detected. Manually set the IP and try again.");
+    if (g_szInternalIP.empty()) {
+        SPDLOG_CRITICAL("Internal IP address could not be automatically detected. Manually set the IP and try again.");
         exit(EXIT_FAILURE);
     }
-    if (g_szPublicIP[0] == '0') {
+    if (g_szPublicIP.empty()) {
         SPDLOG_CRITICAL("Public IP address could not be automatically detected. Manually set the IP and try again.");
         exit(EXIT_FAILURE);
     }
@@ -622,7 +622,7 @@ int start(int argc, char **argv)
 
     // Main TCP listener
     sin.sin_family = AF_INET;
-    sin.sin_addr.s_addr = inet_addr(g_szPublicBindIP);
+    sin.sin_addr.s_addr = inet_addr(g_szPublicBindIP.c_str());
     sin.sin_port = htons(mother_port);
 
     tcp_listener = evconnlistener_new_bind(
@@ -640,7 +640,7 @@ int start(int argc, char **argv)
 
     // Game P2P listener
     sin.sin_family = AF_INET;
-    sin.sin_addr.s_addr = inet_addr(g_szInternalBindIP);
+    sin.sin_addr.s_addr = inet_addr(g_szInternalBindIP.c_str());
     sin.sin_port = htons(p2p_port);
 
     p2p_listener = evconnlistener_new_bind(
