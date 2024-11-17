@@ -21,12 +21,12 @@
 using std::string;
 
 // Networking
-char	g_szPublicBindIP[16] = "0.0.0.0";
-char	g_szPublicIP[16] = "0";
+string	g_szPublicBindIP = "0.0.0.0";
+string	g_szPublicIP;
 WORD	mother_port = 50080;
 
-char	g_szInternalBindIP[16] = "0.0.0.0";
-char	g_szInternalIP[16] = "0";
+string	g_szInternalBindIP = "0.0.0.0";
+string	g_szInternalIP;
 WORD	p2p_port = 50900;
 
 char	db_addr[ADDRESS_MAX_LEN + 1];
@@ -263,16 +263,16 @@ bool GetIPInfo()
 				sai->sin_addr.s_addr == 16777343) // ignore if address is 127.0.0.1
 			continue;
 
-		if (IsPrivateIP(sai->sin_addr) && g_szInternalIP[0] == '0')
+		if (IsPrivateIP(sai->sin_addr) && g_szInternalIP.empty())
 		{
             char * ip = inet_ntoa(sai->sin_addr);
-            strlcpy(g_szInternalIP, ip, sizeof(g_szInternalIP));
+            g_szInternalIP = string(ip);
 			SPDLOG_WARN("Internal IP automatically configured: {} interface {}", ip, ifap->ifa_name);
 		}
-		else if (g_szPublicIP[0] == '0')
+		else if (g_szPublicIP.empty())
 		{
             char * ip = inet_ntoa(sai->sin_addr);
-            strlcpy(g_szPublicIP, ip, sizeof(g_szPublicIP));
+            g_szPublicIP = string(ip);
             SPDLOG_WARN("Public IP automatically configured: {} interface {}", ip, ifap->ifa_name);
 		}
 	}
@@ -354,6 +354,10 @@ void config_init(const string& st_localeServiceName)
 	while (fgets(buf, 256, fpOnlyForDB))
 	{
 		parse_token(buf, token_string, value_string);
+
+        // If the configuration string is empty, ignore this line
+        if (strcmp(value_string, "") == 0)
+            continue;
 
 		TOKEN("BLOCK_LOGIN")
 		{
@@ -662,6 +666,10 @@ void config_init(const string& st_localeServiceName)
 	{
 		parse_token(buf, token_string, value_string);
 
+        // If the configuration string is empty, ignore this line
+        if (strcmp(value_string, "") == 0)
+            continue;
+
 		TOKEN("empire_whisper")
 		{
 			bool b_value = 0;
@@ -699,13 +707,14 @@ void config_init(const string& st_localeServiceName)
 
         TOKEN("public_ip")
         {
-            strlcpy(g_szPublicIP, value_string, sizeof(g_szPublicIP));
+            g_szPublicIP = string(value_string);
+            SPDLOG_INFO("Setting public IP address to '{}'...", g_szPublicIP);
             continue;
         }
 
         TOKEN("public_bind_ip")
         {
-            strlcpy(g_szPublicBindIP, value_string, sizeof(g_szPublicBindIP));
+            g_szPublicBindIP = string(value_string);
             continue;
         }
 
@@ -717,13 +726,14 @@ void config_init(const string& st_localeServiceName)
 
         TOKEN("internal_ip")
         {
-            strlcpy(g_szInternalIP, value_string, sizeof(g_szInternalIP));
+            g_szInternalIP = string(value_string);
+            SPDLOG_INFO("Setting internal IP address to '{}'...", g_szInternalIP);
             continue;
         }
 
         TOKEN("internal_bind_ip")
         {
-            strlcpy(g_szInternalBindIP, value_string, sizeof(g_szInternalBindIP));
+            g_szInternalBindIP = string(value_string);
             continue;
         }
 
