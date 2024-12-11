@@ -375,5 +375,6 @@ FodyWeavers.xsd
 !extern
 !extern/**
 
-# Build directory
+# Build directories
 build/
+dist/
