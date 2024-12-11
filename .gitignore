@@ -363,16 +363,17 @@ MigrationBackup/
 # Fody - auto-generated XML schema
 FodyWeavers.xsd
 
-# vcpkg dependency folder
-vcpkg_installed/
-
 ##
 ## Project rules
 ##
+
+# Binary game data
 !bin/
 !bin/**
-!bin/
-!bin_original/**
 
+# External dependencies
 !extern
 !extern/**
+
+# Build directory
+build/
