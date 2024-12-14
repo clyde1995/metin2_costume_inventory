@@ -1,4 +1,4 @@
-﻿#include "MainDialog.h"
+#include "MainDialog.h"
 
 #include <d3d9.h>
 
