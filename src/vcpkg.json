@@ -12,6 +12,10 @@
       "version>=": "1.8.0#8"
     },
     {
+      "name": "directxsdk",
+      "version>=": "jun10"
+    },
+    {
       "name": "lzo",
       "version>=": "2.10#7"
     },
@@ -20,8 +24,8 @@
       "version>=": "2.7.18#3"
     },
     {
-      "name": "directxsdk",
-      "version>=": "jun10"
+      "name": "wtl",
+      "version>=": "10.0.10320#2"
     }
   ]
 }

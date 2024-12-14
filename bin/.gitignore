@@ -1,8 +1,12 @@
 # Game executable
 metin2client.exe
 
+# Configuration executable
+config.exe
+
 # User configuration files
 channel.inf
+locale.cfg
 metin2.cfg
 BGM/lastplay.inf
 
