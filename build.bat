@@ -32,6 +32,7 @@ rem Start assembling the client package
 RMDIR /S /Q dist
 MKDIR dist\
 COPY /Y build\bin\Distribute\UserInterface.exe dist\metin2.exe
+COPY /Y build\bin\Distribute\Config.exe dist\config.exe
 
 rem Copy over the data from the bin directory
 xcopy bin\ dist\ /Y /Q
