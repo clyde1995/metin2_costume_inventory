@@ -18,6 +18,7 @@ syserr.txt
 # Game files
 pack/*.eix
 pack/*.epk
+pack/*.zip
 
 # Guild images
 mark/

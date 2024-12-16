@@ -100,8 +100,6 @@ private:
 	TDict m_dict;
 };
 
-class EterPackPolicy_CSHybridCrypt;
-
 class CEterPack
 {
 	public:
@@ -112,7 +110,6 @@ class CEterPack
 		bool				Create(CEterFileDict& rkFileDict, const char * dbname, const char * pathName, bool bReadOnly = true, const BYTE* iv = NULL);
 		bool				DecryptIV(DWORD dwPanamaKey);
 
-		const std::string&	GetPathName();
 		const char *		GetDBName();
 
 		bool				Get(CMappedFile & mappedFile, const char * filename, LPCVOID * data);
@@ -137,8 +134,6 @@ class CEterPack
 		DWORD				DeleteUnreferencedData();	// 몇개가 삭제 되었는지 리턴 한다.
 
 		bool				GetNames(std::vector<std::string>* retNames);
-		
-		EterPackPolicy_CSHybridCrypt* GetPackPolicy_HybridCrypt() const;
 
 	private:
 		bool				__BuildIndex(CEterFileDict& rkFileDict, bool bOverwirte=false);
@@ -180,10 +175,6 @@ class CEterPack
 		TFreeIndexList			m_FreeIndexList[FREE_INDEX_MAX_SIZE + 1];	// MAX 도 억세스 하므로 + 1 크기만큼 만든다.
 
 		std::string				m_stDataFileName;
-		std::string				m_stPathName;
-
-		
-		EterPackPolicy_CSHybridCrypt* m_pCSHybridCryptPolicy;
 
 	private:
 		void				__CreateFileNameKey_Panama(const char * filename, BYTE * key, unsigned int keySize);
