@@ -497,7 +497,7 @@ BOOL CInstanceBase::CheckAdvancing()
 
 	if (m_GraphicThingInstance.CanSkipCollision())
 	{
-		//Tracenf("%x VID %d Ãæµ¹ ½ºÅµ", ELTimer_GetMSec(), GetVirtualID());
+		//Tracenf("%x VID %d \xC3\xE6\xB5\xB9 \xBD\xBA\xC5\xB5", ELTimer_GetMSec(), GetVirtualID());
 		return FALSE;
 	}
 

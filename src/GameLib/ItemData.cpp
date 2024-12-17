@@ -203,7 +203,7 @@ void CItemData::__SetIconImage(const char * c_szFileName)
 {
 	if (!CResourceManager::Instance().IsFileExist(c_szFileName))
 	{
-		TraceError("%s 파일이 없습니다.CItemData::__SetIconImage",c_szFileName);
+		TraceError("%s \xC6\xC4\xC0\xCF\xC0\xCC \xBE\xF8\xBD\xC0\xB4\xCF\xB4\xD9.CItemData::__SetIconImage",c_szFileName);
 		m_pIconImage = NULL;
 	}
 	else if (m_pIconImage == NULL) 

@@ -140,8 +140,8 @@ void CPythonQuest::__Initialize()
 		test.dwIndex = i;
 		test.strIconFileName = "";
 		test.strTitle = _getf("test%d", i);
-		test.strClockName = "남은 시간";
-		test.strCounterName = "남은 마리수";
+		test.strClockName = "\xB3\xB2\xC0\xBA \xBD\xC3\xB0\xA3";
+		test.strCounterName = "\xB3\xB2\xC0\xBA \xB8\xB6\xB8\xAE\xBC\xF6";
 		test.iClockValue = 1000;
 		test.iCounterValue = 1000;
 		test.iStartTime = 0;

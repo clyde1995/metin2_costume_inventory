@@ -370,7 +370,7 @@ static bool DecomposeLetter(wchar_t input, char* letter)
 	case 0x201c: // L'“'
 		*letter = (char)'"';
 		return true;
-	case 0x201d: // L'”'
+	case 0x201d: // L'\xE2\x80\x9D'
 		*letter = (char)'"';
 		return true;
 	}

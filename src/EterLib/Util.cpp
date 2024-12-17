@@ -214,13 +214,13 @@ const char* GetFontFaceFromCodePage9x(WORD codePage)
 	switch( codePage )
 	{
 	case CP_932:
-		return "‚l‚r ‚oƒSƒVƒbƒN";
+		return "\x82l\x82r \x82o\x83S\x83V\x83b\x83N";
 	case CP_949:
-		return "±¼¸²Ã¼";
+		return "\xB1\xBC\xB8\xB2\xC3\xBC";
 	case CP_936:
-		return "ËÎÌå";
+		return "\xCB\xCE\xCC\xE5";
 	case CP_950:
-		return "²Ó©úÅé";
+		return "\xB2\xD3\xA9\xFA\xC5\xE9";
 	case CP_874:
 		return "Tahoma";
 	case CP_1252:

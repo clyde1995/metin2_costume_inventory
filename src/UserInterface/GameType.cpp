@@ -7,8 +7,8 @@ std::string g_strImagePath = "d:/ymir work/ui/";
 std::string g_strGuildSymbolPathName = "mark/10/";
 
 // DEFAULT_FONT
-static std::string gs_strDefaultFontName = "±¼¸²Ã¼:12.fnt";
-static std::string gs_strDefaultItalicFontName = "±¼¸²Ã¼:12i.fnt";
+static std::string gs_strDefaultFontName = "\xB1\xBC\xB8\xB2\xC3\xBC:12.fnt";
+static std::string gs_strDefaultItalicFontName = "\xB1\xBC\xB8\xB2\xC3\xBC:12i.fnt";
 static CResource* gs_pkDefaultFont = NULL;
 static CResource* gs_pkDefaultItalicFont = NULL;
 

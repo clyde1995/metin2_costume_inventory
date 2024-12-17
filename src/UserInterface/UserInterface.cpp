@@ -239,20 +239,20 @@ bool PackInitialize(const char * c_pszFolder)
 	}
 
 #ifdef _DISTRIBUTE
-	Tracef("알림: 팩 모드입니다.\n");
+	Tracef("\xBE\xCB\xB8\xB2: \xC6\xD1 \xB8\xF0\xB5\xE5\xC0\xD4\xB4\xCF\xB4\xD9.\n");
 	
 	//if (0 == strPackType.compare("FILE"))
 	//{
 	//	bPackFirst = FALSE;
-	//	Tracef("알림: 파일 모드입니다.\n");
+	//	Tracef("\xBE\xCB\xB8\xB2: \xC6\xC4\xC0\xCF \xB8\xF0\xB5\xE5\xC0\xD4\xB4\xCF\xB4\xD9.\n");
 	//}
 	//else
 	//{
-	//	Tracef("알림: 팩 모드입니다.\n");
+	//	Tracef("\xBE\xCB\xB8\xB2: \xC6\xD1 \xB8\xF0\xB5\xE5\xC0\xD4\xB4\xCF\xB4\xD9.\n");
 	//}
 #else
 	bPackFirst = FALSE;
-	Tracef("알림: 파일 모드입니다.\n");
+	Tracef("\xBE\xCB\xB8\xB2: \xC6\xC4\xC0\xCF \xB8\xF0\xB5\xE5\xC0\xD4\xB4\xCF\xB4\xD9.\n");
 #endif
 
 	CTextFileLoader::SetCacheMode();

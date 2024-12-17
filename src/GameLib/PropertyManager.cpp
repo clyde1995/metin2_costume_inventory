@@ -225,7 +225,7 @@ bool CPropertyManager::Erase(DWORD dwCRC)
 	FILE * fp = fopen("property/reserve", "a+");
 
 	if (!fp)
-		LogBox("예약 CRC 파일을 열 수 없습니다.");
+		LogBox("\xBF\xB9\xBE\xE0 CRC \xC6\xC4\xC0\xCF\xC0\xBB \xBF\xAD \xBC\xF6 \xBE\xF8\xBD\xC0\xB4\xCF\xB4\xD9.");
 	else
 	{
 		char szCRC[64 + 1];
