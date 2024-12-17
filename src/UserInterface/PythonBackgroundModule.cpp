@@ -95,7 +95,7 @@ PyObject * backgroundRegisterEnvironmentData(PyObject * poSelf, PyObject * poArg
 		TraceError("background.RegisterEnvironmentData(iIndex=%d, szEnvironmentFileName=%s)", iIndex, pszEnvironmentFileName);
 
 		// TODO:
-		// µğÆúÆ® È¯°æ ¼³Á¤ ÀÛ¾÷À» ÇØÁÖÀÚ
+		// ë””í´íŠ¸ í™˜ê²½ ì„¤ì • ì‘ì—…ì„ í•´ì£¼ì
 	}
 
 	return Py_BuildNone();

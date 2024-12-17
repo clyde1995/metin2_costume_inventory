@@ -38,9 +38,9 @@ bool CGraphicText::OnLoad(int /*iSize*/, const void* /*c_pvBuf*/)
 	bool bItalic = false;
 
 	// format
-	// ±¼¸².fnt		"\xB1\xBC\xB8\xB2" ÆùÆ® ±âº» »çÀÌÁî 12 ·Î ·Îµù
-	// ±¼¸²:18.fnt  "\xB1\xBC\xB8\xB2" ÆùÆ® »çÀÌÁî 18 ·Î ·Îµù
-	// ±¼¸²:14i.fnt "\xB1\xBC\xB8\xB2" ÆùÆ® »çÀÌÁî 14 & ÀÌÅÅ¸¯À¸·Î ·Îµù
+	// êµ´ë¦¼.fnt		"\xB1\xBC\xB8\xB2" í°íŠ¸ ê¸°ë³¸ ì‚¬ì´ì¦ˆ 12 ë¡œ ë¡œë”©
+	// êµ´ë¦¼:18.fnt  "\xB1\xBC\xB8\xB2" í°íŠ¸ ì‚¬ì´ì¦ˆ 18 ë¡œ ë¡œë”©
+	// êµ´ë¦¼:14i.fnt "\xB1\xBC\xB8\xB2" í°íŠ¸ ì‚¬ì´ì¦ˆ 14 & ì´íƒ¤ë¦­ìœ¼ë¡œ ë¡œë”©
 	const char * p = strrchr(GetFileName(), ':');
 
 	if (p)

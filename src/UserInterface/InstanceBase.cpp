@@ -139,10 +139,10 @@ UINT CInstanceBase::SHORSE::GetLevel()
 			case 20107:
 			case 20108:
 			case 20109:
-			case 20110: // #0000673: [M2EU] »õ·Î¿î Å»°Í Å¸°í °ø°Ý ¾ÈµÊ 
-			case 20111: // #0000673: [M2EU] »õ·Î¿î Å»°Í Å¸°í °ø°Ý ¾ÈµÊ 
-			case 20112: // #0000673: [M2EU] »õ·Î¿î Å»°Í Å¸°í °ø°Ý ¾ÈµÊ 
-			case 20113: // #0000673: [M2EU] »õ·Î¿î Å»°Í Å¸°í °ø°Ý ¾ÈµÊ 
+			case 20110: // #0000673: [M2EU] ìƒˆë¡œìš´ íƒˆê²ƒ íƒ€ê³  ê³µê²© ì•ˆë¨ 
+			case 20111: // #0000673: [M2EU] ìƒˆë¡œìš´ íƒˆê²ƒ íƒ€ê³  ê³µê²© ì•ˆë¨ 
+			case 20112: // #0000673: [M2EU] ìƒˆë¡œìš´ íƒˆê²ƒ íƒ€ê³  ê³µê²© ì•ˆë¨ 
+			case 20113: // #0000673: [M2EU] ìƒˆë¡œìš´ íƒˆê²ƒ íƒ€ê³  ê³µê²© ì•ˆë¨ 
 			case 20114:
 			case 20115:
 			case 20116:
@@ -155,26 +155,26 @@ UINT CInstanceBase::SHORSE::GetLevel()
 			case 20124:
 			case 20125:
 				return 3;
-			case 20119: // ¶ó¸¶´Ü ÀÌº¥Æ®¿ë Èæ¸¶´Â ½ºÅ³ºÒ°¡, °ø°Ý°¡´ÉÇÑ ·¹º§2·Î ¼³Á¤
-			case 20219: // ÇÒ·ÎÀ© ÀÌº¥Æ®¿ë Èæ¸¶´Â ½ºÅ³ºÒ°¡, °ø°Ý°¡´ÉÇÑ ·¹º§2·Î ¼³Á¤ (=¶ó¸¶´Ü Èæ¸¶ Å¬·Ð)
+			case 20119: // ë¼ë§ˆë‹¨ ì´ë²¤íŠ¸ìš© í‘ë§ˆëŠ” ìŠ¤í‚¬ë¶ˆê°€, ê³µê²©ê°€ëŠ¥í•œ ë ˆë²¨2ë¡œ ì„¤ì •
+			case 20219: // í• ë¡œìœˆ ì´ë²¤íŠ¸ìš© í‘ë§ˆëŠ” ìŠ¤í‚¬ë¶ˆê°€, ê³µê²©ê°€ëŠ¥í•œ ë ˆë²¨2ë¡œ ì„¤ì • (=ë¼ë§ˆë‹¨ í‘ë§ˆ í´ë¡ )
 			case 20220:
 			case 20221:
 			case 20222:
 				return 2;
 		}
 
-		// ¸¶¿îÆ® È®Àå ½Ã½ºÅÛ¿ë Æ¯¼ö Ã³¸® (20201 ~ 20212 ´ë¿ªÀ» »ç¿ëÇÏ°í ¼ø¼­´ë·Î 4°³¾¿ ³ª´²¼­ ÃÊ±Þ, Áß±Þ, °í±ÞÀÓ)
-		//	-- Å»°Í ·¹º§À» Å¬¶ó¿¡¼­ ÃøÁ¤ÇÏ°í °ø°Ý/½ºÅ³ »ç¿ë°¡´É ¿©ºÎµµ Å¬¶ó¿¡¼­ Ã³¸®ÇÏ´Â °Í ÀÚÃ¼¿¡ ¹®Á¦°¡ ÀÖ´Â µí.. [hyo]
+		// ë§ˆìš´íŠ¸ í™•ìž¥ ì‹œìŠ¤í…œìš© íŠ¹ìˆ˜ ì²˜ë¦¬ (20201 ~ 20212 ëŒ€ì—­ì„ ì‚¬ìš©í•˜ê³  ìˆœì„œëŒ€ë¡œ 4ê°œì”© ë‚˜ëˆ ì„œ ì´ˆê¸‰, ì¤‘ê¸‰, ê³ ê¸‰ìž„)
+		//	-- íƒˆê²ƒ ë ˆë²¨ì„ í´ë¼ì—ì„œ ì¸¡ì •í•˜ê³  ê³µê²©/ìŠ¤í‚¬ ì‚¬ìš©ê°€ëŠ¥ ì—¬ë¶€ë„ í´ë¼ì—ì„œ ì²˜ë¦¬í•˜ëŠ” ê²ƒ ìžì²´ì— ë¬¸ì œê°€ ìžˆëŠ” ë“¯.. [hyo]
 		{
-			// Áß±Þ Å»°ÍÀº ·¹º§2 (°ø°Ý °¡´É, ½ºÅ³ ºÒ°¡)
+			// ì¤‘ê¸‰ íƒˆê²ƒì€ ë ˆë²¨2 (ê³µê²© ê°€ëŠ¥, ìŠ¤í‚¬ ë¶ˆê°€)
 			if ((20205 <= mount &&  20208 >= mount) ||
-				(20214 == mount) || (20217 == mount)			// ³­ÆøÇÑ Àü°©¼ø¼ø·Ï, ³­ÆøÇÑ Àü°©¾Ï¼ø·Ï
+				(20214 == mount) || (20217 == mount)			// ë‚œí­í•œ ì „ê°‘ìˆœìˆœë¡, ë‚œí­í•œ ì „ê°‘ì•”ìˆœë¡
 				)
 				return 2;
 
-			// °í±Þ Å»°ÍÀº ·¹º§3 (°ø°Ý °¡´É, ½ºÅ³ °¡´É)
+			// ê³ ê¸‰ íƒˆê²ƒì€ ë ˆë²¨3 (ê³µê²© ê°€ëŠ¥, ìŠ¤í‚¬ ê°€ëŠ¥)
 			if ((20209 <= mount &&  20212 >= mount) || 
-				(20215 == mount) || (20218 == mount) ||			// ¿ë¸ÍÇÑ Àü°©¼ø¼ø·Ï, ¿ë¸ÍÇÑ Àü°©¾Ï¼ø·Ï
+				(20215 == mount) || (20218 == mount) ||			// ìš©ë§¹í•œ ì „ê°‘ìˆœìˆœë¡, ìš©ë§¹í•œ ì „ê°‘ì•”ìˆœë¡
 				(20220 == mount)
 				)
 				return 3;
@@ -190,13 +190,13 @@ bool CInstanceBase::SHORSE::IsNewMount()
 	DWORD mount = m_pkActor->GetRace();
 
 	if ((20205 <= mount &&  20208 >= mount) ||
-		(20214 == mount) || (20217 == mount)			// ³­ÆøÇÑ Àü°©¼ø¼ø·Ï, ³­ÆøÇÑ Àü°©¾Ï¼ø·Ï
+		(20214 == mount) || (20217 == mount)			// ë‚œí­í•œ ì „ê°‘ìˆœìˆœë¡, ë‚œí­í•œ ì „ê°‘ì•”ìˆœë¡
 		)
 		return true;
 
-	// °í±Þ Å»°Í
+	// ê³ ê¸‰ íƒˆê²ƒ
 	if ((20209 <= mount &&  20212 >= mount) || 
-		(20215 == mount) || (20218 == mount) ||			// ¿ë¸ÍÇÑ Àü°©¼ø¼ø·Ï, ¿ë¸ÍÇÑ Àü°©¾Ï¼ø·Ï
+		(20215 == mount) || (20218 == mount) ||			// ìš©ë§¹í•œ ì „ê°‘ìˆœìˆœë¡, ìš©ë§¹í•œ ì „ê°‘ì•”ìˆœë¡
 		(20220 == mount)
 		)
 		return true;
@@ -205,7 +205,7 @@ bool CInstanceBase::SHORSE::IsNewMount()
 }
 bool CInstanceBase::SHORSE::CanUseSkill()
 {
-	// ¸¶»ó½ºÅ³Àº ¸»ÀÇ ·¹º§ÀÌ 3 ÀÌ»óÀÌ¾î¾ß¸¸ ÇÔ.
+	// ë§ˆìƒìŠ¤í‚¬ì€ ë§ì˜ ë ˆë²¨ì´ 3 ì´ìƒì´ì–´ì•¼ë§Œ í•¨.
 	if (IsMounting())
 		return 2 < GetLevel();
 
@@ -303,7 +303,7 @@ bool __ArmorVnumToShape(int iVnum, DWORD * pdwShape)
 	return true;
 }
 
-// 2004.07.05.myevan.±Ã½ÅÅº¿µ ³¢ÀÌ´Â ¹®Á¦
+// 2004.07.05.myevan.ê¶ì‹ íƒ„ì˜ ë¼ì´ëŠ” ë¬¸ì œ
 class CActorInstanceBackground : public IBackground
 {
 	public:
@@ -666,7 +666,7 @@ void CInstanceBase::__ClearMainInstance()
 	rkChrMgr.ClearMainInstance();
 }
 
-/* ½ÇÁ¦ ÇÃ·¹ÀÌ¾î Ä³¸¯ÅÍÀÎÁö Á¶»ç.*/
+/* ì‹¤ì œ í”Œë ˆì´ì–´ ìºë¦­í„°ì¸ì§€ ì¡°ì‚¬.*/
 bool CInstanceBase::__IsMainInstance()
 {
 	if (this==__GetMainInstancePtr())
@@ -771,10 +771,10 @@ bool CInstanceBase::Create(const SCreateData& c_rkCreateData)
 	SetMoveSpeed(c_rkCreateData.m_dwMovSpd);
 	SetAttackSpeed(c_rkCreateData.m_dwAtkSpd);
 	
-	// NOTE : Dress ¸¦ ÀÔ°í ÀÖÀ¸¸é Alpha ¸¦ ³ÖÁö ¾Ê´Â´Ù.
+	// NOTE : Dress ë¥¼ ìž…ê³  ìžˆìœ¼ë©´ Alpha ë¥¼ ë„£ì§€ ì•ŠëŠ”ë‹¤.
 	if (!IsWearingDress())
 	{
-		// NOTE : ¹Ýµå½Ã Affect ¼ÂÆÃ À­ÂÊ¿¡ ÀÖ¾î¾ß ÇÔ
+		// NOTE : ë°˜ë“œì‹œ Affect ì…‹íŒ… ìœ—ìª½ì— ìžˆì–´ì•¼ í•¨
 		m_GraphicThingInstance.SetAlphaValue(0.0f);
 		m_GraphicThingInstance.BlendAlphaValue(1.0f, 0.5f);
 	}
@@ -784,7 +784,7 @@ bool CInstanceBase::Create(const SCreateData& c_rkCreateData)
 		SetAffectFlagContainer(c_rkCreateData.m_kAffectFlags);
 	}	
 
-	// NOTE : ¹Ýµå½Ã Affect ¼ÂÆÃ ÈÄ¿¡ ÇØ¾ß ÇÔ
+	// NOTE : ë°˜ë“œì‹œ Affect ì…‹íŒ… í›„ì— í•´ì•¼ í•¨
 	AttachTextTail();
 	RefreshTextTail();
 
@@ -830,7 +830,7 @@ bool CInstanceBase::Create(const SCreateData& c_rkCreateData)
 
 	__AttachHorseSaddle();
 
-	// ±æµå ½Éº¼À» À§ÇÑ ÀÓ½Ã ÄÚµå, ÀûÁ¤ À§Ä¡¸¦ Ã£´Â Áß
+	// ê¸¸ë“œ ì‹¬ë³¼ì„ ìœ„í•œ ìž„ì‹œ ì½”ë“œ, ì ì • ìœ„ì¹˜ë¥¼ ì°¾ëŠ” ì¤‘
 	const int c_iGuildSymbolRace = 14200;
 	if (c_iGuildSymbolRace == GetRace())
 	{
@@ -899,7 +899,7 @@ bool CInstanceBase::SetRace(DWORD eRace)
 
 BOOL CInstanceBase::__IsChangableWeapon(int iWeaponID)
 {	
-	// µå·¹½º ÀÔ°í ÀÖÀ»¶§´Â ºÎÄÉ¿ÜÀÇ Àåºñ´Â ³ª¿ÀÁö ¾Ê°Ô..
+	// ë“œë ˆìŠ¤ ìž…ê³  ìžˆì„ë•ŒëŠ” ë¶€ì¼€ì™¸ì˜ ìž¥ë¹„ëŠ” ë‚˜ì˜¤ì§€ ì•Šê²Œ..
 	if (IsWearingDress())
 	{
 		const int c_iBouquets[] =
@@ -908,7 +908,7 @@ BOOL CInstanceBase::__IsChangableWeapon(int iWeaponID)
 			50202,	// Bouquet for Shaman
 			50203,
 			50204,
-			0, // #0000545: [M2CN] ¿þµù µå·¹½º¿Í Àåºñ Âø¿ë ¹®Á¦
+			0, // #0000545: [M2CN] ì›¨ë”© ë“œë ˆìŠ¤ì™€ ìž¥ë¹„ ì°©ìš© ë¬¸ì œ
 		};
 
 		for (int i = 0; c_iBouquets[i] != 0; ++i)
@@ -1571,7 +1571,7 @@ void CInstanceBase::MovementProcess()
 	TPixelPosition kPPosCur;
 	NEW_GetPixelPosition(&kPPosCur);
 
-	// ·»´õ¸µ ÁÂÇ¥°èÀÌ¹Ç·Î y¸¦ -È­ÇØ¼­ ´õÇÑ´Ù.
+	// ë Œë”ë§ ì¢Œí‘œê³„ì´ë¯€ë¡œ yë¥¼ -í™”í•´ì„œ ë”í•œë‹¤.
 
 	TPixelPosition kPPosNext;
 	{
@@ -1629,7 +1629,7 @@ void CInstanceBase::MovementProcess()
 
 			SetAdvancingRotation(fDstRot);
 
-			// ¸¸¾à ·»ÅÏ½Ã°¡ ´Ê¾î ³Ê¹« ¸¹ÀÌ ÀÌµ¿Çß´Ù¸é..
+			// ë§Œì•½ ë Œí„´ì‹œê°€ ëŠ¦ì–´ ë„ˆë¬´ ë§Žì´ ì´ë™í–ˆë‹¤ë©´..
 			if (fRestLen < -100.0f)
 			{
 				NEW_SetSrcPixelPosition(kPPosCur);
@@ -1638,13 +1638,13 @@ void CInstanceBase::MovementProcess()
 				SetAdvancingRotation(fDstRot);
 				//Tracenf("VID %d \xBF\xC0\xB9\xF6 \xB9\xE6\xC7\xE2\xBC\xB3\xC1\xA4 (%f, %f) %f rest %f", GetVirtualID(), kPPosCur.x, kPPosCur.y, fDstRot, fRestLen);			
 
-				// ÀÌµ¿ÁßÀÌ¶ó¸é ´ÙÀ½¹ø¿¡ ¸ØÃß°Ô ÇÑ´Ù
+				// ì´ë™ì¤‘ì´ë¼ë©´ ë‹¤ìŒë²ˆì— ë©ˆì¶”ê²Œ í•œë‹¤
 				if (FUNC_MOVE == m_kMovAfterFunc.eFunc)
 				{
 					m_kMovAfterFunc.eFunc = FUNC_WAIT;
 				}
 			}
-			// µµÂøÇß´Ù¸é...
+			// ë„ì°©í–ˆë‹¤ë©´...
 			else if (fCurLen <= fTotalLen && fTotalLen <= fNextLen)
 			{
 				if (m_GraphicThingInstance.IsDead() || m_GraphicThingInstance.IsKnockDown())
@@ -1936,7 +1936,7 @@ void CInstanceBase::Transform()
 
 void CInstanceBase::Deform()
 {
-	// 2004.07.17.levites.isShow¸¦ ViewFrustumCheck·Î º¯°æ
+	// 2004.07.17.levites.isShowë¥¼ ViewFrustumCheckë¡œ ë³€ê²½
 	if (!__CanRender())
 		return;
 
@@ -1960,7 +1960,7 @@ void CInstanceBase::RenderTrace()
 
 void CInstanceBase::Render()
 {
-	// 2004.07.17.levites.isShow¸¦ ViewFrustumCheck·Î º¯°æ
+	// 2004.07.17.levites.isShowë¥¼ ViewFrustumCheckë¡œ ë³€ê²½
 	if (!__CanRender())
 		return;
 
@@ -2252,13 +2252,13 @@ bool CInstanceBase::IsTargetableInstance(CInstanceBase& rkInstVictim)
 	return rkInstVictim.CanPickInstance();
 }
 
-// 2004. 07. 07. [levites] - ½ºÅ³ »ç¿ëÁß Å¸°ÙÀÌ ¹Ù²î´Â ¹®Á¦ ÇØ°áÀ» À§ÇÑ ÄÚµå
+// 2004. 07. 07. [levites] - ìŠ¤í‚¬ ì‚¬ìš©ì¤‘ íƒ€ê²Ÿì´ ë°”ë€ŒëŠ” ë¬¸ì œ í•´ê²°ì„ ìœ„í•œ ì½”ë“œ
 bool CInstanceBase::CanChangeTarget()
 {
 	return m_GraphicThingInstance.CanChangeTarget();
 }
 
-// 2004.07.17.levites.isShow¸¦ ViewFrustumCheck·Î º¯°æ
+// 2004.07.17.levites.isShowë¥¼ ViewFrustumCheckë¡œ ë³€ê²½
 bool CInstanceBase::CanPickInstance()
 {
 	if (!__IsInViewFrustum())
@@ -2327,7 +2327,7 @@ BOOL CInstanceBase::IsStone()
 }
 
 
-BOOL CInstanceBase::IsGuildWall()	//IsBuilding ±æµå°Ç¹°ÀüÃ¼ IsGuildWallÀº ´ãÀåº®¸¸(¹®Àº Á¦¿Ü)
+BOOL CInstanceBase::IsGuildWall()	//IsBuilding ê¸¸ë“œê±´ë¬¼ì „ì²´ IsGuildWallì€ ë‹´ìž¥ë²½ë§Œ(ë¬¸ì€ ì œì™¸)
 {
 	return IsWall(m_dwRace);		
 }
@@ -2391,9 +2391,9 @@ BOOL CInstanceBase::IsWoodenDoor()
 	if (m_GraphicThingInstance.IsDoor())
 	{
 		int vnum = GetVirtualNumber();
-		if (vnum == 13000) // ³ª¹«¹®
+		if (vnum == 13000) // ë‚˜ë¬´ë¬¸
 			return true;
-		else if (vnum >= 30111 && vnum <= 30119) // »ç±Í¹®
+		else if (vnum >= 30111 && vnum <= 30119) // ì‚¬ê·€ë¬¸
 			return true;
 		else
 			return false;
@@ -2447,7 +2447,7 @@ DWORD CInstanceBase::GetVirtualNumber()
 	return m_dwVirtualNumber;
 }
 
-// 2004.07.17.levites.isShow¸¦ ViewFrustumCheck·Î º¯°æ
+// 2004.07.17.levites.isShowë¥¼ ViewFrustumCheckë¡œ ë³€ê²½
 bool CInstanceBase::__IsInViewFrustum()
 {
 	return m_GraphicThingInstance.isShow();
@@ -2689,7 +2689,7 @@ UINT CInstanceBase::__GetRefinedEffect(CItemData* pItem)
 	{
 	case CItemData::ITEM_TYPE_WEAPON:
 		__ClearWeaponRefineEffect();		
-		if (refine < 7)	//ÇöÀç Á¦·Ãµµ 7 ÀÌ»ó¸¸ ÀÌÆåÆ®°¡ ÀÖ½À´Ï´Ù.
+		if (refine < 7)	//í˜„ìž¬ ì œë ¨ë„ 7 ì´ìƒë§Œ ì´íŽ™íŠ¸ê°€ ìžˆìŠµë‹ˆë‹¤.
 			return 0;
 		switch(pItem->GetSubType())
 		{
@@ -2718,7 +2718,7 @@ UINT CInstanceBase::__GetRefinedEffect(CItemData* pItem)
 	case CItemData::ITEM_TYPE_ARMOR:
 		__ClearArmorRefineEffect();
 
-		// °©¿Ê Æ¯È­ ÀÌÆåÆ®
+		// ê°‘ì˜· íŠ¹í™” ì´íŽ™íŠ¸
 		if (pItem->GetSubType() == CItemData::ARMOR_BODY)
 		{
 			DWORD vnum = pItem->GetIndex();
@@ -2730,7 +2730,7 @@ UINT CInstanceBase::__GetRefinedEffect(CItemData* pItem)
 			}
 		}
 
-		if (refine < 7)	//ÇöÀç Á¦·Ãµµ 7 ÀÌ»ó¸¸ ÀÌÆåÆ®°¡ ÀÖ½À´Ï´Ù.
+		if (refine < 7)	//í˜„ìž¬ ì œë ¨ë„ 7 ì´ìƒë§Œ ì´íŽ™íŠ¸ê°€ ìžˆìŠµë‹ˆë‹¤.
 			return 0;
 
 		if (pItem->GetSubType() == CItemData::ARMOR_BODY)
@@ -2797,7 +2797,7 @@ bool CInstanceBase::ChangeArmor(DWORD dwArmor)
 	if (IsWalking())
 		EndWalking();
 
-	// 2004.07.25.myevan.ÀÌÆåÆ® ¾È ºÙ´Â ¹®Á¦
+	// 2004.07.25.myevan.ì´íŽ™íŠ¸ ì•ˆ ë¶™ëŠ” ë¬¸ì œ
 	//////////////////////////////////////////////////////
 	__ClearAffects();
 	//////////////////////////////////////////////////////
@@ -2819,7 +2819,7 @@ bool CInstanceBase::ChangeArmor(DWORD dwArmor)
 
 	RefreshState(CRaceMotionData::NAME_WAIT, TRUE);
 
-	// 2004.07.25.myevan.ÀÌÆåÆ® ¾È ºÙ´Â ¹®Á¦
+	// 2004.07.25.myevan.ì´íŽ™íŠ¸ ì•ˆ ë¶™ëŠ” ë¬¸ì œ
 	/////////////////////////////////////////////////
 	SetAffectFlagContainer(kAffectFlagContainer);
 	/////////////////////////////////////////////////
@@ -2974,9 +2974,9 @@ void CInstanceBase::RefreshState(DWORD dwMotIndex, bool isLoop)
 
 void CInstanceBase::RegisterBoundingSphere()
 {
-	// Stone ÀÏ °æ¿ì DeforomNoSkin À» ÇÏ¸é
-	// ³«ÇÏÇÏ´Â ¾Ö´Ï¸ÞÀÌ¼Ç °°Àº °æ¿ì ¾Ö´Ï¸ÞÀÌ¼ÇÀÌ
-	// ¹Ù¿îµå ¹Ú½º¿¡ ¿µÇâÀ» ¹ÌÃÄ ÄÃ¸µÀÌ Á¦´ë·Î ÀÌ·ç¾îÁöÁö ¾Ê´Â´Ù.
+	// Stone ì¼ ê²½ìš° DeforomNoSkin ì„ í•˜ë©´
+	// ë‚™í•˜í•˜ëŠ” ì• ë‹ˆë©”ì´ì…˜ ê°™ì€ ê²½ìš° ì• ë‹ˆë©”ì´ì…˜ì´
+	// ë°”ìš´ë“œ ë°•ìŠ¤ì— ì˜í–¥ì„ ë¯¸ì³ ì»¬ë§ì´ ì œëŒ€ë¡œ ì´ë£¨ì–´ì§€ì§€ ì•ŠëŠ”ë‹¤.
 	if (!IsStone())
 	{
 		m_GraphicThingInstance.DeformNoSkin();

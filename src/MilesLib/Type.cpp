@@ -77,11 +77,11 @@ bool NSound::LoadSoundInformationPiece(const char * c_szFileName, NSound::TSound
 
 bool NSound::SaveSoundInformationPiece(const char * c_szFileName, NSound::TSoundDataVector & rSoundDataVector)
 {
-	if (rSoundDataVector.empty())	// µ¥ÀÌÅÍ°¡ ¾øÀ¸¸é ¼º°øÀ¸·Î °£ÁÖ
+	if (rSoundDataVector.empty())	// ë°ì´í„°ê°€ ì—†ìœ¼ë©´ ì„±ê³µìœ¼ë¡œ ê°„ì£¼
 	{
-		if (IsFile(c_szFileName))	// µ¥ÀÌÅÍ´Â ºñ¾îÀÖ´Âµ¥ ÆÄÀÏÀÌ ÀÖ´Ù¸é
+		if (IsFile(c_szFileName))	// ë°ì´í„°ëŠ” ë¹„ì–´ìˆëŠ”ë° íŒŒì¼ì´ ìˆë‹¤ë©´
 		{
-			_unlink(c_szFileName);		// Áö¿î´Ù.
+			_unlink(c_szFileName);		// ì§€ìš´ë‹¤.
 		}
 		return true;
 	}

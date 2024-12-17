@@ -161,7 +161,7 @@ void CGrannyModelInstance::__CreateMeshMatrices()
 {
 	assert(m_pModel != NULL);
 	
-	if (m_pModel->GetMeshCount() <= 0) // ¸Ş½¬°¡ ¾ø´Â (Ä«¸Ş¶ó °°Àº) ¸ğµ¨µµ °£È¤ ÀÖ´Ù..
+	if (m_pModel->GetMeshCount() <= 0) // ë©”ì‰¬ê°€ ì—†ëŠ” (ì¹´ë©”ë¼ ê°™ì€) ëª¨ë¸ë„ ê°„í˜¹ ìˆë‹¤..
 		return;
 	
 	int meshCount = m_pModel->GetMeshCount();	
@@ -274,8 +274,8 @@ const float * CGrannyModelInstance::GetBoneMatrixPointer(int iBone) const
 
 const float * CGrannyModelInstance::GetCompositeBoneMatrixPointer(int iBone) const
 {
-	// NOTE : GrannyGetWorldPose4x4´Â ½ºÄÉÀÏ °ªµîÀÌ Àß¸ø³ª¿Ã ¼ö ÀÖÀ½.. ±×·¡´Ï°¡ ¼Óµµ¸¦ À§ÇØ
-	//        GrannyGetWorldPose4x4¿¡ ¸ğµç matrix ¿ø¼Ò¸¦ Á¦ °ªÀ¸·Î ³ÖÁö ¾ÊÀ½
+	// NOTE : GrannyGetWorldPose4x4ëŠ” ìŠ¤ì¼€ì¼ ê°’ë“±ì´ ì˜ëª»ë‚˜ì˜¬ ìˆ˜ ìˆìŒ.. ê·¸ë˜ë‹ˆê°€ ì†ë„ë¥¼ ìœ„í•´
+	//        GrannyGetWorldPose4x4ì— ëª¨ë“  matrix ì›ì†Œë¥¼ ì œ ê°’ìœ¼ë¡œ ë„£ì§€ ì•ŠìŒ
 	return GrannyGetWorldPoseComposite4x4(__GetWorldPosePtr(), iBone);
 }
 

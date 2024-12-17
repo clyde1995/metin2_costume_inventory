@@ -52,7 +52,7 @@ void CEffectInstance::UpdateSound()
 	{
 		CSoundManager& rkSndMgr=CSoundManager::Instance();
 		rkSndMgr.UpdateSoundInstance(m_matGlobal._41, m_matGlobal._42, m_matGlobal._43, m_dwFrame, m_pSoundInstanceVector);
-		// NOTE : ¸ÅÆ®¸¯½º¿¡¼­ À§Ä¡¸¦ Á÷Á¢ ¾ò¾î¿Â´Ù - [levites]
+		// NOTE : ë§¤íŠ¸ë¦­ìŠ¤ì—ì„œ ìœ„ì¹˜ë¥¼ ì§ì ‘ ì–»ì–´ì˜¨ë‹¤ - [levites]
 	}
 	++m_dwFrame;
 }

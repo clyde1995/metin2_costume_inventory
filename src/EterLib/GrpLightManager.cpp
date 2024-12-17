@@ -97,18 +97,18 @@ struct LightComp
 	}
 };
 
-// NOTE : FlushLightÈÄ ·»´õ¸µ
-//        ±× ÈÄ ¹İµå½Ã RestoreLight¸¦ ÇØÁà¾ß¸¸ ÇÑ´Ù.
+// NOTE : FlushLightí›„ ë Œë”ë§
+//        ê·¸ í›„ ë°˜ë“œì‹œ RestoreLightë¥¼ í•´ì¤˜ì•¼ë§Œ í•œë‹¤.
 void CLightManager::FlushLight()
 {
 	Update();
 
 	m_LightSortVector.clear();
 
-	// NOTE: Dynamic°ú StaticÀ» ºĞ¸® ½ÃÅ°°í CenterPositionÀÌ ¹Ù²ğ¶§¸¶´Ù Static¸¸
-	//		 ´Ù½Ã Flush ÇÏ´Â ½ÄÀ¸·Î ÃÖÀûÈ­ ÇÒ ¼ö ÀÖ´Ù. - [levites]
+	// NOTE: Dynamicê³¼ Staticì„ ë¶„ë¦¬ ì‹œí‚¤ê³  CenterPositionì´ ë°”ë€”ë•Œë§ˆë‹¤ Staticë§Œ
+	//		 ë‹¤ì‹œ Flush í•˜ëŠ” ì‹ìœ¼ë¡œ ìµœì í™” í•  ìˆ˜ ìˆë‹¤. - [levites]
 
-	// lightµéÀÇ °Å¸®¸¦ ÃßÃâÇØ Á¤·ÄÇÑ´Ù.
+	// lightë“¤ì˜ ê±°ë¦¬ë¥¼ ì¶”ì¶œí•´ ì •ë ¬í•œë‹¤.
 	TLightMap::iterator itor = m_LightMap.begin();
 
 	for (; itor != m_LightMap.end(); ++itor)
@@ -124,7 +124,7 @@ void CLightManager::FlushLight()
 	// quick sort lights
 	std::sort(m_LightSortVector.begin(), m_LightSortVector.end(), LightComp());
 
-	// NOTE - °Å¸®·Î Á¤·ÄµÈ ¶óÀÌÆ®¸¦ Limit °¹¼ö ¸¸Å­ Á¦ÇÑÇØ¼­ ÄÑÁØ´Ù.
+	// NOTE - ê±°ë¦¬ë¡œ ì •ë ¬ëœ ë¼ì´íŠ¸ë¥¼ Limit ê°¯ìˆ˜ ë§Œí¼ ì œí•œí•´ì„œ ì¼œì¤€ë‹¤.
 	STATEMANAGER.SaveRenderState(D3DRS_LIGHTING, TRUE);
 
 	for (DWORD k = 0; k < min(m_dwLimitLightCount, m_LightSortVector.size()); ++k)

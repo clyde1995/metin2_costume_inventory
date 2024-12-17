@@ -62,7 +62,7 @@ void CActorInstance::RotationProcess()
 		m_fcurRotation = m_rotEnd;
 	}
 
-	// FIXME : "\xB0\xC7\xB9\xB0\xC0\xCF\xB6\xA7\xB8\xB8 \xC3\xBC\xC5\xA9"·Î ¹Ù²Û´Ù. - [levites]
+	// FIXME : "\xB0\xC7\xB9\xB0\xC0\xCF\xB6\xA7\xB8\xB8 \xC3\xBC\xC5\xA9"ë¡œ ë°”ê¾¼ë‹¤. - [levites]
 	if (0.0f != m_rotX || 0.0f != m_rotY)
 	{
 		CGraphicObjectInstance::SetRotation(m_rotX, m_rotY, m_fcurRotation);

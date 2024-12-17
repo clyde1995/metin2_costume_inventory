@@ -171,7 +171,7 @@ void CPythonPlayerEventHandler::OnHit(UINT uSkill, CActorInstance& rkActorVictim
 	if (!rkActorVictim.IsPushing())
 		return;
 
-	// °Å´ë ¸ó½ºÅÍ ¹Ğ¸² Á¦¿Ü
+	// ê±°ëŒ€ ëª¬ìŠ¤í„° ë°€ë¦¼ ì œì™¸
 	extern bool IS_HUGE_RACE(unsigned int vnum);
 	if (IS_HUGE_RACE(rkActorVictim.GetRace()))
 		return;
@@ -196,7 +196,7 @@ void CPythonPlayerEventHandler::FlushVictimList()
 	if (m_kVctkVictim.empty())
 		return;
 
-	// #0000682: [M2EU] ´ëÁø°¢ ½ºÅ³ »ç¿ë½Ã Æ¨±è 
+	// #0000682: [M2EU] ëŒ€ì§„ê° ìŠ¤í‚¬ ì‚¬ìš©ì‹œ íŠ•ê¹€ 
 	unsigned int SYNC_POSITION_COUNT_LIMIT = 16;
 	unsigned int uiVictimCount = m_kVctkVictim.size();
 

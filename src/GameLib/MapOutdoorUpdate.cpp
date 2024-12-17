@@ -8,7 +8,7 @@
 #include "TerrainQuadtree.h"
 #include "ActorInstance.h"
 
-// 2004.08.17.myevan.std::vector ∏¶ ªÁøÎ«“ ∞ÊøÏ ∏ﬁ∏∏Æ ¡¢±Ÿø° ø¿∑°∞…∑¡ Ω∫≈√¬ ¿∏∑Œ ∞ËªÍ«œµµ∑œ ºˆ¡§
+// 2004.08.17.myevan.std::vector Î•º ÏÇ¨Ïö©Ìï† Í≤ΩÏö∞ Î©îÎ™®Î¶¨ Ï†ëÍ∑ºÏóê Ïò§ÎûòÍ±∏Î†§ Ïä§ÌÉùÏ™ΩÏúºÎ°ú Í≥ÑÏÇ∞ÌïòÎèÑÎ°ù ÏàòÏ†ï
 class PCBlocker_CDynamicSphereInstanceVector
 {
 	public:
@@ -239,7 +239,7 @@ void CMapOutdoor::__Game_UpdateArea(D3DXVECTOR3& v3Player)
 	D3DXVECTOR3 v3Target = pCamera->GetTarget();
 	D3DXVECTOR3 v3Eye= pCamera->GetEye();
 
-	D3DXVECTOR3 v3Light = D3DXVECTOR3(1.732f, 1.0f, -3.464f); // ∫˚¿« πÊ«‚
+	D3DXVECTOR3 v3Light = D3DXVECTOR3(1.732f, 1.0f, -3.464f); // ÎπõÏùò Î∞©Ìñ•
 	v3Light *= 50.0f / D3DXVec3Length(&v3Light);
 
 	/*

@@ -141,7 +141,7 @@ bool CAccountConnector::__HandshakeState_Process()
 	if (!__AnalyzePacket(HEADER_GC_PING, sizeof(TPacketGCPing), &CAccountConnector::__AuthState_RecvPing))
 		return false;
 
-	//  TODO :  Â÷ÈÄ ¼­¹ö¿Í µ¿ÀÏÇÏ°Ô °¡º¯±æÀÌ data serialize & deserialize  ÀÛ¾÷ÇØ¾ß ÇÑ´Ù.
+	//  TODO :  ì°¨í›„ ì„œë²„ì™€ ë™ì¼í•˜ê²Œ ê°€ë³€ê¸¸ì´ data serialize & deserialize  ì‘ì—…í•´ì•¼ í•œë‹¤.
 	if (!__AnalyzeVarSizePacket(HEADER_GC_HYBRIDCRYPT_KEYS, &CAccountConnector::__AuthState_RecvHybridCryptKeys))
 		return false;
 
@@ -188,7 +188,7 @@ bool CAccountConnector::__AuthState_Process()
 	if (!__AnalyzePacket(HEADER_GC_PANAMA_PACK, sizeof(TPacketGCPanamaPack), &CAccountConnector::__AuthState_RecvPanamaPack))
 		return false;
 
-	//  TODO :  Â÷ÈÄ ¼­¹ö¿Í µ¿ÀÏÇÏ°Ô °¡º¯±æÀÌ data serialize & deserialize  ÀÛ¾÷ÇØ¾ß ÇÑ´Ù.
+	//  TODO :  ì°¨í›„ ì„œë²„ì™€ ë™ì¼í•˜ê²Œ ê°€ë³€ê¸¸ì´ data serialize & deserialize  ì‘ì—…í•´ì•¼ í•œë‹¤.
 	if (!__AnalyzeVarSizePacket(HEADER_GC_HYBRIDCRYPT_KEYS, &CAccountConnector::__AuthState_RecvHybridCryptKeys))
 		return false;
 
@@ -221,11 +221,11 @@ bool CAccountConnector::__AuthState_RecvPhase()
 #ifdef USE_OPENID		
 		if (!openid_test)
 		{
-			//2012.07.19 OpenID : ±è¿ë¿í 
-			//Ongoing : ¿ÀÇÂ ¾ÆÀÌµğ °æ¿ì-> TPacketCGLogin5
-			//Å¬¶ó°¡ °¡Áö°í ÀÖ´Â ÀÎÁõÅ°¸¸À» ¼­¹ö¿¡ º¸³»µµ·Ï.
+			//2012.07.19 OpenID : ê¹€ìš©ìš± 
+			//Ongoing : ì˜¤í”ˆ ì•„ì´ë”” ê²½ìš°-> TPacketCGLogin5
+			//í´ë¼ê°€ ê°€ì§€ê³  ìˆëŠ” ì¸ì¦í‚¤ë§Œì„ ì„œë²„ì— ë³´ë‚´ë„ë¡.
 
-			//const char* tempAuthKey = "d4025bc1f752b64fe5d51ae575ec4730"; //ÇÏµåÄÚµù ±æÀÌ 32
+			//const char* tempAuthKey = "d4025bc1f752b64fe5d51ae575ec4730"; //í•˜ë“œì½”ë”© ê¸¸ì´ 32
 			TPacketCGLogin5 LoginPacket;
 			LoginPacket.header = HEADER_CG_LOGIN5_OPENID;
 
@@ -256,7 +256,7 @@ bool CAccountConnector::__AuthState_RecvPhase()
 			LoginPacket.name[ID_MAX_NUM] = '\0';
 			LoginPacket.pwd[PASS_MAX_NUM] = '\0';
 
-			// ºñ¹Ğ¹øÈ£¸¦ ¸Ş¸ğ¸®¿¡ °è¼Ó °®°í ÀÖ´Â ¹®Á¦°¡ ÀÖ¾î¼­, »ç¿ë Áï½Ã ³¯¸®´Â °ÍÀ¸·Î º¯°æ
+			// ë¹„ë°€ë²ˆí˜¸ë¥¼ ë©”ëª¨ë¦¬ì— ê³„ì† ê°–ê³  ìˆëŠ” ë¬¸ì œê°€ ìˆì–´ì„œ, ì‚¬ìš© ì¦‰ì‹œ ë‚ ë¦¬ëŠ” ê²ƒìœ¼ë¡œ ë³€ê²½
 			ClearLoginInfo();
 			CPythonNetworkStream& rkNetStream=CPythonNetworkStream::Instance();
 			rkNetStream.ClearLoginInfo();
@@ -287,7 +287,7 @@ bool CAccountConnector::__AuthState_RecvPhase()
 		LoginPacket.name[ID_MAX_NUM] = '\0';
 		LoginPacket.pwd[PASS_MAX_NUM] = '\0';
 
-		// ºñ¹Ğ¹øÈ£¸¦ ¸Ş¸ğ¸®¿¡ °è¼Ó °®°í ÀÖ´Â ¹®Á¦°¡ ÀÖ¾î¼­, »ç¿ë Áï½Ã ³¯¸®´Â °ÍÀ¸·Î º¯°æ
+		// ë¹„ë°€ë²ˆí˜¸ë¥¼ ë©”ëª¨ë¦¬ì— ê³„ì† ê°–ê³  ìˆëŠ” ë¬¸ì œê°€ ìˆì–´ì„œ, ì‚¬ìš© ì¦‰ì‹œ ë‚ ë¦¬ëŠ” ê²ƒìœ¼ë¡œ ë³€ê²½
 		ClearLoginInfo();
 		CPythonNetworkStream& rkNetStream=CPythonNetworkStream::Instance();
 		rkNetStream.ClearLoginInfo();
@@ -455,7 +455,7 @@ bool CAccountConnector::__AuthState_RecvAuthSuccess_OpenID()
 		CEterPackManager::instance().DecryptPackIV(dwPanamaKey);
 
 		CPythonNetworkStream & rkNet = CPythonNetworkStream::Instance();
-		rkNet.SetLoginInfo(kAuthSuccessOpenIDPacket.login, "0000");		//OpenID ÀÎÁõ °úÁ¤¿¡¼­ ºñ¹Ğ¹øÈ£´Â »ç¿ëµÇÁö ¾Ê´Â´Ù.
+		rkNet.SetLoginInfo(kAuthSuccessOpenIDPacket.login, "0000");		//OpenID ì¸ì¦ ê³¼ì •ì—ì„œ ë¹„ë°€ë²ˆí˜¸ëŠ” ì‚¬ìš©ë˜ì§€ ì•ŠëŠ”ë‹¤.
 		rkNet.SetLoginKey(kAuthSuccessOpenIDPacket.dwLoginKey);
 		rkNet.Connect(m_strAddr.c_str(), m_iPort);
 	}
@@ -593,7 +593,7 @@ void CAccountConnector::OnConnectSuccess()
 
 void CAccountConnector::OnRemoteDisconnect()
 {
-	// Matrix Card Number ¸¦ º¸³» ³õ¾Ò´Âµ¥ close µÇ¸é ÇÁ·Î±×·¥À» Á¾·á ÇÑ´Ù.
+	// Matrix Card Number ë¥¼ ë³´ë‚´ ë†“ì•˜ëŠ”ë° close ë˜ë©´ í”„ë¡œê·¸ë¨ì„ ì¢…ë£Œ í•œë‹¤.
 	if (m_isWaitKey)
 	{
 		if (m_poHandler)

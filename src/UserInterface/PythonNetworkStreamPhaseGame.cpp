@@ -212,7 +212,7 @@ void CPythonNetworkStream::GamePhase()
     while (ret)
 	{
 		if(dwRecvCount++ >= MAX_RECV_COUNT-1 && GetRecvBufferSize() < SAFE_RECV_BUFSIZE
-			&& m_strPhase == "Game") //phase_game ÀÌ ¾Æ´Ï¾îµµ ¿©±â·Î µé¾î¿À´Â °æ¿ì°¡ ÀÖ´Ù.
+			&& m_strPhase == "Game") //phase_game ì´ ì•„ë‹ˆì–´ë„ ì—¬ê¸°ë¡œ ë“¤ì–´ì˜¤ëŠ” ê²½ìš°ê°€ ìˆë‹¤.
 			break;
 
 		if (!CheckPacket(&header))
@@ -239,7 +239,7 @@ void CPythonNetworkStream::GamePhase()
 
 			case HEADER_GC_PHASE:
 				ret = RecvPhasePacket();
-				return; // µµÁß¿¡ Phase °¡ ¹Ù²î¸é ÀÏ´Ü ¹«Á¶°Ç GamePhase Å»Ãâ - [levites]
+				return; // ë„ì¤‘ì— Phase ê°€ ë°”ë€Œë©´ ì¼ë‹¨ ë¬´ì¡°ê±´ GamePhase íƒˆì¶œ - [levites]
 				break;
 
 			case HEADER_GC_PVP:
@@ -807,9 +807,9 @@ void CPythonNetworkStream::Warp(LONG lGlobalX, LONG lGlobalY)
 	//rkBgMgr.SetShadowLevel(CPythonBackground::SHADOW_ALL);
 	rkBgMgr.RefreshShadowLevel();
 
-	// NOTE : Warp ÇßÀ»¶§ CenterPositionÀÇ Height°¡ 0ÀÌ±â ¶§¹®¿¡ Ä«¸Ş¶ó°¡ ¶¥¹Ù´Ú¿¡ ¹ÚÇôÀÖ°Ô µÊ
-	//        ¿òÁ÷ÀÏ¶§¸¶´Ù Height°¡ °»½Å µÇ±â ¶§¹®ÀÌ¹Ç·Î ¸ÊÀ» ÀÌµ¿ÇÏ¸é PositionÀ» °­Á¦·Î ÇÑ¹ø
-	//        ¼ÂÆÃÇØÁØ´Ù - [levites]
+	// NOTE : Warp í–ˆì„ë•Œ CenterPositionì˜ Heightê°€ 0ì´ê¸° ë•Œë¬¸ì— ì¹´ë©”ë¼ê°€ ë•…ë°”ë‹¥ì— ë°•í˜€ìˆê²Œ ë¨
+	//        ì›€ì§ì¼ë•Œë§ˆë‹¤ Heightê°€ ê°±ì‹  ë˜ê¸° ë•Œë¬¸ì´ë¯€ë¡œ ë§µì„ ì´ë™í•˜ë©´ Positionì„ ê°•ì œë¡œ í•œë²ˆ
+	//        ì…‹íŒ…í•´ì¤€ë‹¤ - [levites]
 	LONG lLocalX = lGlobalX;
 	LONG lLocalY = lGlobalY;
 	__GlobalPositionToLocalPosition(lLocalX, lLocalY);
@@ -857,7 +857,7 @@ void CPythonNetworkStream::SetGamePhase()
 	m_phaseProcessFunc.Set(this, &CPythonNetworkStream::GamePhase);
 	m_phaseLeaveFunc.Set(this, &CPythonNetworkStream::__LeaveGamePhase);
 
-	// Main Character µî·ÏO
+	// Main Character ë“±ë¡O
 
 	IAbstractPlayer & rkPlayer = IAbstractPlayer::GetSingleton();
 	rkPlayer.SetMainCharacterIndex(GetMainActorVID());
@@ -972,11 +972,11 @@ bool CPythonNetworkStream::RecvPVPPacket()
 		case PVP_MODE_AGREE:
 			rkChrMgr.RemovePVPKey(kPVPPacket.dwVIDSrc, kPVPPacket.dwVIDDst);
 
-			// »ó´ë°¡ ³ª(Dst)¿¡°Ô µ¿ÀÇ¸¦ ±¸ÇßÀ»¶§
+			// ìƒëŒ€ê°€ ë‚˜(Dst)ì—ê²Œ ë™ì˜ë¥¼ êµ¬í–ˆì„ë•Œ
 			if (rkPlayer.IsMainCharacterIndex(kPVPPacket.dwVIDDst))
 				rkPlayer.RememberChallengeInstance(kPVPPacket.dwVIDSrc);
 
-			// »ó´ë¿¡°Ô µ¿ÀÇ¸¦ ±¸ÇÑ µ¿¾È¿¡´Â ´ë°á ºÒ´É
+			// ìƒëŒ€ì—ê²Œ ë™ì˜ë¥¼ êµ¬í•œ ë™ì•ˆì—ëŠ” ëŒ€ê²° ë¶ˆëŠ¥
 			if (rkPlayer.IsMainCharacterIndex(kPVPPacket.dwVIDSrc))
 				rkPlayer.RememberCantFightInstance(kPVPPacket.dwVIDDst);
 			break;
@@ -987,11 +987,11 @@ bool CPythonNetworkStream::RecvPVPPacket()
 			DWORD dwKiller = kPVPPacket.dwVIDSrc;
 			DWORD dwVictim = kPVPPacket.dwVIDDst;
 
-			// ³»(victim)°¡ »ó´ë¿¡°Ô º¹¼öÇÒ ¼ö ÀÖÀ»¶§
+			// ë‚´(victim)ê°€ ìƒëŒ€ì—ê²Œ ë³µìˆ˜í•  ìˆ˜ ìˆì„ë•Œ
 			if (rkPlayer.IsMainCharacterIndex(dwVictim))
 				rkPlayer.RememberRevengeInstance(dwKiller);
 
-			// »ó´ë(victim)°¡ ³ª¿¡°Ô º¹¼öÇÏ´Â µ¿¾È¿¡´Â ´ë°á ºÒ´É
+			// ìƒëŒ€(victim)ê°€ ë‚˜ì—ê²Œ ë³µìˆ˜í•˜ëŠ” ë™ì•ˆì—ëŠ” ëŒ€ê²° ë¶ˆëŠ¥
 			if (rkPlayer.IsMainCharacterIndex(dwKiller))
 				rkPlayer.RememberCantFightInstance(dwVictim);
 			break;
@@ -1009,7 +1009,7 @@ bool CPythonNetworkStream::RecvPVPPacket()
 			break;
 	}
 
-	// NOTE : PVP Åä±Û½Ã TargetBoard ¸¦ ¾÷µ¥ÀÌÆ® ÇÕ´Ï´Ù.
+	// NOTE : PVP í† ê¸€ì‹œ TargetBoard ë¥¼ ì—…ë°ì´íŠ¸ í•©ë‹ˆë‹¤.
 	__RefreshTargetBoardByVID(kPVPPacket.dwVIDSrc);
 	__RefreshTargetBoardByVID(kPVPPacket.dwVIDDst);
 
@@ -1072,7 +1072,7 @@ bool CPythonNetworkStream::SendMessengerAddByNamePacket(const char * c_szName)
 		return false;
 	char szName[CHARACTER_NAME_MAX_LEN];
 	strncpy(szName, c_szName, CHARACTER_NAME_MAX_LEN-1);
-	szName[CHARACTER_NAME_MAX_LEN-1] = '\0'; // #720: ¸Ş½ÅÀú ÀÌ¸§ °ü·Ã ¹öÆÛ ¿À¹öÇÃ·Î¿ì ¹ö±× ¼öÁ¤
+	szName[CHARACTER_NAME_MAX_LEN-1] = '\0'; // #720: ë©”ì‹ ì € ì´ë¦„ ê´€ë ¨ ë²„í¼ ì˜¤ë²„í”Œë¡œìš° ë²„ê·¸ ìˆ˜ì •
 
 	if (!Send(sizeof(szName), &szName))
 		return false;
@@ -1106,7 +1106,7 @@ bool CPythonNetworkStream::SendCharacterStatePacket(const TPixelPosition& c_rkPP
 	else if (fDstRot > 360.0f)
 		fDstRot = fmodf(fDstRot, 360.0f);
 
-	// TODO: ³ªÁß¿¡ ÆĞÅ¶ÀÌ¸§À» ¹Ù²ÙÀÚ
+	// TODO: ë‚˜ì¤‘ì— íŒ¨í‚·ì´ë¦„ì„ ë°”ê¾¸ì
 	TPacketCGMove kStatePacket;
 	kStatePacket.bHeader = HEADER_CG_CHARACTER_MOVE;
 	kStatePacket.bFunc = eFunc;
@@ -1135,7 +1135,7 @@ bool CPythonNetworkStream::SendCharacterStatePacket(const TPixelPosition& c_rkPP
 	return SendSequence();
 }
 
-// NOTE : SlotIndex´Â ÀÓ½Ã
+// NOTE : SlotIndexëŠ” ì„ì‹œ
 bool CPythonNetworkStream::SendUseSkillPacket(DWORD dwSkillIndex, DWORD dwTargetVID)
 {
 	TPacketCGUseSkill UseSkillPacket;
@@ -1277,9 +1277,9 @@ bool CPythonNetworkStream::RecvChatPacket()
 
 	buf[uChatSize]='\0';
 	
-	// À¯·´ ¾Æ¶ø ¹öÀü Ã³¸®
-	// "\xC0\xCC\xB8\xA7: \xB3\xBB\xBF\xEB" ÀÔ·ÂÀ» "\xB3\xBB\xBF\xEB: \xC0\xCC\xB8\xA7" ¼ø¼­·Î Ãâ·ÂÇÏ±â À§ÇØ ÅÇ(0x08)À» ³ÖÀ½
-	// ÅÇÀ» ¾Æ¶ø¾î ±âÈ£·Î Ã³¸®ÇØ (¿µ¾î1) : (¿µ¾î2) ·Î ÀÔ·ÂµÇ¾îµµ (¿µ¾î2) : (¿µ¾î1) ·Î Ãâ·ÂÇÏ°Ô ¸¸µç´Ù
+	// ìœ ëŸ½ ì•„ë ë²„ì „ ì²˜ë¦¬
+	// "\xC0\xCC\xB8\xA7: \xB3\xBB\xBF\xEB" ì…ë ¥ì„ "\xB3\xBB\xBF\xEB: \xC0\xCC\xB8\xA7" ìˆœì„œë¡œ ì¶œë ¥í•˜ê¸° ìœ„í•´ íƒ­(0x08)ì„ ë„£ìŒ
+	// íƒ­ì„ ì•„ëì–´ ê¸°í˜¸ë¡œ ì²˜ë¦¬í•´ (ì˜ì–´1) : (ì˜ì–´2) ë¡œ ì…ë ¥ë˜ì–´ë„ (ì˜ì–´2) : (ì˜ì–´1) ë¡œ ì¶œë ¥í•˜ê²Œ ë§Œë“ ë‹¤
 	if (LocaleService_IsEUROPE() && GetDefaultCodePage() == 1256)
 	{
 		char * p = strchr(buf, ':'); 
@@ -1305,11 +1305,11 @@ bool CPythonNetworkStream::RecvChatPacket()
 		
 		switch (kChat.type)
 		{
-		case CHAT_TYPE_TALKING:  /* ±×³É Ã¤ÆÃ */
-		case CHAT_TYPE_PARTY:    /* ÆÄÆ¼¸» */
-		case CHAT_TYPE_GUILD:    /* ±æµå¸» */
-		case CHAT_TYPE_SHOUT:	/* ¿ÜÄ¡±â */
-		case CHAT_TYPE_WHISPER:	// ¼­¹ö¿Í´Â ¿¬µ¿µÇÁö ¾Ê´Â Only Client Enum
+		case CHAT_TYPE_TALKING:  /* ê·¸ëƒ¥ ì±„íŒ… */
+		case CHAT_TYPE_PARTY:    /* íŒŒí‹°ë§ */
+		case CHAT_TYPE_GUILD:    /* ê¸¸ë“œë§ */
+		case CHAT_TYPE_SHOUT:	/* ì™¸ì¹˜ê¸° */
+		case CHAT_TYPE_WHISPER:	// ì„œë²„ì™€ëŠ” ì—°ë™ë˜ì§€ ì•ŠëŠ” Only Client Enum
 			{
 				char * p = strchr(buf, ':');
 
@@ -1347,9 +1347,9 @@ bool CPythonNetworkStream::RecvChatPacket()
 				}
 			}
 			break;
-		case CHAT_TYPE_COMMAND:	/* ¸í·É */
-		case CHAT_TYPE_INFO:     /* Á¤º¸ (¾ÆÀÌÅÛÀ» Áı¾ú´Ù, °æÇèÄ¡¸¦ ¾ò¾ú´Ù. µî) */
-		case CHAT_TYPE_NOTICE:   /* °øÁö»çÇ× */
+		case CHAT_TYPE_COMMAND:	/* ëª…ë ¹ */
+		case CHAT_TYPE_INFO:     /* ì •ë³´ (ì•„ì´í…œì„ ì§‘ì—ˆë‹¤, ê²½í—˜ì¹˜ë¥¼ ì–»ì—ˆë‹¤. ë“±) */
+		case CHAT_TYPE_NOTICE:   /* ê³µì§€ì‚¬í•­ */
 		case CHAT_TYPE_BIG_NOTICE:
 		case CHAT_TYPE_MAX_NUM:
 		default:
@@ -1461,7 +1461,7 @@ bool CPythonNetworkStream::RecvPointChange()
 
 	CInstanceBase * pInstance = CPythonCharacterManager::Instance().GetMainInstancePtr();
 
-	// ÀÚ½ÅÀÇ Point°¡ º¯°æµÇ¾úÀ» °æ¿ì..
+	// ìì‹ ì˜ Pointê°€ ë³€ê²½ë˜ì—ˆì„ ê²½ìš°..
 	if (pInstance)
 	if (PointChange.dwVID == pInstance->GetVirtualID())
 	{
@@ -2149,7 +2149,7 @@ bool CPythonNetworkStream::SendExchangeExitPacket()
 	return SendSequence();
 }
 
-// PointReset °³ÀÓ½Ã
+// PointReset ê°œì„ì‹œ
 bool CPythonNetworkStream::SendPointResetPacket()
 {
 	PyCallClassMemberFunc(m_apoPhaseWnd[PHASE_WINDOW_GAME], "StartPointReset", Py_BuildValue("()"));
@@ -2927,7 +2927,7 @@ bool CPythonNetworkStream::RecvPartyUpdate()
 
 	PyCallClassMemberFunc(m_apoPhaseWnd[PHASE_WINDOW_GAME], "UpdatePartyMemberInfo", Py_BuildValue("(i)", kPartyUpdatePacket.pid));
 
-	// ¸¸¾à ¸®´õ°¡ ¹Ù²î¾ú´Ù¸é, TargetBoard ÀÇ ¹öÆ°À» ¾÷µ¥ÀÌÆ® ÇÑ´Ù.
+	// ë§Œì•½ ë¦¬ë”ê°€ ë°”ë€Œì—ˆë‹¤ë©´, TargetBoard ì˜ ë²„íŠ¼ì„ ì—…ë°ì´íŠ¸ í•œë‹¤.
 	DWORD dwVID;
 	if (CPythonPlayer::Instance().PartyMemberPIDToVID(kPartyUpdatePacket.pid, &dwVID))
 	if (byOldState != kPartyUpdatePacket.state)
@@ -3291,7 +3291,7 @@ bool CPythonNetworkStream::RecvGuild()
 			if (!Recv(sizeof(dwPID), &dwPID))
 				return false;
 
-			// Main Player ÀÏ °æ¿ì DeleteGuild
+			// Main Player ì¼ ê²½ìš° DeleteGuild
 			if (CPythonGuild::Instance().IsMainPlayer(dwPID))
 			{
 				CPythonGuild::Instance().Destroy();
@@ -4110,7 +4110,7 @@ bool CPythonNetworkStream::SendClientVersionPacket()
 		TPacketCGClientVersion2 kVersionPacket;
 		kVersionPacket.header = HEADER_CG_CLIENT_VERSION2;
 		strncpy(kVersionPacket.filename, filename.c_str(), sizeof(kVersionPacket.filename)-1);
-		strncpy(kVersionPacket.timestamp, "1215955205", sizeof(kVersionPacket.timestamp)-1); // # python time.time ¾ÕÀÚ¸®
+		strncpy(kVersionPacket.timestamp, "1215955205", sizeof(kVersionPacket.timestamp)-1); // # python time.time ì•ìë¦¬
 		//strncpy(kVersionPacket.timestamp, __TIMESTAMP__, sizeof(kVersionPacket.timestamp)-1); // old_string_ver
 		//strncpy(kVersionPacket.timestamp, "1218055205", sizeof(kVersionPacket.timestamp)-1); // new_future
 		//strncpy(kVersionPacket.timestamp, "1214055205", sizeof(kVersionPacket.timestamp)-1); // old_past
@@ -4382,7 +4382,7 @@ bool CPythonNetworkStream::RecvDigMotionPacket()
 }
 
 
-// ¿ëÈ¥¼® °­È­
+// ìš©í˜¼ì„ ê°•í™”
 bool CPythonNetworkStream::SendDragonSoulRefinePacket(BYTE bRefineType, TItemPos* pos)
 {
 	TPacketCGDragonSoulRefine pk;

@@ -35,11 +35,11 @@ bool CSoundInstance3D::SetSound(CSoundData* pSoundData)
 {
 	assert(m_sample != NULL && pSoundData != NULL);
 
-	// ·¹ÆÛ·±½º Ä«¿îÆ®°¡ 1ÀÌ µÉ ¶§ ·Îµå¸¦ ÇØ¾ß Á¦´ë·Î »çÀÌÁî°¡ ¸®ÅÏ
-	// µÇ¹Ç·Î ¹İµå½Ã GetÀ» È£Ãâ ÇÏ°í ÁøÇàÇØ¾ß ÇÑ´Ù.
-	// ¶Ç, m_pSoundData°¡ pSoundData¿Í °°°í m_pSoundDataÀÇ ·¹ÆÛ·±½º
-	// Ä«¿îÅÍ°¡ 1ÀÏ °æ¿ì, ºÒÇÊ¿äÇÏ°Ô ·Îµå°¡ ÀÏ¾î³ª¹Ç·Î ¹Ì¸® ·¹ÆÛ·±½º
-	// Ä«¿îÅÍ¸¦ ¿Ã·Á³ö¾ß ÇÑ´Ù.
+	// ë ˆí¼ëŸ°ìŠ¤ ì¹´ìš´íŠ¸ê°€ 1ì´ ë  ë•Œ ë¡œë“œë¥¼ í•´ì•¼ ì œëŒ€ë¡œ ì‚¬ì´ì¦ˆê°€ ë¦¬í„´
+	// ë˜ë¯€ë¡œ ë°˜ë“œì‹œ Getì„ í˜¸ì¶œ í•˜ê³  ì§„í–‰í•´ì•¼ í•œë‹¤.
+	// ë˜, m_pSoundDataê°€ pSoundDataì™€ ê°™ê³  m_pSoundDataì˜ ë ˆí¼ëŸ°ìŠ¤
+	// ì¹´ìš´í„°ê°€ 1ì¼ ê²½ìš°, ë¶ˆí•„ìš”í•˜ê²Œ ë¡œë“œê°€ ì¼ì–´ë‚˜ë¯€ë¡œ ë¯¸ë¦¬ ë ˆí¼ëŸ°ìŠ¤
+	// ì¹´ìš´í„°ë¥¼ ì˜¬ë ¤ë†”ì•¼ í•œë‹¤.
 	LPVOID lpData = pSoundData->Get();
 	
 	if (m_pSoundData != NULL)
@@ -97,7 +97,7 @@ void CSoundInstance3D::Stop()
 {
 	AIL_end_3D_sample(m_sample);
 //	m_sample = NULL;
-// NOTE : IsDoneÀ» Ã¼Å©ÇÏ·Á¸é m_sampleÀÌ »ì¾ÆÀÖ¾î¾ß ÇÕ´Ï´Ù - [levites]
+// NOTE : IsDoneì„ ì²´í¬í•˜ë ¤ë©´ m_sampleì´ ì‚´ì•„ìˆì–´ì•¼ í•©ë‹ˆë‹¤ - [levites]
 }
 
 void CSoundInstance3D::GetVolume(float& rfVolume) const

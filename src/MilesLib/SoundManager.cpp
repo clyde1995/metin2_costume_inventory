@@ -381,7 +381,7 @@ void CSoundManager::PlayCharacterSound3D(float fx, float fy, float fz, const cha
 	if (0.0f == GetSoundVolume())
 		return;
 
-	// ¾î´À Á¤µµÀÇ ÃÖÀûÈ­°¡ ÇÊ¿äÇÒ ¼öµµ ÀÖ´Ù - [levites]
+	// ì–´ëŠ ì •ë„ì˜ ìµœì í™”ê°€ í•„ìš”í•  ìˆ˜ë„ ìˆë‹¤ - [levites]
 	if (bCheckFrequency)
 	{
 		static float s_fLimitDistance = 5000*5000;
@@ -548,7 +548,7 @@ void CSoundManager::FadeOutAllMusic()
 
 void CSoundManager::SaveVolume()
 {
-	// NOTE : µÎ¹ø ÀÌ»ó Save¸¦ ½ÃµµÇÒ¶§´Â ±×³É Return
+	// NOTE : ë‘ë²ˆ ì´ìƒ Saveë¥¼ ì‹œë„í• ë•ŒëŠ” ê·¸ëƒ¥ Return
 	if (m_isSoundDisable)
 		return;
 

@@ -19,7 +19,7 @@ void CTextureSet::Create()
 {
 	CResource * pResource = CResourceManager::Instance().GetResourcePointer("d:/ymir work/special/error.tga");
 	m_ErrorTexture.ImageInstance.SetImagePointer(static_cast<CGraphicImage *> (pResource));
-	AddEmptyTexture();	// Áö¿ì°³ ÅØ½ºÃç¸¦ Ã³À½¿¡ Ãß°¡ ÇØ¾ß ÇÔ
+	AddEmptyTexture();	// ì§€ìš°ê°œ í…ìŠ¤ì¶°ë¥¼ ì²˜ìŒì— ì¶”ê°€ í•´ì•¼ í•¨
 }
 
 bool CTextureSet::Load(const char * c_szTextureSetFileName, float fTerrainTexCoordBase)
@@ -251,7 +251,7 @@ bool CTextureSet::Save(const char * c_pszFileName)
 	fprintf(pFile, "TextureSet\n");
 	fprintf(pFile, "\n");
 	
-	fprintf(pFile, "TextureCount %ld\n", GetTextureCount() - 1);	// -1 À» ÇÏ´Â ÀÌÀ¯´Â Áö¿ì°³ ¶§¹®ÀÓ
+	fprintf(pFile, "TextureCount %ld\n", GetTextureCount() - 1);	// -1 ì„ í•˜ëŠ” ì´ìœ ëŠ” ì§€ìš°ê°œ ë•Œë¬¸ì„
 	fprintf(pFile, "\n");
 
 	for (DWORD i = 1; i < GetTextureCount(); ++i)
