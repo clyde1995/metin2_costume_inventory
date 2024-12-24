@@ -12,10 +12,12 @@ ZIP::ZIP(const std::string& archivePath)
 
     if ((zipFile = zip_open(archivePath.c_str(), 0, &err)) == NULL) {
         zip_error_t error;
+
         zip_error_init_with_code(&error, err);
-        fprintf(stderr, "Cannot open zip archive '%s': %s\n", archivePath.c_str(), zip_error_strerror(&error));
+        std::string errorMessage = zip_error_strerror(&error);
         zip_error_fini(&error);
-        return;
+
+        throw std::runtime_error("Cannot open ZIP archive '" + archivePath + "': " + errorMessage);
     }
 
     // Read the list of files in the archive
@@ -28,7 +30,7 @@ ZIP::ZIP(const std::string& archivePath)
         std::string fileName(fileData.name);
 
         if (fileData.size == 0) {
-            // Folder
+            // This is a folder, skip it
             continue;
         }
 
@@ -79,8 +81,15 @@ bool ZIP::getFile(const std::string& fileName, std::shared_ptr<std::vector<char>
     zip_stat_t fileInfo;
     zip_stat_index(zipFile, it->second, 0, &fileInfo);
 
-    fileData->resize(fileInfo.size);
+    // Initialize the buffer
+    fileData = std::make_shared<std::vector<char>>(fileInfo.size);
+
+    // Attempt to read the data into the buffer
     auto retval = zip_fread(file, fileData->data(), fileData->size());
+
+    // Close the file
+    zip_fclose(file);
+
     if (retval == -1)
         return false;
 

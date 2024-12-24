@@ -106,10 +106,8 @@ bool CTerrain::LoadShadowMap(const char * c_pszFileName)
 	DWORD dwStart = ELTimer_GetMSec();
 	Tracef("LoadShadowMap %s ", c_pszFileName);
 
-	CMappedFile file;
-	LPCVOID c_pvData;
-
-	if (!CEterPackManager::Instance().Get(file, c_pszFileName, &c_pvData))
+	CEterPackManager::TPackDataPtr data;
+	if (!CEterPackManager::Instance().Get(c_pszFileName, data))
 	{
 		TraceError(" CTerrain::LoadShadowMap - %s OPEN ERROR", c_pszFileName);
 		return false;
@@ -117,13 +115,13 @@ bool CTerrain::LoadShadowMap(const char * c_pszFileName)
 
 	DWORD dwShadowMapSize = sizeof(WORD) * 256 * 256;
 
-	if (file.Size() != dwShadowMapSize)
+	if (data->size() != dwShadowMapSize)
 	{
 		TraceError(" CTerrain::LoadShadowMap - %s SIZE ERROR", c_pszFileName);
 		return false;
 	}
 
-	memcpy(m_awShadowMap, c_pvData, dwShadowMapSize);
+	memcpy_s(m_awShadowMap, dwShadowMapSize, data->data(), data->size());
 
 	Tracef("%d ms\n", ELTimer_GetMSec() - dwStart);
 	return true;

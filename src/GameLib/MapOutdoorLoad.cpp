@@ -452,19 +452,18 @@ bool CMapOutdoor::LoadMonsterAreaInfo()
 	char c_szFileName[256];
 	sprintf(c_szFileName, "%s\\regen.txt", GetMapDataDirectory().c_str());
 	
-	LPCVOID pModelData;
-	CMappedFile File;
+	CEterPackManager::TPackDataPtr modelData;
+	CMemoryTextFileLoader textFileLoader;
 	
-	if (!CEterPackManager::Instance().Get(File, c_szFileName, &pModelData))
+	if (!CEterPackManager::Instance().Get(c_szFileName, modelData))
 	{
 		//TraceError(" CMapOutdoorAccessor::LoadMonsterAreaInfo Load File %s ERROR", c_szFileName);
 		return false;
 	}
-	
-	CMemoryTextFileLoader textFileLoader;
+
 	CTokenVector stTokenVector;
 	
-	textFileLoader.Bind(File.Size(), pModelData);
+	textFileLoader.Bind(modelData->size(), modelData->data());
 	
 	for (DWORD i = 0; i < textFileLoader.GetLineCount(); ++i)
 	{

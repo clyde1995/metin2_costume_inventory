@@ -179,14 +179,13 @@ bool CTextFileLoader::Load(const char * c_szFileName)
 {
 	m_strFileName = "";
 
-	const VOID* pvData;
-	CMappedFile kFile;
-	if (!CEterPackManager::Instance().Get(kFile, c_szFileName, &pvData))
+	CEterPackManager::TPackDataPtr data;
+	if (!CEterPackManager::Instance().Get(c_szFileName, data))
 		return false;
 
-	if (m_dwBufCapacity<kFile.Size())
+	if (m_dwBufCapacity < data->size())
 	{
-		m_dwBufCapacity=kFile.Size();
+		m_dwBufCapacity = data->size();
 
 		if (m_acBufData)
 			delete [] m_acBufData;
@@ -194,8 +193,8 @@ bool CTextFileLoader::Load(const char * c_szFileName)
 		m_acBufData=new char[m_dwBufCapacity];
 	}
 
-	m_dwBufSize=kFile.Size();
-	memcpy(m_acBufData, pvData, m_dwBufSize);
+	m_dwBufSize = data->size();
+	memcpy_s(m_acBufData, m_dwBufCapacity, data->data(), data->size());
 
 	m_strFileName = c_szFileName;
 	m_dwcurLineIndex = 0;

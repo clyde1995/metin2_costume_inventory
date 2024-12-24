@@ -63,11 +63,9 @@ PyObject * packGet(PyObject * poSelf, PyObject * poArgs)
 			(stricmp(pcExt, ".pyc") == 0) ||
 			(stricmp(pcExt, ".txt") == 0))
 		{
-			CMappedFile file;
-			const void * pData = NULL;
-
-			if (CEterPackManager::Instance().Get(file,strFileName,&pData))
-				return Py_BuildValue("s#",pData, file.Size());
+			CEterPackManager::TPackDataPtr data;
+			if (CEterPackManager::Instance().Get(strFileName, data))
+				return Py_BuildValue("s#", data->data(), data->size());
 		}
 	}
 

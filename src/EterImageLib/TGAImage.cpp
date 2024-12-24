@@ -234,18 +234,6 @@ bool CTGAImage::LoadFromMemory(int iSize, const BYTE * c_pbMem)
 	return true;
 }
 
-bool CTGAImage::LoadFromDiskFile(const char * c_szFileName)
-{
-	CMappedFile file;
-
-	const BYTE * c_pbMap;
-
-	if (!file.Create(c_szFileName, (const void **) &c_pbMap, 0, 0))
-		return false;
-
-	return LoadFromMemory(file.Size(), c_pbMap);
-}
-
 int CTGAImage::GetRLEPixelCount(const DWORD * data)
 {
     int r = 0;

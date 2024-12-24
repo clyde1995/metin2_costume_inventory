@@ -256,10 +256,6 @@ bool PackInitialize(const char * c_pszFolder)
 #endif
 
 	CTextFileLoader::SetCacheMode();
-#if defined(USE_RELATIVE_PATH)
-	CEterPackManager::Instance().SetRelativePathMode();
-#endif
-	CEterPackManager::Instance().SetCacheMode();
 	CEterPackManager::Instance().SetSearchMode(bPackFirst);
 
 	CSoundData::SetPackMode(); // Miles 파일 콜백을 셋팅

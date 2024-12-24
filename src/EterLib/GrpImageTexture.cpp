@@ -50,13 +50,11 @@ bool CGraphicImageTexture::CreateDeviceObjects()
 	}
 	else
 	{
-		CMappedFile	mappedFile;
-		LPCVOID		c_pvMap;
-
-		if (!CEterPackManager::Instance().Get(mappedFile, m_stFileName.c_str(), &c_pvMap))
+		CEterPackManager::TPackDataPtr data;
+		if (!CEterPackManager::Instance().Get(m_stFileName, data))
 			return false;
 
-		return CreateFromMemoryFile(mappedFile.Size(), c_pvMap, m_d3dFmt, m_dwFilter);
+		return CreateFromMemoryFile(data->size(), data->data(), m_d3dFmt, m_dwFilter);
 	}
 
 	m_bEmpty = false;
