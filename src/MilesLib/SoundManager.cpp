@@ -397,7 +397,7 @@ void CSoundManager::PlayCharacterSound3D(float fx, float fy, float fz, const cha
 			float fTime = itor->second;
 			if (CTimer::Instance().GetCurrentSecond() - fTime < 0.3f)
 			{
-				//Tracef("\xB6\xC8\xB0\xB0\xC0\xBA \xBC\xD2\xB8\xAE\xB0\xA1 0.3\xC3\xCA \xB3\xBB\xBF\xA1 \xB4\xD9\xBD\xC3 \xC7\xC3\xB7\xB9\xC0\xCC %s\n", c_szFileName);
+				//Tracef("Play the same sound again in 0.3 seconds\n", c_szFileName);
 				return;
 			}
 		}

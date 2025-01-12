@@ -126,7 +126,7 @@ void CGraphicTextInstance::Update()
 
 	if (m_roText.IsNull())
 	{
-		Tracef("CGraphicTextInstance::Update - \xC6\xF9\xC6\xAE\xB0\xA1 \xBC\xB3\xC1\xA4\xB5\xC7\xC1\xF6 \xBE\xCA\xBE\xD2\xBD\xC0\xB4\xCF\xB4\xD9\n");
+		Tracef("CGraphicTextInstance::Update - Font not set\n");
 		return;
 	}
 

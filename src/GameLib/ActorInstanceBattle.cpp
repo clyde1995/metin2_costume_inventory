@@ -176,7 +176,7 @@ bool CActorInstance::InputComboAttackCommand(float fDirRot)
 		// 이미 입력 한계 시간이 지났다면..
 		if (fElapsedTime > m_pkCurRaceMotionData->GetComboInputEndTime())
 		{
-			//Tracen("\xC0\xD4\xB7\xC2 \xC7\xD1\xB0\xE8 \xBD\xC3\xB0\xA3 \xC1\xF6\xB3\xB2");
+			//Tracen("Input Timeout");
 			if (IsBowMode())
 				m_isNextPreInput = TRUE;
 			return false;
@@ -184,14 +184,14 @@ bool CActorInstance::InputComboAttackCommand(float fDirRot)
 
 		if (fElapsedTime > m_pkCurRaceMotionData->GetNextComboTime()) // 콤보 발동 시간 이 후라면
 		{
-			//Tracen("\xB4\xD9\xC0\xBD \xC4\xDE\xBA\xB8 \xB5\xBF\xC0\xDB");
+			//Tracen("Next combo action");
 			// args : BlendingTime
 			__RunNextCombo();
 			return true;
 		}
 		else if (fElapsedTime > m_pkCurRaceMotionData->GetComboInputStartTime()) // 선 입력 시간 범위 라면..
 		{
-			//Tracen("\xBC\xB1 \xC0\xD4\xB7\xC2 \xBC\xB3\xC1\xA4");
+			//Tracen("Setting up line input");
 			m_isPreInput = TRUE;
 			return false;
 		}
@@ -201,7 +201,7 @@ bool CActorInstance::InputComboAttackCommand(float fDirRot)
 		float fElapsedTime = GetAttackingElapsedTime();	
 		if (fElapsedTime > m_pkCurRaceMotionData->GetMotionDuration()*0.9f) // 콤보 발동 시간 이 후라면
 		{
-			//Tracen("\xB4\xD9\xC0\xBD \xC4\xDE\xBA\xB8 \xB5\xBF\xC0\xDB");
+			//Tracen("Next combo action");
 			// args : BlendingTime
 			__RunNextCombo();
 			return true;
@@ -229,7 +229,7 @@ void CActorInstance::ComboProcess()
 		// Process PreInput
 		if (m_isPreInput)
 		{
-			//Tracenf("\xBC\xB1\xC0\xD4\xB7\xC2 %f \xB4\xD9\xC0\xBD\xC4\xDE\xBA\xB8\xBD\xC3\xB0\xA3 %f", fElapsedTime, m_pkCurRaceMotionData->GetNextComboTime());
+			//Tracenf("Prefix %f NextComboTime %f", fElapsedTime, m_pkCurRaceMotionData->GetNextComboTime());
 			if (fElapsedTime > m_pkCurRaceMotionData->GetNextComboTime())
 			{
   				__RunNextCombo();

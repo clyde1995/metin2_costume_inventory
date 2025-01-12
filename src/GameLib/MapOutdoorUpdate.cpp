@@ -742,7 +742,7 @@ void CMapOutdoor::UpdateTerrain(float fX, float fY)
 		
 		ConvertTerrainToTnL(lRealCenterX, lRealCenterY);
 		UpdateAreaList(lRealCenterX, lRealCenterY);
-		//Tracef("\xBB\xE7\xBF\xEB\xC7\xCF\xB4\xC2 Area, Terrain : (%d, %d), \xC1\xF6\xBF\xEF Area, Terrain : (%d, %d)\n",
+		//Tracef("Use Area, Terrain : (%d, %d), Clear Area, Terrain : (%d, %d)\n",
 		//	m_AreaVector.size(), m_TerrainVector.size(), m_AreaDeleteVector.size(), m_TerrainDeleteVector.size());		
 	}
 }

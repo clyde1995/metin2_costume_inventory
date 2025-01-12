@@ -527,7 +527,7 @@ bool CPythonApplication::Process()
 		if ( dt >= 500 )
 		{
 			s_uiNextFrameTime += nAdjustTime; 
-			printf("FrameSkip \xBA\xB8\xC1\xA4 %d\n",nAdjustTime);
+			printf("FrameSkip Calibration %d\n",nAdjustTime);
 			CTimer::Instance().Adjust(nAdjustTime);
 		}
 
@@ -549,7 +549,7 @@ bool CPythonApplication::Process()
 	//	if (dt >= 500 || m_dwCurUpdateTime > s_uiNextFrameTime)
 	//	{
 	//		s_uiNextFrameTime += dt / uiFrameTime * uiFrameTime; 
-	//		printf("FrameSkip \xBA\xB8\xC1\xA4 %d\n", dt / uiFrameTime * uiFrameTime);
+	//		printf("FrameSkip Calibration %d\n", dt / uiFrameTime * uiFrameTime);
 	//		CTimer::Instance().Adjust((dt / uiFrameTime) * uiFrameTime);
 	//		s_bFrameSkip = true;
 	//	}
@@ -609,7 +609,7 @@ bool CPythonApplication::Process()
 	//m_pyNetworkStream.AbsoluteExitGame();
 
 	/*
-	TraceError("\xB9\xAB\xC7\xD1 \xC7\xC1\xB7\xB9\xC0\xD3 \xBD\xBA\xC5\xB5\xC0\xB8\xB7\xCE \xC1\xA2\xBC\xD3\xC0\xBB \xC1\xBE\xB7\xE1\xC7\xD5\xB4\xCF\xB4\xD9");
+	TraceError("Terminate a connection with infinite frame skips");
 
 	{
 	FILE* fp=fopen("errorlog.txt", "w");
