@@ -225,7 +225,7 @@ bool CPropertyManager::Erase(DWORD dwCRC)
 	FILE * fp = fopen("property/reserve", "a+");
 
 	if (!fp)
-		LogBox("\xBF\xB9\xBE\xE0 CRC \xC6\xC4\xC0\xCF\xC0\xBB \xBF\xAD \xBC\xF6 \xBE\xF8\xBD\xC0\xB4\xCF\xB4\xD9.");
+		LogBox("Unable to Open Scheduled CRC Files.");
 	else
 	{
 		char szCRC[64 + 1];
