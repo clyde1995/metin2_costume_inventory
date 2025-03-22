@@ -1,5 +1,5 @@
 //
-// ƒ≥∏Ø≈Õ∏¶ µ˚∂Û¥Ÿ¥œ¥¬ ≈ÿΩ∫∆Æ ∞¸∑√ º“Ω∫ (¿Ã∏ß, ±ÊµÂ¿Ã∏ß, ±ÊµÂ∏∂≈© µÓ)
+// Ï∫êÎ¶≠ÌÑ∞Î•º Îî∞ÎùºÎã§ÎãàÎäî ÌÖçÏä§Ìä∏ Í¥ÄÎ†® ÏÜåÏä§ (Ïù¥Î¶Ñ, Í∏∏ÎìúÏù¥Î¶Ñ, Í∏∏ÎìúÎßàÌÅ¨ Îì±)
 //
 #include "stdafx.h"
 #include "InstanceBase.h"
@@ -75,7 +75,7 @@ void CPythonTextTail::UpdateAllTextTail()
 		{
 			UpdateDistance(pixelPos, itorChat->second);
 
-			// NOTE : Chat TextTail¿Ã ¿÷¿∏∏È ƒ≥∏Ø≈Õ ¿Ã∏ßµµ √‚∑¬«—¥Ÿ.
+			// NOTE : Chat TextTailÏù¥ ÏûàÏúºÎ©¥ Ï∫êÎ¶≠ÌÑ∞ Ïù¥Î¶ÑÎèÑ Ï∂úÎ†•ÌïúÎã§.
 			if (itorChat->second->bNameFlag)
 			{
 				DWORD dwVID = itorChat->first;
@@ -104,7 +104,7 @@ void CPythonTextTail::UpdateShowingTextTail()
 		TTextTail * pTextTail = *itor;
 		UpdateTextTail(pTextTail);
 
-		// NOTE : Chat TextTail¿Ã ¿÷¿ª ∞ÊøÏ ¿ßƒ°∏¶ πŸ≤€¥Ÿ.
+		// NOTE : Chat TextTailÏù¥ ÏûàÏùÑ Í≤ΩÏö∞ ÏúÑÏπòÎ•º Î∞îÍæºÎã§.
 		TChatTailMap::iterator itor = m_ChatTailMap.find(pTextTail->dwVirtualID);
 		if (m_ChatTailMap.end() != itor)
 		{
@@ -138,7 +138,7 @@ void CPythonTextTail::UpdateTextTail(TTextTail * pTextTail)
 	pTextTail->x = floorf(pTextTail->x);
 	pTextTail->y = floorf(pTextTail->y);
 
-	// NOTE : 13m π€ø° ¿÷¿ª∂ß∏∏ ±Ì¿Ã∏¶ ≥÷Ω¿¥œ¥Ÿ - [levites]
+	// NOTE : 13m Î∞ñÏóê ÏûàÏùÑÎïåÎßå ÍπäÏù¥Î•º ÎÑ£ÏäµÎãàÎã§ - [levites]
 	if (pTextTail->fDistanceFromPlayer < 1300.0f)
 	{
 		pTextTail->z = 0.0f;
@@ -215,7 +215,7 @@ void CPythonTextTail::ArrangeTextTail()
 
 		float fxAdd = 0.0f;
 
-		// Mark ¿ßƒ° æ˜µ•¿Ã∆Æ
+		// Mark ÏúÑÏπò ÏóÖÎç∞Ïù¥Ìä∏
 		CGraphicMarkInstance * pMarkInstance = pTextTail->pMarkInstance;
 		CGraphicTextInstance * pGuildNameInstance = pTextTail->pGuildNameTextInstance;
 		if (pMarkInstance && pGuildNameInstance)
@@ -232,7 +232,7 @@ void CPythonTextTail::ArrangeTextTail()
 		int iNameWidth, iNameHeight;
 		pTextTail->pTextInstance->GetTextSize(&iNameWidth, &iNameHeight);
 
-		// Title ¿ßƒ° æ˜µ•¿Ã∆Æ
+		// Title ÏúÑÏπò ÏóÖÎç∞Ïù¥Ìä∏
 		CGraphicTextInstance * pTitle = pTextTail->pTitleTextInstance;
 		if (pTitle)
 		{			
@@ -241,7 +241,7 @@ void CPythonTextTail::ArrangeTextTail()
 
 			fxAdd = 8.0f;
 
-			if (LocaleService_IsEUROPE()) // µ∂¿œæÓ¥¬ ∏Ìƒ™¿Ã ±ÊæÓ ø¿∏•¡§∑ƒ
+			if (LocaleService_IsEUROPE()) // ÎèÖÏùºÏñ¥Îäî Î™ÖÏπ≠Ïù¥ Í∏∏Ïñ¥ Ïò§Î•∏Ï†ïÎ†¨
 			{
 				if( GetDefaultCodePage() == CP_ARABIC )
 				{
@@ -258,14 +258,14 @@ void CPythonTextTail::ArrangeTextTail()
 			}			
 			pTitle->Update();
 
-			// Level ¿ßƒ° æ˜µ•¿Ã∆Æ
+			// Level ÏúÑÏπò ÏóÖÎç∞Ïù¥Ìä∏
 			CGraphicTextInstance * pLevel = pTextTail->pLevelTextInstance;
 			if (pLevel)
 			{
 				int iLevelWidth, iLevelHeight;
 				pLevel->GetTextSize(&iLevelWidth, &iLevelHeight);
 				
-				if (LocaleService_IsEUROPE()) // µ∂¿œæÓ¥¬ ∏Ìƒ™¿Ã ±ÊæÓ ø¿∏•¡§∑ƒ
+				if (LocaleService_IsEUROPE()) // ÎèÖÏùºÏñ¥Îäî Î™ÖÏπ≠Ïù¥ Í∏∏Ïñ¥ Ïò§Î•∏Ï†ïÎ†¨
 				{
 					if( GetDefaultCodePage() == CP_ARABIC )
 					{
@@ -288,14 +288,14 @@ void CPythonTextTail::ArrangeTextTail()
 		{
 			fxAdd = 4.0f;
 
-			// Level ¿ßƒ° æ˜µ•¿Ã∆Æ
+			// Level ÏúÑÏπò ÏóÖÎç∞Ïù¥Ìä∏
 			CGraphicTextInstance * pLevel = pTextTail->pLevelTextInstance;
 			if (pLevel)
 			{
 				int iLevelWidth, iLevelHeight;
 				pLevel->GetTextSize(&iLevelWidth, &iLevelHeight);
 				
-				if (LocaleService_IsEUROPE()) // µ∂¿œæÓ¥¬ ∏Ìƒ™¿Ã ±ÊæÓ ø¿∏•¡§∑ƒ
+				if (LocaleService_IsEUROPE()) // ÎèÖÏùºÏñ¥Îäî Î™ÖÏπ≠Ïù¥ Í∏∏Ïñ¥ Ïò§Î•∏Ï†ïÎ†¨
 				{
 					if( GetDefaultCodePage() == CP_ARABIC )
 					{
@@ -382,7 +382,7 @@ void CPythonTextTail::Render()
 
 void CPythonTextTail::RenderTextTailBox(TTextTail * pTextTail)
 {
-	// ∞À¿∫ªˆ ≈◊µŒ∏Æ
+	// Í≤ÄÏùÄÏÉâ ÌÖåÎëêÎ¶¨
 	CPythonGraphic::Instance().SetDiffuseColor(0.0f, 0.0f, 0.0f, 1.0f);
 	CPythonGraphic::Instance().RenderBox2d(pTextTail->x + pTextTail->xStart,
 										   pTextTail->y + pTextTail->yStart,
@@ -390,7 +390,7 @@ void CPythonTextTail::RenderTextTailBox(TTextTail * pTextTail)
 										   pTextTail->y + pTextTail->yEnd,
 										   pTextTail->z);
 
-	// ∞À¿∫ªˆ ≈ı∏Ìπ⁄Ω∫
+	// Í≤ÄÏùÄÏÉâ Ìà¨Î™ÖÎ∞ïÏä§
 	CPythonGraphic::Instance().SetDiffuseColor(0.0f, 0.0f, 0.0f, 0.3f);
 	CPythonGraphic::Instance().RenderBar2d(pTextTail->x + pTextTail->xStart,
 										   pTextTail->y + pTextTail->yStart,
@@ -406,8 +406,8 @@ void CPythonTextTail::RenderTextTailName(TTextTail * pTextTail)
 
 void CPythonTextTail::HideAllTextTail()
 {
-	// NOTE : Show All¿ª «ÿ¡ÿµ⁄ Hide All¿ª «ÿ¡÷¡ˆ æ ¿∏∏È πÆ¡¶ πﬂª˝ ∞°¥…º∫ ¿÷¿Ω
-	//        µ¿⁄¿Œ ¿⁄√º∞° ±◊∑∏∞‘ ±Ú≤˚«œ∞‘ µ«¡ˆ æ æ“¿Ω - [levites]
+	// NOTE : Show AllÏùÑ Ìï¥Ï§ÄÎí§ Hide AllÏùÑ Ìï¥Ï£ºÏßÄ ÏïäÏúºÎ©¥ Î¨∏Ï†ú Î∞úÏÉù Í∞ÄÎä•ÏÑ± ÏûàÏùå
+	//        ÎîîÏûêÏù∏ ÏûêÏ≤¥Í∞Ä Í∑∏Î†áÍ≤å ÍπîÎÅîÌïòÍ≤å ÎêòÏßÄ ÏïäÏïòÏùå - [levites]
 	m_CharacterTextTailList.clear();
 	m_ItemTextTailList.clear();
 }
@@ -447,12 +447,12 @@ void CPythonTextTail::ShowCharacterTextTail(DWORD VirtualID)
 
 	if (m_CharacterTextTailList.end() != std::find(m_CharacterTextTailList.begin(), m_CharacterTextTailList.end(), pTextTail))
 	{
-		//Tracef("¿ÃπÃ ∏ÆΩ∫∆Æø° ¿÷¿Ω : %d\n", VirtualID);
+		//Tracef("Already in the list : %d\n", VirtualID);
 		return;
 	}
 
-	// NOTE : ShowAll Ω√ø°¥¬ ∏µÁ Instance ¿« Pointer ∏¶ √£æ∆º≠ √º≈©«œπ«∑Œ ∫Œ«œ∞° ∞…∏± ∞°¥…º∫µµ ¿÷¥Ÿ.
-	//        CInstanceBase ∞° TextTail ¿ª ¡˜¡¢ ∞°¡ˆ∞Ì ¿÷¥¬ ∞Õ¿Ã ∞°¿Â ¡¡¿∫ «¸≈¬¿œ µÌ..
+	// NOTE : ShowAll ÏãúÏóêÎäî Î™®Îì† Instance Ïùò Pointer Î•º Ï∞æÏïÑÏÑú Ï≤¥ÌÅ¨ÌïòÎØÄÎ°ú Î∂ÄÌïòÍ∞Ä Í±∏Î¶¥ Í∞ÄÎä•ÏÑ±ÎèÑ ÏûàÎã§.
+	//        CInstanceBase Í∞Ä TextTail ÏùÑ ÏßÅÏ†ë Í∞ÄÏßÄÍ≥† ÏûàÎäî Í≤ÉÏù¥ Í∞ÄÏû• Ï¢ãÏùÄ ÌòïÌÉúÏùº ÎìØ..
 	if (!pTextTail->pOwner->isShow())
 		return;
 	
@@ -478,7 +478,7 @@ void CPythonTextTail::ShowItemTextTail(DWORD VirtualID)
 
 	if (m_ItemTextTailList.end() != std::find(m_ItemTextTailList.begin(), m_ItemTextTailList.end(), pTextTail))
 	{
-		//Tracef("¿ÃπÃ ∏ÆΩ∫∆Æø° ¿÷¿Ω : %d\n", VirtualID);
+		//Tracef("Already in the list : %d\n", VirtualID);
 		return;
 	}
 

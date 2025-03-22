@@ -1,2 +1,2 @@
-#define LOCALE_SERVICE_VIETNAM			// º£Æ®³²
-#define LOCALE_SERVICE_VIETNAM_MILD		// ½ÉÀÇ ¹öÀü
+#define LOCALE_SERVICE_VIETNAM			// ë² íŠ¸ë‚¨
+#define LOCALE_SERVICE_VIETNAM_MILD		// ì‹¬ì˜ ë²„ì „

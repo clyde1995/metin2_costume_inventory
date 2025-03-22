@@ -126,12 +126,12 @@ void CMonsterAreaInfo::RemoveAllMonsters()
 
 	SetMonsterGroupID(0);
 	
-	m_strGroupName.assign("이름없음");
-	m_strLeaderName.assign("이름없음");
+	m_strGroupName.assign("\xC0\xCC\xB8\xA7\xBE\xF8\xC0\xBD");
+	m_strLeaderName.assign("\xC0\xCC\xB8\xA7\xBE\xF8\xC0\xBD");
 	SetMonsterGroupFollowerCount(0);
 	
 	SetMonsterVID(0);
-	m_strMonsterName.assign("이름없음");
+	m_strMonsterName.assign("\xC0\xCC\xB8\xA7\xBE\xF8\xC0\xBD");
 
 	SetMonsterCount(0);
 	SetMonsterDirection(DIR_NORTH);

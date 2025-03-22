@@ -31,7 +31,7 @@ bool CGuildMarkUploader::IsCompleteUploading()
 
 bool CGuildMarkUploader::__Save(const char* c_szFileName)
 {
-	/* ¾÷·Î´õ¿¡¼­ ÀúÀåÇÏÁö ¾Ê¾Æ¾ß ÇÔ;
+	/* ì—…ë¡œë”ì—ì„œ ì €ì¥í•˜ì§€ ì•Šì•„ì•¼ í•¨;
 	ILuint uImg;
 	ilGenImages(1, &uImg);
 	ilBindImage(uImg);

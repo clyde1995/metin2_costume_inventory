@@ -86,7 +86,7 @@ bool CSoundData::ReadFromDisk()
 			}
 			break;
 
-		case AILFILETYPE_ADPCM_WAV:	// 3D »ç¿îµå´Â decompress ÇØ¾ß ÇÔ.
+		case AILFILETYPE_ADPCM_WAV:	// 3D ì‚¬ìš´ë“œëŠ” decompress í•´ì•¼ í•¨.
 			{
 				AIL_WAV_info(s + 1, &info);
 				AIL_decompress_ADPCM(&info, &m_data, &m_size);

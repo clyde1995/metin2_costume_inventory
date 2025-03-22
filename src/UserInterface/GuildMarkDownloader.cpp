@@ -158,7 +158,7 @@ UINT CGuildMarkDownloader::__GetPacketSize(UINT header)
 			return sizeof(TPacketGCMarkBlock);
 		case HEADER_GC_GUILD_SYMBOL_DATA:
 			return sizeof(TPacketGCGuildSymbolData);
-		case HEADER_GC_MARK_DIFF_DATA:	// »ç¿ëÇÏÁö ¾ÊÀ½
+		case HEADER_GC_MARK_DIFF_DATA:	// ì‚¬ìš©í•˜ì§€ ì•ŠìŒ
 			return sizeof(BYTE);
 	}
 	return 0;
@@ -180,7 +180,7 @@ bool CGuildMarkDownloader::__DispatchPacket(UINT header)
 			return __LoginState_RecvMarkBlock();
 		case HEADER_GC_GUILD_SYMBOL_DATA:
 			return __LoginState_RecvSymbolData();
-		case HEADER_GC_MARK_DIFF_DATA: // »ç¿ëÇÏÁö ¾ÊÀ½
+		case HEADER_GC_MARK_DIFF_DATA: // ì‚¬ìš©í•˜ì§€ ì•ŠìŒ
 			return true;
 	}
 	return false;	
@@ -289,11 +289,11 @@ bool CGuildMarkDownloader::__LoginState_RecvMarkIndex()
 		Recv(sizeof(WORD), &guildID);
 		Recv(sizeof(WORD), &markID);
 
-		// ±æµåID -> ¸¶Å©ID ÀÎµ¦½º µî·Ï
+		// ê¸¸ë“œID -> ë§ˆí¬ID ì¸ë±ìŠ¤ ë“±ë¡
 		CGuildMarkManager::Instance().AddMarkIDByGuildID(guildID, markID);
 	}
 
-	// ¸ğµç ¸¶Å© ÀÌ¹ÌÁö ÆÄÀÏÀ» ·ÎµåÇÑ´Ù. (ÆÄÀÏÀÌ ¾øÀ¸¸é ¸¸µé¾îÁü)
+	// ëª¨ë“  ë§ˆí¬ ì´ë¯¸ì§€ íŒŒì¼ì„ ë¡œë“œí•œë‹¤. (íŒŒì¼ì´ ì—†ìœ¼ë©´ ë§Œë“¤ì–´ì§)
 	CGuildMarkManager::Instance().LoadMarkImages();
 
 	m_currentRequestingImageIndex = 0;
@@ -348,17 +348,17 @@ bool CGuildMarkDownloader::__LoginState_RecvMarkBlock()
 		else
 		{
 			Recv(compSize, compBuf);
-			// ¾ĞÃàµÈ ÀÌ¹ÌÁö¸¦ ½ÇÁ¦·Î ÀúÀåÇÑ´Ù. CRCµî ¿©·¯°¡Áö Á¤º¸°¡ ÇÔ²² ºôµåµÈ´Ù.
+			// ì••ì¶•ëœ ì´ë¯¸ì§€ë¥¼ ì‹¤ì œë¡œ ì €ì¥í•œë‹¤. CRCë“± ì—¬ëŸ¬ê°€ì§€ ì •ë³´ê°€ í•¨ê»˜ ë¹Œë“œëœë‹¤.
 			CGuildMarkManager::Instance().SaveBlockFromCompressedData(kPacket.imgIdx, posBlock, (const BYTE *) compBuf, compSize);
 		}
 	}
 
 	if (kPacket.count > 0)
 	{
-		// ¸¶Å© ÀÌ¹ÌÁö ÀúÀå
+		// ë§ˆí¬ ì´ë¯¸ì§€ ì €ì¥
 		CGuildMarkManager::Instance().SaveMarkImage(kPacket.imgIdx);
 
-		// ¸®¼Ò½º ¸®·Îµù (ÀçÁ¢¼ÓÀ» ¾ÈÇØµµ º»ÀÎ°ÍÀº Àß º¸ÀÌ°Ô ÇÔ)
+		// ë¦¬ì†ŒìŠ¤ ë¦¬ë¡œë”© (ì¬ì ‘ì†ì„ ì•ˆí•´ë„ ë³¸ì¸ê²ƒì€ ì˜ ë³´ì´ê²Œ í•¨)
 		std::string imagePath;
 
 		if (CGuildMarkManager::Instance().GetMarkImageFilename(kPacket.imgIdx, imagePath))
@@ -372,7 +372,7 @@ bool CGuildMarkDownloader::__LoginState_RecvMarkBlock()
 		}
 	}
 
-	// ´õ ¿äÃ»ÇÒ °ÍÀÌ ÀÖÀ¸¸é ¿äÃ»ÇÏ°í ¾Æ´Ï¸é ÀÌ¹ÌÁö¸¦ ÀúÀåÇÏ°í Á¾·á
+	// ë” ìš”ì²­í•  ê²ƒì´ ìˆìœ¼ë©´ ìš”ì²­í•˜ê³  ì•„ë‹ˆë©´ ì´ë¯¸ì§€ë¥¼ ì €ì¥í•˜ê³  ì¢…ë£Œ
 	if (m_currentRequestingImageIndex < CGuildMarkManager::Instance().GetMarkImageCount())
 		__SendMarkCRCList();
 	else
