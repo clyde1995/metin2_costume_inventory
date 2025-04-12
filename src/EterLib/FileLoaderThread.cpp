@@ -47,9 +47,6 @@ void CFileLoaderThread::Destroy()
 		CloseHandle(m_hSemaphore);
 		m_hSemaphore = NULL;
 	}
-
-	stl_wipe(m_pRequestDeque);
-	stl_wipe(m_pCompleteDeque);
 }
 
 UINT CFileLoaderThread::Setup()
@@ -111,13 +108,11 @@ UINT CFileLoaderThread::Execute(void * /*pvArg*/)
 	return 1;
 }
 
-void CFileLoaderThread::Request(std::string & c_rstFileName)	// called in main thread
+void CFileLoaderThread::Request(const std::string& c_rstFileName)	// called in main thread
 {
-	TData * pData = new TData;
-
-	pData->dwSize = 0;
-	pData->pvBuf = NULL;
-	pData->stFileName = c_rstFileName;
+	TData pData;
+	pData.fileName = c_rstFileName;
+	pData.data = nullptr;
 
 	m_RequestMutex.Lock();
 	m_pRequestDeque.push_back(pData);
@@ -131,7 +126,7 @@ void CFileLoaderThread::Request(std::string & c_rstFileName)	// called in main t
 	--m_iRestSemCount;
 }
 
-bool CFileLoaderThread::Fetch(TData ** ppData)	// called in main thread
+bool CFileLoaderThread::Fetch(TData& data)	// called in main thread
 {
 	m_CompleteMutex.Lock();
 
@@ -141,7 +136,7 @@ bool CFileLoaderThread::Fetch(TData ** ppData)	// called in main thread
 		return false;
 	}
 
-	*ppData = m_pCompleteDeque.front();
+	data = m_pCompleteDeque.front();
 	m_pCompleteDeque.pop_front();
 
 	m_CompleteMutex.Unlock();
@@ -158,22 +153,16 @@ void CFileLoaderThread::Process()	// called in loader thread
 		return;
 	}
 
-	TData * pData = m_pRequestDeque.front();
+	auto request = m_pRequestDeque.front();
 	m_pRequestDeque.pop_front();
 
 	m_RequestMutex.Unlock();
 
-	LPCVOID pvBuf;
-
-	if (CEterPackManager::Instance().Get(pData->File, pData->stFileName.c_str(), &pvBuf))
-	{
-		pData->dwSize	= pData->File.Size();
-		pData->pvBuf	= new char [pData->dwSize];
-		memcpy(pData->pvBuf, pvBuf, pData->dwSize);
-	}
+	if (!CEterPackManager::Instance().Get(request.fileName, request.data))
+		request.data = nullptr;
 
 	m_CompleteMutex.Lock();
-	m_pCompleteDeque.push_back(pData);
+	m_pCompleteDeque.push_back(request);
 	m_CompleteMutex.Unlock();
 
 	Sleep(g_iLoadingDelayTime);

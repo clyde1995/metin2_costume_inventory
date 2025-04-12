@@ -15,7 +15,7 @@ class CPythonLauncher : public CSingleton<CPythonLauncher>
 		void SetTraceFunc(int (*pFunc)(PyObject * obj, PyFrameObject * f, int what, PyObject *arg));
 		bool RunLine(const char* c_szLine);
 		bool RunFile(const char* c_szFileName);
-		bool RunMemoryTextFile(const char* c_szFileName, UINT uFileSize, const VOID* c_pvFileData);
+		bool RunMemoryTextFile(const char* c_szFileName, std::shared_ptr<std::vector<char>> fileData);
 		bool RunCompiledFile(const char* c_szFileName);
 		const char* GetError();
 

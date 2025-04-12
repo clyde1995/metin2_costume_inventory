@@ -5,7 +5,7 @@
 #include "../eterBase/Timer.h"
 
 bool CSoundData::ms_isSoundFile[SOUND_FILE_MAX_NUM];
-CMappedFile CSoundData::ms_SoundFile[SOUND_FILE_MAX_NUM];
+std::stringstream CSoundData::ms_SoundFile[SOUND_FILE_MAX_NUM];
 
 const char * CSoundData::GetFileName()
 {
@@ -139,9 +139,7 @@ U32 AILCALLBACK CSoundData::open_callback(char const * filename, U32 *file_handl
 	if (-1 == iIndex)
 		return 0;
 
-	LPCVOID	pMap;
-	
-	if (!CEterPackManager::Instance().Get(ms_SoundFile[iIndex], filename, &pMap))
+	if (!CEterPackManager::Instance().Get(filename, ms_SoundFile[iIndex]))
 		return 0;
 
 	ms_isSoundFile[iIndex] = true;
@@ -155,7 +153,7 @@ void AILCALLBACK CSoundData::close_callback(U32 file_handle)
 	if (!isSlotIndex(file_handle))
 		return;
 
-	ms_SoundFile[file_handle].Destroy();
+	ms_SoundFile[file_handle].str("");
 	ms_isSoundFile[file_handle] = false;
 }
 
@@ -164,7 +162,8 @@ S32 AILCALLBACK CSoundData::seek_callback(U32 file_handle, S32 offset, U32 type)
 	if (!isSlotIndex(file_handle))
 		return 0;
 
-	return ms_SoundFile[file_handle].Seek(offset, type);
+	ms_SoundFile[file_handle].seekg(offset, type);
+	return ms_SoundFile[file_handle].tellg();
 }
 
 U32 AILCALLBACK CSoundData::read_callback(U32 file_handle, void * buffer, U32 bytes)
@@ -172,9 +171,8 @@ U32 AILCALLBACK CSoundData::read_callback(U32 file_handle, void * buffer, U32 by
 	if (!isSlotIndex(file_handle))
 		return 0;
 
-	DWORD dwRealSize = min(ms_SoundFile[file_handle].Size(), bytes);
-	ms_SoundFile[file_handle].Read(buffer, dwRealSize);
-	return dwRealSize;
+	ms_SoundFile[file_handle].read((char*) buffer, bytes);
+	return ms_SoundFile[file_handle].gcount();
 }
 
 void CSoundData::SetPackMode()

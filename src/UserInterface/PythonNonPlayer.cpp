@@ -14,17 +14,17 @@ bool CPythonNonPlayer::LoadNonPlayerData(const char * c_szFileName)
 		6822045
 	};
 
-	CMappedFile file;
-	LPCVOID pvData;
-
 	Tracef("CPythonNonPlayer::LoadNonPlayerData: %s, sizeof(TMobTable)=%u\n", c_szFileName, sizeof(TMobTable));
 
-	if (!CEterPackManager::Instance().Get(file, c_szFileName, &pvData))
+	std::stringstream data;
+	if (!CEterPackManager::Instance().Get(c_szFileName, data))
 		return false;
 
 	DWORD dwFourCC, dwElements, dwDataSize;
 
-	file.Read(&dwFourCC, sizeof(DWORD));
+	data.read((char*)&dwFourCC, sizeof(DWORD));
+	if (!data)
+		return false;
 
 	if (dwFourCC != MAKEFOURCC('M', 'M', 'P', 'T'))
 	{
@@ -32,20 +32,26 @@ bool CPythonNonPlayer::LoadNonPlayerData(const char * c_szFileName)
 		return false;
 	}
 
-	file.Read(&dwElements, sizeof(DWORD));
-	file.Read(&dwDataSize, sizeof(DWORD));
+	data.read((char*)&dwElements, sizeof(DWORD));
+	if (!data)
+		return false;
 
-	BYTE * pbData = new BYTE[dwDataSize];
-	file.Read(pbData, dwDataSize);
+	data.read((char*)&dwDataSize, sizeof(DWORD));
+	if (!data)
+		return false;
+
+	auto pbData = std::make_shared<std::vector<BYTE>>(dwDataSize);
+
+	data.read((char*)pbData->data(), pbData->size());
+	if (!data)
+		return false;
+
 	/////
 
 	CLZObject zObj;
 
-	if (!CLZO::Instance().Decompress(zObj, pbData, s_adwMobProtoKey))
-	{
-		delete [] pbData;
+	if (!CLZO::Instance().Decompress(zObj, pbData->data(), s_adwMobProtoKey))
 		return false;
-	}
 
 	if ((zObj.GetSize() % sizeof(TMobTable)) != 0)
 	{
@@ -64,7 +70,6 @@ bool CPythonNonPlayer::LoadNonPlayerData(const char * c_szFileName)
 		m_NonPlayerDataMap.insert(TNonPlayerDataMap::value_type(pNonPlayerData->dwVnum, pNonPlayerData));
 	}
 
-	delete [] pbData;
 	return true;
 }
 

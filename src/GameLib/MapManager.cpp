@@ -597,14 +597,14 @@ void CMapManager::GetBaseXY(DWORD * pdwBaseX, DWORD * pdwBaseY)
 
 void CMapManager::__LoadMapInfoVector()
 {
-	CMappedFile kFile;
-	LPCVOID pData;
-	if (!CEterPackManager::Instance().Get(kFile, m_stAtlasInfoFileName.c_str(), &pData))
-		if (!CEterPackManager::Instance().Get(kFile, "AtlasInfo.txt", &pData))
+	CEterPackManager::TPackDataPtr data;
+	CMemoryTextFileLoader textFileLoader;
+
+	if (!CEterPackManager::Instance().Get(m_stAtlasInfoFileName, data))
+		if (!CEterPackManager::Instance().Get("AtlasInfo.txt", data))
 			return;
 
-	CMemoryTextFileLoader textFileLoader;
-	textFileLoader.Bind(kFile.Size(), pData);
+	textFileLoader.Bind(data->size(), data->data());
 
 	char szMapName[256];
 	int x, y;

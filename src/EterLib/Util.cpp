@@ -20,16 +20,14 @@ void PrintfTabs(FILE * File, int iTabCount, const char * c_szString, ...)
 
 bool LoadTextData(const char * c_szFileName, CTokenMap & rstTokenMap)
 {
-	LPCVOID pMotionData;
-	CMappedFile File;
+	CEterPackManager::TPackDataPtr motionData;
+	CMemoryTextFileLoader textFileLoader;
 
-	if (!CEterPackManager::Instance().Get(File, c_szFileName, &pMotionData))
+	if (!CEterPackManager::Instance().Get(c_szFileName, motionData))
 		return false;
 
-	CMemoryTextFileLoader textFileLoader;
 	CTokenVector stTokenVector;
-
-	textFileLoader.Bind(File.Size(), pMotionData);
+	textFileLoader.Bind(motionData->size(), motionData->data());
 
 	for (DWORD i = 0; i < textFileLoader.GetLineCount(); ++i)
 	{
@@ -50,18 +48,16 @@ bool LoadTextData(const char * c_szFileName, CTokenMap & rstTokenMap)
 
 bool LoadMultipleTextData(const char * c_szFileName, CTokenVectorMap & rstTokenVectorMap)
 {
-	LPCVOID pModelData;
-	CMappedFile File;
+	CEterPackManager::TPackDataPtr modelData;
+	CMemoryTextFileLoader textFileLoader;
 
-	if (!CEterPackManager::Instance().Get(File, c_szFileName, &pModelData))
+	if (!CEterPackManager::Instance().Get(c_szFileName, modelData))
 		return false;
 
 	DWORD i;
-
-	CMemoryTextFileLoader textFileLoader;
 	CTokenVector stTokenVector;
 
-	textFileLoader.Bind(File.Size(), pModelData);
+	textFileLoader.Bind(modelData->size(), modelData->data());
 
 	for (i = 0; i < textFileLoader.GetLineCount(); ++i)
 	{
