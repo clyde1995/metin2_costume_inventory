@@ -29,7 +29,7 @@ RUN cd build && make -j $(nproc)
 FROM ubuntu:22.04 AS app
 WORKDIR /app
 
-RUN apt-get update && apt-get install -y gettext python2 libdevil-dev libbsd-dev && apt-get clean
+RUN apt-get update && apt-get install -y gettext python2 libdevil1c2 libbsd0 && apt-get clean
 
 # Copy the binaries from the build stage
 COPY --from=build /app/build/src/db/db /bin/db
