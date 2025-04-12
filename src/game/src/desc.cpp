@@ -110,7 +110,6 @@ void DESC::Initialize()
 
 	m_pkLoginKey = NULL;
 	m_dwLoginKey = 0;
-	m_dwPanamaKey = 0;
 
 	m_bCRCMagicCubeIdx = 0;
 	m_dwProcCRC = 0;
