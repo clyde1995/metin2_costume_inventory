@@ -1,6 +1,7 @@
 #ifndef __MILESLIB_CSOUNDDATA_H__
 #define __MILESLIB_CSOUNDDATA_H__
 
+#include <sstream>
 #include <miles/MSS.H>
 #include "../eterBase/MappedFile.h"
 
@@ -53,7 +54,7 @@ class CSoundData
 		static int					GetEmptySlotIndex();
 
 		static bool					ms_isSoundFile[SOUND_FILE_MAX_NUM];
-		static CMappedFile			ms_SoundFile[SOUND_FILE_MAX_NUM];
+		static std::stringstream	ms_SoundFile[SOUND_FILE_MAX_NUM];
 };
 
 #endif

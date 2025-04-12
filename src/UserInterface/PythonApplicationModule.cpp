@@ -1042,12 +1042,11 @@ class CTextLineLoader
 	public:
 		CTextLineLoader(const char * c_szFileName)
 		{
-			const VOID* pvData;
-			CMappedFile kFile;
-			if (!CEterPackManager::Instance().Get(kFile, c_szFileName, &pvData))
+			CEterPackManager::TPackDataPtr data;
+			if (!CEterPackManager::Instance().Get(c_szFileName, data))
 				return;
 
-			m_kTextFileLoader.Bind(kFile.Size(), pvData);
+			m_kTextFileLoader.Bind(data->size(), data->data());
 		}
 
 		DWORD GetLineCount()

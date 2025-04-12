@@ -106,16 +106,11 @@ void CPythonEventManager::__InitEventSet(TEventSet& rEventSet)
 
 int CPythonEventManager::RegisterEventSet(const char * c_szFileName)
 {
-	CMappedFile File;
-	LPCVOID pMap;
-
-	if (!CEterPackManager::Instance().Get(File, c_szFileName, &pMap))
+	std::stringstream data;
+	if (!CEterPackManager::Instance().Get(c_szFileName, data))
 		return -1;
 
-	std::string strEventString;
-	strEventString.resize(File.Size()+1);
-
-	File.Read(&strEventString[0], File.Size());
+	std::string strEventString = data.str();
 
 	TEventSet * pEventSet = m_EventSetPool.Alloc();
 	if (!pEventSet)

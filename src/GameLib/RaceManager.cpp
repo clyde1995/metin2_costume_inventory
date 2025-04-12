@@ -237,14 +237,13 @@ bool CRaceManager::__LoadRaceMotionList(CRaceData& rkRaceData, const char* pathN
 		s_kMap_stType_dwIndex.insert(std::map<std::string, DWORD>::value_type("SKILL5", CRaceMotionData::NAME_SKILL+125));
 	}
 	
-	const void* pvData;
-	CMappedFile kMappedFile;
-	if (!CEterPackManager::Instance().Get(kMappedFile, motionListFileName, &pvData))
-		return false;
-	
-
+	CEterPackManager::TPackDataPtr data;
 	CMemoryTextFileLoader kTextFileLoader;
-	kTextFileLoader.Bind(kMappedFile.Size(), pvData);
+
+	if (!CEterPackManager::Instance().Get(motionListFileName, data))
+		return false;
+
+	kTextFileLoader.Bind(data->size(), data->data());
 
 	rkRaceData.RegisterMotionMode(CRaceMotionData::MODE_GENERAL);
 

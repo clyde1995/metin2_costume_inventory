@@ -2,6 +2,7 @@
 
 #include "Resource.h"
 #include "FileLoaderThread.h"
+#include "../EterBase/Singleton.h"
 
 #include <set>
 #include <map>

@@ -324,12 +324,6 @@ enum
 	// END_OF_SUPPORT_BGM
 
     HEADER_GC_AUTH_SUCCESS                      = 150,
-    HEADER_GC_PANAMA_PACK						= 151,
-
-	//HYBRID CRYPT
-	HEADER_GC_HYBRIDCRYPT_KEYS					= 152,
-	HEADER_GC_HYBRIDCRYPT_SDB					= 153, // SDB means Supplmentary Data Blocks
-	//HYBRID CRYPT
 
 	HEADER_GC_AUTH_SUCCESS_OPENID				= 154,
 
@@ -2612,70 +2606,6 @@ typedef struct SPacketGCResetOnTime
     BYTE header;
 } TPacketGCResetOnTime;
 
-typedef struct SPacketGCPanamaPack
-{
-    BYTE    bHeader;
-    char    szPackName[256];
-    BYTE    abIV[32];
-} TPacketGCPanamaPack;
-
-typedef struct SPacketGCHybridCryptKeys
-{
-private:
-	SPacketGCHybridCryptKeys() : m_pStream(NULL) {}
-
-public:
-	SPacketGCHybridCryptKeys(int iStreamSize) : iKeyStreamLen(iStreamSize)
-	{
-		m_pStream = new BYTE[iStreamSize];
-	}
-	~SPacketGCHybridCryptKeys()
-	{
-		if( m_pStream )
-		{
-			delete[] m_pStream;
-			m_pStream = NULL;
-		}
-	}
-	static int GetFixedHeaderSize() 
-	{
-		return sizeof(BYTE)+sizeof(WORD)+sizeof(int);
-	}
-
-	BYTE	bHeader;
-	WORD    wDynamicPacketSize;
-	int		iKeyStreamLen;
-	BYTE*	m_pStream;
-
-} TPacketGCHybridCryptKeys;
-
-
-typedef struct SPacketGCHybridSDB
-{
-private:
-	SPacketGCHybridSDB() : m_pStream(NULL) {}
-
-public:
-	SPacketGCHybridSDB(int iStreamSize) : iSDBStreamLen(iStreamSize)
-	{
-		m_pStream = new BYTE[iStreamSize];
-	}
-	~SPacketGCHybridSDB()
-	{
-		delete[] m_pStream;
-		m_pStream = NULL;
-	}
-	static int GetFixedHeaderSize()
-	{
-		return sizeof(BYTE)+sizeof(WORD)+sizeof(int);
-	}
-
-	BYTE	bHeader;
-	WORD    wDynamicPacketSize;
-	int		iSDBStreamLen;
-	BYTE*	m_pStream;
-
-} TPacketGCHybridSDB;
 /////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 // Client To Client
 
