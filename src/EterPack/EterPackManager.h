@@ -17,8 +17,8 @@ class CEterPackManager : public CSingleton<CEterPackManager>
 		};
 
 		typedef std::list<std::shared_ptr<FileProvider>> TEterPackList;
-		typedef std::unordered_map<std::string, std::shared_ptr<FileProvider>, stringhash> TEterPackMap;
-		typedef std::unordered_map<std::string, std::shared_ptr<FileProvider>, stringhash> TFileMap;
+		typedef std::unordered_map<std::string, std::shared_ptr<FileProvider>> TEterPackMap;
+		typedef std::unordered_map<std::string, std::shared_ptr<FileProvider>> TFileMap;
 		typedef std::shared_ptr<std::vector<char>> TPackDataPtr;
 
 	public:
@@ -34,7 +34,8 @@ class CEterPackManager : public CSingleton<CEterPackManager>
 		bool isExist(const char * c_szFileName);
 		bool isExistInPack(const char * c_szFileName);
 
-		bool RegisterPack(const char * c_szName, const char * c_szDirectory, const BYTE* c_pbIV = NULL);
+		bool PackExists(const std::string& name, const std::string& container);
+		bool RegisterPack(const std::string& name, const std::string& container);
 		std::string ConvertFileName(std::string fileName);
 
 		const TFileMap& GetFileMap();
