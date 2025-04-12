@@ -239,7 +239,7 @@ void CPythonNetworkStream::AbsoluteExitApplication()
 
 bool CPythonNetworkStream::__IsNotPing()
 {
-	// ¿ø·¡´Â ÇÎÀÌ ¾È¿Ã¶§ Ã¼Å©ÀÌ³ª ¼­¹ö¶û Á¤È®È÷ ¸ÂÃß¾î¾ß ÇÑ´Ù.
+	// ì›ë˜ëŠ” í•‘ì´ ì•ˆì˜¬ë•Œ ì²´í¬ì´ë‚˜ ì„œë²„ë‘ ì •í™•íˆ ë§ì¶”ì–´ì•¼ í•œë‹¤.
 	return false;
 }
 
@@ -251,7 +251,7 @@ DWORD CPythonNetworkStream::GetGuildID()
 UINT CPythonNetworkStream::UploadMark(const char * c_szImageFileName)
 {
 	// MARK_BUG_FIX
-	// ±æµå¸¦ ¸¸µç Á÷ÈÄ´Â ±æµå ¾ÆÀÌµğ°¡ 0ÀÌ´Ù.
+	// ê¸¸ë“œë¥¼ ë§Œë“  ì§í›„ëŠ” ê¸¸ë“œ ì•„ì´ë””ê°€ 0ì´ë‹¤.
 	if (0 == m_dwGuildID)
 		return ERROR_MARK_UPLOAD_NEED_RECONNECT;
 
@@ -321,13 +321,13 @@ UINT CPythonNetworkStream::UploadSymbol(const char* c_szImageFileName)
 
 void CPythonNetworkStream::__DownloadMark()
 {
-	// 3ºĞ ¾È¿¡´Â ´Ù½Ã Á¢¼ÓÇÏÁö ¾Ê´Â´Ù.
+	// 3ë¶„ ì•ˆì—ëŠ” ë‹¤ì‹œ ì ‘ì†í•˜ì§€ ì•ŠëŠ”ë‹¤.
 	DWORD curTime = ELTimer_GetMSec();
 
 	if (curTime < gs_nextDownloadMarkTime)
 		return;
 
-	gs_nextDownloadMarkTime = curTime + 60000 * 3; // 3ºĞ
+	gs_nextDownloadMarkTime = curTime + 60000 * 3; // 3ë¶„
 
 	CGuildMarkDownloader& rkGuildMarkDownloader = CGuildMarkDownloader::Instance();
 	rkGuildMarkDownloader.Connect(m_kMarkAuth.m_kNetAddr, m_kMarkAuth.m_dwHandle, m_kMarkAuth.m_dwRandomKey);
@@ -593,19 +593,19 @@ bool CPythonNetworkStream::RecvPhasePacket()
 
 	switch (packet_phase.phase)
 	{
-		case PHASE_CLOSE:				// ²÷±â´Â »óÅÂ (¶Ç´Â ²÷±â Àü »óÅÂ)
+		case PHASE_CLOSE:				// ëŠê¸°ëŠ” ìƒíƒœ (ë˜ëŠ” ëŠê¸° ì „ ìƒíƒœ)
 			ClosePhase();
 			break;
 
-		case PHASE_HANDSHAKE:			// ¾Ç¼ö..;;
+		case PHASE_HANDSHAKE:			// ì•…ìˆ˜..;;
 			SetHandShakePhase();
 			break;
 
-		case PHASE_LOGIN:				// ·Î±×ÀÎ Áß
+		case PHASE_LOGIN:				// ë¡œê·¸ì¸ ì¤‘
 			SetLoginPhase();
 			break;
 
-		case PHASE_SELECT:				// Ä³¸¯ÅÍ ¼±ÅÃ È­¸é
+		case PHASE_SELECT:				// ìºë¦­í„° ì„ íƒ í™”ë©´
 			SetSelectPhase();
 
 			BuildProcessCRC();
@@ -615,15 +615,15 @@ bool CPythonNetworkStream::RecvPhasePacket()
 			// END_OF_MARK_BUG_FIX
 			break;
 
-		case PHASE_LOADING:				// ¼±ÅÃ ÈÄ ·Îµù È­¸é
+		case PHASE_LOADING:				// ì„ íƒ í›„ ë¡œë”© í™”ë©´
 			SetLoadingPhase();
 			break;
 
-		case PHASE_GAME:				// °ÔÀÓ È­¸é
+		case PHASE_GAME:				// ê²Œì„ í™”ë©´
 			SetGamePhase();
 			break;
 
-		case PHASE_DEAD:				// Á×¾úÀ» ¶§.. (°ÔÀÓ ¾È¿¡ ÀÖ´Â °ÍÀÏ ¼öµµ..)
+		case PHASE_DEAD:				// ì£½ì—ˆì„ ë•Œ.. (ê²Œì„ ì•ˆì— ìˆëŠ” ê²ƒì¼ ìˆ˜ë„..)
 			break;
 	}
 
@@ -655,7 +655,7 @@ bool CPythonNetworkStream::RecvDefaultPacket(int header)
 	if (!header)
 		return true;
 
-	TraceError("Ã³¸®µÇÁö ¾ÊÀº ÆĞÅ¶ Çì´õ %d, state %s\n", header, m_strPhase.c_str());
+	TraceError("Unprocessed packet header %d, state %s\n", header, m_strPhase.c_str());
 	ClearRecvBuffer();
 	return true;
 }

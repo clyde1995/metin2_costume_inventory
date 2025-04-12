@@ -26,7 +26,7 @@ bool NSound::LoadSoundInformationPiece(const char * c_szFileName, NSound::TSound
 	CTextFileLoader& rkTextFileLoader=*pkTextFileLoader;
 	if (rkTextFileLoader.IsEmpty())
 	{
-		SetResultString((strResult + " ÀĞ±â¿ë ÆÄÀÏÀ» ¿­ ¼ö ¾øÀ½").c_str());
+		SetResultString((strResult + " \xC0\xD0\xB1\xE2\xBF\xEB \xC6\xC4\xC0\xCF\xC0\xBB \xBF\xAD \xBC\xF6 \xBE\xF8\xC0\xBD").c_str());
 		return false;
 	}
 
@@ -35,7 +35,7 @@ bool NSound::LoadSoundInformationPiece(const char * c_szFileName, NSound::TSound
 	int iCount;
 	if (!rkTextFileLoader.GetTokenInteger("sounddatacount", &iCount))
 	{
-		SetResultString((strResult + " ÆÄÀÏ Æ÷¸ä ¿¡·¯, SoundDataCount¸¦ Ã£À» ¼ö ¾øÀ½").c_str());
+		SetResultString((strResult + " \xC6\xC4\xC0\xCF \xC6\xF7\xB8\xE4 \xBF\xA1\xB7\xAF, SoundDataCount\xB8\xA6 \xC3\xA3\xC0\xBB \xBC\xF6 \xBE\xF8\xC0\xBD").c_str());
 		return false;
 	}
 
@@ -49,13 +49,13 @@ bool NSound::LoadSoundInformationPiece(const char * c_szFileName, NSound::TSound
 		CTokenVector * pTokenVector;
 		if (!rkTextFileLoader.GetTokenVector(szSoundDataHeader, &pTokenVector))
 		{
-			SetResultString((strResult + " ÆÄÀÏ Æ÷¸ä ¿¡·¯: " + szSoundDataHeader + " ¸¦ Ã£À» ¼ö ¾øÀ½").c_str());
+			SetResultString((strResult + " \xC6\xC4\xC0\xCF \xC6\xF7\xB8\xE4 \xBF\xA1\xB7\xAF: " + szSoundDataHeader + " \xB8\xA6 \xC3\xA3\xC0\xBB \xBC\xF6 \xBE\xF8\xC0\xBD").c_str());
 			return false;
 		}
 
 		if (2 != pTokenVector->size())
 		{
-			SetResultString((strResult + " ÆÄÀÏ Æ÷¸ä ¿¡·¯: º¤ÅÍ Å©±â°¡ 2°¡ ¾Æ´Ô").c_str());
+			SetResultString((strResult + " \xC6\xC4\xC0\xCF \xC6\xF7\xB8\xE4 \xBF\xA1\xB7\xAF: \xBA\xA4\xC5\xCD \xC5\xA9\xB1\xE2\xB0\xA1 2\xB0\xA1 \xBE\xC6\xB4\xD4").c_str());
 			return false;
 		}
 
@@ -71,17 +71,17 @@ bool NSound::LoadSoundInformationPiece(const char * c_szFileName, NSound::TSound
 		}
 	}
 
-	SetResultString((strResult + " ºÒ·¯¿È").c_str());
+	SetResultString((strResult + " \xBA\xD2\xB7\xAF\xBF\xC8").c_str());
 	return true;
 }
 
 bool NSound::SaveSoundInformationPiece(const char * c_szFileName, NSound::TSoundDataVector & rSoundDataVector)
 {
-	if (rSoundDataVector.empty())	// µ¥ÀÌÅÍ°¡ ¾øÀ¸¸é ¼º°øÀ¸·Î °£ÁÖ
+	if (rSoundDataVector.empty())	// ë°ì´í„°ê°€ ì—†ìœ¼ë©´ ì„±ê³µìœ¼ë¡œ ê°„ì£¼
 	{
-		if (IsFile(c_szFileName))	// µ¥ÀÌÅÍ´Â ºñ¾îÀÖ´Âµ¥ ÆÄÀÏÀÌ ÀÖ´Ù¸é
+		if (IsFile(c_szFileName))	// ë°ì´í„°ëŠ” ë¹„ì–´ìˆëŠ”ë° íŒŒì¼ì´ ìˆë‹¤ë©´
 		{
-			_unlink(c_szFileName);		// Áö¿î´Ù.
+			_unlink(c_szFileName);		// ì§€ìš´ë‹¤.
 		}
 		return true;
 	}
@@ -95,8 +95,8 @@ bool NSound::SaveSoundInformationPiece(const char * c_szFileName, NSound::TSound
 	{
 		char szErrorText[256+1];
 		_snprintf(szErrorText, sizeof(szErrorText), "Failed to save file (%s).\nPlease check if it is read-only or you have no space on the disk.\n", c_szFileName);
-		LogBox(szErrorText, "¿¡·¯");
-		SetResultString((strResult + " ¾²±â¿ë ÆÄÀÏÀ» ¿­ ¼ö ¾øÀ½").c_str());
+		LogBox(szErrorText, "Errors");
+		SetResultString((strResult + " \xBE\xB2\xB1\xE2\xBF\xEB \xC6\xC4\xC0\xCF\xC0\xBB \xBF\xAD \xBC\xF6 \xBE\xF8\xC0\xBD").c_str());
 		return false;
 	}
 

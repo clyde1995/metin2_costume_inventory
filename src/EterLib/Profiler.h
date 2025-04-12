@@ -74,7 +74,7 @@ class CProfiler : public CSingleton<CProfiler>
 			{
 				CGraphicTextInstance * pGraphicTextInstance = CGraphicTextInstance::New();
 
-				CResource * pResource = CResourceManager::Instance().GetResourcePointer("±¼¸²Ã¼.fnt");
+				CResource * pResource = CResourceManager::Instance().GetResourcePointer("\xB1\xBC\xB8\xB2\xC3\xBC.fnt");
 				pGraphicTextInstance->Clear();
 				pGraphicTextInstance->SetTextPointer(static_cast<CGraphicText*>(pResource));
 
@@ -114,7 +114,7 @@ class CProfiler : public CSingleton<CProfiler>
 
 				CGraphicTextInstance * pGraphicTextInstance = m_GraphicTextInstancePool.Alloc();
 
-				CResource * pResource = CResourceManager::Instance().GetResourcePointer("±¼¸²Ã¼.fnt");
+				CResource * pResource = CResourceManager::Instance().GetResourcePointer("\xB1\xBC\xB8\xB2\xC3\xBC.fnt");
 				pGraphicTextInstance->Clear();
 				pGraphicTextInstance->SetTextPointer(static_cast<CGraphicText*>(pResource));
 

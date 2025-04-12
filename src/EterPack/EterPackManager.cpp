@@ -48,7 +48,7 @@ void CEterPackManager::SetRelativePathMode()
 }
 
 
-// StringPath std::string ¹öÀü
+// StringPath std::string ë²„ì „
 int CEterPackManager::ConvertFileName(const char * c_szFileName, std::string & rstrFileName)
 {
 	rstrFileName = c_szFileName;
@@ -226,7 +226,7 @@ bool CEterPackManager::GetFromPack(CMappedFile & rMappedFile, const char * c_szF
 	return false;
 }
 
-const time_t g_tCachingInterval = 10; // 10ÃÊ
+const time_t g_tCachingInterval = 10; // 10ì´ˆ
 void CEterPackManager::ArrangeMemoryMappedPack()
 {
 	//time_t curTime = time(NULL);
@@ -250,8 +250,8 @@ bool CEterPackManager::GetFromFile(CMappedFile & rMappedFile, const char * c_szF
 #ifndef _DEBUG
 	//const char *pcExt = strchr(c_szFileName, '.');
 	//if (pcExt && 
-	//	_strnicmp(pcExt, ".py", 3) == 0 && // python ½ºÅ©¸³Æ® Áß
-	//	stricmp(c_szFileName, "logininfo.py") != 0 && // ·Î±×ÀÎ Á¤º¸ ÆÄÀÏÀÌ ¾Æ´Ï°í
+	//	_strnicmp(pcExt, ".py", 3) == 0 && // python ìŠ¤í¬ë¦½íŠ¸ ì¤‘
+	//	stricmp(c_szFileName, "logininfo.py") != 0 && // ë¡œê·¸ì¸ ì •ë³´ íŒŒì¼ì´ ì•„ë‹ˆê³ 
 	//	strnicmp(c_szFileName, "locale", 6) != 0
 	//	)
 	//{
@@ -289,7 +289,7 @@ bool CEterPackManager::isExistInPack(const char * c_szFileName)
 				return pkFileItem->pkPack->IsExist(strFileName.c_str());
 	}
 
-	// NOTE : ¸ÅÄ¡ µÇ´Â ÆÑÀÌ ¾ø´Ù¸é false - [levites]
+	// NOTE : ë§¤ì¹˜ ë˜ëŠ” íŒ©ì´ ì—†ë‹¤ë©´ false - [levites]
 	return false;
 }
 
@@ -447,7 +447,7 @@ void CEterPackManager::RetrieveHybridCryptPackKeys(const BYTE *pStream)
 	{
 		int iRecvedCryptKeySize = 0;
 		memcpy( &iRecvedCryptKeySize, pStream + iMemOffset, sizeof(iRecvedCryptKeySize) );
-		iRecvedCryptKeySize -= sizeof(dwPackageNameHash); // ¼­¹ö¿¡¼­ ¹ŞÀº key stream¿¡´Â filename hash°¡ Æ÷ÇÔµÇ¾î ÀÖÀ¸¹Ç·Î, hash »çÀÌÁî ¸¸Å­ ¹èÁÜ.
+		iRecvedCryptKeySize -= sizeof(dwPackageNameHash); // ì„œë²„ì—ì„œ ë°›ì€ key streamì—ëŠ” filename hashê°€ í¬í•¨ë˜ì–´ ìˆìœ¼ë¯€ë¡œ, hash ì‚¬ì´ì¦ˆ ë§Œí¼ ë°°ì¤Œ.
 		iMemOffset += sizeof(iRecvedCryptKeySize); 
 
 		memcpy( &dwPackageNameHash, pStream + iMemOffset, sizeof(dwPackageNameHash) );

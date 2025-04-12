@@ -381,7 +381,7 @@ void CSoundManager::PlayCharacterSound3D(float fx, float fy, float fz, const cha
 	if (0.0f == GetSoundVolume())
 		return;
 
-	// ¾î´À Á¤µµÀÇ ÃÖÀûÈ­°¡ ÇÊ¿äÇÒ ¼öµµ ÀÖ´Ù - [levites]
+	// ì–´ëŠ ì •ë„ì˜ ìµœì í™”ê°€ í•„ìš”í•  ìˆ˜ë„ ìžˆë‹¤ - [levites]
 	if (bCheckFrequency)
 	{
 		static float s_fLimitDistance = 5000*5000;
@@ -397,7 +397,7 @@ void CSoundManager::PlayCharacterSound3D(float fx, float fy, float fz, const cha
 			float fTime = itor->second;
 			if (CTimer::Instance().GetCurrentSecond() - fTime < 0.3f)
 			{
-				//Tracef("¶È°°Àº ¼Ò¸®°¡ 0.3ÃÊ ³»¿¡ ´Ù½Ã ÇÃ·¹ÀÌ %s\n", c_szFileName);
+				//Tracef("Play the same sound again in 0.3 seconds\n", c_szFileName);
 				return;
 			}
 		}
@@ -548,7 +548,7 @@ void CSoundManager::FadeOutAllMusic()
 
 void CSoundManager::SaveVolume()
 {
-	// NOTE : µÎ¹ø ÀÌ»ó Save¸¦ ½ÃµµÇÒ¶§´Â ±×³É Return
+	// NOTE : ë‘ë²ˆ ì´ìƒ Saveë¥¼ ì‹œë„í• ë•ŒëŠ” ê·¸ëƒ¥ Return
 	if (m_isSoundDisable)
 		return;
 

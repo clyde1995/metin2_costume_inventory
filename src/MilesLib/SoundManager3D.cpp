@@ -150,7 +150,7 @@ int CSoundManager3D::SetInstance(const char * c_pszFileName)
 			if (!pkInst->SetSound(pkSoundData))
 			{
 				TraceError("CSoundManager3D::GetInstance (filename: %s)", c_pszFileName);
-				// NOTE : »ç¿îµå°¡ ¾øÀ» °æ¿ì Failed to set. return NULL. - [levites]
+				// NOTE : ì‚¬ìš´ë“œê°€ ì—†ì„ ê²½ìš° Failed to set. return NULL. - [levites]
 				return -1;
 			}
 
@@ -159,7 +159,7 @@ int CSoundManager3D::SetInstance(const char * c_pszFileName)
 
 		++start;
 
-		// ¼³¸¶ DWORD ÇÑ°è°ªÀ» ³Ñ¾î°¥¸®¾ß ¾ø°ÚÁö¸¸.. ±×·¡µµ.. È¤½Ã³ª.. - [levites]
+		// ì„¤ë§ˆ DWORD í•œê³„ê°’ì„ ë„˜ì–´ê°ˆë¦¬ì•¼ ì—†ê² ì§€ë§Œ.. ê·¸ë˜ë„.. í˜¹ì‹œë‚˜.. - [levites]
 		if (start > 50000)
 		{
 			start = 0;
