@@ -290,16 +290,6 @@ PyObject* netSetTCPSendBufferSize(PyObject* poSelf, PyObject* poArgs)
 	return Py_BuildNone();
 }
 
-PyObject* netSetUDPRecvBufferSize(PyObject* poSelf, PyObject* poArgs)
-{
-	int bufSize;
-	if (!PyTuple_GetInteger(poArgs, 0, &bufSize))
-		return Py_BuildException();
-
-	//CPythonNetworkDatagram::Instance().SetRecvBufferSize(bufSize);
-	return Py_BuildNone();
-}
-
 PyObject* netSetMarkServer(PyObject* poSelf, PyObject* poArgs)
 {
 	char* szAddr;
@@ -327,19 +317,6 @@ PyObject* netConnectTCP(PyObject* poSelf, PyObject* poArgs)
 
 	CPythonNetworkStream& rkNetStream=CPythonNetworkStream::Instance();
 	rkNetStream.ConnectLoginServer(szAddr, port);
-	return Py_BuildNone();
-}
-
-PyObject* netConnectUDP(PyObject* poSelf, PyObject* poArgs)
-{
-	char * c_szIP;
-	if (!PyTuple_GetString(poArgs, 0, &c_szIP))
-		return Py_BuildException();
-	int iPort;
-	if (!PyTuple_GetInteger(poArgs, 1, &iPort))
-		return Py_BuildException();
-
-	//CPythonNetworkDatagram::Instance().SetConnection(c_szIP, iPort);
 	return Py_BuildNone();
 }
 
@@ -1736,14 +1713,12 @@ void initnet()
 		{ "SetHandler",							netSetHandler,							METH_VARARGS },
 		{ "SetTCPRecvBufferSize",				netSetTCPRecvBufferSize,				METH_VARARGS },
 		{ "SetTCPSendBufferSize",				netSetTCPSendBufferSize,				METH_VARARGS },
-		{ "SetUDPRecvBufferSize",				netSetUDPRecvBufferSize,				METH_VARARGS },
 		{ "DirectEnter",						netDirectEnter,							METH_VARARGS },
 
 		{ "LogOutGame",							netLogOutGame,							METH_VARARGS },
 		{ "ExitGame",							netExitGame,							METH_VARARGS },
 		{ "ExitApplication",					netExitApplication,						METH_VARARGS },
 		{ "ConnectTCP",							netConnectTCP,							METH_VARARGS },
-		{ "ConnectUDP",							netConnectUDP,							METH_VARARGS },
 		{ "ConnectToAccountServer",				netConnectToAccountServer,				METH_VARARGS },
 
 		{ "SendLoginPacket",					netSendLoginPacket,						METH_VARARGS },

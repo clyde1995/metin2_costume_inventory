@@ -591,14 +591,6 @@ void CPythonNetworkStream::GamePhase()
 				return;
 				break;
 
-			case HEADER_GC_HS_REQUEST:
-				ret = RecvHSCheckRequest();
-				break;
-
-			case HEADER_GC_XTRAP_CS1_REQUEST:
-				ret = RecvXTrapVerifyRequest();
-				break;
-
 			case HEADER_GC_SPECIFIC_EFFECT:
 				ret = RecvSpecificEffect();
 				break;
@@ -1087,7 +1079,6 @@ bool CPythonNetworkStream::SendMessengerRemovePacket(const char * c_szKey, const
 
 bool CPythonNetworkStream::SendCharacterStatePacket(const TPixelPosition& c_rkPPosDst, float fDstRot, UINT eFunc, UINT uArg)
 {
-	NANOBEGIN
 	if (!__CanActMainInstance())
 		return true;
 
@@ -1121,7 +1112,7 @@ bool CPythonNetworkStream::SendCharacterStatePacket(const TPixelPosition& c_rkPP
 			kStatePacket.bArg);
 		return false;
 	}
-	NANOEND
+
 	return SendSequence();
 }
 
