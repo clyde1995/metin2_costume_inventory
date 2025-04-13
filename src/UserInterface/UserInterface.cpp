@@ -205,7 +205,6 @@ int Setup(LPSTR lpCmdLine); // Internal function forward
 
 bool PackInitialize(const std::string& packFolder)
 {
-	NANOBEGIN
 	if (_access(packFolder.c_str(), 0) != 0)
 		return true;
 
@@ -278,7 +277,6 @@ bool PackInitialize(const std::string& packFolder)
 		}
 	}
 
-	NANOEND
 	return true;
 }
 
@@ -318,8 +316,6 @@ bool RunMainScript(CPythonLauncher& pyLauncher, const char* lpCmdLine)
 	initsafebox();
 	initguild();
 	initServerStateChecker();
-
-	NANOBEGIN
 
 	// RegisterDebugFlag
 	{
@@ -392,7 +388,6 @@ bool RunMainScript(CPythonLauncher& pyLauncher, const char* lpCmdLine)
 		}
 	}
 
-	NANOEND
 	return true;
 }
 

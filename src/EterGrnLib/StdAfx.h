@@ -10,13 +10,3 @@
 #include "../eterBase/Stl.h"
 
 #include "Util.h"
-
-// Armadillo nanomite protection
-#if !defined(NANOBEGIN) && !defined(NANOEND)
-	#ifdef _DEBUG
-		#define NANOBEGIN
-		#define NANOEND
-	#else
-		#include <armadillo/SecuredSections.h>
-	#endif
-#endif

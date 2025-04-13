@@ -40,16 +40,6 @@
 #define atoi _atoi64
 #endif
 
-// Armadillo nanomite protection
-#if !defined(NANOBEGIN) && !defined(NANOEND)
-	#ifdef _DEBUG
-		#define NANOBEGIN
-		#define NANOEND
-	#else
-		#include <armadillo/SecuredSections.h>
-	#endif
-#endif
-
 #include "vk.h"
 #include "filename.h"
 #include "ServiceDefs.h"
