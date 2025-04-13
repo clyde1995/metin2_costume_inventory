@@ -42,7 +42,6 @@ enum
 #endif
 };
 
-void initudp();
 void initapp();
 void initime();
 void initsystem();

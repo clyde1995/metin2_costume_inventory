@@ -19,17 +19,6 @@ void CPythonNetworkStream::HandShakePhase()
 				return;
 			break;
 
-		case HEADER_GC_BINDUDP:
-			{
-				TPacketGCBindUDP BindUDP;
-				
-				if (!Recv(sizeof(TPacketGCBindUDP), &BindUDP))
-					return;
-
-				return;
-			}
-			break;
-
 		case HEADER_GC_HANDSHAKE:
 			{
 				if (!Recv(sizeof(TPacketGCHandshake), &m_HandshakeData))
@@ -131,43 +120,6 @@ bool CPythonNetworkStream::RecvHandshakeOKPacket()
 	ELTimer_SetServerMSec(m_kServerTimeSync.m_dwChangeServerTime+dwDelta);
 
 	Tracenf("HANDSHAKE OK RECV %u %u", m_kServerTimeSync.m_dwChangeServerTime, dwDelta);
-
-	return true;
-}
-
-bool CPythonNetworkStream::RecvHSCheckRequest()
-{
-	TPacketHSCheck packet;
-
-	if (!Recv(sizeof(packet), &packet))
-	{
-		TraceError("HShield: Recv failed");
-
-		return false;
-	}
-
-	return false;
-}
-
-bool CPythonNetworkStream::RecvXTrapVerifyRequest()
-{
-	TPacketXTrapCSVerify packet;
-
-	if (!Recv(sizeof(packet), &packet))
-	{
-		TraceError("XTrap: Recv failed");
-
-		return false;
-	}
-
-	TPacketXTrapCSVerify packet_res;
-	packet_res.bHeader = HEADER_CG_XTRAP_ACK;
-
-	if (!Send(sizeof(packet_res), &packet_res))
-	{
-		TraceError("XTrap: Send failed");
-		return false;
-	}
 
 	return true;
 }

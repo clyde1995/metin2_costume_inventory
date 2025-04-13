@@ -339,9 +339,6 @@ enum
 	// END_OF_AUTOBAN
 
 	HEADER_GC_HS_REQUEST						= 207,	// Origially it's 204 on devel branch
-#else
-	HEADER_GC_HS_REQUEST						= 204,
-	HEADER_GC_XTRAP_CS1_REQUEST					= 205,
 #endif
 
 #ifdef __AUCTION__
@@ -354,7 +351,6 @@ enum
 
 	HEADER_GC_HANDSHAKE_OK						= 0xfc, // 252
 	HEADER_GC_PHASE								= 0xfd,	// 253
-    HEADER_GC_BINDUDP                           = 0xfe, // 254
     HEADER_GC_HANDSHAKE                         = 0xff, // 255
 
 	/////////////////////////////////////////////////
@@ -1148,13 +1144,6 @@ typedef struct packet_header_handshake
 	DWORD		dwTime;
 	LONG		lDelta;
 } TPacketGCHandshake;
-
-typedef struct packet_header_bindudp
-{
-	BYTE		header;
-	DWORD		addr;
-	WORD		port;
-} TPacketGCBindUDP;
 
 typedef struct packet_header_dynamic_size
 {
@@ -2620,19 +2609,6 @@ typedef struct packet_state
 	TPixelPosition	kPPos;
 } TPacketCCState;
 
-typedef struct packet_hs_check_req
-{
-	BYTE	bHeader;
-	AHNHS_TRANS_BUFFER	Req;
-} TPacketHSCheck;
-
-//NOTE : recv/send에 공통으로 생김, bPacketData의 내용만 바뀐다.
-typedef struct packet_xtrap_verify
-{
-	BYTE	bHeader;
-	BYTE	bPacketData[128];
-
-} TPacketXTrapCSVerify;
 // AUTOBAN
 typedef struct packet_autoban_quiz
 {
