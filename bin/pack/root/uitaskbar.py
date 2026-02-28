@@ -228,6 +228,7 @@ class TaskBar(ui.ScriptWindow):
 	BUTTON_SYSTEM = 3
 	BUTTON_CHAT = 4
 	BUTTON_EXPAND = 4
+	BUTTON_COSTUME_INVENTORY = 5
 	IS_EXPANDED = False
 
 	MOUSE_BUTTON_LEFT = 0
@@ -436,6 +437,7 @@ class TaskBar(ui.ScriptWindow):
 		toggleButtonDict = {}
 		toggleButtonDict[TaskBar.BUTTON_CHARACTER]=self.GetChild("CharacterButton")
 		toggleButtonDict[TaskBar.BUTTON_INVENTORY]=self.GetChild("InventoryButton")
+		toggleButtonDict[TaskBar.BUTTON_COSTUME_INVENTORY]=self.GetChild("CostumeButton")
 		toggleButtonDict[TaskBar.BUTTON_MESSENGER]=self.GetChild("MessengerButton")
 		toggleButtonDict[TaskBar.BUTTON_SYSTEM]=self.GetChild("SystemButton")
 		

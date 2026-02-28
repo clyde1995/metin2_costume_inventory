@@ -633,6 +633,7 @@ PyObject* netSendItemUsePacket(PyObject* poSelf, PyObject* poArgs)
 	switch (PyTuple_Size(poArgs))
 	{
 	case 1:
+		Cell.window_type = INVENTORY;
 		if (!PyTuple_GetInteger(poArgs, 0, &Cell.cell))
 			return Py_BuildException();
 		break;
@@ -658,6 +659,8 @@ PyObject* netSendItemUseToItemPacket(PyObject* poSelf, PyObject* poArgs)
 	switch (PyTuple_Size(poArgs))
 	{
 	case 2:
+		SourceCell.window_type = INVENTORY;
+		TargetCell.window_type = INVENTORY;
 		if (!PyTuple_GetInteger(poArgs, 0, &SourceCell.cell))
 			return Py_BuildException();
 
@@ -717,6 +720,7 @@ PyObject* netSendItemDropPacketNew(PyObject* poSelf, PyObject* poArgs)
 	switch (PyTuple_Size(poArgs))
 	{
 	case 2:
+		Cell.window_type = INVENTORY;
 		if (!PyTuple_GetInteger(poArgs, 0, &Cell.cell))
 			return Py_BuildException();
 		if (!PyTuple_GetInteger(poArgs, 1, &count))
@@ -771,6 +775,8 @@ PyObject* netSendItemMovePacket(PyObject* poSelf, PyObject* poArgs)
 	switch (PyTuple_Size(poArgs))
 	{
 	case 3:
+		Cell.window_type = INVENTORY;
+		ChangeCell.window_type = INVENTORY;
 		if (!PyTuple_GetInteger(poArgs, 0, &Cell.cell))
 			return Py_BuildException();
 		if (!PyTuple_GetInteger(poArgs, 1, &ChangeCell.cell))

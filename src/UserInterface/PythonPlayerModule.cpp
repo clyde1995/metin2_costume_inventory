@@ -760,7 +760,8 @@ PyObject * playerMoveItem(PyObject* poSelf, PyObject* poArgs)
 	switch (PyTuple_Size(poArgs))
 	{
 	case 2:
-		int iSourceSlotIndex;
+		srcCell.window_type = INVENTORY;
+		dstCell.window_type = INVENTORY;
 		if (!PyTuple_GetInteger(poArgs, 0, &srcCell.cell))
 			return Py_BuildException();
 		if (!PyTuple_GetInteger(poArgs, 1, &dstCell.cell))
@@ -775,6 +776,7 @@ PyObject * playerMoveItem(PyObject* poSelf, PyObject* poArgs)
 			return Py_BuildException();
 		if (!PyTuple_GetInteger(poArgs, 3, &dstCell.cell))
 			return Py_BuildException();
+		break;
 	default:
 		return Py_BuildException();
 	}
@@ -2404,6 +2406,10 @@ void initPlayer()
 	PyModule_AddIntConstant(poModule, "INVENTORY_PAGE_SIZE",	c_Inventory_Page_Size);
 	PyModule_AddIntConstant(poModule, "INVENTORY_PAGE_COUNT",	c_Inventory_Page_Count);
 	PyModule_AddIntConstant(poModule, "INVENTORY_SLOT_COUNT",	c_Inventory_Count);
+	PyModule_AddIntConstant(poModule, "COSTUME_INVENTORY_PAGE_COUNT",	c_Costume_Inventory_Page_Count);
+	PyModule_AddIntConstant(poModule, "COSTUME_INVENTORY_SLOT_START",	c_Costume_Inventory_Slot_Start);
+	PyModule_AddIntConstant(poModule, "COSTUME_INVENTORY_SLOT_COUNT",	c_Costume_Inventory_Slot_Count);
+	PyModule_AddIntConstant(poModule, "COSTUME_INVENTORY_SLOT_END",	c_Costume_Inventory_Slot_End);
 	PyModule_AddIntConstant(poModule, "EQUIPMENT_SLOT_START",	c_Equipment_Start);
 	PyModule_AddIntConstant(poModule, "EQUIPMENT_PAGE_COUNT",	c_Equipment_Count);
 

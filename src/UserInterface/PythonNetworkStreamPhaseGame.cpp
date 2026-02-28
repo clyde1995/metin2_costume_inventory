@@ -314,7 +314,7 @@ void CPythonNetworkStream::GamePhase()
 
 			// item packet.
 			case HEADER_GC_ITEM_SET:
-				ret = RecvItemSetPacket();
+				ret = RecvItemDelPacket();
 				break;
 
 			case HEADER_GC_ITEM_SET2:

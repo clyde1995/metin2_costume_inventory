@@ -1716,6 +1716,7 @@ typedef struct packet_item_del
     BYTE        header;
     BYTE        pos;
 } TPacketGCItemDel;
+
 #else
 typedef struct packet_set_item
 {
@@ -1746,6 +1747,19 @@ typedef struct packet_item_del
     BYTE        header;
     BYTE        pos;
 } TPacketGCItemDel;
+
+#ifndef GAIDEN
+// Legacy item delete packet format used by this server.
+typedef struct packet_item_del_deprecated
+{
+    BYTE        header;
+    TItemPos    Cell;
+    DWORD       vnum;
+    BYTE        count;
+    long        alSockets[ITEM_SOCKET_SLOT_MAX_NUM];
+    TPlayerItemAttribute aAttr[ITEM_ATTRIBUTE_SLOT_MAX_NUM];
+} TPacketGCItemDelDeprecated;
+#endif
 
 typedef struct packet_use_item
 {

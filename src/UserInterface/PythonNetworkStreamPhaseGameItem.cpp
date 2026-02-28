@@ -5,6 +5,7 @@
 #include "PythonExchange.h"
 #include "PythonSafeBox.h"
 #include "PythonCharacterManager.h"
+#include "../gamelib/ItemManager.h"
 
 #include "AbstractPlayer.h"
 
@@ -263,6 +264,33 @@ bool CPythonNetworkStream::RecvItemSetPacket2()
 	return true;
 }
 
+bool CPythonNetworkStream::RecvItemDelPacket()
+{
+	TPacketGCItemDelDeprecated packet_item_del;
+
+	if (!Recv(sizeof(TPacketGCItemDelDeprecated), &packet_item_del))
+		return false;
+
+	TItemData kItemData;
+	kItemData.vnum = 0;
+	kItemData.count = 0;
+	kItemData.flags = 0;
+	kItemData.anti_flags = 0;
+	for (int i=0; i<ITEM_SOCKET_SLOT_MAX_NUM; ++i)
+		kItemData.alSockets[i] = 0;
+	for (int j=0; j<ITEM_ATTRIBUTE_SLOT_MAX_NUM; ++j)
+	{
+		kItemData.aAttr[j].bType = 0;
+		kItemData.aAttr[j].sValue = 0;
+	}
+
+	IAbstractPlayer& rkPlayer=IAbstractPlayer::GetSingleton();
+	rkPlayer.SetItemData(packet_item_del.Cell, kItemData);
+
+	__RefreshInventoryWindow();
+	return true;
+}
+
 
 bool CPythonNetworkStream::RecvItemUsePacket()
 {
@@ -488,6 +516,30 @@ bool CPythonNetworkStream::SendItemUsePacket(TItemPos pos)
 	if (!__CanActMainInstance())
 		return true;
 
+	// Some UI flows pass local costume-inventory index (0..89) instead of global index.
+	// Resolve to global costume slot if needed so right-click equip works from costume inventory.
+	if (pos.window_type == INVENTORY && pos.cell < c_Costume_Inventory_Slot_Count)
+	{
+		IAbstractPlayer& rkPlayer = IAbstractPlayer::GetSingleton();
+		TItemPos costumePos(INVENTORY, c_Costume_Inventory_Slot_Start + pos.cell);
+
+		const DWORD invVnum = rkPlayer.GetItemIndex(pos);
+		const DWORD costumeVnum = rkPlayer.GetItemIndex(costumePos);
+
+		auto __is_costume_vnum = [](DWORD vnum) -> bool
+		{
+			if (0 == vnum)
+				return false;
+			CItemData* pItemData;
+			if (!CItemManager::Instance().GetItemDataPointer(vnum, &pItemData))
+				return false;
+			return pItemData->GetType() == CItemData::ITEM_TYPE_COSTUME;
+		};
+
+		if (__is_costume_vnum(costumeVnum) && !__is_costume_vnum(invVnum))
+			pos = costumePos;
+	}
+
 	if (__IsEquipItemInSlot(pos))
 	{
 		if (CPythonExchange::Instance().isTrading())
@@ -591,8 +643,13 @@ bool CPythonNetworkStream::__IsEquipItemInSlot(TItemPos uSlotPos)
 
 void CPythonNetworkStream::__PlayInventoryItemUseSound(TItemPos uSlotPos)
 {
+	if (!uSlotPos.IsValidCell())
+		return;
+
 	IAbstractPlayer& rkPlayer=IAbstractPlayer::GetSingleton();
 	DWORD dwItemID=rkPlayer.GetItemIndex(uSlotPos);
+	if (0 == dwItemID)
+		return;
 
 	CPythonItem& rkItem=CPythonItem::Instance();
 	rkItem.PlayUseSound(dwItemID);
@@ -600,8 +657,13 @@ void CPythonNetworkStream::__PlayInventoryItemUseSound(TItemPos uSlotPos)
 
 void CPythonNetworkStream::__PlayInventoryItemDropSound(TItemPos uSlotPos)
 {
+	if (!uSlotPos.IsValidCell())
+		return;
+
 	IAbstractPlayer& rkPlayer=IAbstractPlayer::GetSingleton();
 	DWORD dwItemID=rkPlayer.GetItemIndex(uSlotPos);
+	if (0 == dwItemID)
+		return;
 
 	CPythonItem& rkItem=CPythonItem::Instance();
 	rkItem.PlayDropSound(dwItemID);
@@ -644,6 +706,12 @@ bool CPythonNetworkStream::SendItemMovePacket(TItemPos pos, TItemPos change_pos,
 {	
 	if (!__CanActMainInstance())
 		return true;
+
+	if (!pos.IsValidCell() || !change_pos.IsValidCell())
+	{
+		Tracen("SendItemMovePacket: Invalid item position");
+		return false;
+	}
 	
 	if (__IsEquipItemInSlot(pos))
 	{

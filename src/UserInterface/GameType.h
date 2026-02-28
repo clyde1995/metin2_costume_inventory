@@ -126,9 +126,19 @@ const DWORD c_DragonSoul_Equip_Reserved_Count = c_DragonSoul_Equip_Slot_Max * 3;
 	const DWORD c_Belt_Inventory_Slot_Count = c_Belt_Inventory_Width * c_Belt_Inventory_Height;
 	const DWORD c_Belt_Inventory_Slot_End = c_Belt_Inventory_Slot_Start + c_Belt_Inventory_Slot_Count;
 
-	const DWORD c_Inventory_Count	= c_Belt_Inventory_Slot_End;
+	const DWORD c_Costume_Inventory_Page_Count = 2;
+	const DWORD c_Costume_Inventory_Slot_Count = c_Inventory_Page_Size * c_Costume_Inventory_Page_Count;
+	const DWORD c_Costume_Inventory_Slot_Start = c_Belt_Inventory_Slot_End;
+	const DWORD c_Costume_Inventory_Slot_End = c_Costume_Inventory_Slot_Start + c_Costume_Inventory_Slot_Count;
+
+	const DWORD c_Inventory_Count	= c_Costume_Inventory_Slot_End;
 #else
-	const DWORD c_Inventory_Count	= c_DragonSoul_Equip_End;
+	const DWORD c_Costume_Inventory_Page_Count = 2;
+	const DWORD c_Costume_Inventory_Slot_Count = c_Inventory_Page_Size * c_Costume_Inventory_Page_Count;
+	const DWORD c_Costume_Inventory_Slot_Start = c_DragonSoul_Equip_End;
+	const DWORD c_Costume_Inventory_Slot_End = c_Costume_Inventory_Slot_Start + c_Costume_Inventory_Slot_Count;
+
+	const DWORD c_Inventory_Count	= c_Costume_Inventory_Slot_End;
 #endif
 
 // 용혼석 전용 인벤토리

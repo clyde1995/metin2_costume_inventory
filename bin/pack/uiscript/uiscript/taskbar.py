@@ -287,6 +287,19 @@ window = {
 			"down_image" : ROOT + "TaskBar/Character_Button_03.sub",
 		},
 		{
+			"name" : "CostumeButton",
+			"type" : "button",
+
+			"x" : SCREEN_WIDTH - 178,
+			"y" : 3 + Y_ADD_POSITION,
+
+			"tooltip_text" : "Costume Inventory",
+
+			"default_image" : ROOT + "TaskBar/Inventory_Button_01.sub",
+			"over_image" : ROOT + "TaskBar/Inventory_Button_02.sub",
+			"down_image" : ROOT + "TaskBar/Inventory_Button_03.sub",
+		},
+		{
 			"name" : "InventoryButton",
 			"type" : "button",
 

@@ -1124,7 +1124,7 @@ class InventoryWindow(ui.ScriptWindow):
 
 		slotIndex = self.__InventoryLocalSlotPosToGlobalSlotPos(slotIndex)
 
-		if app.ENABLE_DRAGON_SOUL_SYSTEM:
+		if app.ENABLE_DRAGON_SOUL_SYSTEM and getattr(self, "wndDragonSoulRefine", None):
 			if self.wndDragonSoulRefine.IsShow():
 				self.wndDragonSoulRefine.AutoSetItem((player.INVENTORY, slotIndex), 1)
 				return
@@ -1179,6 +1179,11 @@ class InventoryWindow(ui.ScriptWindow):
 			chat.AppendChat(chat.CHAT_TYPE_INFO, localeInfo.MOVE_ITEM_FAILURE_PRIVATE_SHOP)
 			return
 
+		if srcSlotPos < 0 or dstSlotPos < 0:
+			return
+		if srcSlotPos >= player.INVENTORY_SLOT_COUNT or dstSlotPos >= player.INVENTORY_SLOT_COUNT:
+			return
+
 		net.SendItemMovePacket(srcSlotPos, dstSlotPos, srcItemCount)
 	
 	def SetDragonSoulRefineWindow(self, wndDragonSoulRefine):
@@ -1191,3 +1196,56 @@ class InventoryWindow(ui.ScriptWindow):
 #			print "Belt Global Pos : ", self.wndBelt.GetGlobalPosition()
 			self.wndBelt.AdjustPositionAndSize()
 						
+
+
+class CostumeInventoryWindow(InventoryWindow):
+	def __init__(self):
+		InventoryWindow.__init__(self)
+
+	def _InventoryWindow__InventoryLocalSlotPosToGlobalSlotPos(self, local):
+		if player.IsEquipmentSlot(local) or player.IsCostumeSlot(local) or (app.ENABLE_NEW_EQUIPMENT_SYSTEM and player.IsBeltInventorySlot(local)):
+			return local
+		return player.COSTUME_INVENTORY_SLOT_START + self.inventoryPageIndex * player.INVENTORY_PAGE_SIZE + local
+
+	def RefreshEquipSlotWindow(self):
+		if not getattr(self, "wndEquip", None):
+			return
+
+		getItemVNum = player.GetItemIndex
+		getItemCount = player.GetItemCount
+		setItemVNum = self.wndEquip.SetItemSlot
+
+		for i in xrange(item.COSTUME_SLOT_COUNT):
+			slotNumber = item.COSTUME_SLOT_START + i
+			itemCount = getItemCount(slotNumber)
+			if itemCount <= 1:
+				itemCount = 0
+			setItemVNum(slotNumber, getItemVNum(slotNumber), itemCount)
+
+		self.wndEquip.RefreshSlot()
+
+	def Show(self):
+		InventoryWindow.Show(self)
+
+		try:
+			self.GetChild("TitleName").SetText("Costume Inventory")
+		except:
+			pass
+
+		if getattr(self, "wndMoney", None):
+			self.wndMoney.Hide()
+		if getattr(self, "wndMoneySlot", None):
+			self.wndMoneySlot.Hide()
+
+		if getattr(self, "wndBelt", None):
+			self.wndBelt.Hide()
+
+		for tab in getattr(self, "equipmentTab", []):
+			tab.Hide()
+
+		if getattr(self, "costumeButton", None):
+			self.costumeButton.Hide()
+		if getattr(self, "DSSButton", None):
+			self.DSSButton.Hide()
+
+		self.RefreshItemSlot()

@@ -440,6 +440,7 @@ class CPythonNetworkStream : public CNetworkStream, public CSingleton<CPythonNet
 
 		bool RecvItemSetPacket();					// Alarm to python
 		bool RecvItemSetPacket2();					// Alarm to python
+		bool RecvItemDelPacket();					// Alarm to python
 		bool RecvItemUsePacket();					// Alarm to python
 		bool RecvItemUpdatePacket();				// Alarm to python
 		bool RecvItemGroundAddPacket();

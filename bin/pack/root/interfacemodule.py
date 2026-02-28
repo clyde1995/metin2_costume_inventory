@@ -66,6 +66,7 @@ class Interface(object):
 		self.wndTaskBar = None
 		self.wndCharacter = None
 		self.wndInventory = None
+		self.wndCostumeInventory = None
 		self.wndExpandedTaskBar = None
 		self.wndDragonSoul = None
 		self.wndDragonSoulRefine = None
@@ -127,6 +128,7 @@ class Interface(object):
 		self.wndTaskBar = wndTaskBar
 		self.wndTaskBar.SetToggleButtonEvent(uiTaskBar.TaskBar.BUTTON_CHARACTER, ui.__mem_func__(self.ToggleCharacterWindowStatusPage))
 		self.wndTaskBar.SetToggleButtonEvent(uiTaskBar.TaskBar.BUTTON_INVENTORY, ui.__mem_func__(self.ToggleInventoryWindow))
+		self.wndTaskBar.SetToggleButtonEvent(uiTaskBar.TaskBar.BUTTON_COSTUME_INVENTORY, ui.__mem_func__(self.ToggleCostumeInventoryWindow))
 		self.wndTaskBar.SetToggleButtonEvent(uiTaskBar.TaskBar.BUTTON_MESSENGER, ui.__mem_func__(self.ToggleMessenger))
 		self.wndTaskBar.SetToggleButtonEvent(uiTaskBar.TaskBar.BUTTON_SYSTEM, ui.__mem_func__(self.ToggleSystemDialog))
 		if uiTaskBar.TaskBar.IS_EXPANDED:
@@ -169,6 +171,8 @@ class Interface(object):
 		wndCharacter = uiCharacter.CharacterWindow()
 		wndInventory = uiInventory.InventoryWindow()
 		wndInventory.BindInterfaceClass(self)
+		wndCostumeInventory = uiInventory.CostumeInventoryWindow()
+		wndCostumeInventory.BindInterfaceClass(self)
 		if app.ENABLE_DRAGON_SOUL_SYSTEM:
 			wndDragonSoul = uiDragonSoul.DragonSoulWindow()	
 			wndDragonSoulRefine = uiDragonSoul.DragonSoulRefineWindow()
@@ -189,6 +193,7 @@ class Interface(object):
 		
 		self.wndCharacter = wndCharacter
 		self.wndInventory = wndInventory
+		self.wndCostumeInventory = wndCostumeInventory
 		self.wndDragonSoul = wndDragonSoul
 		self.wndDragonSoulRefine = wndDragonSoulRefine
 		self.wndMiniMap = wndMiniMap
@@ -199,6 +204,7 @@ class Interface(object):
 			self.wndDragonSoul.SetDragonSoulRefineWindow(self.wndDragonSoulRefine)
 			self.wndDragonSoulRefine.SetInventoryWindows(self.wndInventory, self.wndDragonSoul)
 			self.wndInventory.SetDragonSoulRefineWindow(self.wndDragonSoulRefine)
+			self.wndCostumeInventory.SetDragonSoulRefineWindow(self.wndDragonSoulRefine)
 
 	def __MakeDialogs(self):
 		self.dlgExchange = uiExchange.ExchangeDialog()
@@ -306,6 +312,7 @@ class Interface(object):
 		self.privateShopAdvertisementBoardDict = {}
 
 		self.wndInventory.SetItemToolTip(self.tooltipItem)
+		self.wndCostumeInventory.SetItemToolTip(self.tooltipItem)
 		if app.ENABLE_DRAGON_SOUL_SYSTEM:
 			self.wndDragonSoul.SetItemToolTip(self.tooltipItem)
 			self.wndDragonSoulRefine.SetItemToolTip(self.tooltipItem)
@@ -375,6 +382,9 @@ class Interface(object):
 
 		if self.wndInventory:
 			self.wndInventory.Destroy()
+
+		if self.wndCostumeInventory:
+			self.wndCostumeInventory.Destroy()
 			
 		if self.wndDragonSoul:
 			self.wndDragonSoul.Destroy()
@@ -479,6 +489,7 @@ class Interface(object):
 		del self.wndEnergyBar
 		del self.wndCharacter
 		del self.wndInventory
+		del self.wndCostumeInventory
 		if self.wndDragonSoul:
 			del self.wndDragonSoul
 		if self.wndDragonSoulRefine:
@@ -561,6 +572,7 @@ class Interface(object):
 	def RefreshInventory(self):
 		self.wndTaskBar.RefreshQuickSlot()
 		self.wndInventory.RefreshItemSlot()
+		self.wndCostumeInventory.RefreshItemSlot()
 		if app.ENABLE_DRAGON_SOUL_SYSTEM:
 			self.wndDragonSoul.RefreshItemSlot()
 
@@ -960,6 +972,18 @@ class Interface(object):
 			else:
 				self.wndInventory.OverOutItem()
 				self.wndInventory.Close()
+
+	def ToggleCostumeInventoryWindow(self):
+		if False == player.IsObserverMode():
+			if False == self.wndCostumeInventory.IsShow():
+				self.wndCostumeInventory.Show()
+				self.wndCostumeInventory.SetTop()
+				if self.wndInventory and self.wndInventory.IsShow():
+					x, y = self.wndInventory.GetGlobalPosition()
+					self.wndCostumeInventory.SetPosition(max(0, x - self.wndCostumeInventory.GetWidth()), y)
+			else:
+				self.wndCostumeInventory.OverOutItem()
+				self.wndCostumeInventory.Close()
 	
 	def ToggleExpandedButton(self):
 		if False == player.IsObserverMode():
