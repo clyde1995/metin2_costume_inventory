@@ -273,16 +273,19 @@ void CHARACTER::SetItem(TItemPos Cell, LPITEM pItem)
 			}
 
 			LPITEM pOld = m_pointsInstant.pItems[wCell];
+			const bool isDefaultInventory = (wCell < INVENTORY_MAX_NUM);
+			const bool isCostumeInventory = (COSTUME_INVENTORY_SLOT_START <= wCell && wCell < COSTUME_INVENTORY_SLOT_END);
 
 			if (pOld)
 			{
-				if (wCell < INVENTORY_MAX_NUM)
+				if (isDefaultInventory || isCostumeInventory)
 				{
 					for (int i = 0; i < pOld->GetSize(); ++i)
 					{
 						int p = wCell + (i * 5);
 
-						if (p >= INVENTORY_MAX_NUM)
+						const int limit = isDefaultInventory ? INVENTORY_MAX_NUM : COSTUME_INVENTORY_SLOT_END;
+						if (p >= limit)
 							continue;
 
 						if (m_pointsInstant.pItems[p] && m_pointsInstant.pItems[p] != pOld)
@@ -297,13 +300,14 @@ void CHARACTER::SetItem(TItemPos Cell, LPITEM pItem)
 
 			if (pItem)
 			{
-				if (wCell < INVENTORY_MAX_NUM)
+				if (isDefaultInventory || isCostumeInventory)
 				{
 					for (int i = 0; i < pItem->GetSize(); ++i)
 					{
 						int p = wCell + (i * 5);
 
-						if (p >= INVENTORY_MAX_NUM)
+						const int limit = isDefaultInventory ? INVENTORY_MAX_NUM : COSTUME_INVENTORY_SLOT_END;
+						if (p >= limit)
 							continue;
 
 						// wCell + 1 로 하는 것은 빈곳을 체크할 때 같은
@@ -401,15 +405,20 @@ void CHARACTER::SetItem(TItemPos Cell, LPITEM pItem)
 		}
 		else
 		{
-			TPacketGCItemDelDeprecated pack;
-			pack.header = HEADER_GC_ITEM_DEL;
+			// Non-GAIDEN clients do not have HEADER_GC_ITEM_DEL handling in game phase.
+			// Send an empty ITEM_SET packet to clear the slot safely on all clients.
+			TPacketGCItemSet pack;
+			pack.header = HEADER_GC_ITEM_SET;
 			pack.Cell = Cell;
 			pack.count = 0;
 			pack.vnum = 0;
+			pack.flags = 0;
+			pack.anti_flags = 0;
+			pack.highlight = false;
 			memset(pack.alSockets, 0, sizeof(pack.alSockets));
 			memset(pack.aAttr, 0, sizeof(pack.aAttr));
 
-			GetDesc()->Packet(&pack, sizeof(TPacketGCItemDelDeprecated));
+			GetDesc()->Packet(&pack, sizeof(TPacketGCItemSet));
 		}
 	}
 
@@ -420,7 +429,9 @@ void CHARACTER::SetItem(TItemPos Cell, LPITEM pItem)
 		{
 		case INVENTORY:
 		case EQUIPMENT:
-			if ((wCell < INVENTORY_MAX_NUM) || (BELT_INVENTORY_SLOT_START <= wCell && BELT_INVENTORY_SLOT_END > wCell))
+			if ((wCell < INVENTORY_MAX_NUM) ||
+				(BELT_INVENTORY_SLOT_START <= wCell && BELT_INVENTORY_SLOT_END > wCell) ||
+				(COSTUME_INVENTORY_SLOT_START <= wCell && COSTUME_INVENTORY_SLOT_END > wCell))
 				pItem->SetWindow(INVENTORY);
 			else
 				pItem->SetWindow(EQUIPMENT);
@@ -481,7 +492,8 @@ void CHARACTER::ClearItem()
 			item->RemoveFromCharacter();
 			M2_DESTROY_ITEM(item);
 
-			SyncQuickslot(QUICKSLOT_TYPE_ITEM, i, 255);
+			if (i < COSTUME_INVENTORY_SLOT_START)
+				SyncQuickslot(QUICKSLOT_TYPE_ITEM, i, 255);
 		}
 	}
 	for (i = 0; i < DRAGON_SOUL_INVENTORY_MAX_NUM; ++i)
@@ -503,7 +515,7 @@ bool CHARACTER::IsEmptyItemGrid(TItemPos Cell, BYTE bSize, int iExceptionCell) c
 	{
 	case INVENTORY:
 		{
-			BYTE bCell = Cell.cell;
+			WORD bCell = Cell.cell;
 
 			// bItemCell은 0이 false임을 나타내기 위해 + 1 해서 처리한다.
 			// 따라서 iExceptionCell에 1을 더해 비교한다.
@@ -531,7 +543,13 @@ bool CHARACTER::IsEmptyItemGrid(TItemPos Cell, BYTE bSize, int iExceptionCell) c
 					return true;
 
 			}
-			else if (bCell >= INVENTORY_MAX_NUM)
+			const bool isCostumeInventory = Cell.IsCostumeInventoryPosition();
+			const int inventoryStart = isCostumeInventory ? COSTUME_INVENTORY_SLOT_START : 0;
+			const int inventoryEnd = isCostumeInventory ? COSTUME_INVENTORY_SLOT_END : INVENTORY_MAX_NUM;
+
+			if (!isCostumeInventory && bCell >= INVENTORY_MAX_NUM)
+				return false;
+			if (isCostumeInventory && (bCell < COSTUME_INVENTORY_SLOT_START || bCell >= COSTUME_INVENTORY_SLOT_END))
 				return false;
 
 			if (m_pointsInstant.bItemGrid[bCell])
@@ -542,16 +560,17 @@ bool CHARACTER::IsEmptyItemGrid(TItemPos Cell, BYTE bSize, int iExceptionCell) c
 						return true;
 
 					int j = 1;
-					BYTE bPage = bCell / (INVENTORY_MAX_NUM / 2);
+					const int pageSize = INVENTORY_MAX_NUM / 2;
+					int bPage = (bCell - inventoryStart) / pageSize;
 
 					do
 					{
-						BYTE p = bCell + (5 * j);
+						WORD p = bCell + (5 * j);
 
-						if (p >= INVENTORY_MAX_NUM)
+						if (p >= inventoryEnd)
 							return false;
 
-						if (p / (INVENTORY_MAX_NUM / 2) != bPage)
+						if ((p - inventoryStart) / pageSize != bPage)
 							return false;
 
 						if (m_pointsInstant.bItemGrid[p])
@@ -572,16 +591,17 @@ bool CHARACTER::IsEmptyItemGrid(TItemPos Cell, BYTE bSize, int iExceptionCell) c
 			else
 			{
 				int j = 1;
-				BYTE bPage = bCell / (INVENTORY_MAX_NUM / 2);
+				const int pageSize = INVENTORY_MAX_NUM / 2;
+				int bPage = (bCell - inventoryStart) / pageSize;
 
 				do
 				{
-					BYTE p = bCell + (5 * j);
+					WORD p = bCell + (5 * j);
 
-					if (p >= INVENTORY_MAX_NUM)
+					if (p >= inventoryEnd)
 						return false;
 
-					if (p / (INVENTORY_MAX_NUM / 2) != bPage)
+					if ((p - inventoryStart) / pageSize != bPage)
 						return false;
 
 					if (m_pointsInstant.bItemGrid[p])
@@ -668,6 +688,65 @@ int CHARACTER::GetEmptyInventory(BYTE size) const
 		if (IsEmptyItemGrid(TItemPos (INVENTORY, i), size))
 			return i;
 	return -1;
+}
+
+int CHARACTER::GetEmptyCostumeInventory(BYTE size) const
+{
+	for (int i = COSTUME_INVENTORY_SLOT_START; i < COSTUME_INVENTORY_SLOT_END; ++i)
+		if (IsEmptyItemGrid(TItemPos(INVENTORY, i), size))
+			return i;
+	return -1;
+}
+
+bool CHARACTER::GetEmptyInventoryPositionForItem(LPITEM item, TItemPos& out) const
+{
+	if (!item)
+		return false;
+
+	if (item->IsDragonSoul())
+	{
+		const int cell = GetEmptyDragonSoulInventory(item);
+		if (cell == -1)
+			return false;
+		out = TItemPos(DRAGON_SOUL_INVENTORY, cell);
+		return true;
+	}
+
+	if (item->GetType() == ITEM_COSTUME)
+	{
+		const int cell = GetEmptyCostumeInventory(item->GetSize());
+		if (cell == -1)
+			return false;
+		out = TItemPos(INVENTORY, cell);
+		return true;
+	}
+
+	const int cell = GetEmptyInventory(item->GetSize());
+	if (cell == -1)
+		return false;
+	out = TItemPos(INVENTORY, cell);
+	return true;
+}
+
+bool CHARACTER::GetEmptyInventoryPositionForItemTable(const TItemTable* pTable, BYTE size, TItemPos& out) const
+{
+	if (!pTable)
+		return false;
+
+	if (pTable->bType == ITEM_COSTUME)
+	{
+		const int cell = GetEmptyCostumeInventory(size);
+		if (cell == -1)
+			return false;
+		out = TItemPos(INVENTORY, cell);
+		return true;
+	}
+
+	const int cell = GetEmptyInventory(size);
+	if (cell == -1)
+		return false;
+	out = TItemPos(INVENTORY, cell);
+	return true;
 }
 
 int CHARACTER::GetEmptyDragonSoulInventory(LPITEM pItem) const
@@ -886,7 +965,7 @@ bool CHARACTER::DoRefine(LPITEM item, bool bMoneyOnly)
 			ITEM_MANAGER::CopyAllAttrTo(item, pkNewItem);
 			LogManager::instance().ItemLog(this, pkNewItem, "REFINE SUCCESS", pkNewItem->GetName());
 
-			BYTE bCell = item->GetCell();
+			WORD bCell = item->GetCell();
 
 			// DETAIL_REFINE_LOG
 			NotifyRefineSuccess(this, item, IsRefineThroughGuild() ? "GUILD" : "POWER");
@@ -1133,7 +1212,7 @@ bool CHARACTER::DoRefineWithScroll(LPITEM item)
 			ITEM_MANAGER::CopyAllAttrTo(item, pkNewItem);
 			LogManager::instance().ItemLog(this, pkNewItem, "REFINE SUCCESS", pkNewItem->GetName());
 
-			BYTE bCell = item->GetCell();
+			WORD bCell = item->GetCell();
 
 			NotifyRefineSuccess(this, item, szRefineType);
 			DBManager::instance().SendMoneyLog(MONEY_LOG_REFINE, item->GetVnum(), -prt->cost);
@@ -1162,7 +1241,7 @@ bool CHARACTER::DoRefineWithScroll(LPITEM item)
 			ITEM_MANAGER::CopyAllAttrTo(item, pkNewItem);
 			LogManager::instance().ItemLog(this, pkNewItem, "REFINE FAIL", pkNewItem->GetName());
 
-			BYTE bCell = item->GetCell();
+			WORD bCell = item->GetCell();
 
 			DBManager::instance().SendMoneyLog(MONEY_LOG_REFINE, item->GetVnum(), -prt->cost);
 			NotifyRefineFail(this, item, szRefineType, -1);
@@ -1409,30 +1488,30 @@ bool CHARACTER::GiveRecallItem(LPITEM item)
 		return false;
 	}
 
-	int pos;
-
 	if (item->GetCount() == 1)	// 아이템이 하나라면 그냥 셋팅.
 	{
 		item->SetSocket(0, GetX());
 		item->SetSocket(1, GetY());
 	}
-	else if ((pos = GetEmptyInventory(item->GetSize())) != -1) // 그렇지 않다면 다른 인벤토리 슬롯을 찾는다.
+	else
 	{
+		TItemPos destCell;
+		if (!GetEmptyInventoryPositionForItem(item, destCell))
+		{
+			ChatPacket(CHAT_TYPE_INFO, LC_TEXT("There isn't enough space in your inventory."));
+			return false;
+		}
+
 		LPITEM item2 = ITEM_MANAGER::instance().CreateItem(item->GetVnum(), 1);
 
 		if (NULL != item2)
 		{
 			item2->SetSocket(0, GetX());
 			item2->SetSocket(1, GetY());
-			item2->AddToCharacter(this, TItemPos(INVENTORY, pos));
+			item2->AddToCharacter(this, destCell);
 
 			item->SetCount(item->GetCount() - 1);
 		}
-	}
-	else
-	{
-		ChatPacket(CHAT_TYPE_INFO, LC_TEXT("There isn't enough space in your inventory."));
-		return false;
 	}
 
 	return true;
@@ -3786,9 +3865,8 @@ bool CHARACTER::UseItemEx(LPITEM item, TItemPos DestCell)
 
 									if (item->GetCount() > 1)
 									{
-										int pos = GetEmptyInventory(item->GetSize());
-
-										if (-1 == pos)
+										TItemPos destCell;
+										if (!GetEmptyInventoryPositionForItem(item, destCell))
 										{
 											ChatPacket(CHAT_TYPE_INFO, LC_TEXT("There isn't enough space in your inventory."));
 											break;
@@ -3797,7 +3875,7 @@ bool CHARACTER::UseItemEx(LPITEM item, TItemPos DestCell)
 										item->SetCount( item->GetCount() - 1 );
 
 										LPITEM item2 = ITEM_MANAGER::instance().CreateItem( item->GetVnum(), 1 );
-										item2->AddToCharacter(this, TItemPos(INVENTORY, pos));
+										item2->AddToCharacter(this, destCell);
 
 										if (item->GetSocket(1) != 0)
 										{
@@ -4969,8 +5047,31 @@ bool CHARACTER::UseItem(TItemPos Cell, TItemPos DestCell)
 	if (!CanHandleItem())
 		return false;
 
-	if (!IsValidItemPosition(Cell) || !(item = GetItem(Cell)))
-			return false;
+	if (!IsValidItemPosition(Cell))
+		return false;
+
+	item = GetItem(Cell);
+
+	// Some clients send local (0..N) indices from costume inventory.
+	// Map that into the real costume slot range so right-click equip works.
+	if (!item && window_type == INVENTORY &&
+		wCell < (COSTUME_INVENTORY_SLOT_END - COSTUME_INVENTORY_SLOT_START))
+	{
+		const WORD costumeCell = COSTUME_INVENTORY_SLOT_START + wCell;
+		if (costumeCell < COSTUME_INVENTORY_SLOT_END)
+		{
+			LPITEM costumeItem = GetItem(TItemPos(INVENTORY, costumeCell));
+			if (costumeItem && costumeItem->GetType() == ITEM_COSTUME)
+			{
+				Cell = TItemPos(INVENTORY, costumeCell);
+				wCell = Cell.cell;
+				item = costumeItem;
+			}
+		}
+	}
+
+	if (!item)
+		return false;
 
 	SPDLOG_DEBUG("{}: USE_ITEM {} (inven {}, cell: {})", GetName(), item->GetName(), window_type, wCell);
 
@@ -5174,7 +5275,8 @@ bool CHARACTER::DropItem(TItemPos Cell, BYTE bCount)
 	if (quest::CQuestManager::instance().GetPCForce(GetPlayerID())->IsRunning() == true)
 		return false;
 
-	if (IS_SET(item->GetAntiFlag(), ITEM_ANTIFLAG_DROP | ITEM_ANTIFLAG_GIVE))
+	if (IS_SET(item->GetAntiFlag(), ITEM_ANTIFLAG_DROP | ITEM_ANTIFLAG_GIVE) &&
+		item->GetType() != ITEM_COSTUME)
 	{
 		ChatPacket(CHAT_TYPE_INFO, LC_TEXT("You cannot drop this item."));
 		return false;
@@ -5183,7 +5285,8 @@ bool CHARACTER::DropItem(TItemPos Cell, BYTE bCount)
 	if (bCount == 0 || bCount > item->GetCount())
 		bCount = item->GetCount();
 
-	SyncQuickslot(QUICKSLOT_TYPE_ITEM, Cell.cell, 255);	// Quickslot 에서 지움
+	if (Cell.IsDefaultInventoryPosition() || Cell.IsBeltInventoryPosition())
+		SyncQuickslot(QUICKSLOT_TYPE_ITEM, Cell.cell, 255);	// Quickslot 에서 지움
 
 	LPITEM pkItemToDrop;
 
@@ -5286,6 +5389,10 @@ bool CHARACTER::MoveItem(TItemPos Cell, TItemPos DestCell, BYTE count)
 	if (!(item = GetItem(Cell)))
 		return false;
 
+	const bool involveCostumeInventory =
+		Cell.IsCostumeInventoryPosition() || DestCell.IsCostumeInventoryPosition();
+	const bool isCostumeItem = (item->GetType() == ITEM_COSTUME);
+
 	if (item->IsExchanging())
 		return false;
 
@@ -5317,6 +5424,12 @@ bool CHARACTER::MoveItem(TItemPos Cell, TItemPos DestCell, BYTE count)
 		return false;
 	}
 
+	if (DestCell.IsCostumeInventoryPosition())
+	{
+		if (item->GetType() != ITEM_COSTUME)
+			return false;
+	}
+
 	// 이미 착용중인 아이템을 다른 곳으로 옮기는 경우, '장책 해제' 가능한 지 확인하고 옮김
 	if (Cell.IsEquipPosition() && !CanUnequipNow(item))
 		return false;
@@ -5331,6 +5444,10 @@ bool CHARACTER::MoveItem(TItemPos Cell, TItemPos DestCell, BYTE count)
 		}
 
 		EquipItem(item, DestCell.cell - INVENTORY_MAX_NUM);
+
+		// Keep costume state durable even if the server is restarted abruptly.
+		if (involveCostumeInventory || isCostumeItem)
+			ITEM_MANAGER::instance().FlushDelayedSave(item);
 	}
 	else
 	{
@@ -5375,6 +5492,12 @@ bool CHARACTER::MoveItem(TItemPos Cell, TItemPos DestCell, BYTE count)
 
 			item->SetCount(item->GetCount() - count);
 			item2->SetCount(item2->GetCount() + count);
+
+			if (involveCostumeInventory || isCostumeItem || item2->GetType() == ITEM_COSTUME)
+			{
+				ITEM_MANAGER::instance().FlushDelayedSave(item);
+				ITEM_MANAGER::instance().FlushDelayedSave(item2);
+			}
 			return true;
 		}
 
@@ -5389,7 +5512,10 @@ bool CHARACTER::MoveItem(TItemPos Cell, TItemPos DestCell, BYTE count)
 			item->RemoveFromCharacter();
 			SetItem(DestCell, item);
 
-			if (INVENTORY == Cell.window_type && INVENTORY == DestCell.window_type)
+			if (involveCostumeInventory || isCostumeItem)
+				ITEM_MANAGER::instance().FlushDelayedSave(item);
+
+			if (Cell.IsDefaultInventoryPosition() && DestCell.IsDefaultInventoryPosition())
 				SyncQuickslot(QUICKSLOT_TYPE_ITEM, Cell.cell, DestCell.cell);
 		}
 		else if (count < item->GetCount())
@@ -5404,6 +5530,12 @@ bool CHARACTER::MoveItem(TItemPos Cell, TItemPos DestCell, BYTE count)
 			FN_copy_item_socket(item2, item);
 
 			item2->AddToCharacter(this, DestCell);
+
+			if (involveCostumeInventory || isCostumeItem || item2->GetType() == ITEM_COSTUME)
+			{
+				ITEM_MANAGER::instance().FlushDelayedSave(item);
+				ITEM_MANAGER::instance().FlushDelayedSave(item2);
+			}
 
 			char szBuf[51+1];
 			snprintf(szBuf, sizeof(szBuf), "%u %u %u %u ", item2->GetID(), item2->GetCount(), item->GetCount(), item->GetCount() + item2->GetCount());
@@ -5586,32 +5718,17 @@ bool CHARACTER::PickupItem(DWORD dwVID)
 					item->SetCount(bCount);
 				}
 
-				int iEmptyCell;
-				if (item->IsDragonSoul())
+				TItemPos destCell;
+				if (!GetEmptyInventoryPositionForItem(item, destCell))
 				{
-					if ((iEmptyCell = GetEmptyDragonSoulInventory(item)) == -1)
-					{
-						SPDLOG_DEBUG("No empty ds inventory pid {} size {}d itemid {}", GetPlayerID(), item->GetSize(), item->GetID());
-						ChatPacket(CHAT_TYPE_INFO, LC_TEXT("You have too many items in your inventory."));
-						return false;
-					}
-				}
-				else
-				{
-					if ((iEmptyCell = GetEmptyInventory(item->GetSize())) == -1)
-					{
-						SPDLOG_DEBUG("No empty inventory pid {} size {}d itemid {}", GetPlayerID(), item->GetSize(), item->GetID());
-						ChatPacket(CHAT_TYPE_INFO, LC_TEXT("You have too many items in your inventory."));
-						return false;
-					}
+					SPDLOG_DEBUG("No empty inventory pid {} size {}d itemid {}", GetPlayerID(), item->GetSize(), item->GetID());
+					ChatPacket(CHAT_TYPE_INFO, LC_TEXT("You have too many items in your inventory."));
+					return false;
 				}
 
 				item->RemoveFromGround();
 				
-				if (item->IsDragonSoul())
-					item->AddToCharacter(this, TItemPos(DRAGON_SOUL_INVENTORY, iEmptyCell));
-				else
-					item->AddToCharacter(this, TItemPos(INVENTORY, iEmptyCell));
+				item->AddToCharacter(this, destCell);
 
 				char szHint[32+1];
 				snprintf(szHint, sizeof(szHint), "%s %u %u", item->GetName(), item->GetCount(), item->GetOriginalVnum());
@@ -5634,41 +5751,22 @@ bool CHARACTER::PickupItem(DWORD dwVID)
 
 			LPCHARACTER owner = funcFindOwnership.owner;
 
-			int iEmptyCell;
+			TItemPos destCell;
 
-			if (item->IsDragonSoul())
+			if (!(owner && owner->GetEmptyInventoryPositionForItem(item, destCell)))
 			{
-				if (!(owner && (iEmptyCell = owner->GetEmptyDragonSoulInventory(item)) != -1))
-				{
-					owner = this;
+				owner = this;
 
-					if ((iEmptyCell = GetEmptyDragonSoulInventory(item)) == -1)
-					{
-						owner->ChatPacket(CHAT_TYPE_INFO, LC_TEXT("You have too many items in your inventory."));
-						return false;
-					}
-				}
-			}
-			else
-			{
-				if (!(owner && (iEmptyCell = owner->GetEmptyInventory(item->GetSize())) != -1))
+				if (!GetEmptyInventoryPositionForItem(item, destCell))
 				{
-					owner = this;
-
-					if ((iEmptyCell = GetEmptyInventory(item->GetSize())) == -1)
-					{
-						owner->ChatPacket(CHAT_TYPE_INFO, LC_TEXT("You have too many items in your inventory."));
-						return false;
-					}
+					owner->ChatPacket(CHAT_TYPE_INFO, LC_TEXT("You have too many items in your inventory."));
+					return false;
 				}
 			}
 
 			item->RemoveFromGround();
 
-			if (item->IsDragonSoul())
-				item->AddToCharacter(owner, TItemPos(DRAGON_SOUL_INVENTORY, iEmptyCell));
-			else
-				item->AddToCharacter(owner, TItemPos(INVENTORY, iEmptyCell));
+			item->AddToCharacter(owner, destCell);
 
 			char szHint[32+1];
 			snprintf(szHint, sizeof(szHint), "%s %u %u", item->GetName(), item->GetCount(), item->GetOriginalVnum());
@@ -5692,7 +5790,7 @@ bool CHARACTER::PickupItem(DWORD dwVID)
 	return false;
 }
 
-bool CHARACTER::SwapItem(BYTE bCell, BYTE bDestCell)
+bool CHARACTER::SwapItem(WORD bCell, WORD bDestCell)
 {
 	if (!CanHandleItem())
 		return false;
@@ -5729,6 +5827,19 @@ bool CHARACTER::SwapItem(BYTE bCell, BYTE bDestCell)
 
 	if (!item1 || !item2)
 		return false;
+
+	{
+		const WORD destCellForItem1 = item2->GetCell();
+		const WORD destCellForItem2 = item1->GetCell();
+
+		const bool dest1IsCostume = TItemPos(INVENTORY, destCellForItem1).IsCostumeInventoryPosition();
+		const bool dest2IsCostume = TItemPos(INVENTORY, destCellForItem2).IsCostumeInventoryPosition();
+
+		if (dest1IsCostume && item1->GetType() != ITEM_COSTUME)
+			return false;
+		if (dest2IsCostume && item2->GetType() != ITEM_COSTUME)
+			return false;
+	}
 	
 	if (item1 == item2)
 	{
@@ -5762,8 +5873,8 @@ bool CHARACTER::SwapItem(BYTE bCell, BYTE bDestCell)
 	}
 	else
 	{
-		BYTE bCell1 = item1->GetCell();
-		BYTE bCell2 = item2->GetCell();
+		WORD bCell1 = item1->GetCell();
+		WORD bCell2 = item2->GetCell();
 		
 		item1->RemoveFromCharacter();
 		item2->RemoveFromCharacter();
@@ -5777,27 +5888,19 @@ bool CHARACTER::SwapItem(BYTE bCell, BYTE bDestCell)
 
 bool CHARACTER::UnequipItem(LPITEM item)
 {
-	int pos;
-
 	if (false == CanUnequipNow(item))
 		return false;
 
-	if (item->IsDragonSoul())
-		pos = GetEmptyDragonSoulInventory(item);
-	else
-		pos = GetEmptyInventory(item->GetSize());
+	TItemPos destCell;
+	if (!GetEmptyInventoryPositionForItem(item, destCell))
+		return false;
 
 	// HARD CODING
 	if (item->GetVnum() == UNIQUE_ITEM_HIDE_ALIGNMENT_TITLE)
 		ShowAlignment(true);
 
 	item->RemoveFromCharacter();
-	if (item->IsDragonSoul())
-	{
-		item->AddToCharacter(this, TItemPos(DRAGON_SOUL_INVENTORY, pos));
-	}
-	else
-		item->AddToCharacter(this, TItemPos(INVENTORY, pos));
+	item->AddToCharacter(this, destCell);
 
 	CheckMaximumPoints();
 
@@ -5892,11 +5995,12 @@ bool CHARACTER::EquipItem(LPITEM item, int iCandidateCell)
 		}
 		else
 		{
-			BYTE bOldCell = item->GetCell();
+			WORD bOldCell = item->GetCell();
 
 			if (item->EquipTo(this, iWearCell))
 			{
-				SyncQuickslot(QUICKSLOT_TYPE_ITEM, bOldCell, iWearCell);
+				if (bOldCell < COSTUME_INVENTORY_SLOT_START)
+					SyncQuickslot(QUICKSLOT_TYPE_ITEM, bOldCell, iWearCell);
 			}
 		}
 	}
@@ -6067,12 +6171,22 @@ LPITEM CHARACTER::FindSpecifyItem(DWORD vnum) const
 		if (GetInventoryItem(i) && GetInventoryItem(i)->GetVnum() == vnum)
 			return GetInventoryItem(i);
 
+	for (int i = COSTUME_INVENTORY_SLOT_START; i < COSTUME_INVENTORY_SLOT_END; ++i)
+		if (GetInventoryItem(i) && GetInventoryItem(i)->GetVnum() == vnum)
+			return GetInventoryItem(i);
+
 	return NULL;
 }
 
 LPITEM CHARACTER::FindItemByID(DWORD id) const
 {
 	for (int i=0 ; i < INVENTORY_MAX_NUM ; ++i)
+	{
+		if (NULL != GetInventoryItem(i) && GetInventoryItem(i)->GetID() == id)
+			return GetInventoryItem(i);
+	}
+
+	for (int i = COSTUME_INVENTORY_SLOT_START; i < COSTUME_INVENTORY_SLOT_END; ++i)
 	{
 		if (NULL != GetInventoryItem(i) && GetInventoryItem(i)->GetID() == id)
 			return GetInventoryItem(i);
@@ -6098,6 +6212,22 @@ int CHARACTER::CountSpecifyItem(DWORD vnum) const
 		if (NULL != item && item->GetVnum() == vnum)
 		{
 			// 개인 상점에 등록된 물건이면 넘어간다.
+			if (m_pkMyShop && m_pkMyShop->IsSellingItem(item->GetID()))
+			{
+				continue;
+			}
+			else
+			{
+				count += item->GetCount();
+			}
+		}
+	}
+
+	for (int i = COSTUME_INVENTORY_SLOT_START; i < COSTUME_INVENTORY_SLOT_END; ++i)
+	{
+		item = GetInventoryItem(i);
+		if (NULL != item && item->GetVnum() == vnum)
+		{
 			if (m_pkMyShop && m_pkMyShop->IsSellingItem(item->GetID()))
 			{
 				continue;
@@ -6151,6 +6281,39 @@ void CHARACTER::RemoveSpecifyItem(DWORD vnum, DWORD count)
 		}
 	}
 
+	for (UINT i = COSTUME_INVENTORY_SLOT_START; i < COSTUME_INVENTORY_SLOT_END; ++i)
+	{
+		if (NULL == GetInventoryItem(i))
+			continue;
+
+		if (GetInventoryItem(i)->GetVnum() != vnum)
+			continue;
+
+		if(m_pkMyShop)
+		{
+			bool isItemSelling = m_pkMyShop->IsSellingItem(GetInventoryItem(i)->GetID());
+			if (isItemSelling)
+				continue;
+		}
+
+		if (vnum >= 80003 && vnum <= 80007)
+			LogManager::instance().GoldBarLog(GetPlayerID(), GetInventoryItem(i)->GetID(), QUEST, "RemoveSpecifyItem");
+
+		if (count >= GetInventoryItem(i)->GetCount())
+		{
+			count -= GetInventoryItem(i)->GetCount();
+			GetInventoryItem(i)->SetCount(0);
+
+			if (0 == count)
+				return;
+		}
+		else
+		{
+			GetInventoryItem(i)->SetCount(GetInventoryItem(i)->GetCount() - count);
+			return;
+		}
+	}
+
 	// 예외처리가 약하다.
 	if (count)
 		SPDLOG_WARN("CHARACTER::RemoveSpecifyItem cannot remove enough item vnum {}, still remain {}", vnum, count);
@@ -6161,6 +6324,15 @@ int CHARACTER::CountSpecifyTypeItem(BYTE type) const
 	int	count = 0;
 
 	for (int i = 0; i < INVENTORY_MAX_NUM; ++i)
+	{
+		LPITEM pItem = GetInventoryItem(i);
+		if (pItem != NULL && pItem->GetType() == type)
+		{
+			count += pItem->GetCount();
+		}
+	}
+
+	for (int i = COSTUME_INVENTORY_SLOT_START; i < COSTUME_INVENTORY_SLOT_END; ++i)
 	{
 		LPITEM pItem = GetInventoryItem(i);
 		if (pItem != NULL && pItem->GetType() == type)
@@ -6207,6 +6379,36 @@ void CHARACTER::RemoveSpecifyTypeItem(BYTE type, DWORD count)
 			return;
 		}
 	}
+
+	for (UINT i = COSTUME_INVENTORY_SLOT_START; i < COSTUME_INVENTORY_SLOT_END; ++i)
+	{
+		if (NULL == GetInventoryItem(i))
+			continue;
+
+		if (GetInventoryItem(i)->GetType() != type)
+			continue;
+
+		if(m_pkMyShop)
+		{
+			bool isItemSelling = m_pkMyShop->IsSellingItem(GetInventoryItem(i)->GetID());
+			if (isItemSelling)
+				continue;
+		}
+
+		if (count >= GetInventoryItem(i)->GetCount())
+		{
+			count -= GetInventoryItem(i)->GetCount();
+			GetInventoryItem(i)->SetCount(0);
+
+			if (0 == count)
+				return;
+		}
+		else
+		{
+			GetInventoryItem(i)->SetCount(GetInventoryItem(i)->GetCount() - count);
+			return;
+		}
+	}
 }
 
 void CHARACTER::AutoGiveItem(LPITEM item, bool longOwnerShip)
@@ -6222,22 +6424,10 @@ void CHARACTER::AutoGiveItem(LPITEM item, bool longOwnerShip)
 		return;
 	}
 	
-	int cell;
-	if (item->IsDragonSoul())
+	TItemPos destCell;
+	if (GetEmptyInventoryPositionForItem(item, destCell))
 	{
-		cell = GetEmptyDragonSoulInventory(item);
-	}
-	else
-	{
-		cell = GetEmptyInventory (item->GetSize());
-	}
-
-	if (cell != -1)
-	{
-		if (item->IsDragonSoul())
-			item->AddToCharacter(this, TItemPos(DRAGON_SOUL_INVENTORY, cell));
-		else
-			item->AddToCharacter(this, TItemPos(INVENTORY, cell));
+		item->AddToCharacter(this, destCell);
 
 		LogManager::instance().ItemLog(this, item, "SYSTEM", item->GetName());
 
@@ -6249,7 +6439,7 @@ void CHARACTER::AutoGiveItem(LPITEM item, bool longOwnerShip)
 			{
 				TQuickslot slot;
 				slot.type = QUICKSLOT_TYPE_ITEM;
-				slot.pos = cell;
+				slot.pos = destCell.cell;
 				SetQuickslot(0, slot);
 			}
 		}
@@ -6342,23 +6532,13 @@ LPITEM CHARACTER::AutoGiveItem(DWORD dwItemVnum, BYTE bCount, int iRarePct, bool
 		}
 	}
 
-	int iEmptyCell;
-	if (item->IsDragonSoul())
-	{
-		iEmptyCell = GetEmptyDragonSoulInventory(item);
-	}
-	else
-		iEmptyCell = GetEmptyInventory(item->GetSize());
-
-	if (iEmptyCell != -1)
+	TItemPos destCell;
+	if (GetEmptyInventoryPositionForItem(item, destCell))
 	{
 		if (bMsg)
 			ChatPacket(CHAT_TYPE_INFO, LC_TEXT("%s received"), item->GetName());
 
-		if (item->IsDragonSoul())
-			item->AddToCharacter(this, TItemPos(DRAGON_SOUL_INVENTORY, iEmptyCell));
-		else
-			item->AddToCharacter(this, TItemPos(INVENTORY, iEmptyCell));
+		item->AddToCharacter(this, destCell);
 		LogManager::instance().ItemLog(this, item, "SYSTEM", item->GetName());
 
 		if (item->GetType() == ITEM_USE && item->GetSubType() == USE_POTION)
@@ -6369,7 +6549,7 @@ LPITEM CHARACTER::AutoGiveItem(DWORD dwItemVnum, BYTE bCount, int iRarePct, bool
 			{
 				TQuickslot slot;
 				slot.type = QUICKSLOT_TYPE_ITEM;
-				slot.pos = iEmptyCell;
+				slot.pos = destCell.cell;
 				SetQuickslot(0, slot);
 			}
 		}
@@ -7268,14 +7448,9 @@ bool CHARACTER::CanUnequipNow(const LPITEM item, const TItemPos& srcCell, const 
 
 	// 아이템 unequip시 인벤토리로 옮길 때 빈 자리가 있는 지 확인
 	{
-		int pos = -1;
-
-		if (item->IsDragonSoul())
-			pos = GetEmptyDragonSoulInventory(item);
-		else
-			pos = GetEmptyInventory(item->GetSize());
-
-		VERIFY_MSG( -1 == pos, "There isn't enough space in your inventory." );
+		TItemPos destCell;
+		const bool hasSpace = GetEmptyInventoryPositionForItem(item, destCell);
+		VERIFY_MSG(!hasSpace, "There isn't enough space in your inventory.");
 	}
 
 

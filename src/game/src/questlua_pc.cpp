@@ -429,7 +429,8 @@ namespace quest
 			return 1;
 		}
 
-		bool bEnoughInventoryForItem = ch->GetEmptyInventory(pTable->bSize) != -1;
+		TItemPos destCell;
+		bool bEnoughInventoryForItem = ch->GetEmptyInventoryPositionForItemTable(pTable, pTable->bSize, destCell);
 		lua_pushboolean(L, bEnoughInventoryForItem);
 		return 1;
 	}
@@ -2609,16 +2610,15 @@ teleport_area:
 
 		const LPCHARACTER ch = CQuestManager::instance().GetCurrentCharacterPtr();
 
-		int iEmptyCell = ch->GetEmptyInventory(item->GetSize());
-
-		if (-1 == iEmptyCell)
+		TItemPos destCell;
+		if (!ch->GetEmptyInventoryPositionForItem(item, destCell))
 		{
 			M2_DESTROY_ITEM(item);
 			lua_pushboolean(L, false);
 			return 1;
 		}
 
-		item->AddToCharacter(ch, TItemPos(INVENTORY, iEmptyCell));
+		item->AddToCharacter(ch, destCell);
 
 		const PC* pPC = CQuestManager::instance().GetCurrentPC();
 

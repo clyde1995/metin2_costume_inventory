@@ -1745,7 +1745,7 @@ void CInputMain::SafeboxCheckin(LPCHARACTER ch, const char * c_pData)
 	}
 
 	pkItem->RemoveFromCharacter();
-	if (!pkItem->IsDragonSoul())
+	if (!pkItem->IsDragonSoul() && p->ItemPos.cell < COSTUME_INVENTORY_SLOT_START)
 		ch->SyncQuickslot(QUICKSLOT_TYPE_ITEM, p->ItemPos.cell, 255);
 	pkSafebox->Add(p->bSafePos, pkItem);
 	
@@ -1814,6 +1814,12 @@ void CInputMain::SafeboxCheckout(LPCHARACTER ch, const char * c_pData, bool bMal
 	else
 	{
 		if (DRAGON_SOUL_INVENTORY == p->ItemPos.window_type)
+		{
+			ch->ChatPacket(CHAT_TYPE_INFO, LC_TEXT("[Storeroom] No movement possible."));
+			return;
+		}
+
+		if (p->ItemPos.IsCostumeInventoryPosition() && pkItem->GetType() != ITEM_COSTUME)
 		{
 			ch->ChatPacket(CHAT_TYPE_INFO, LC_TEXT("[Storeroom] No movement possible."));
 			return;

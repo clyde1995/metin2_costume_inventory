@@ -263,17 +263,8 @@ int CShop::Buy(LPCHARACTER ch, BYTE pos)
 		}
 	}
 
-	int iEmptyPos;
-	if (item->IsDragonSoul())
-	{
-		iEmptyPos = ch->GetEmptyDragonSoulInventory(item);
-	}
-	else
-	{
-		iEmptyPos = ch->GetEmptyInventory(item->GetSize());
-	}
-
-	if (iEmptyPos < 0)
+	TItemPos destCell;
+	if (!ch->GetEmptyInventoryPositionForItem(item, destCell))
 	{
 		if (m_pkPC)
 		{
@@ -320,7 +311,8 @@ int CShop::Buy(LPCHARACTER ch, BYTE pos)
 	// 군주 시스템 : 세금 징수
 	if (m_pkPC)
 	{
-		m_pkPC->SyncQuickslot(QUICKSLOT_TYPE_ITEM, item->GetCell(), 255);
+		if (item->GetCell() < COSTUME_INVENTORY_SLOT_START)
+			m_pkPC->SyncQuickslot(QUICKSLOT_TYPE_ITEM, item->GetCell(), 255);
 
 		char buf[512];
 
@@ -332,10 +324,7 @@ int CShop::Buy(LPCHARACTER ch, BYTE pos)
 		}
 
 		item->RemoveFromCharacter();
-		if (item->IsDragonSoul())
-			item->AddToCharacter(ch, TItemPos(DRAGON_SOUL_INVENTORY, iEmptyPos));
-		else
-			item->AddToCharacter(ch, TItemPos(INVENTORY, iEmptyPos));
+		item->AddToCharacter(ch, destCell);
 		ITEM_MANAGER::instance().FlushDelayedSave(item);
 
 
@@ -357,10 +346,7 @@ int CShop::Buy(LPCHARACTER ch, BYTE pos)
 	}
 	else
 	{
-		if (item->IsDragonSoul())
-			item->AddToCharacter(ch, TItemPos(DRAGON_SOUL_INVENTORY, iEmptyPos));
-		else
-			item->AddToCharacter(ch, TItemPos(INVENTORY, iEmptyPos));
+		item->AddToCharacter(ch, destCell);
 		ITEM_MANAGER::instance().FlushDelayedSave(item);
 		LogManager::instance().ItemLog(ch, item, "BUY", item->GetName());
 

@@ -486,40 +486,19 @@ ACMD(do_item)
 
 	if (item)
 	{
-		if (item->IsDragonSoul())
+		TItemPos destCell;
+		if (ch->GetEmptyInventoryPositionForItem(item, destCell))
 		{
-			int iEmptyPos = ch->GetEmptyDragonSoulInventory(item);
-
-			if (iEmptyPos != -1)
-			{
-				item->AddToCharacter(ch, TItemPos(DRAGON_SOUL_INVENTORY, iEmptyPos));
-				LogManager::instance().ItemLog(ch, item, "GM", item->GetName());
-			}
-			else
-			{
-				M2_DESTROY_ITEM(item);
-				if (!ch->DragonSoul_IsQualified())
-				{
-					ch->ChatPacket(CHAT_TYPE_INFO, "Before you open the Cor Draconis, you have to complete the Dragon Stone quest and activate the Dragon Stone Alchemy.");
-				}
-				else
-					ch->ChatPacket(CHAT_TYPE_INFO, "Not enough inventory space.");
-			}
+			item->AddToCharacter(ch, destCell);
+			LogManager::instance().ItemLog(ch, item, "GM", item->GetName());
 		}
 		else
 		{
-			int iEmptyPos = ch->GetEmptyInventory(item->GetSize());
-
-			if (iEmptyPos != -1)
-			{
-				item->AddToCharacter(ch, TItemPos(INVENTORY, iEmptyPos));
-				LogManager::instance().ItemLog(ch, item, "GM", item->GetName());
-			}
+			M2_DESTROY_ITEM(item);
+			if (item->IsDragonSoul() && !ch->DragonSoul_IsQualified())
+				ch->ChatPacket(CHAT_TYPE_INFO, "Before you open the Cor Draconis, you have to complete the Dragon Stone quest and activate the Dragon Stone Alchemy.");
 			else
-			{
-				M2_DESTROY_ITEM(item);
 				ch->ChatPacket(CHAT_TYPE_INFO, "Not enough inventory space.");
-			}
 		}
 	}
 	else
@@ -2409,11 +2388,10 @@ ACMD(do_polymorph_item)
 		if (item)
 		{
 			item->SetSocket(0, dwVnum);
-			int iEmptyPos = ch->GetEmptyInventory(item->GetSize());
-
-			if (iEmptyPos != -1)
+			TItemPos destCell;
+			if (ch->GetEmptyInventoryPositionForItem(item, destCell))
 			{
-				item->AddToCharacter(ch, TItemPos(INVENTORY, iEmptyPos));
+				item->AddToCharacter(ch, destCell);
 				LogManager::instance().ItemLog(ch, item, "GM", item->GetName());
 			}
 			else

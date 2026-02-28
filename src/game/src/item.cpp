@@ -260,7 +260,8 @@ bool CItem::SetCount(DWORD count)
 				}
 				else
 				{
-					pOwner->SyncQuickslot(QUICKSLOT_TYPE_ITEM, wCell, 255);
+					if (wCell < COSTUME_INVENTORY_SLOT_START)
+						pOwner->SyncQuickslot(QUICKSLOT_TYPE_ITEM, wCell, 255);
 				}
 			}
 
@@ -270,7 +271,8 @@ bool CItem::SetCount(DWORD count)
 		{
 			if (!IsDragonSoul())
 			{
-				m_pOwner->SyncQuickslot(QUICKSLOT_TYPE_ITEM, m_wCell, 255);
+				if (m_wCell < COSTUME_INVENTORY_SLOT_START)
+					m_pOwner->SyncQuickslot(QUICKSLOT_TYPE_ITEM, m_wCell, 255);
 			}
 			M2_DESTROY_ITEM(RemoveFromCharacter());
 		}
@@ -318,7 +320,9 @@ LPITEM CItem::RemoveFromCharacter()
 			{
 				TItemPos cell(INVENTORY, m_wCell);
 
-				if (false == cell.IsDefaultInventoryPosition() && false == cell.IsBeltInventoryPosition()) // 아니면 소지품에?
+				if (false == cell.IsDefaultInventoryPosition() &&
+					false == cell.IsBeltInventoryPosition() &&
+					false == cell.IsCostumeInventoryPosition()) // 아니면 소지품에?
 					SPDLOG_ERROR("CItem::RemoveFromCharacter: Invalid Item Position");
 				else
 				{
@@ -345,11 +349,21 @@ bool CItem::AddToCharacter(LPCHARACTER ch, TItemPos Cell)
 	
 	if (INVENTORY == window_type)
 	{
-		if (m_wCell >= INVENTORY_MAX_NUM && BELT_INVENTORY_SLOT_START > m_wCell)
+		const bool isBelt = (BELT_INVENTORY_SLOT_START <= pos && BELT_INVENTORY_SLOT_END > pos);
+		const bool isCostume = (COSTUME_INVENTORY_SLOT_START <= pos && COSTUME_INVENTORY_SLOT_END > pos);
+
+		if (pos >= INVENTORY_MAX_NUM && !isBelt && !isCostume)
 		{
-			SPDLOG_ERROR("CItem::AddToCharacter: cell overflow: {} to {} cell {}", m_pProto->szName, ch->GetName(), m_wCell);
+			SPDLOG_ERROR("CItem::AddToCharacter: cell overflow: {} to {} cell {}", m_pProto->szName, ch->GetName(), pos);
 			return false;
 		}
+
+		if (isCostume && GetType() != ITEM_COSTUME)
+		{
+			SPDLOG_ERROR("CItem::AddToCharacter: non-costume item in costume inventory: {} to {} cell {}", m_pProto->szName, ch->GetName(), pos);
+			return false;
+		}
+
 	}
 	else if (DRAGON_SOUL_INVENTORY == window_type)
 	{

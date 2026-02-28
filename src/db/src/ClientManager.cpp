@@ -1341,8 +1341,19 @@ void CClientManager::QUERY_ITEM_SAVE(CPeer * pkPeer, const char * c_pData)
 	// 창고면 캐쉬하지 않고, 캐쉬에 있던 것도 빼버려야 한다.
 	// auction은 이 루트를 타지 않아야 한다. EnrollInAuction을 타야한다.
 
-	if (p->window == SAFEBOX || p->window == MALL)
+	const bool isCostumeInventorySlot =
+		(p->window == INVENTORY &&
+		 p->pos >= COSTUME_INVENTORY_SLOT_START &&
+		 p->pos < COSTUME_INVENTORY_SLOT_END);
+	const bool isCostumeEquipSlot =
+		(p->window == EQUIPMENT &&
+		 (p->pos == WEAR_COSTUME_BODY || p->pos == WEAR_COSTUME_HAIR));
+
+	if (p->window == SAFEBOX || p->window == MALL || isCostumeInventorySlot || isCostumeEquipSlot)
 	{
+		if (isCostumeInventorySlot || isCostumeEquipSlot)
+			SPDLOG_TRACE("ITEM_SAVE_DIRECT_COSTUME owner {} id {} window {} pos {}", p->owner, p->id, p->window, p->pos);
+
 		CItemCache * c = GetItemCache(p->id);
 
 		if (c)

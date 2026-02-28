@@ -429,11 +429,30 @@ namespace quest
 			ITEM_MANAGER::CopyAllAttrTo(pItem, pkNewItem);
 			LogManager::instance().ItemLog(pChar, pkNewItem, "COPY SUCCESS", pkNewItem->GetName());
 
-			BYTE bCell = pItem->GetCell();
+			WORD bCell = pItem->GetCell();
 
 			ITEM_MANAGER::instance().RemoveItem(pItem, "REMOVE (COPY SUCCESS)");
 
-			pkNewItem->AddToCharacter(pChar, TItemPos(INVENTORY, bCell)); 
+			TItemPos destCell(INVENTORY, bCell);
+			bool added = false;
+
+			if (pkNewItem->GetType() == ITEM_COSTUME && !destCell.IsCostumeInventoryPosition())
+			{
+				if (pChar->GetEmptyInventoryPositionForItem(pkNewItem, destCell))
+					added = pkNewItem->AddToCharacter(pChar, destCell);
+			}
+			else
+			{
+				added = pkNewItem->AddToCharacter(pChar, destCell);
+			}
+
+			if (!added)
+			{
+				M2_DESTROY_ITEM(pkNewItem);
+				lua_pushboolean(L, 0);
+				return 1;
+			}
+
 			ITEM_MANAGER::instance().FlushDelayedSave(pkNewItem);
 			pkNewItem->AttrLog();
 

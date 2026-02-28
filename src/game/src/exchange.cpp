@@ -299,9 +299,13 @@ bool CExchange::CheckSpace()
 {
 	static CGrid s_grid1(5, INVENTORY_MAX_NUM/5 / 2); // inven page 1
 	static CGrid s_grid2(5, INVENTORY_MAX_NUM/5 / 2); // inven page 2
+	static CGrid s_costume_grid1(5, INVENTORY_MAX_NUM/5 / 2); // costume inven page 1
+	static CGrid s_costume_grid2(5, INVENTORY_MAX_NUM/5 / 2); // costume inven page 2
 
 	s_grid1.Clear();
 	s_grid2.Clear();
+	s_costume_grid1.Clear();
+	s_costume_grid2.Clear();
 
 	LPCHARACTER	victim = GetCompany()->GetOwner();
 	LPITEM item;
@@ -321,6 +325,21 @@ bool CExchange::CheckSpace()
 			continue;
 
 		s_grid2.Put(i - INVENTORY_MAX_NUM / 2, 1, item->GetSize());
+	}
+
+	for (i = COSTUME_INVENTORY_SLOT_START; i < COSTUME_INVENTORY_SLOT_START + (INVENTORY_MAX_NUM / 2); ++i)
+	{
+		if (!(item = victim->GetInventoryItem(i)))
+			continue;
+
+		s_costume_grid1.Put(i - COSTUME_INVENTORY_SLOT_START, 1, item->GetSize());
+	}
+	for (i = COSTUME_INVENTORY_SLOT_START + (INVENTORY_MAX_NUM / 2); i < COSTUME_INVENTORY_SLOT_END; ++i)
+	{
+		if (!(item = victim->GetInventoryItem(i)))
+			continue;
+
+		s_costume_grid2.Put(i - (COSTUME_INVENTORY_SLOT_START + (INVENTORY_MAX_NUM / 2)), 1, item->GetSize());
 	}
 
 	// 아... 뭔가 개병신 같지만... 용혼석 인벤을 노멀 인벤 보고 따라 만든 내 잘못이다 ㅠㅠ
@@ -382,6 +401,28 @@ bool CExchange::CheckSpace()
 			if (!bExistEmptySpace)
 				return false;
 		}
+		else if (item->GetType() == ITEM_COSTUME)
+		{
+			int iPos = s_costume_grid1.FindBlank(1, item->GetSize());
+
+			if (iPos >= 0)
+			{
+				s_costume_grid1.Put(iPos, 1, item->GetSize());
+			}
+			else
+			{
+				iPos = s_costume_grid2.FindBlank(1, item->GetSize());
+
+				if (iPos >= 0)
+				{
+					s_costume_grid2.Put(iPos, 1, item->GetSize());
+				}
+				else
+				{
+					return false;
+				}
+			}
+		}
 		else
 		{
 			int iPos = s_grid1.FindBlank(1, item->GetSize());
@@ -412,7 +453,7 @@ bool CExchange::CheckSpace()
 // 교환 끝 (아이템과 돈 등을 실제로 옮긴다)
 bool CExchange::Done()
 {
-	int		empty_pos, i;
+	int		i;
 	LPITEM	item;
 
 	LPCHARACTER	victim = GetCompany()->GetOwner();
@@ -422,27 +463,32 @@ bool CExchange::Done()
 		if (!(item = m_apItems[i]))
 			continue;
 
-		if (item->IsDragonSoul())
-			empty_pos = victim->GetEmptyDragonSoulInventory(item);
-		else
-			empty_pos = victim->GetEmptyInventory(item->GetSize());
-
-		if (empty_pos < 0)
+		TItemPos destCell;
+		if (!victim->GetEmptyInventoryPositionForItem(item, destCell))
 		{
 			SPDLOG_ERROR("Exchange::Done : Cannot find blank position in inventory {} <-> {} item {}",
 					m_pOwner->GetName(), victim->GetName(), item->GetName());
 			continue;
 		}
 
-		assert(empty_pos >= 0);
+		// Costumes should land in costume inventory by default.
+		if (item->GetType() == ITEM_COSTUME && !destCell.IsCostumeInventoryPosition())
+		{
+			const int costumeCell = victim->GetEmptyCostumeInventory(item->GetSize());
+			if (costumeCell < 0)
+			{
+				SPDLOG_ERROR("Exchange::Done : Cannot find blank costume position {} <-> {} item {}",
+						m_pOwner->GetName(), victim->GetName(), item->GetName());
+				continue;
+			}
+			destCell = TItemPos(INVENTORY, costumeCell);
+		}
 
-		m_pOwner->SyncQuickslot(QUICKSLOT_TYPE_ITEM, item->GetCell(), 255);
+		if (item->GetCell() < COSTUME_INVENTORY_SLOT_START)
+			m_pOwner->SyncQuickslot(QUICKSLOT_TYPE_ITEM, item->GetCell(), 255);
 
 		item->RemoveFromCharacter();
-		if (item->IsDragonSoul())
-			item->AddToCharacter(victim, TItemPos(DRAGON_SOUL_INVENTORY, empty_pos));
-		else
-			item->AddToCharacter(victim, TItemPos(INVENTORY, empty_pos));
+		item->AddToCharacter(victim, destCell);
 		ITEM_MANAGER::instance().FlushDelayedSave(item);
 
 		item->SetExchanging(false);
@@ -596,4 +642,3 @@ void CExchange::Cancel()
 
 	M2_DELETE(this);
 }
-

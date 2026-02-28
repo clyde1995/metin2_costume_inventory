@@ -1008,9 +1008,9 @@ void AuctionManager::immediate_purchase (LPCHARACTER ch, DWORD item_id)
 void AuctionManager::get_auctioned_item (LPCHARACTER ch, DWORD item_id, DWORD item_num)
 {
 	TItemTable* proto = ITEM_MANAGER::instance().GetTable(item_num);
-	int pos = ch->GetEmptyInventory(proto->bSize);
+	TItemPos destCell;
 
-	if (pos == -1)
+	if (!ch->GetEmptyInventoryPositionForItemTable(proto, proto->bSize, destCell))
 	{
 		ch->ChatPacket(CHAT_TYPE_INFO, "Tight Spot");
 		return;

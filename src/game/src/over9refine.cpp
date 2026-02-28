@@ -47,14 +47,13 @@ bool COver9RefineManager::Change9ToOver9(LPCHARACTER pChar, LPITEM item)
 	item->CopySocketTo(over9);
 	item->CopyAttributeTo(over9);
 
-	int iEmptyCell = pChar->GetEmptyInventory(over9->GetSize());
-
-	if (iEmptyCell == -1)
+	TItemPos destCell;
+	if (!pChar->GetEmptyInventoryPositionForItem(over9, destCell))
 		return false;
 
 	item->RemoveFromCharacter();
 
-	over9->AddToCharacter(pChar, TItemPos(INVENTORY, iEmptyCell));
+	over9->AddToCharacter(pChar, destCell);
 
 	char szBuf[256];
 	snprintf(szBuf, sizeof(szBuf), "SUCCESS %u %s %u", over9->GetID(), over9->GetName(), over9->GetOriginalVnum());
@@ -77,14 +76,13 @@ bool COver9RefineManager::Over9Refine(LPCHARACTER pChar, LPITEM item)
 	item->CopySocketTo(over9);
 	item->CopyAttributeTo(over9);
 
-	int iEmptyCell = pChar->GetEmptyInventory(over9->GetSize());
-
-	if (iEmptyCell == -1)
+	TItemPos destCell;
+	if (!pChar->GetEmptyInventoryPositionForItem(over9, destCell))
 		return false;
 
 	item->RemoveFromCharacter();
 
-	over9->AddToCharacter(pChar, TItemPos(INVENTORY, iEmptyCell));
+	over9->AddToCharacter(pChar, destCell);
 
 	char szBuf[256];
 	snprintf(szBuf, sizeof(szBuf), "SUCCESS %u %s %u", over9->GetID(), over9->GetName(), over9->GetOriginalVnum());
@@ -107,4 +105,3 @@ DWORD COver9RefineManager::GetMaterialVnum(DWORD baseVnum)
 
 	return 0;
 }
-

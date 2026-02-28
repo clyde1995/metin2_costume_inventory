@@ -1465,7 +1465,14 @@ void CInputDB::ItemLoad(LPDESC d, const char * c_pData)
 
 	SPDLOG_INFO("ITEM_LOAD: COUNT {} {}", ch->GetName(), dwCount);
 
-	std::vector<LPITEM> v;
+	struct TDeferredRestoreItem
+	{
+		LPITEM item;
+		BYTE window;
+		WORD pos;
+	};
+
+	std::vector<TDeferredRestoreItem> v;
 
 	TPlayerItem * p = (TPlayerItem *) c_pData;
 
@@ -1483,35 +1490,51 @@ void CInputDB::ItemLoad(LPDESC d, const char * c_pData)
 		item->SetSockets(p->alSockets);
 		item->SetAttributes(p->aAttr);
 
-		if ((p->window == INVENTORY && ch->GetInventoryItem(p->pos)) ||
-				(p->window == EQUIPMENT && ch->GetWear(p->pos)))
+		switch (p->window)
 		{
-			SPDLOG_INFO("ITEM_RESTORE: {} {}", ch->GetName(), item->GetName());
-			v.push_back(item);
-		}
-		else
-		{
-			switch (p->window)
-			{
-				case INVENTORY:
-				case DRAGON_SOUL_INVENTORY:
-					item->AddToCharacter(ch, TItemPos(p->window, p->pos));
-					break;
+			case INVENTORY:
+				{
+					bool placed = false;
+					TItemPos dest(p->window, p->pos);
 
-				case EQUIPMENT:
-					if (item->CheckItemUseLevel(ch->GetLevel()) == true )
+					// Keep player-selected positions intact.
+					// Only relocate invalid non-costume items that somehow ended up in costume slots.
+					if (item->GetType() != ITEM_COSTUME && dest.IsCostumeInventoryPosition())
 					{
-						if (item->EquipTo(ch, p->pos) == false )
-						{
-							v.push_back(item);
-						}
+						TItemPos relocated;
+						if (ch->GetEmptyInventoryPositionForItem(item, relocated))
+							placed = item->AddToCharacter(ch, relocated);
 					}
 					else
 					{
-						v.push_back(item);
+						placed = item->AddToCharacter(ch, dest);
 					}
-					break;
-			}
+
+					if (!placed)
+					{
+						SPDLOG_INFO("ITEM_RESTORE_FALLBACK: {} {} (window {}, pos {})",
+								ch->GetName(), item->GetName(), p->window, p->pos);
+						v.push_back({ item, p->window, p->pos });
+					}
+				}
+				break;
+
+			case DRAGON_SOUL_INVENTORY:
+				if (!item->AddToCharacter(ch, TItemPos(p->window, p->pos)))
+					v.push_back({ item, p->window, p->pos });
+				break;
+
+			case EQUIPMENT:
+				if (item->CheckItemUseLevel(ch->GetLevel()) == true )
+				{
+					if (item->EquipTo(ch, p->pos) == false )
+						v.push_back({ item, p->window, p->pos });
+				}
+				else
+				{
+					v.push_back({ item, p->window, p->pos });
+				}
+				break;
 		}
 
 		if (false == item->OnAfterCreatedItem())
@@ -1524,12 +1547,37 @@ void CInputDB::ItemLoad(LPDESC d, const char * c_pData)
 
 	while (it != v.end())
 	{
-		LPITEM item = *(it++);
+		const TDeferredRestoreItem entry = *(it++);
+		LPITEM item = entry.item;
 
-		int pos = ch->GetEmptyInventory(item->GetSize());
-
-		if (pos < 0)
+		// Second chance: restore to original DB cell.
+		bool placed = false;
+		if (entry.window == INVENTORY)
 		{
+			TItemPos original(entry.window, entry.pos);
+			if (item->GetType() == ITEM_COSTUME || !original.IsCostumeInventoryPosition())
+				placed = item->AddToCharacter(ch, original);
+		}
+		else if (entry.window == DRAGON_SOUL_INVENTORY)
+		{
+			placed = item->AddToCharacter(ch, TItemPos(entry.window, entry.pos));
+		}
+
+		if (placed)
+			continue;
+
+		if (entry.window == INVENTORY && item->GetType() == ITEM_COSTUME)
+		{
+			SPDLOG_WARN("ITEM_RESTORE_COSTUME_FALLBACK: {} {} (saved pos {})",
+					ch->GetName(), item->GetName(), entry.pos);
+		}
+
+		TItemPos destCell;
+		if (!ch->GetEmptyInventoryPositionForItem(item, destCell))
+		{
+			SPDLOG_ERROR("ITEM_RESTORE_DROP: {} {} (saved window {}, pos {})",
+					ch->GetName(), item->GetName(), entry.window, entry.pos);
+
 			PIXEL_POSITION coord;
 			coord.x = ch->GetX();
 			coord.y = ch->GetY();
@@ -1539,7 +1587,7 @@ void CInputDB::ItemLoad(LPDESC d, const char * c_pData)
 			item->StartDestroyEvent();
 		}
 		else
-			item->AddToCharacter(ch, TItemPos(INVENTORY, pos));
+			item->AddToCharacter(ch, destCell);
 	}
 
 	ch->CheckMaximumPoints();

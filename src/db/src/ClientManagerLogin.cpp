@@ -460,9 +460,12 @@ void CClientManager::QUERY_LOGOUT(CPeer * peer, DWORD dwHandle,const char * data
 		
 		pid[n] = pLoginData->GetAccountRef().players[n].dwID;
 
-        SPDLOG_TRACE("LOGOUT InsertLogoutPlayer {} {}", packet->login, pid[n]);
-
-		InsertLogoutPlayer(pid[n]);
+		// Persist character + item cache immediately on logout so inventory
+		// rearrangements survive a fast server restart.
+		SPDLOG_TRACE("LOGOUT FlushCacheSet {} {}", packet->login, pid[n]);
+		FlushItemCacheSet(pid[n]);
+		FlushPlayerCacheSet(pid[n]);
+		DeleteLogoutPlayer(pid[n]);
 	}
 	
 	if (DeleteLogonAccount(packet->login, peer->GetHandle()))
@@ -518,4 +521,3 @@ void CClientManager::QUERY_CHANGE_NAME(CPeer * peer, DWORD dwHandle, TPacketGDCh
 	strlcpy(pdg.name, p->name, sizeof(pdg.name));
 	peer->Encode(&pdg, sizeof(TPacketDGChangeName));
 }
-

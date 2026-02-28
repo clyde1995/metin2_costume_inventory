@@ -172,17 +172,8 @@ int CShopEx::Buy(LPCHARACTER ch, BYTE pos)
 	if (!item)
 		return SHOP_SUBHEADER_GC_SOLD_OUT;
 
-	int iEmptyPos;
-	if (item->IsDragonSoul())
-	{
-		iEmptyPos = ch->GetEmptyDragonSoulInventory(item);
-	}
-	else
-	{
-		iEmptyPos = ch->GetEmptyInventory(item->GetSize());
-	}
-
-	if (iEmptyPos < 0)
+	TItemPos destCell;
+	if (!ch->GetEmptyInventoryPositionForItem(item, destCell))
 	{
 		SPDLOG_DEBUG("ShopEx::Buy : Inventory full : {} size {}", ch->GetName(), item->GetSize());
 		M2_DESTROY_ITEM(item);
@@ -200,10 +191,7 @@ int CShopEx::Buy(LPCHARACTER ch, BYTE pos)
 	}
 
 
-	if (item->IsDragonSoul())
-		item->AddToCharacter(ch, TItemPos(DRAGON_SOUL_INVENTORY, iEmptyPos));
-	else
-		item->AddToCharacter(ch, TItemPos(INVENTORY, iEmptyPos));
+	item->AddToCharacter(ch, destCell);
 
 	ITEM_MANAGER::instance().FlushDelayedSave(item);
 	LogManager::instance().ItemLog(ch, item, "BUY", item->GetName());
@@ -222,4 +210,3 @@ int CShopEx::Buy(LPCHARACTER ch, BYTE pos)
 
   return (SHOP_SUBHEADER_GC_OK);
 }
-

@@ -16,6 +16,8 @@
 
 class CBuffOnAttributes;
 class CPetSystem;
+struct SItemTable;
+typedef struct SItemTable TItemTable;
 
 #define INSTANT_FLAG_DEATH_PENALTY		(1 << 0)
 #define INSTANT_FLAG_SHOP			(1 << 1)
@@ -397,7 +399,7 @@ typedef struct character_point_instant
 	WORD			parts[PART_MAX_NUM];
 
 	LPITEM			pItems[INVENTORY_AND_EQUIP_SLOT_MAX];
-	BYTE			bItemGrid[INVENTORY_AND_EQUIP_SLOT_MAX];
+	WORD			bItemGrid[INVENTORY_AND_EQUIP_SLOT_MAX];
 
 	// 용혼석 인벤토리.
 	LPITEM			pDSItems[DRAGON_SOUL_INVENTORY_MAX_NUM];
@@ -1119,12 +1121,15 @@ class CHARACTER : public CEntity, public CFSM, public CHorseRider
 		// 착용중인 item을 벗을 수 있는 지 확인하고, 불가능 하다면 캐릭터에게 이유를 알려주는 함수
 		bool			CanUnequipNow(const LPITEM item, const TItemPos& srcCell = NPOS, const TItemPos& destCell = NPOS);
 
-		bool			SwapItem(BYTE bCell, BYTE bDestCell);
+		bool			SwapItem(WORD bCell, WORD bDestCell);
 		LPITEM			AutoGiveItem(DWORD dwItemVnum, BYTE bCount=1, int iRarePct = -1, bool bMsg = true);
 		void			AutoGiveItem(LPITEM item, bool intOwnerShip = false);
 		
 		int				GetEmptyInventory(BYTE size) const;
+		int				GetEmptyCostumeInventory(BYTE size) const;
 		int				GetEmptyDragonSoulInventory(LPITEM pItem) const;
+		bool			GetEmptyInventoryPositionForItem(LPITEM item, TItemPos& out) const;
+		bool			GetEmptyInventoryPositionForItemTable(const TItemTable* pTable, BYTE size, TItemPos& out) const;
 		void			CopyDragonSoulItemGrid(std::vector<WORD>& vDragonSoulItemGrid) const;
 
 		int				CountEmptyInventory() const;

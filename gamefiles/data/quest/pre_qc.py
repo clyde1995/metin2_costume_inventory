@@ -152,7 +152,7 @@ def run(filename):
 	parameter_table = dict()
 	keys = []
 
-	filename = filename.strip("\n")
+	filename = filename.strip()
 	if filename == "":
 		return
 	lines = open (filename).readlines()
